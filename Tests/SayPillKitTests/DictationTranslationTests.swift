@@ -279,6 +279,21 @@ import Testing
 }
 
 @MainActor @Suite struct LanguagePillTests {
+    /// Shift only switches back and forth, so nothing but time closes the row. Often the mouse rests exactly where it opens.
+    @Test func theRowGoesByItself() async throws {
+        let name = "saypill-row-goes-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let c = DictationController(settings: Settings(store: store, folder: folder))
+        #expect(c.rowSeconds == 5); c.rowSeconds = 0.4
+        var mouse = CGPoint(x: 100, y: 40); c.mouse = { mouse }
+        c.output = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"])
+        func closes(_ comment: Comment) async throws { for _ in 0..<200 where c.output.isOpen { try await Task.sleep(for: .milliseconds(50)) }; #expect(!c.output.isOpen, comment) }
+        c.toggleLanguages(); #expect(c.output.isOpen); try await closes("nobody touches it")
+        c.toggleLanguages(); c.isOverRow = true; try await closes("the mouse only rests there")
+        c.toggleLanguages()
+        for _ in 0..<30 { mouse.x += 1; try await Task.sleep(for: .milliseconds(40)) }
+        #expect(c.output.isOpen, "someone is choosing"); try await closes("and then no longer")
+    }
     @Test func theRowNeedsRoom() {
         let hold = DictationController.Phase.recording(handsFree: false)
         var o = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"])

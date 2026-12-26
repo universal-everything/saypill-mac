@@ -330,7 +330,7 @@ public final class DictationController: ObservableObject {
         return SpokenCommand.find(in: text, available: Set(languages.writable.map(Translation.base)))
     }
     func choose(_ language: String?) { if session != nil { output.choose(language); remember(output); nameForAMoment() } }
-    func toggleLanguages() { rowTimer?.cancel(); output.toggleRow() }
+    func toggleLanguages() { output.toggleRow(); closeRowSoon() }
     private func change(_ change: (inout Output) -> Void) {
         guard session != nil else { return }
         change(&output)
@@ -343,18 +343,31 @@ public final class DictationController: ObservableObject {
         if inside { output.isOver = true } else { keyTimer = Task { try? await Task.sleep(for: .milliseconds(200)); if !Task.isCancelled { output.isOver = false } } }
     }
     private var keyTimer: Task<Void, Never>?
-    static let nameSeconds = 2.5, rowSeconds = 3.0
+    static let nameSeconds = 2.5
+    var rowSeconds = 5.0
     private var nameTimer: Task<Void, Never>?, rowTimer: Task<Void, Never>?
     /// People read it once. After that, the Shift key alone is enough, and it is blue while SayPill translates.
     private func nameForAMoment() {
         nameTimer?.cancel()
         nameTimer = Task { try? await Task.sleep(for: .seconds(Self.nameSeconds)); if !Task.isCancelled { output.name(false) } }
     }
-    /// Not under the mouse: someone is about to click.
     var isOverRow = false { didSet { if oldValue, !isOverRow, output.isOpen { closeRowSoon() } } }
+    /// Starts anew with every key and click. Shift can't close the row, so it always goes by itself.
+    /// Not while the mouse moves on it, because someone is about to click. One that only rests where the row opened doesn't count.
     private func closeRowSoon() {
         rowTimer?.cancel()
-        rowTimer = Task { try? await Task.sleep(for: .seconds(Self.rowSeconds)); if !Task.isCancelled, !isOverRow { output.close() } }
+        guard output.isOpen else { return }
+        rowTimer = Task {
+            var before: CGPoint, now = mouse(), isBusy = true
+            while isBusy {
+                before = now
+                try? await Task.sleep(for: .seconds(rowSeconds))
+                if Task.isCancelled { return }
+                now = mouse()
+                isBusy = isOverRow && now != before || RunLoop.main.currentMode == .eventTracking  // the menu with all languages is open
+            }
+            output.close()
+        }
     }
 
     /// Short dictations can be over before the chat was recognized. It gets a moment more, unless the user has chosen.
