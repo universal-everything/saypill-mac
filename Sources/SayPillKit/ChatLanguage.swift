@@ -188,16 +188,23 @@ enum ChatLanguage {
 
     /// Whether a text may already be in the language it should come out in. Then it must stay exactly as it is, because translating it again would change the user's words.
     /// Apple often takes a short text for another language, so a small chance is enough. Leaving a foreign word alone does less harm than changing the user's own words.
+    /// Hints are strong: with only English as a hint, Apple takes even a long German text for English. So a longer text is what it looks like, and the language it looks like is a hint too.
     static func isAlready(_ text: String, in target: String, own: [String] = Translation.ownLanguages) -> Bool {
         let target = Translation.base(target)
         if let unknown = Translation.unknownToApple(text) { return unknown == target }
-        func share(_ hints: [String]) -> Double {
+        func look(_ hints: [String]) -> [NLLanguage: Double] {
             let recognizer = NLLanguageRecognizer()
             recognizer.languageHints = Dictionary(hints.map { (NLLanguage($0 == "zh" ? "zh-Hans" : $0), 0.5) }, uniquingKeysWith: { a, _ in a })
             recognizer.processString(text)
-            return recognizer.languageHypotheses(withMaximum: 12).reduce(0) { $0 + (Translation.base($1.key.rawValue) == target ? $1.value : 0) }
+            return recognizer.languageHypotheses(withMaximum: 12)
         }
-        return share([]) >= 0.05 || share(own.map(Translation.base) + ["en", target]) >= 0.15
+        func share(_ all: [NLLanguage: Double]) -> Double { all.reduce(0) { $0 + (Translation.base($1.key.rawValue) == target ? $1.value : 0) } }
+        let plain = look([]), letters = text.filter(\.isLetter).count
+        if share(plain) >= 0.05 { return true }
+        guard let (likely, sure) = plain.max(by: { $0.value < $1.value }) else { return true }
+        if letters >= 20, sure > 0.9 { return false }
+        let isPhrase = letters >= 12 && text.split(whereSeparator: \.isWhitespace).count >= 3
+        return share(look(own.map(Translation.base) + ["en", target] + (isPhrase ? [likely.rawValue] : []))) >= 0.15
     }
 
     /// The text in pieces, and which of them need a translation. Together they are the whole text. Short sentences go with the one before.

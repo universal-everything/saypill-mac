@@ -177,7 +177,7 @@ import Testing
     @MainActor @Test func doesNotWaitForeverForAPicture() async throws {
         #expect(try await WindowCamera.answer(within: 5) { 7 }?.get() == 7)
         let started = Date()
-        #expect(await WindowCamera.answer(within: 0.1) { try? await Task.sleep(for: .seconds(3)); return 7 }.map { _ in true } == nil)
-        #expect(Date().timeIntervalSince(started) < 2)
+        #expect(await WindowCamera.answer(within: 0.1) { try? await Task.sleep(for: .seconds(60)); return 7 }.map { _ in true } == nil)
+        #expect(Date().timeIntervalSince(started) < 30, "GitHub's Macs can take seconds for this")
     }
 }

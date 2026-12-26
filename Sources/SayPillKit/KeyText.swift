@@ -2,17 +2,18 @@ import AppKit
 import SwiftUI
 
 /// A text in which `keys` and `buttons` between backticks look like little keys. **Bold** works too. It stays one Text, so it wraps and fits into any form.
-func keyText(_ text: LocalizedStringResource, size: CGFloat = NSFont.systemFontSize) -> Text { keyText(verbatim: String(localized: text), size: size) }
-func keyText(verbatim text: String, size: CGFloat = NSFont.systemFontSize) -> Text {
+/// The keys are as clear as a key in the settings, also in a sentence in grey. `tint` nil: they take the colour of the sentence.
+func keyText(_ text: LocalizedStringResource, size: CGFloat = NSFont.systemFontSize, tint: Color? = .primary) -> Text { keyText(verbatim: String(localized: text), size: size, tint: tint) }
+func keyText(verbatim text: String, size: CGFloat = NSFont.systemFontSize, tint: Color? = .primary) -> Text {
     guard let parts = try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)) else { return Text(verbatim: text) }
     return parts.runs.reduce(Text(verbatim: "")) { all, run in
         guard run.inlinePresentationIntent?.contains(.code) == true else { return all + Text(AttributedString(parts[run.range])) }
         let key = keyImage(String(parts[run.range].characters), size: size)
-        return all + Text(Image(nsImage: key.image)).baselineOffset(-key.below)
+        return all + Text(Image(nsImage: key.image)).foregroundColor(tint).baselineOffset(-key.below)
     }
 }
 
-/// Drawn as a template, so it takes the colour of the text around it, in light and dark. `below`: how far it reaches below the line.
+/// Drawn as a template, so it takes the colour of the text, in light and dark. `below`: how far it reaches below the line.
 private func keyImage(_ name: String, size: CGFloat) -> (image: NSImage, below: CGFloat) {
     let font = NSFont.systemFont(ofSize: size * 0.88, weight: .medium), text = NSAttributedString(string: name, attributes: [.font: font, .foregroundColor: NSColor.black])
     let line = text.size(), sides = size * 0.42, below = (size * 0.28).rounded()

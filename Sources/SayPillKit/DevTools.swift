@@ -744,7 +744,8 @@ public enum DevTools {
         // As in a build that needs access to all apps, and in dark.
         InputSource.isAvailable = false; try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)), folder.appendingPathComponent("setup-access.png")); InputSource.isAvailable = true
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
-        for step in [SetupModel.Step.welcome, .permissions, .practice, .translation] { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("setup-dark-\(step.rawValue + 1).png")) }
+        for step in SetupModel.Step.allCases { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("setup-dark-\(step.rawValue + 1).png")) }
+        try save(Form { Section { ExtendedAccess(controller: controller, open: true); MissingInList() } }.formStyle(.grouped).frame(width: 560, height: 900), folder.appendingPathComponent("access-dark.png"))
         NSApplication.shared.appearance = NSAppearance(named: .aqua)
         settings.readAloud = true
         controller.keysAllowed = true; controller.inputAdded = true

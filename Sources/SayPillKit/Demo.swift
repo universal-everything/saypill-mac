@@ -127,7 +127,7 @@ struct FilmScene: View {
                 HStack(spacing: 7) {
                     Text(verbatim: "\(i + 1)").font(.system(size: 11, weight: .bold)).monospacedDigit().foregroundStyle(on ? .white : .black.opacity(0.5))
                         .frame(width: 19, height: 19).background(Circle().fill(on ? LanguageTag.color : .white.opacity(0.7)))
-                    keyText(steps[i].text, size: 13).font(.system(size: 13, weight: .semibold)).foregroundStyle(.black.opacity(on ? 0.85 : 0.5)).lineLimit(1).minimumScaleFactor(0.7)
+                    keyText(steps[i].text, size: 13, tint: nil).font(.system(size: 13, weight: .semibold)).foregroundStyle(.black.opacity(on ? 0.85 : 0.5)).lineLimit(1).minimumScaleFactor(0.7)
                 }.padding(.leading, 7).padding(.trailing, 13).frame(height: 32)
                     .background(Capsule().fill(.white.opacity(on ? 1 : 0.35)).shadow(color: .black.opacity(on ? 0.14 : 0), radius: 4, y: 1.5))
                     .animation(.easeOut(duration: 0.2), value: on)

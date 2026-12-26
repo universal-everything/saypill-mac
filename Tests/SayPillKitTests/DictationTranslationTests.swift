@@ -254,11 +254,19 @@ import Testing
         let said = ["en": ["Okay.", "Hi.", "Listen.", "Yes, sure.", "See you soon!", "Can you send me the file?", "I tested it. It works. Great.", "Warm hands.", "So far, so good. Let me know when you get there, okay?"],
                     "de": ["Ja.", "Okay, danke.", "Alles klar.", "Bis gleich!", "Kannst du mir die Datei schicken?", "Das Meeting ist um acht. Super.", "Ich habe das Update im Browser getestet."],
                     "es": ["Hola.", "Vale, gracias.", "¿Me puedes mandar el archivo?"], "fr": ["Oui.", "D’accord, merci.", "Tu peux m’envoyer le fichier ?"], "ja": ["はい。", "ありがとう。", "8時に行きます。"]]
-        for (language, texts) in said { for text in texts { for own in [["de"], ["en-US", "de-DE"], ["es-ES"]] {
+        for (language, texts) in said { for text in texts { for own in [["de"], ["en-US"], ["en-US", "de-DE"], ["es-ES"]] {
             let touched = ChatLanguage.pieces(text, into: language, own: own).contains { $0.isForeign }; #expect(!touched, "\(language): \(text)")
             #expect(try await ChatLanguage.translate(text, from: "en", to: language, with: Upper(), own: own) == text)
         } } }
         for (text, to) in [("Can you send me the file?", "de"), ("I will be there at eight.", "es"), ("Ich bin um acht da.", "en"), ("Kannst du mir die Datei schicken?", "en"), ("On my way.", "ja")] { let foreign = ChatLanguage.pieces(text, into: to, own: ["en", "de"]).contains { $0.isForeign }; #expect(foreign, "\(text) into \(to)") }
+    }
+    /// Many people have only one language on their Mac and speak others too.
+    @Test(arguments: [["en-US"], ["de-DE"], ["ja-JP"], ["fr-FR"], ["en-US", "de-DE"]]) func translatesWhateverLanguagesTheMacHas(own: [String]) {
+        let said = ["de": ["Ich bin um acht da.", "In Spanisch heißt das anders, glaube ich.", "Ich komme morgen etwas später, weil mein Zug ausfällt."], "en": ["I will be there at eight.", "The market opens at eight and closes in the afternoon."],
+                    "fr": ["Le marché ouvre à huit heures et ferme en fin d’après-midi."], "es": ["El mercado abre a las ocho y cierra por la tarde."], "nl": ["De markt gaat om acht uur open en sluit in de middag."], "pl": ["Targ otwiera się o ósmej i zamyka po południu."], "ja": ["市場は八時に開き、午後に閉まります。"]]
+        for (language, texts) in said { for text in texts { for target in said.keys {
+            #expect(ChatLanguage.pieces(text, into: target, own: own).contains { $0.isForeign } == (target != language), "\(text) into \(target)")
+        } } }
     }
     @Test func onlyTheForeignSentences() async throws {
         let text = "Ich komme heute etwas später nach Hause. Please don’t wait for me with the food. Der Zug hat leider wieder Verspätung. Ja."
