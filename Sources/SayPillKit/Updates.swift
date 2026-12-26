@@ -30,7 +30,7 @@ final class Updates: NSObject, ObservableObject, @preconcurrency SPUStandardUser
     }
 
     /// For the menu: the waiting update, or a way to look for one. Nil in your own builds.
-    var menuTitle: String? { isAvailable ? waiting.map { "Update to SayPill \($0)…" } ?? "Check for Updates…" : nil }
+    var menuTitle: String? { isAvailable ? waiting.map { String(localized: "Update to SayPill \($0)…") } ?? String(localized: "Check for Updates…") : nil }
 
     @objc func check() {
         NSApp.activate(ignoringOtherApps: true)
@@ -47,8 +47,8 @@ final class Updates: NSObject, ObservableObject, @preconcurrency SPUStandardUser
         if online { sparkle?.checkForUpdates(nil); return }
         log.info("update check: offline")
         let alert = NSAlert()
-        alert.messageText = "Your Mac is offline"
-        alert.informativeText = "Connect to the internet to look for updates. Dictation works without it."
+        alert.messageText = String(localized: "Your Mac is offline")
+        alert.informativeText = String(localized: "Connect to the internet to look for updates. Dictation works without it.")
         alert.runModal()
     }
 

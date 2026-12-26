@@ -1,12 +1,21 @@
 import Foundation
 import ServiceManagement
 
-public struct HistoryEntry: Codable, Identifiable, Sendable { public var id = UUID(); public var date: Date; public var text: String }
+public struct HistoryEntry: Codable, Identifiable, Sendable {
+    public var id = UUID(); public var date: Date; public var text: String
+    /// The words as they were spoken, if `text` is a translation.
+    public var original: String?
+}
 
 @MainActor
 public final class Settings: ObservableObject {
     private let store: UserDefaults
     private let historyFile: URL
+    private let read: (URL) throws -> Data
+    /// macOS blocks these files while the Mac is locked. Until the history has been read, nothing may replace it.
+    private(set) var isUnread = false
+    /// Words from an earlier start that couldn't be read yet.
+    private var leftOver: [URL]?
 
     @Published public var trigger: TriggerKey { didSet { store.set(trigger.rawValue, forKey: "trigger") } }
     @Published public var language: SpokenLanguage { didSet { store.set(language.rawValue, forKey: "language") } }
@@ -18,6 +27,8 @@ public final class Settings: ObservableObject {
     }
     @Published public var showBar: Bool { didSet { store.set(showBar, forKey: "showBar") } }
     /// Paragraphs, greeting and sign-off on their own lines.
+    /// "Heart emoji" becomes an emoji.
+    @Published public var writesEmojis: Bool { didSet { store.set(writesEmojis, forKey: "writesEmojis") } }
     @Published public var formatting: Bool { didSet { store.set(formatting, forKey: "formatting") } }
     @Published public var sounds: Bool { didSet { store.set(sounds, forKey: "sounds") } }
     /// Minutes without dictation before the model leaves memory. 0 keeps it loaded.
@@ -32,6 +43,28 @@ public final class Settings: ObservableObject {
     public enum SetupState: String { case new, started, done }
     @Published public var setup: SetupState { didSet { store.set(setup.rawValue, forKey: "setup") } }
 
+    /// Reading the screen is an extra. It's off until someone turns it on, because it needs another permission and another download.
+    /// Scrolls on by itself when a text is longer than the window. Only works with extended access.
+    @Published public var scrolls: Bool { didSet { store.set(scrolls, forKey: "scrolls") } }
+    @Published public var readAloud: Bool { didSet { store.set(readAloud, forKey: "readAloud") } }
+    @Published public var readKey: ReadKey { didSet { store.set(readKey.rawValue, forKey: "readKey") } }
+    @Published public var voice: Voice { didSet { store.set(voice.rawValue, forKey: "voice") } }
+    /// The language that Read Screen translates into, such as "de". Nil means it reads everything in the original.
+    @Published public var translateTo: String? { didSet { store.set(translateTo, forKey: "translateTo"); if translateTo != oldValue { readInOriginal = [] } } }
+    /// Languages in which the user switched the translation off while something was read. It stays off for them until they switch it on again.
+    var readInOriginal: Set<String> { get { Set(store.stringArray(forKey: "readInOriginal") ?? []) } set { store.set(newValue.sorted(), forKey: "readInOriginal") } }
+    /// Dictations can come out in another language. On from the start: without a choice, nothing changes.
+    @Published public var translatesDictation: Bool { didSet { store.set(translatesDictation, forKey: "translatesDictation"); if translatesDictation, !oldValue { notTranslated = [] } } }
+    /// Translate with the model from `BetterTranslation` instead of Apple's, once it is there.
+    @Published public var betterTranslation: Bool { didSet { store.set(betterTranslation, forKey: BetterTranslation.key) } }
+    /// Languages of chats in which the user switched translation off. It stays off there until they switch it on again.
+    var notTranslated: Set<String> { get { Set(store.stringArray(forKey: "notTranslated") ?? []) } set { store.set(newValue.sorted(), forKey: "notTranslated") } }
+    /// Looks at the window for the language of the chat. Off until someone turns it on, in the setup or the settings. Without it, people choose with Shift.
+    @Published public var recognizesChat: Bool { didSet { store.set(recognizesChat, forKey: "recognizesChat") } }
+    /// Languages chosen for dictations, the newest first.
+    @Published public var recentLanguages: [String] { didSet { store.set(recentLanguages, forKey: "recentLanguages") } }
+    @Published public var voiceSpeed: Double { didSet { store.set(voiceSpeed, forKey: "voiceSpeed") } }
+
     /// The user chose access to all apps for apps like Spark. Without this, it is left over from an older version.
     @Published var extendedAccess: Bool { didSet { store.set(extendedAccess, forKey: "extendedAccess") } }
     /// SayPill starts again from its settings, so they open again too.
@@ -39,40 +72,94 @@ public final class Settings: ObservableObject {
     /// The settings opened once by themselves to show that the old access can go. It stays available there.
     var sawOldAccess: Bool { get { store.bool(forKey: "keptOldAccess") } set { store.set(newValue, forKey: "keptOldAccess") } }
 
-    public init(store: UserDefaults = .standard, folder: URL = AppFolder.url, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) {
+    public init(store: UserDefaults = .standard, folder: URL = AppFolder.url, memory: UInt64 = ProcessInfo.processInfo.physicalMemory, read: @escaping (URL) throws -> Data = { try Data(contentsOf: $0) }) {
+        self.read = read
         self.store = store
         historyFile = folder.appendingPathComponent("history.json")
-        store.register(defaults: ["showBar": true, "sounds": false, "idleMinutes": memory <= 8 << 30 ? 1 : 5, "keepHistory": true, "formatting": true])
+        store.register(defaults: ["showBar": true, "sounds": false, "idleMinutes": memory <= 8 << 30 ? 1 : 5, "keepHistory": true, "formatting": true, "voiceSpeed": 1.05])
         let saved = store.string(forKey: "setup") ?? ""
         setup = saved == "switching" ? .done : SetupState(rawValue: saved) ?? .new  // 0.2 had a separate window for that
+        readAloud = store.bool(forKey: "readAloud")
+        scrolls = store.object(forKey: "scrolls") as? Bool ?? true
+        readKey = ReadKey(rawValue: store.string(forKey: "readKey") ?? "") ?? .control
+        voice = Voice(rawValue: store.string(forKey: "voice") ?? "") ?? .f1
+        translateTo = store.string(forKey: "translateTo")
+        voiceSpeed = store.double(forKey: "voiceSpeed")
+        betterTranslation = store.bool(forKey: BetterTranslation.key)
+        translatesDictation = store.object(forKey: "translatesDictation") as? Bool ?? true
+        recognizesChat = store.object(forKey: "recognizesChat") as? Bool ?? store.bool(forKey: "translatesDictation")  // in 1.0.10, one switch turned on both
+        recentLanguages = store.stringArray(forKey: "recentLanguages") ?? []
         extendedAccess = store.bool(forKey: "extendedAccess")
         trigger = TriggerKey(rawValue: store.string(forKey: "trigger") ?? "") ?? .fn
         language = SpokenLanguage(rawValue: store.string(forKey: "language") ?? "") ?? .auto
-        modelID = SpeechModel.with(id: store.string(forKey: "model") ?? "").id
+        modelID = store.string(forKey: "model").map { SpeechModel.with(id: $0).id } ?? SpeechModel.first().id
         showBar = store.bool(forKey: "showBar")
         formatting = store.bool(forKey: "formatting")
+        writesEmojis = store.object(forKey: "writesEmojis") as? Bool ?? true
         sounds = store.bool(forKey: "sounds")
         idleMinutes = store.integer(forKey: "idleMinutes")
         corrections = store.data(forKey: "corrections").flatMap { try? JSONDecoder().decode([Correction].self, from: $0) }
             ?? []
         dictionary = store.stringArray(forKey: "dictionary") ?? []
         keepHistory = store.bool(forKey: "keepHistory")
-        history = (try? Data(contentsOf: historyFile)).flatMap { try? JSONDecoder().decode([HistoryEntry].self, from: $0) } ?? []
+        history = []
+        if let old = entries(in: historyFile) { history = old } else { isUnread = true }
     }
 
     public var model: SpeechModel { SpeechModel.with(id: modelID) }
     var idleLimit: Duration? { idleMinutes == 0 ? nil : .seconds(idleMinutes * 60) }
 
-    func remember(_ text: String) {
+    func remember(_ text: String, original: String? = nil) {
         guard keepHistory else { return }
-        history = Array(([HistoryEntry(date: Date(), text: text)] + history).prefix(200))
+        history = Array(([HistoryEntry(date: Date(), text: text, original: original)] + history).prefix(200))
+    }
+
+    /// The words of a dictation that isn't finished yet. If SayPill or the Mac stops in the middle, they are in the history afterwards.
+    func keepUnfinished(_ text: String, of id: UUID) {
+        guard keepHistory else { return }
+        write([HistoryEntry(id: id, date: Date(), text: text)], to: unfinished(id))
+    }
+    func forgetUnfinished(_ id: UUID) { try? FileManager.default.removeItem(at: unfinished(id)) }
+    private func unfinished(_ id: UUID) -> URL { historyFile.deletingLastPathComponent().appendingPathComponent("unfinished-\(id).json") }
+    func recoverUnfinished() {
+        let files = leftOver ?? ((try? FileManager.default.contentsOfDirectory(at: historyFile.deletingLastPathComponent(), includingPropertiesForKeys: nil)) ?? []).filter { $0.lastPathComponent.hasPrefix("unfinished-") }
+        let found = files.map { ($0, entries(in: $0)) }, words = found.compactMap(\.1).flatMap { $0 }
+        if keepHistory, !words.isEmpty { history = Self.together(words, history) }
+        // What can't be read stays where it is, for the next time.
+        for (file, words) in found where words != nil { try? FileManager.default.removeItem(at: file) }
+        leftOver = found.filter { $0.1 == nil }.map(\.0)
+    }
+    /// After the Mac was unlocked: everything that macOS blocked before.
+    func catchUp() {
+        if leftOver?.isEmpty == false { recoverUnfinished() }
+        if !history.isEmpty { saveHistory() } else if isUnread, let old = entries(in: historyFile) { isUnread = false; history = old }
+    }
+
+    /// Nil if the file is there and macOS doesn't let us read it.
+    private func entries(in file: URL) -> [HistoryEntry]? {
+        guard let data = try? read(file) else { return FileManager.default.fileExists(atPath: file.path) ? nil : [] }
+        return (try? JSONDecoder().decode([HistoryEntry].self, from: data)) ?? []
+    }
+    private static func together(_ new: [HistoryEntry], _ old: [HistoryEntry]) -> [HistoryEntry] {
+        var known = Set<UUID>()
+        return Array((new + old).filter { known.insert($0.id).inserted }.sorted { $0.date > $1.date }.prefix(200))
     }
 
     private func saveHistory() {
-        if history.isEmpty { try? FileManager.default.removeItem(at: historyFile); return }
-        try? JSONEncoder().encode(history).write(to: historyFile, options: [.atomic, .completeFileProtection])
-        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: historyFile.path)
-        var file = historyFile, values = URLResourceValues()
+        if history.isEmpty { isUnread = false; try? FileManager.default.removeItem(at: historyFile); return }  // deleted by the user
+        if isUnread {
+            guard let old = entries(in: historyFile) else { return }  // saved after the Mac was unlocked
+            isUnread = false
+            history = Self.together(history, old)
+            return write(history, to: historyFile)
+        }
+        write(history, to: historyFile)
+    }
+    private func write(_ entries: [HistoryEntry], to file: URL) {
+        // Encrypted while the Mac is locked, but new files can still be written then, for example when the screen locks during a long dictation.
+        try? JSONEncoder().encode(entries).write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+        var file = file, values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? file.setResourceValues(values)
     }
@@ -83,7 +170,8 @@ public final class Settings: ObservableObject {
     var openAtLogin: Bool {
         get {
             if let knownLogin { return knownLogin }
-            let now = SMAppService.mainApp.status == .enabled
+            // Still waiting for the Applications folder: it will be on, so the setup already shows it that way.
+            let now = store.bool(forKey: "loginPending") || SMAppService.mainApp.status == .enabled
             knownLogin = now
             return now
         }

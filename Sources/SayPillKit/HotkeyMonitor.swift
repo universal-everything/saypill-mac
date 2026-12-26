@@ -7,9 +7,9 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
     public var id: String { rawValue }
     public var label: String {
         switch self {
-        case .fn: return "Fn (Globe)"
-        case .rightOption: return "Right Option"
-        case .rightCommand: return "Right Command"
+        case .fn: return "Fn 🌐︎"
+        case .rightOption: return String(localized: "Right ⌥ Option")
+        case .rightCommand: return String(localized: "Right ⌘ Command")
         }
     }
     var keyCode: Int64 { switch self { case .fn: return 63; case .rightOption: return 61; case .rightCommand: return 54 } }
@@ -28,9 +28,20 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
 /// With access to all apps, it also keeps Fn from macOS: two taps would otherwise open Apple's dictation if that is switched on.
 final class HotkeyMonitor {
     var onAction: (@MainActor (HotkeyMachine.Action) -> Void)?
+    enum Read { case toggle, stop, translate }
+    var onRead: (@MainActor (Read) -> Void)?
 
     private let lock = NSLock()
     private var machine = HotkeyMachine()
+    private var chord = ReadChord()
+    /// Reading the screen is turned on, and something is being read right now.
+    private var canRead = false, isReading = false
+    /// Shift turns the translation on or off.
+    private var canTranslate = false
+    /// What is being read is translated, and Shift by itself turns that off and on. When it went down, unless anything else was pressed since.
+    private var translatesReading = false, shiftDown: TimeInterval?
+    /// Longer than that, someone holds it for another reason.
+    static let shiftTap = 0.5
     private var trigger: TriggerKey
     private var tap: CFMachPort?
     /// All other keys. Switched off unless something is being dictated.
@@ -86,8 +97,25 @@ final class HotkeyMonitor {
             if CGEvent.tapIsEnabled(tap: others) != wanted { CGEvent.tapEnable(tap: others, enable: wanted) }
         }
     }
-    var listensToOthers: Bool { machine.state != .idle }
+    var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading }
+    func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key) }; updateOthers() }
+    func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key) }; updateOthers() }
+    func setReading(active: Bool) { lock.withLock { isReading = active }; updateOthers() }
 
+    func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
+    func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
+    /// The row of languages opens or closes.
+    @MainActor func setChoosing(_ on: Bool) {
+        let (full, trigger, before) = lock.withLock { (self.full, self.trigger, machine.isChoosing) }
+        guard on != before else { return }
+        if on, !full {
+            arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : .nextLanguage) }
+            let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : 0)
+            lock.withLock { machine.arrowsElsewhere = works }
+        } else { arrows.stop(); lock.withLock { machine.arrowsElsewhere = false } }
+        lock.withLock { machine.isChoosing = on }
+    }
+    @MainActor private lazy var arrows = ArrowKeys()
     func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine() }; updateOthers() }
     func click() { send(lock.withLock { machine.click() }) }
     func reset() { lock.withLock { machine.reset() }; updateOthers() }
@@ -119,20 +147,55 @@ final class HotkeyMonitor {
         }
         let result = process(type, code: event.getIntegerValueField(.keyboardEventKeycode), flags: event.flags.rawValue, at: ProcessInfo.processInfo.systemUptime)
         send(result.actions)
+        if let read = result.read, let onRead { DispatchQueue.main.async { MainActor.assumeIsolated { onRead(read) } } }
+        updateOthers()
         return result.swallow
     }
 
     /// macOS sends this extra key along with every press of Fn. It is not typing.
     static let globe: Int64 = 179
+    static let shifts: Set<Int64> = [56, 60]
 
-    func process(_ type: CGEventType, code: Int64, flags: UInt64, at now: TimeInterval) -> (actions: [HotkeyMachine.Action], swallow: Bool) {
+    func process(_ type: CGEventType, code: Int64, flags: UInt64, at now: TimeInterval) -> (actions: [HotkeyMachine.Action], swallow: Bool, read: Read?) {
         lock.withLock {
-            if code == Self.globe { return ([], trigger == .fn) }
+            if code == Self.globe { return ([], trigger == .fn, nil) }
             if type == .flagsChanged {
-                guard code == trigger.keyCode else { return ([], false) }
-                return (machine.trigger(down: flags & trigger.flagBit != 0, at: now), trigger == .fn)
+                let isTrigger = code == trigger.keyCode, down = flags & trigger.flagBit != 0
+                if canRead {
+                    let wasPending = chord.isPending, (pressed, fired) = chord.flags(flags, at: now)
+                    if pressed {  // Fn came first and has already started a dictation, or it comes now and must not start one
+                        let started = machine.state != .idle
+                        if machine.isBusy(at: now) { chord.otherKey() } else {
+                            machine.reset()
+                            if isTrigger { machine.ignore(down: down) }
+                            return (started ? [.cancel] : [], isTrigger && trigger == .fn, nil)
+                        }
+                    } else if wasPending {
+                        if isTrigger { machine.ignore(down: down) }
+                        return ([], isTrigger && trigger == .fn, fired ? .toggle : nil)
+                    }
+                }
+                if isReading, translatesReading, machine.state == .idle, Self.shifts.contains(code) {
+                    let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskSecondaryFn]).rawValue
+                    if flags & CGEventFlags.maskShift.rawValue != 0 { shiftDown = flags & modifiers == 0 ? now : nil; return ([], false, nil) }
+                    defer { shiftDown = nil }
+                    return ([], false, shiftDown.map { now - $0 < Self.shiftTap } == true ? .translate : nil)
+                }
+                shiftDown = nil
+                let shift = canTranslate && flags & CGEventFlags.maskShift.rawValue != 0
+                if canTranslate, Self.shifts.contains(code) { return (machine.shift(down: shift), false, nil) }
+                guard isTrigger else { return ([], false, nil) }
+                let actions = machine.trigger(down: down, at: now)
+                // Both keys pressed together: that is the first tap on Shift.
+                return (actions == [.begin] && shift ? actions + machine.shift(down: true) : actions, trigger == .fn, nil)
             }
-            return machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown)
+            if type == .keyDown {
+                chord.otherKey(); shiftDown = nil
+                if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
+            }
+            let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : [])
+            let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)
+            return (result.actions, result.swallow, nil)
         }
     }
 

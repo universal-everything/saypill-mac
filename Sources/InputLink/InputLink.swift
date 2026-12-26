@@ -5,12 +5,23 @@ import Security
 /// How SayPill hands a text to SayPill Input, the small input source that puts it at the cursor.
 /// Both ends check the other's signature, so no other program can use this to type into your apps or to receive your text.
 public enum InputLink {
-    public struct Request: Codable, Equatable, Sendable { public var text: String; public init(text: String) { self.text = text } }
+    public struct Request: Codable, Equatable, Sendable {
+        public var text: String
+        /// Take the place of this text, which SayPill has just put there, starting at `at`.
+        public var instead: String?, at: Int?
+        public init(text: String, instead: String? = nil, at: Int? = nil) { self.text = text; self.instead = instead; self.at = at }
+    }
     public struct Reply: Codable, Equatable, Sendable {
         public enum Result: String, Codable, Sendable { case inserted, noField }
         public var result: Result, app: String?
         /// The cursor position before and after, if the app tells.
         public var before: Int?, after: Int?
+        /// Where the text itself begins, after a space that was missing. Some apps tell the new cursor position only later, so it doesn't come from `after`.
+        public var start: Int?
+        /// Why a text couldn't be replaced. Never the text.
+        public var why: String?
+        /// Where the cursor is on the screen, from the bottom left as macOS counts, if the app tells.
+        public var caretX: Double?, caretY: Double?
         public init(_ result: Result, app: String? = nil, before: Int? = nil, after: Int? = nil) { self.result = result; self.app = app; self.before = before; self.after = after }
     }
     public enum Problem: Error { case unreachable, stranger, broken }

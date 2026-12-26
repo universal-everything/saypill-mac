@@ -44,7 +44,7 @@ enum InputSource {
         do { try install() } catch { return error.localizedDescription }
         if isEnabled { log.info("still allowed"); launch(); return nil }
         let registered = TISRegisterInputSource(installed as CFURL)
-        guard let source else { log.error("not found, register: \(registered)"); return "macOS did not accept SayPill as an input source." }
+        guard let source else { log.error("not found, register: \(registered)"); return String(localized: "Your Mac didn’t accept this. Please restart it and try again.") }
         // Keyboard Settings keeps its own saved list of input sources and doesn't notice new ones. Without this, it opens but shows no question.
         await closeSystemSettings()
         forgetSavedList(in: keyboardSettingsCache)
@@ -84,24 +84,49 @@ enum InputSource {
         log.info("stopped")
     }
 
-    /// Dictation starts: makes sure SayPill Input is ready when the text is.
-    static func wake() {
-        guard isAdded else { return }
-        if NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty { launch() } else { Task { _ = await send("") } }
+    static func wakeUp() { Task { _ = await wake() } }
+    /// Dictation starts: makes sure SayPill Input is ready when the text is. The answer is where the cursor is, from the top left of the screen, if the app tells.
+    static func wake() async -> CGPoint? {
+        guard isAdded else { return nil }
+        if NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty { launch(); return nil }
+        guard let reply = await send(.init(text: "")), let x = reply.caretX, let y = reply.caretY, let top = NSScreen.screens.first?.frame.maxY else { return nil }
+        return CGPoint(x: x, y: top - y)
+    }
+
+    /// A text that SayPill has just put somewhere.
+    struct Inserted: Equatable { var text: String, at: Int }
+    /// What SayPill Input put there last. Nil if the app doesn't tell where.
+    private(set) static var last: Inserted?
+    /// Puts another text in its place. False if it isn't there any more.
+    static func replace(_ old: Inserted, with text: String) async -> Bool {
+        guard isAdded, let reply = await send(.init(text: text, instead: old.text, at: old.at)) else { return false }
+        log.info("replaced: \(reply.result == .inserted) \(reply.why ?? "", privacy: .public)")
+        guard reply.result == .inserted else { return false }
+        last = Inserted(text: text, at: old.at)
+        return true
     }
 
     /// Nil if SayPill Input doesn't answer.
     static func insert(_ text: String) async -> Inserter.Outcome? {
-        guard let reply = await send(text) else { return nil }
+        last = nil
+        guard let reply = await send(.init(text: text)) else { return nil }
         // Only positions, never what was said.
         log.info("into \(reply.app ?? "?", privacy: .public), cursor \(reply.before ?? -1) -> \(reply.after ?? -1)")
-        return reply.result == .inserted ? .inserted : .nowhereToPaste
+        guard reply.result == .inserted else { return .nowhereToPaste }
+        if let start = reply.start { last = Inserted(text: text, at: start) }
+        if hasMoved(from: reply.before, to: reply.after) { return .inserted }
+        // Some apps tell the new position only later. Web pages take a text even if the cursor isn't in any field, and then it is lost.
+        try? await Task.sleep(for: .milliseconds(200))
+        let now = await send(.init(text: ""))
+        log.info("cursor later: \(now?.before ?? -1)")
+        return hasMoved(from: reply.before, to: now?.before) ? .inserted : .unsure
     }
+    static func hasMoved(from before: Int?, to after: Int?) -> Bool { if let before, let after { return after > before }; return false }
 
-    private static func send(_ text: String) async -> InputLink.Reply? {
+    private static func send(_ request: InputLink.Request) async -> InputLink.Reply? {
         let path = InputLink.path(for: id), id = id
         return await Task.detached(priority: .userInitiated) {
-            do { return try InputLink.send(.init(text: text), to: path, server: id) }
+            do { return try InputLink.send(request, to: path, server: id) }
             catch { Self.log.error("no answer: \(String(describing: error), privacy: .public)"); return nil }
         }.value
     }

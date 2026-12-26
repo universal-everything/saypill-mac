@@ -1,0 +1,317 @@
+import AppKit
+import CoreGraphics
+import Testing
+@testable import SayPillKit
+
+/// Control + Fn, and what must not happen to dictation because of it.
+@Suite struct ReadChordTests {
+    private let fn = CGEventFlags.maskSecondaryFn.rawValue, control = CGEventFlags.maskControl.rawValue
+    private func monitor(_ trigger: TriggerKey = .fn, on: Bool = true) -> HotkeyMonitor { let m = HotkeyMonitor(trigger: trigger); m.setReading(allowed: on); return m }
+
+    @Test(arguments: [TriggerKey.fn, .rightOption], [true, false]) func readsWhicheverKeyComesFirst(trigger: TriggerKey, controlFirst: Bool) {
+        let m = monitor(trigger)
+        let codes: [Int64] = controlFirst ? [59, 63] : [63, 59], flags = [controlFirst ? control : fn, control | fn]
+        var actions: [HotkeyMachine.Action] = []
+        for n in 0...1 { let r = m.process(.flagsChanged, code: codes[n], flags: flags[n], at: 1 + Double(n) / 10); actions += r.actions; #expect(r.read == nil) }
+        #expect(m.listensToOthers, "another key would make it a normal shortcut")
+        #expect(actions == (trigger == .fn && !controlFirst ? [.begin, .cancel] : []), "nothing may stay recording")
+        #expect(m.process(.flagsChanged, code: 63, flags: control, at: 1.3).read == .toggle)
+        let last = m.process(.flagsChanged, code: 59, flags: 0, at: 1.4)
+        #expect(last.read == nil && last.actions.isEmpty && !m.listensToOthers)
+        if trigger == .fn { #expect(m.process(.flagsChanged, code: 63, flags: fn, at: 1.5).actions == [.begin], "no double tap, and dictation still works") }
+    }
+    @Test func windowShortcutsStayMacOSs() {
+        let m = monitor()
+        _ = m.process(.flagsChanged, code: 59, flags: control, at: 1); _ = m.process(.flagsChanged, code: 63, flags: control | fn, at: 1.1)
+        let f = m.process(.keyDown, code: 3, flags: control | fn, at: 1.2)
+        #expect(!f.swallow && f.actions.isEmpty && f.read == nil)
+        _ = m.process(.keyUp, code: 3, flags: control | fn, at: 1.3)
+        #expect(m.process(.flagsChanged, code: 63, flags: control, at: 1.4).read == nil)
+        #expect(m.process(.flagsChanged, code: 59, flags: 0, at: 1.5).read == nil)
+        for flag in [CGEventFlags.maskShift, .maskAlternate, .maskCommand] {
+            let m = monitor(); _ = m.process(.flagsChanged, code: 59, flags: control, at: 1); _ = m.process(.flagsChanged, code: 63, flags: control | fn, at: 1.1)
+            _ = m.process(.flagsChanged, code: 56, flags: control | fn | flag.rawValue, at: 1.2)
+            #expect(m.process(.flagsChanged, code: 63, flags: control | flag.rawValue, at: 1.3).read == nil)
+        }
+    }
+    @Test func aRunningDictationGoesOn() {
+        let m = monitor()
+        #expect(m.process(.flagsChanged, code: 63, flags: fn, at: 1).actions == [.begin])
+        #expect(m.process(.flagsChanged, code: 59, flags: control | fn, at: 4).actions.isEmpty, "Control in the middle of a sentence")
+        #expect(m.process(.flagsChanged, code: 59, flags: fn, at: 4.1).read == nil)
+        #expect(m.process(.flagsChanged, code: 63, flags: 0, at: 6).actions == [.finish])
+    }
+    @Test(arguments: [ReadKey.option, .command], TriggerKey.allCases) func otherKeysCanBeChosen(key: ReadKey, trigger: TriggerKey) {
+        let m = monitor(trigger); m.setReading(key: key)
+        let right: Int64 = key == .option ? 61 : 54, flag = key.flag | (key == .option ? 0x40 : 0x10)  // the right-hand one, which may also be the dictation key
+        var actions = m.process(.flagsChanged, code: right, flags: flag, at: 1).actions
+        actions += m.process(.flagsChanged, code: 63, flags: flag | fn, at: 1.1).actions
+        #expect(actions.isEmpty || actions == [.begin, .cancel], "nothing may stay recording")
+        #expect(m.process(.flagsChanged, code: 63, flags: flag, at: 1.2).read == .toggle)
+        #expect(m.process(.flagsChanged, code: right, flags: 0, at: 1.3).actions.isEmpty)
+        _ = m.process(.flagsChanged, code: 59, flags: control, at: 3); _ = m.process(.flagsChanged, code: 63, flags: control | fn, at: 3.1)
+        #expect(m.process(.flagsChanged, code: 63, flags: control, at: 3.2).read == nil, "Control is no longer the key")
+    }
+    @Test func offMeansNothingChanges() {
+        let m = monitor(on: false)
+        _ = m.process(.flagsChanged, code: 59, flags: control, at: 1)
+        #expect(m.process(.flagsChanged, code: 63, flags: control | fn, at: 1.1).actions == [.begin])
+        let up = m.process(.flagsChanged, code: 63, flags: control, at: 1.2)
+        #expect(up.read == nil && up.actions == [.cancel])
+    }
+    @Test func escapeStopsReadingOnce() {
+        let m = monitor()
+        m.setReading(active: true); #expect(m.listensToOthers)
+        #expect(m.process(.keyDown, code: 0, flags: 0, at: 1).read == nil, "typing goes on")
+        let esc = m.process(.keyDown, code: 53, flags: 0, at: 2); #expect(esc.read == .stop && esc.swallow)
+        #expect(m.process(.keyUp, code: 53, flags: 0, at: 2.1).swallow)
+        #expect(!m.process(.keyDown, code: 53, flags: 0, at: 3).swallow, "Esc belongs to the app again")
+    }
+}
+
+@Suite struct ReadingPathTests {
+    /// Lines of 16 points, 22 points apart.
+    private func block(_ lines: [String], x: CGFloat = 100, y: CGFloat, width: CGFloat? = nil, size: CGFloat = 16) -> [ScreenLine] {
+        let longest = CGFloat(lines.map(\.count).max() ?? 1)
+        return lines.enumerated().map { ScreenLine(text: $1, box: CGRect(x: x, y: y + CGFloat($0) * size * 1.4, width: (width ?? longest * 8) * CGFloat($1.count) / longest, height: size)) }
+    }
+    private func all(_ lines: [ScreenLine], at p: CGPoint) -> [String] { var path = ReadingPath(lines, at: p); return path?.take(height: 2000, final: true).map(\.text) ?? [] }
+
+    /// Nouns are capitalized in German, so a line can start with one in the middle of a sentence.
+    @Test func startsAtTheSentenceInGermanToo() {
+        let lines = block(["Heute war ein langer Tag, denn die neue", "Regelung für alle Städte wurde nach vielen", "Monaten endlich beschlossen. Danach gab es", "Kuchen für alle."], y: 100)
+        #expect(all(lines, at: CGPoint(x: 140, y: 152)).first == "Heute war ein langer Tag, denn die neue Regelung für alle Städte wurde nach vielen Monaten endlich beschlossen.")
+        #expect(all(lines, at: CGPoint(x: 120, y: 175)).first == "Danach gab es Kuchen für alle.")
+    }
+    @Test func datesAndAbbreviationsDoNotEndASentence() {
+        #expect(ReadingPath.sentences("Wir treffen uns am 24. Dezember bei Dr. Müller. Das kostet ca. 20 Euro, z. B. für Kaffee. Danach gehen wir.") == ["Wir treffen uns am 24. Dezember bei Dr. Müller.", "Das kostet ca. 20 Euro, z. B. für Kaffee.", "Danach gehen wir."])
+        #expect(ReadingPath.sentences("Der 1. FC Köln gewann am 3. Mai. Ask J. Doe. He is 24. Then he left.") == ["Der 1. FC Köln gewann am 3. Mai.", "Ask J. Doe.", "He is 24.", "Then he left."])
+    }
+    /// A narrow text below a wide one: its lines are full although there is space next to them. Before, every line that began with a capital letter started a new sentence.
+    @Test func narrowTextBelowAWideOneIsNotCutAtItsLines() {
+        let wide = block(["This is a very wide line of text that runs across the whole window and then it ends here.", "It has another wide line below it, so that the column is known to be this wide, and ends."], y: 60)
+        let narrow = block(["Am Morgen kam die neue", "Regelung für alle großen", "Städte des Landes, und die", "Menschen lasen davon."], y: 140)
+        #expect(all(wide + narrow, at: CGPoint(x: 150, y: 66)).last == "Am Morgen kam die neue Regelung für alle großen Städte des Landes, und die Menschen lasen davon.")
+        let spaced = narrow.enumerated().map { ScreenLine(text: $1.text, box: $1.box.offsetBy(dx: 0, dy: CGFloat($0) * 14)) }
+        #expect(all(spaced, at: CGPoint(x: 120, y: 145)).count == 1, "widely spaced lines")
+        #expect(all(block(["Buy milk", "Call the plumber", "Eggs", "Book the flight"], y: 100), at: CGPoint(x: 110, y: 105)).count == 4, "a list stays a list")
+    }
+    /// A link or a bold word splits a line for the text recognition.
+    @Test func splitLinesAreOneLine() {
+        func part(_ t: String, _ x: CGFloat, _ y: CGFloat) -> ScreenLine { ScreenLine(text: t, box: CGRect(x: x, y: y, width: CGFloat(t.count) * 8, height: 16)) }
+        let lines = [part("You can read all of", 100, 100), part("this long page", 260, 101), part("in every app you", 380, 100), part("like. It never stops.", 100, 123), part("Another column", 700, 100)]
+        for x in [120, 300, 450] as [CGFloat] { #expect(all(lines, at: CGPoint(x: x, y: 108)) == ["You can read all of this long page in every app you like.", "It never stops."]) }
+        #expect(ReadingPath.whole(lines).count == 3)
+    }
+
+    private var article: [ScreenLine] {
+        block(["Big news"], y: 50, size: 34) + block(["The first sentence is here. The second one", "runs over two lines and ends now. A third", "sentence closes it."], y: 110) + block(["Another paragraph follows."], y: 200)
+    }
+    @Test func startsWithTheWholeSentenceUnderTheMouse() {
+        #expect(all(article, at: CGPoint(x: 150, y: 118)) == ["The first sentence is here.", "The second one runs over two lines and ends now.", "A third sentence closes it.", "Another paragraph follows."])
+        #expect(all(article, at: CGPoint(x: 150, y: 140)).first == "The second one runs over two lines and ends now.")
+        #expect(all(article, at: CGPoint(x: 150, y: 60)).first == "Big news")
+        #expect(all(article, at: CGPoint(x: 400, y: 118)).first == "The second one runs over two lines and ends now.", "the second sentence on the line")
+        #expect(all(article, at: CGPoint(x: 415, y: 140)).first == "A third sentence closes it.")
+        #expect(all(article, at: CGPoint(x: 150, y: 162)).first == "A third sentence closes it.")
+        #expect(all(article, at: CGPoint(x: 150, y: 190)) == ["Another paragraph follows."], "in the gap above it")
+        #expect(ReadingPath([], at: .zero) == nil)
+    }
+    @Test func staysInItsColumn() {
+        let left = block(["Left one goes on", "and on here."], x: 100, y: 100) + block(["Left two."], x: 100, y: 180)
+        let right = block(["Right one goes on", "and on there."], x: 500, y: 100) + block(["Right two."], x: 500, y: 180)
+        #expect(all(left + right, at: CGPoint(x: 120, y: 105)) == ["Left one goes on and on here.", "Left two."])
+        #expect(all(left + right, at: CGPoint(x: 520, y: 105)) == ["Right one goes on and on there.", "Right two."])
+    }
+    @Test func leavesOutBulletsAndLines() {
+        #expect(all(block(["• First point"], y: 100) + block(["- Second point"], y: 140) + block(["———"], y: 180), at: CGPoint(x: 110, y: 105)) == ["First point", "Second point"])
+    }
+    @Test func aSentenceGoesOnAfterAShortLine() {
+        let lines = block(["We never see your", "payment details, and we don't learn who you are because Apple does that."], y: 100)
+        #expect(all(lines, at: CGPoint(x: 110, y: 105)) == ["We never see your payment details, and we don't learn who you are because Apple does that."])
+    }
+    @Test func putsSplitWordsTogether() {
+        let lines = block(["This is an exam-", "ple with text-to-", "speech in it."], y: 100)
+        var path = ReadingPath(lines, at: CGPoint(x: 110, y: 105)) { $0 == "example" }
+        #expect(path?.take(height: 2000, final: true).map(\.text) == ["This is an example with text-to-speech in it."])
+    }
+    /// A long page seen through a window of 400 points, with a bar at the top and one at the bottom that never move.
+    @Test func readsALongPageWhileItScrolls() {
+        let words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo", "sierra", "tango"]
+        let page = words.enumerated().flatMap { n, w in block(["The word \(w) starts this paragraph and it", "ends with \(w) here."], y: 80 + CGFloat(n) * 80) }
+        let bars = [ScreenLine(text: "Home Products Prices", box: CGRect(x: 100, y: 10, width: 300, height: 16)), ScreenLine(text: "We use cookies here", box: CGRect(x: 100, y: 375, width: 300, height: 16))]
+        func screen(_ y: CGFloat) -> [ScreenLine] { bars + page.map { ScreenLine(text: $0.text, box: $0.box.offsetBy(dx: 0, dy: -y)) }.filter { $0.box.minY > 30 && $0.box.maxY < 370 } }
+        var path = ReadingPath(screen(0), at: CGPoint(x: 120, y: 85))!, read = path.take(height: 400, final: false).map(\.text), y: CGFloat = 0
+        for _ in 0..<40 {
+            let to = min(y + 173, 1350); let moved = path.see(screen(to))
+            #expect(moved.map { abs($0 - (to - y)) < 1 } == true, "moved \(String(describing: moved)) instead of \(to - y)")
+            y = to
+            read += path.take(height: 400, final: moved == 0).map(\.text)
+            if moved == 0 { break }
+        }
+        #expect(read.filter { $0.contains("cookies") }.count <= 1 && !read.contains { $0.contains("Prices") })
+        #expect(read.filter { $0.hasPrefix("The word") } == words.map { "The word \($0) starts this paragraph and it ends with \($0) here." }, "each once and in order")
+    }
+    /// People lose their place when the page jumps too far.
+    @Test func scrollsLikeAPersonWould() {
+        let lines = (0..<20).map { ScreenLine(text: "Sentence number \($0) is here.", box: CGRect(x: 100, y: 50 + CGFloat($0) * 45, width: 250, height: 16)) }
+        var path = ReadingPath(lines, at: CGPoint(x: 120, y: 55))!
+        let pieces = path.take(height: 1000, final: false)
+        #expect(pieces.map(\.top) == lines.prefix(pieces.count).map(\.box.minY), "every passage knows its place")
+    }
+    /// The page moves only when it has to, and the word that is being said always stays in sight.
+    @Test func scrollsOnlyWhenItHasTo() {
+        func now(_ word: CGFloat, speaking: Bool = true, needsMore: Bool = false, left: Double = 9, person: Double? = nil) -> ReadingPath.Scroll {
+            ReadingPath.scroll(height: 1000, word: word, speaking: speaking, needsMore: needsMore, left: left, person: person)
+        }
+        #expect([20, 400, 660].allSatisfy { now($0) == .wait && now($0, needsMore: true) == .wait }, "in the middle or above, the page stays")
+        #expect(now(700) == .by(400) && now(950) == .by(500), "up to the upper third")
+        #expect([100, 340, 490].allSatisfy { now($0, needsMore: true, left: 1) == .wait }, "even if there is nothing more to read, it waits for the end")
+        #expect(now(600, needsMore: true, left: 1) == .by(300))
+        #expect(now(300, speaking: false, needsMore: true) == .by(500) && now(300, speaking: false) == .wait)
+        #expect(now(1200) == .by(500) && now(-50) == .wait && now(.infinity, needsMore: true, left: 1) == .wait, "out of sight")
+        for word in stride(from: CGFloat(0), to: 1000, by: 10) { for more in [true, false] { if case .by(let step) = now(word, needsMore: more, left: 0.5) { #expect(word - step >= 200) } } }
+    }
+    @Test func thePersonDecides() {
+        func now(_ word: CGFloat, speaking: Bool = true, needsMore: Bool = false, person: Double) -> ReadingPath.Scroll {
+            ReadingPath.scroll(height: 1000, word: word, speaking: speaking, needsMore: needsMore, left: 1, person: person)
+        }
+        #expect([100, 700, 880].allSatisfy { now($0, needsMore: true, person: 60) == .wait }, "it never pulls the page back")
+        #expect(now(950, person: 1) == .wait && now(950, person: 5) == .by(500), "only before the text gets lost, and not at once")
+        #expect(now(.infinity, person: 60) == .wait && now(1300, speaking: false, person: 60) == .wait)
+        #expect(now(.infinity, speaking: false, needsMore: true, person: 60) == .askThePerson, "they are somewhere else")
+    }
+    @MainActor @Test func aHandStopsTheScrolling() async {
+        #expect(ScrollingHand.isPerson(mark: 0, delta: -3, gliding: false) && ScrollingHand.isPerson(mark: 0, delta: 3, gliding: true))
+        #expect(!ScrollingHand.isPerson(mark: ScrollingHand.mark, delta: -3, gliding: false) && !ScrollingHand.isPerson(mark: 0, delta: -3, gliding: true), "its own")
+        let hand = ScrollingHand(); var done = 0
+        await WindowText.glide(400, until: { hand.last != nil }) { done += $0; if done > 50 { hand.scroll() } }
+        #expect(done > 50 && done < 120)
+    }
+    @Test func scrollingGlides() {
+        let places = (0...100).map { WindowText.glidePlace(400, at: Double($0) / 100) }, parts = zip(places, places.dropFirst()).map { $1 - $0 }
+        #expect(places.first == 0 && places.last == 400 && WindowText.glidePlace(400, at: 3) == 400)
+        #expect(parts.allSatisfy { (0...7).contains($0) } && parts[2] < parts[50] && parts[97] < parts[50])
+        #expect(WindowText.glideTime(400) > 1.5)
+    }
+    @Test func aStillPageHasNotMoved() {
+        var path = ReadingPath(article, at: CGPoint(x: 150, y: 118))!
+        #expect(path.see(article) == 0); #expect(path.see(block(["Something else entirely"], y: 90)) == nil)
+    }
+}
+
+@Suite @MainActor struct WindowUnderMouseTests {
+    private func window(_ id: Int, _ level: Int, _ frame: CGRect, alpha: Double = 1) -> [String: Any] {
+        [kCGWindowNumber as String: CGWindowID(id), kCGWindowLayer as String: level, kCGWindowAlpha as String: alpha, kCGWindowBounds as String: frame.dictionaryRepresentation]
+    }
+    @Test func takesTheFrontmostRealWindow() {
+        let screen = CGRect(x: 0, y: 0, width: 1500, height: 900), windows = [window(1, 25, screen), window(2, 0, screen, alpha: 0), window(3, 0, CGRect(x: 100, y: 50, width: 400, height: 300)), window(4, 0, screen)]
+        let front = WindowText(under: CGPoint(x: 150, y: 80), windows: windows)
+        #expect(front?.id == 3 && front?.point == CGPoint(x: 50, y: 30))
+        #expect(WindowText(under: CGPoint(x: 900, y: 80), windows: windows)?.id == 4)
+        #expect(WindowText(under: CGPoint(x: 1600, y: 80), windows: windows) == nil)
+    }
+}
+
+@Suite struct VoiceTests {
+    @Test(arguments: [("de", "Das kostet 49,90 € im Monat.", "Das kostet 49,90 Euro im Monat."), ("en", "It costs $1,250 now.", "It costs 1,250 dollars now."), ("en", "Nothing to change.", "Nothing to change."), ("fr", "Cela coûte 5 €.", "Cela coûte 5 €.")])
+    func saysCurrencies(_ language: String, _ text: String, _ spoken: String) { #expect(Voice.spoken(text, language: language) == spoken) }
+    @Test func findsTheLanguage() {
+        #expect(Voice.language(of: "Wir haben die Unterlagen geprüft und schicken sie bis Donnerstag.", after: "en") == "de")
+        #expect(Voice.language(of: "Overview", after: "de") == "de", "too short to tell")
+        #expect(Voice.language(of: "我们已经检查了这些文件，并将在星期四之前把简短的摘要发送给您，如果您有任何问题，请随时与我们联系，我们会尽快回复您。谢谢您的耐心等待和理解，祝您一切顺利。", after: nil) == nil)
+    }
+    @MainActor @Test func everyMenuEntryHasAnIcon() {
+        let items = AppDelegate.menuItems(hasHistory: true).filter { !$0.isSeparatorItem }
+        #expect(items.map(\.title) == ["Copy Last Dictation", "Read Screen…", "Dictionary…", "History…", "Settings…", "Quit SayPill"])
+        #expect(items.allSatisfy { $0.image != nil && $0.action != nil })
+        #expect(SettingsView.Page.allCases.allSatisfy { NSImage(systemSymbolName: $0.icon, accessibilityDescription: nil) != nil })
+        #expect(AppDelegate.menuItems(hasHistory: false)[0].action == nil)
+    }
+    @Test func longSentencesAreSplitWhereASpeakerBreathes() {
+        let long = "SayPill reads the text under your mouse in every app that you use on this Mac, and it carries on with the next paragraph until you stop it with the same keys."
+        let parts = Voice.parts(long, language: "en")
+        #expect(parts == ["SayPill reads the text under your mouse in every app that you use on this Mac,", "and it carries on with the next paragraph until you stop it with the same keys."])
+        #expect(Voice.parts("Short.", language: "en") == ["Short."])
+        let plain = Array(repeating: "größer", count: 60).joined(separator: " "), all = Voice.parts(plain, language: "de")
+        #expect(all.allSatisfy { $0.decomposedStringWithCompatibilityMapping.unicodeScalars.count <= 110 } && all.dropLast().allSatisfy { $0.hasSuffix(",") })
+        #expect(all.joined(separator: " ").filter { $0 != "," } == plain, "no word gets lost")
+    }
+    @Test func readingUsesTheDictionaryAndTheCorrections() {
+        let words = ReadingWords(dictionary: ["SayPill", "Siobhan", "YouTube"], corrections: [Correction(heard: "my email", write: "tom@example.com"), Correction(heard: "Sapell", write: "SayPill"), Correction(heard: " ", write: "")])
+        let judge: WordList.Judge = { ["sapell", "siobahn", "saypil"].contains($0.lowercased()) ? .unknown : .common }
+        #expect(words.corrected("Sapell is new. Siobahn uses it.", judge: judge) == "SayPill is new. Siobhan uses it.")
+        #expect(words.corrected("Please check my email address.", judge: judge) == "Please check my email address.", "a shortcut is only for dictation")
+        #expect(words.spoken("SayPill reads YouTube, not SayPillow or GitHub.") == "Say Pill reads You Tube, not SayPillow or GitHub.")
+        #expect(words.known == ["SayPill", "Siobhan", "YouTube", "tom@example.com", "SayPill"])
+        #expect(ReadingWords().corrected("Nothing changes, SayPill.", judge: judge) == "Nothing changes, SayPill.")
+    }
+    @Test func shortSentencesAreSpokenTogether() {
+        func p(_ t: String, _ end: Bool = false) -> ReadingPath.Piece { ReadingPath.Piece(text: t, endsParagraph: end) }
+        #expect(ReadAloud.together(p("Glücklich sein."), p("Deswegen.")) == p("Glücklich sein. Deswegen."))
+        #expect(ReadAloud.together(p("Martin."), p(String(repeating: "a", count: 110), true))?.endsParagraph == true)
+        #expect(ReadAloud.together(p("Ein Titel", true), p("Der Text beginnt hier.")) == nil, "never across paragraphs")
+        #expect(ReadAloud.together(p(String(repeating: "a", count: 60)), p(String(repeating: "b", count: 60))) == nil)
+    }
+    @Test func speedIsKeptWhilePlaying() async throws {
+        var times: [Double] = []
+        while times.count < 3, !(times.last.map { (1.8...2.8).contains($0) } ?? false) {  // a busy Mac can need longer to start, but not every time
+            let start = Date()
+            try await VoicePlayer().play(VoiceHost.silence(3), speed: 1.5, volume: 0)
+            times.append(Date().timeIntervalSince(start))
+        }
+        #expect((1.8...2.8).contains(times.last!), "two seconds instead of three: \(times)")
+    }
+    @MainActor @Test func pausingKeepsThePlace() async throws {
+        let player = VoicePlayer(), start = Date()
+        // Not after a fixed time: on a busy Mac the passage could be over by then, or not have begun.
+        func begins() async throws { for _ in 0..<500 where !player.isPlaying { try await Task.sleep(for: .milliseconds(10)) } }
+        let playing = Task { try await player.play(VoiceHost.silence(4), volume: 0) }
+        try await begins(); player.pause(); let place = player.time
+        #expect(player.isPaused && !player.isPlaying)
+        try await Task.sleep(for: .milliseconds(900)); #expect(player.isPaused && abs(player.time - place) < 0.05, "it waits as long as it takes")
+        player.resume(); #expect(player.isPlaying)
+        try await playing.value
+        #expect(Date().timeIntervalSince(start) > 4.5 && !player.isPaused)
+        let stopped = Task { try await player.play(VoiceHost.silence(5), volume: 0) }
+        try await begins(); player.pause(); stopped.cancel()
+        _ = await stopped.result
+        #expect(!player.isPaused, "stopping also works in a pause")
+    }
+    @MainActor @Test func scrollingCanBeTurnedOff() async {
+        var window = WindowText(under: CGPoint(x: 150, y: 80), windows: [[kCGWindowLayer as String: 0, kCGWindowNumber as String: CGWindowID(1), kCGWindowBounds as String: CGRect(x: 0, y: 0, width: 500, height: 400).dictionaryRepresentation]])!
+        window.scrolls = false
+        #expect(await window.scroll(by: 10, until: { false }) == false)
+        let store = UserDefaults(suiteName: "saypill-scroll-test")!; defer { store.removePersistentDomain(forName: "saypill-scroll-test") }
+        let folder = FileManager.default.temporaryDirectory
+        let settings = Settings(store: store, folder: folder); #expect(settings.scrolls); settings.scrolls = false
+        #expect(!Settings(store: store, folder: folder).scrolls)
+    }
+    @Test func abbreviationsBecomeWords() {
+        #expect(Voice.spoken("Das kostet ca. 20 Euro, z. B. für Kaffee, z.B. Nr. 5 usw.", language: "de") == "Das kostet circa 20 Euro, zum Beispiel für Kaffee, zum Beispiel Nummer 5 und so weiter")
+        #expect(Voice.spoken("Many cities, e.g. Berlin vs. Paris.", language: "en") == "Many cities, for example, Berlin versus Paris.")
+        #expect(Voice.spoken("Die Musca. Ende", language: "de") == "Die Musca. Ende")
+    }
+    @Test func silenceAroundTheVoiceIsTakenAway() {
+        let tone = (0..<44100).map { Float(sin(Double($0) / 20)) * 0.5 }, sound = VoiceHost.trimmed(VoiceHost.silence(0.4) + tone + VoiceHost.silence(0.7))
+        #expect((44100...50000).contains(sound.count) && sound.last == 0)
+        #expect(VoiceHost.trimmed(VoiceHost.silence(1)).count == 44100)
+    }
+    @Test func everyVoiceHasItsOwnName() {
+        #expect(Set(Voice.allCases.map(\.name)).count == 10 && Voice.female.map(\.rawValue) == ["F1", "F2", "F3", "F4", "F5"])
+        #expect(Voice.male.map(\.rawValue) == ["M1", "M2", "M3", "M4", "M5"])
+    }
+    @Test func soundFileIsComplete() {
+        let data = VoicePlayer.wav([0, 1, -1], rate: 44_100)
+        #expect(data.count == 50 && data.prefix(4) == Data("RIFF".utf8))
+    }
+    @MainActor @Test func isOffUntilTurnedOn() throws {
+        let name = "saypill-voice-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        defer { store.removePersistentDomain(forName: name) }
+        let settings = Settings(store: store, folder: folder), controller = DictationController(settings: settings)
+        #expect(!settings.readAloud && !controller.canRead)
+        settings.readAloud = true; settings.voice = .m3; settings.voiceSpeed = 1.25
+        let again = Settings(store: store, folder: folder)
+        #expect(again.readAloud && again.voice == .m3 && again.voiceSpeed == 1.25)
+    }
+}

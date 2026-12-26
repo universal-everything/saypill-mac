@@ -26,8 +26,8 @@ public enum Screenshots {
 
         func state(_ phase: DictationController.Phase, _ text: String) -> some View {
             HStack(spacing: 26) {
-                bar(phase).fixedSize().frame(width: 400)
-                Text(text).font(.system(size: 15, weight: .medium)).foregroundStyle(Color(white: 0.15)).frame(width: 260, alignment: .leading)
+                bar(phase).fixedSize().frame(width: 460)
+                Text(text).font(.system(size: 15, weight: .medium)).foregroundStyle(Color(white: 0.15)).frame(width: 240, alignment: .leading)
             }
         }
         try save(backdrop {
@@ -36,13 +36,14 @@ public enum Screenshots {
                 state(.recording(handsFree: false), "Hold Fn and talk")
                 state(.recording(handsFree: true), "Tap Fn twice for hands-free")
                 state(.working, "Turning speech into text")
-                state(.pasteYourself("Couldn’t type here. Click a text field, then"), "No text field? Nothing gets lost")
+                state(.reading(.reading), "Reading your screen to you")
+                state(.pasteYourself("Couldn’t type here. Click a text field and paste:"), "No text field? Nothing gets lost")
             }
         }, folder.appendingPathComponent("pill.png"))
 
         InputSource.isAvailable = true  // as in a signed app
         let fresh = DictationController(settings: settings)
-        try save(backdrop { picture(window("Set Up SayPill", size: CGSize(width: 580, height: 640), before: { fresh.micAllowed = true; fresh.keysAllowed = false; fresh.inputAdded = false; fresh.fullAccess = false; fresh.fnUse = .nothing }) { SetupView(setup: SetupModel(controller: fresh, from: .permissions)) }) }, folder.appendingPathComponent("setup.png"))
+        try save(backdrop { picture(window("Set Up SayPill", size: SetupView.size, before: { fresh.micAllowed = true; fresh.keysAllowed = false; fresh.inputAdded = false; fresh.fullAccess = false; fresh.fnUse = .nothing }) { SetupView(setup: SetupModel(controller: fresh, from: .permissions)) }) }, folder.appendingPathComponent("setup.png"))
 
         // What people see who come from a version with access to all apps.
         for (n, (allowed, byHand)) in [(false, false), (true, false), (true, true)].enumerated() {
@@ -55,9 +56,10 @@ public enum Screenshots {
         let shot = window("SayPill", size: CGSize(width: 560, height: 700), before: { spark.fullAccess = false }) { Form { ExtendedAccess(controller: spark, open: true) }.formStyle(.grouped) }
         try save(backdrop { picture(shot) }, folder.appendingPathComponent("extended.png"))
 
-        for page in [SettingsView.Page.general, .models, .dictionary, .privacy] {
+        settings.readAloud = true
+        for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
             let c = DictationController(settings: settings)
-            let shot = window("SayPill", size: CGSize(width: 560, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.fullAccess = false; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
+            let shot = window("SayPill", size: CGSize(width: 560, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
             try save(backdrop { picture(shot) }, folder.appendingPathComponent("settings-\(page.rawValue.lowercased()).png"))
         }
     }
@@ -73,9 +75,9 @@ public enum Screenshots {
 
     /// A complete window with its title bar, never shown on screen.
     @MainActor private static func window<V: View>(_ title: String, size: CGSize, before: () -> Void = {}, @ViewBuilder _ content: () -> V) -> NSImage {
-        let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
+        let window = FrontWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false; window.title = title; window.appearance = NSAppearance(named: .aqua)
-        window.contentView = NSHostingView(rootView: content().frame(width: size.width, height: size.height))
+        window.contentView = NSHostingView(rootView: content().frame(width: size.width, height: size.height).environment(\.controlActiveState, .key))
         wait(); before(); wait()
         let frame = window.contentView!.superview!, rep = frame.bitmapImageRepForCachingDisplay(in: frame.bounds)!
         frame.cacheDisplay(in: frame.bounds, to: rep)
@@ -96,4 +98,10 @@ public enum Screenshots {
         host.cacheDisplay(in: host.bounds, to: image)
         try image.representation(using: .png, properties: [:])!.write(to: url)
     }
+}
+
+/// Draws its controls as in the window in front, without being shown.
+private final class FrontWindow: NSWindow {
+    override var isKeyWindow: Bool { true }
+    override var isMainWindow: Bool { true }
 }

@@ -66,6 +66,52 @@ import Testing
         }
         #expect(pill(bar).window == 72, "the idle window covers no more than the small pill")
     }
+    @Test func theRowOfLanguagesOpensAndCloses() async throws {
+        let name = "saypill-row-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil) }
+        var output = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"])
+        controller.output = output; controller.phase = .recording(handsFree: false)
+        try await Task.sleep(for: .milliseconds(700))
+        let bottom = bar.panel.frame.minY, low = bar.panel.frame.height
+        output.find("de"); output.toggle(); controller.output = output
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(bar.panel.frame.height == low + LanguageRow.height + 4 && bar.panel.frame.minY == bottom && bar.panel.frame.width >= LanguageRow.width(output))
+        #expect(abs(pill(bar).width - (BarView.pillSize(for: controller.phase, output: output).width - 6)) < 3 && abs(pill(bar).offset) < 1.5)
+        output.close(); controller.output = output; controller.phase = .working
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(bar.panel.frame.height == low && abs(pill(bar).width - 124) < 3)
+    }
+    /// After a translation, only the small pill is there. It grows under the mouse and shrinks when the mouse leaves.
+    @Test func theWayBackIsSmall() async throws {
+        let name = "saypill-back-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil) }
+        var mouse = CGPoint(x: 500, y: 500); controller.mouse = { mouse }
+        controller.showTranslated("de", own: false)
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(bar.panel.frame.size == CGSize(width: 72, height: 32) && abs(pill(bar).width - 42) < 3, "covers no more than the resting pill")
+        controller.pointer(over: true); #expect(controller.phase == .translated("de", own: false), "the mouse was there before and hasn't moved")
+        mouse.x += 10; controller.pointer(over: true); try await Task.sleep(for: .milliseconds(500))
+        #expect(controller.phase == .translated("de", own: false, open: true) && bar.panel.frame.width > 200)
+        controller.pointer(over: false); controller.pointer(over: true); try await Task.sleep(for: .milliseconds(600))
+        #expect(controller.phase == .translated("de", own: false, open: true), "a slip of the mouse")
+        controller.pointer(over: false); try await Task.sleep(for: .milliseconds(1000))
+        #expect(controller.phase == .translated("de", own: false) && bar.panel.frame.width == 72)
+        controller.dismissNotice(); #expect(controller.phase == .idle)
+        // It goes away by itself, also if macOS never says that the mouse has left. While the mouse moves on it, it stays.
+        #expect(controller.translatedSeconds == 10); controller.translatedSeconds = 1
+        for open in [false, true] {
+            controller.showTranslated("de", own: open, open: open); try await Task.sleep(for: .milliseconds(500)); #expect(controller.phase != .idle)
+            if open { for _ in 0..<6 { mouse.x += 10; controller.pointer(over: true); try await Task.sleep(for: .milliseconds(250)); #expect(controller.phase != .idle) } }
+            for _ in 0..<40 where controller.phase != .idle { try await Task.sleep(for: .milliseconds(100)) }
+            #expect(controller.phase == .idle)
+        }
+    }
     @Test func hidesWhenNotInUseButStillShowsDictation() async throws {
         let name = "saypill-hide-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -107,6 +153,26 @@ import Testing
             controller.phase = .idle; try await Task.sleep(for: .milliseconds(320))
         } } }
         #expect(failed.isEmpty, "\(failed.count) of 24 clicks ignored: \(failed.joined(separator: "; "))")
+    }
+    /// X on the left throws away or stops, the white button on the right does what people want most.
+    @Test func buttonsAreWherePeopleSeeThem() async throws {
+        let name = "saypill-buttons-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder))
+        controller.phase = .recording(handsFree: true)
+        let bar = BarPanel(controller: controller, openSettings: {}); defer { bar.panel.orderOut(nil) }
+        /// How bright the pill is there, next to the sign in the circle.
+        func light(_ x: CGFloat) -> CGFloat {
+            let view = bar.panel.contentView!, image = view.bitmapImageRepForCachingDisplay(in: view.bounds)!; view.cacheDisplay(in: view.bounds, to: image)
+            let scale = CGFloat(image.pixelsWide) / view.bounds.width
+            return image.colorAt(x: Int(x * scale), y: Int(22 * scale))?.usingColorSpace(.deviceRGB)?.brightnessComponent ?? 0
+        }
+        for phase in [DictationController.Phase.recording(handsFree: true), .reading(.reading), .reading(.paused)] {
+            controller.phase = phase; try await Task.sleep(for: .milliseconds(600)); let width = bar.panel.frame.width
+            #expect(light(22 - 9) < 0.4 && light(width - 22 + 9) > 0.95, "\(phase): grey on the left, white on the right")
+        }
+        controller.phase = .idle
     }
     /// Runs in real time.
     @Test func pasteNoteDisappearsAfterTenSeconds() async throws {

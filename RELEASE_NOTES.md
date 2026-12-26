@@ -1,1 +1,10 @@
-- Dictation with AirPods and other Bluetooth headphones starts right away. They need up to two seconds to switch on their microphone, so your Mac’s own microphone records until they are ready.
+- **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads.
+- **Dictate in another language:** talk in your language, and your words come out in the one you choose. SayPill can recognize the language of a chat. Shift turns the translation off and on, Tab picks another language. Or just begin with “In Spanish, …”.
+- If you turn translation off for a language, it stays off, for dictations and for reading.
+- **A clearer pill:** the X on the left stops, the white button on the right does what you want most: insert your text, or pause the reading.
+- Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “5 plus 3” becomes 5 + 3.
+- Music on your AirPods plays on while you dictate or listen.
+- No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
+- A new setup with short films shows what each key does.
+- SayPill speaks 32 languages.
+- Translation can be more natural now: under Models, you can download “Better translation”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.

@@ -3,30 +3,38 @@ import SwiftUI
 
 /// Someone else's work that SayPill uses, credited the way its licence asks for.
 struct Credit: Identifiable {
-    let name: String, by: String, use: String, license: String, source: URL, licenseURL: URL
+    let name: String, use: LocalizedStringResource, license: String
+    /// The full text inside the app, where the licence asks for it to travel along.
+    var file: String?
+    let source: URL, licenseURL: URL
     var id: String { name }
 
     private static let apache = URL(string: "https://www.apache.org/licenses/LICENSE-2.0")!
     /// Keep this in step with Package.swift and SpeechModel.all.
     static let all = [
-        Credit(name: "FluidAudio", by: "FluidInference", use: "Runs the speech models. Included unchanged.", license: "Apache 2.0",
+        Credit(name: "FluidAudio", use: "By FluidInference. Runs the speech models and voices. Included unchanged.", license: "Apache 2.0", file: "Apache-2.0",
                source: URL(string: "https://github.com/FluidInference/FluidAudio")!, licenseURL: apache),
-        Credit(name: "Sparkle", by: "Andy Matuschak, the Sparkle Project and contributors", use: "Finds and installs updates. Included unchanged, except for two parts that SayPill doesn’t need.", license: "MIT and others",
+        Credit(name: "llama.cpp", use: "By the ggml authors. Runs the model for better translation. Included unchanged.", license: "MIT", file: "llama.cpp",
+               source: URL(string: "https://github.com/ggml-org/llama.cpp")!, licenseURL: URL(string: "https://github.com/ggml-org/llama.cpp/blob/b13721/LICENSE")!),
+        Credit(name: "Sparkle", use: "By Andy Matuschak, the Sparkle Project and contributors. Finds and installs updates. Included unchanged, except for two parts that SayPill doesn’t need.", license: "MIT", file: "Sparkle",
                source: URL(string: "https://github.com/sparkle-project/Sparkle")!, licenseURL: URL(string: "https://github.com/sparkle-project/Sparkle/blob/2.11.0/LICENSE")!),
-        Credit(name: "Cohere Transcribe 2.0 Nano", by: "Cohere and Cohere Labs", use: "A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0",
+        Credit(name: "Cohere Transcribe 2.0 Nano", use: "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0", file: "Apache-2.0",
                source: URL(string: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano")!, licenseURL: apache),
-        Credit(name: "Parakeet Ultra", by: "Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA", use: "A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML).", license: "CC BY 4.0",
+        Credit(name: "Parakeet Ultra", use: "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML).", license: "CC BY 4.0",
                source: URL(string: "https://huggingface.co/moondream/parakeet-ultra")!, licenseURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!),
+        Credit(name: "Supertonic 3", use: "By Supertone. The voices that read your screen to you. SayPill downloads them only if you turn that on. The licence forbids some uses, such as deceiving or harming people. FluidInference converted it for Macs (Core ML).", license: "OpenRAIL-M", file: "OpenRAIL-M",
+               source: URL(string: "https://huggingface.co/Supertone/supertonic-3")!, licenseURL: URL(string: "https://huggingface.co/FluidInference/supertonic-3-coreml/blob/main/LICENSE")!),
+        Credit(name: "Index-Translate 2B", use: "By the Index team of Bilibili. The model for better translation. SayPill downloads it only if you choose it.", license: "Apache 2.0", file: "Apache-2.0",
+               source: URL(string: "https://huggingface.co/IndexTeam/Index-Translate-2B")!, licenseURL: apache),
     ]
-    /// The full Apache licence travels inside the app, as it requires.
-    static var apacheText: String? {
-        Bundle.main.url(forResource: "Apache-2.0", withExtension: "txt", subdirectory: "Licenses").flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+    var text: String? {
+        file.flatMap { Bundle.main.url(forResource: $0, withExtension: "txt", subdirectory: "Licenses") }.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
     }
 }
 
 struct AboutView: View {
     static let copyright = "© 2026 Universal Everything GmbH"
-    @State private var showLicense = false
+    @State private var reading: Credit?
     private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1" }
 
     var body: some View {
@@ -35,37 +43,38 @@ struct AboutView: View {
                 HStack(spacing: 14) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 56, height: 56).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("SayPill").font(.title2.weight(.semibold))
+                        Text(verbatim: "SayPill").font(.title2.weight(.semibold))
                         Text("Version \(version)").foregroundStyle(.secondary)
                         Text(Self.copyright).foregroundStyle(.secondary)
                     }
                 }
-                LabeledContent("Publisher") { Link("Universal Everything GmbH", destination: Links.publisher) }
+                LabeledContent("Publisher") { Link(destination: Links.publisher) { Text(verbatim: "Universal Everything GmbH") } }
                 VStack(alignment: .leading, spacing: 3) {
                     Text("SayPill’s code is public. Anyone may read, build and use it, but not to make a competing product.").font(.callout).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 14) { Link("Source code", destination: Links.sourceCode); Link("Licence: PolyForm Shield 1.0.0", destination: Links.license) }.font(.callout)
+                    HStack(spacing: 14) { Link("Source code", destination: Links.sourceCode); Link("Licence: \("PolyForm Shield 1.0.0")", destination: Links.license) }.font(.callout)
                 }
             }
             Section {
                 ForEach(Credit.all) { credit in
                     VStack(alignment: .leading, spacing: 3) {
                         Text(credit.name)
-                        Text("By \(credit.by). \(credit.use)").font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                        HStack(spacing: 14) { Link("Source", destination: credit.source); Link("Licence: \(credit.license)", destination: credit.licenseURL) }.font(.callout)
+                        Text(credit.use).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 14) { Link("Source", destination: credit.source);
+                            if credit.text != nil { Button("Licence: \(credit.license)") { reading = credit }.buttonStyle(.link) } else { Link("Licence: \(credit.license)", destination: credit.licenseURL) }
+                        }.font(.callout)
                     }.padding(.vertical, 2)
                 }
-                if Credit.apacheText != nil { Button("Read the Apache 2.0 Licence…") { showLicense = true } }
             } header: { Text("Made with") } footer: {
                 Text("These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill.")
                     .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             }
         }.formStyle(.grouped)
-        .sheet(isPresented: $showLicense) {
+        .sheet(item: $reading) { credit in
             VStack(spacing: 0) {
-                ScrollView { Text(Credit.apacheText ?? "").font(.system(size: 11, design: .monospaced)).textSelection(.enabled).padding(20) }
+                ScrollView { Text(verbatim: credit.text ?? "").font(.system(size: 11, design: .monospaced)).textSelection(.enabled).padding(20) }
                 Divider()
-                Button("Done") { showLicense = false }.keyboardShortcut(.defaultAction).padding(14)
+                Button("Done") { reading = nil }.keyboardShortcut(.defaultAction).padding(14)
             }.frame(width: 600, height: 520)
         }
     }

@@ -1,0 +1,68 @@
+import AppKit
+import SwiftUI
+
+/// The language that the dictation comes out in, inside the pill.
+struct LanguageTag: View {
+    let output: Output, action: () -> Void
+    static let font = NSFont.systemFont(ofSize: 12.5, weight: .semibold)
+
+    /// Nobody has chosen anything, and the chat wasn't recognized or is in the user's own language: only a reminder that Shift works.
+    static func isHint(_ output: Output) -> Bool { output.chosen == nil && !output.isDecided && (output.found == nil || output.isAtHome) && !output.isOpen }
+    static func name(_ output: Output) -> String {
+        isHint(output) && !output.isOver ? String(localized: "Translate") : output.chosen.map(Translation.name) ?? String(localized: "Not translated")
+    }
+    /// With the space next to it. 0 if translation is off.
+    static func width(_ output: Output) -> CGFloat { output.isOn ? keyWidth + 8 + nameWidth(output) : 0 }
+    static let keyWidth: CGFloat = 52
+    private static func nameWidth(_ output: Output) -> CGFloat { output.showsName ? nameWidth(name(output)) : 0 }
+    static func nameWidth(_ name: String) -> CGFloat { ((name as NSString).size(withAttributes: [.font: font]).width + 9).rounded(.up) }
+    static func width(_ text: String) -> CGFloat { ((text as NSString).size(withAttributes: [.font: font]).width + 28).rounded(.up) }
+
+    var body: some View {
+        Button(action: action) { Self.label(Self.name(output), width: Self.nameWidth(output), on: output.chosen != nil).contentShape(Rectangle()) }
+            .buttonStyle(.plain).help(Self.name(output)).accessibilityLabel(Self.name(output)).accessibilityHint("Changes the language")
+    }
+    /// The Shift key and what it is for, blue while SayPill translates. The name slides away to the right.
+    static func label(_ name: String, width: CGFloat, on: Bool) -> some View {
+        HStack(spacing: 0) {
+            Text(verbatim: "⇧").font(.system(size: 12, weight: .bold)).frame(width: 18, height: 18).background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(.white.opacity(0.26))).padding(.leading, 4)
+            Image(systemName: "translate").font(.system(size: 13, weight: .semibold)).frame(width: keyWidth - 22)
+            Text(name).font(Font(font as CTFont)).lineLimit(1).fixedSize().frame(width: width, alignment: .leading).clipped().opacity(width > 0 ? 1 : 0)
+        }.foregroundStyle(.white).frame(height: 26).background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(on ? color : .white.opacity(0.2)))
+    }
+    static func text(_ text: String, on: Bool) -> some View {
+        Text(text).font(Font(font as CTFont)).foregroundStyle(.white).lineLimit(1).fixedSize().padding(.horizontal, 10).frame(height: 28)
+            .background(Capsule().fill(on ? color : .white.opacity(0.18))).contentShape(Capsule())
+    }
+    static let color = Color(red: 0x6B / 255, green: 0x78 / 255, blue: 0xF0 / 255)
+}
+
+/// The languages to choose from with Tab, the arrow keys or the mouse, above the pill. All others are in a menu at the end.
+struct LanguageRow: View {
+    @ObservedObject var controller: DictationController
+    let output: Output
+    static let height: CGFloat = 40
+    static func name(_ language: String?) -> String { language.map(Translation.name) ?? String(localized: "Don’t translate") }
+    static func width(_ output: Output) -> CGFloat { output.choices.reduce(8 + 36) { $0 + width($1) } }
+    /// Not translating isn't a language, so it is gray.
+    static func fill(_ language: String?) -> Color { language == nil ? Color(white: 0.42) : LanguageTag.color }
+    private static func width(_ language: String?) -> CGFloat { ((name(language) as NSString).size(withAttributes: [.font: LanguageTag.font]).width + 24).rounded(.up) }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(output.choices, id: \.self) { language in
+                let on = language == output.chosen
+                Button { controller.choose(language) } label: {
+                    Text(Self.name(language)).font(Font(LanguageTag.font as CTFont)).lineLimit(1).fixedSize().foregroundStyle(.white.opacity(language == nil && !on ? 0.55 : 1)).frame(width: Self.width(language), height: 32)
+                        .background(Capsule().fill(on ? Self.fill(language) : .clear)).contentShape(Capsule())
+                }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
+            }
+            Menu { ForEach(controller.languages.writable, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } } } label: {
+                Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 36, height: 32).contentShape(Rectangle())
+            }.menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).frame(width: 36).accessibilityLabel("More languages").help("More languages")
+        }
+        .foregroundStyle(.white).padding(.horizontal, 4).frame(height: Self.height)
+        .background(Capsule().fill(.black.opacity(0.92))).overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 1))
+        .environment(\.colorScheme, .dark).onHover { controller.isOverRow = $0 }
+    }
+}
