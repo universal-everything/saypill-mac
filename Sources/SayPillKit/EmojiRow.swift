@@ -137,8 +137,12 @@ struct EmojiPicker: View {
     @State private var group = "recent"
     static let columns = 8, place: CGFloat = 37, size = CGSize(width: place * CGFloat(columns) + 20, height: 312)
 
-    init(controller: DictationController) { self.controller = controller; emojis = controller.settings.emojis }
-    private var recent: EmojiGroup { EmojiGroup(id: "recent", symbol: "clock", title: String(localized: "Recently used"), all: Array(emojis.shown.prefix(Self.columns * 3))) }
+    init(controller: DictationController) {
+        self.controller = controller; emojis = controller.settings.emojis
+        _recent = State(initialValue: EmojiGroup(id: "recent", symbol: "clock", title: String(localized: "Recently used"), all: Array(controller.settings.emojis.shown.prefix(Self.columns * 3))))
+    }
+    /// They keep their places while the window is open. The bubble below already shows the new order.
+    @State private var recent: EmojiGroup
     private var all: [EmojiGroup] { [recent] + Emojis.groups }
 
     var body: some View {
@@ -151,9 +155,9 @@ struct EmojiPicker: View {
                                 // The same emoji can also be among the ones used last.
                                 ForEach(group.all.map { (id: group.id + $0, emoji: $0) }, id: \.id) { _, emoji in
                                     let mine = group.id == "recent" ? emoji : emojis.inYourTone(emoji)
-                                    EmojiButton(emoji: mine, size: 23, place: CGSize(width: Self.place, height: 36)) { controller.pick(mine, from: $0) }.contextMenu {
+                                    EmojiButton(emoji: mine, size: 23, place: CGSize(width: Self.place, height: 36)) { controller.pick(mine, from: $0, atOnce: true) }.contextMenu {
                                         let tones = Emojis.choices(emoji)
-                                        ForEach(tones.indices, id: \.self) { n in Button(tones[n]) { emojis.choose(n, for: emoji); controller.pick(tones[n]) } }
+                                        ForEach(tones.indices, id: \.self) { n in Button(tones[n]) { emojis.choose(n, for: emoji); controller.pick(tones[n], atOnce: true) } }
                                     }
                                 }
                             } header: {

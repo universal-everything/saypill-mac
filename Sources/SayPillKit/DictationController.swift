@@ -2,6 +2,7 @@ import AppKit
 import AVFoundation
 import Combine
 import os
+import SwiftUI
 
 /// Waveform data, kept apart so 20 updates a second only redraw the bar.
 @MainActor
@@ -113,6 +114,8 @@ public final class DictationController: ObservableObject {
                 return text
             }
         }
+        // All emojis close with the recording.
+        $phase.sink { [weak self] in if case .recording = $0 { return }; if self?.picksEmojis == true { self?.picksEmojis = false } }.store(in: &bag)
         // The offer to try again comes back after everything else.
         $phase.filter { $0 == .idle }.receive(on: DispatchQueue.main).sink { [weak self] _ in
             if let self, !self.unwritten.isEmpty, self.phase == .idle { self.show(.unwritten, seconds: 86_400) }
@@ -129,7 +132,7 @@ public final class DictationController: ObservableObject {
             .receive(on: DispatchQueue.main).sink { [weak settings] in MainActor.assumeIsolated { settings?.catchUp() } }.store(in: &bag)
         let monitor = HotkeyMonitor(trigger: settings.trigger)
         monitor.onAction = { [weak self] in self?.handle($0) }
-        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation(); case .closeEmojis: self?.picksEmojis = false } }
+        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation() } }
         hotkey = monitor
         followReader()
         settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice() } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
@@ -146,7 +149,6 @@ public final class DictationController: ObservableObject {
         $output.map { $0.chosen != nil }.removeDuplicates().sink { [weak self] in if $0, let self, let session = self.session { self.translatorUse.hold(self.languages.translator, for: session.id.uuidString) } }.store(in: &bag)
         settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
         $output.map(\.isOpen).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
-        $picksEmojis.removeDuplicates().sink { [weak self] in self?.hotkey?.setPicking($0) }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host] m in Task { await host.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } }.store(in: &bag)
         settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
@@ -562,7 +564,7 @@ public final class DictationController: ObservableObject {
         session = new
         startOutput(of: new)
         meter.clear()
-        if !picksEmojis { settings.emojis.settle() }
+        settings.emojis.settle()
         phase = .recording(handsFree: false)
         if settings.sounds { NSSound(named: "Tink")?.play() }
         new.recorder.onLevel = { [weak self, weak new] v in
@@ -657,8 +659,10 @@ public final class DictationController: ObservableObject {
 
     /// Someone clicked an emoji. While they talk, it waits for the text and comes where they were in the sentence. Otherwise it goes to the cursor right away.
     /// `from`: the middle of the clicked emoji on the screen.
-    func pick(_ emoji: String, from: CGPoint? = nil) {
+    /// `atOnce`: it comes first in the bubble right away. Not if it was clicked there, or the next click would hit another one.
+    func pick(_ emoji: String, from: CGPoint? = nil, atOnce: Bool = false) {
         settings.emojis.use(emoji)
+        if atOnce { withAnimation(.smooth(duration: 0.3)) { settings.emojis.settle() } }
         guard let one = session else { place(emoji, for: nil); return }
         guard one.loud >= 2 || !one.words.text.isEmpty || !one.words.marks.isEmpty else { place(emoji, for: one); return }
         let id = one.words.mark(emoji, at: one.recorder.position)

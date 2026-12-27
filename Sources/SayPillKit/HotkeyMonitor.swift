@@ -28,7 +28,7 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
 /// With access to all apps, it also keeps Fn from macOS: two taps would otherwise open Apple's dictation if that is switched on.
 final class HotkeyMonitor {
     var onAction: (@MainActor (HotkeyMachine.Action) -> Void)?
-    enum Read { case toggle, stop, translate, closeEmojis }
+    enum Read { case toggle, stop, translate }
     var onRead: (@MainActor (Read) -> Void)?
 
     private let lock = NSLock()
@@ -36,8 +36,6 @@ final class HotkeyMonitor {
     private var chord = ReadChord()
     /// Reading the screen is turned on, and something is being read right now.
     private var canRead = false, isReading = false
-    /// The window with all emojis is open, and Esc closes it.
-    private var isPicking = false
     /// Shift turns the translation on or off.
     private var canTranslate = false
     /// What is being read is translated, and Shift by itself turns that off and on. When it went down, unless anything else was pressed since.
@@ -99,12 +97,11 @@ final class HotkeyMonitor {
             if CGEvent.tapIsEnabled(tap: others) != wanted { CGEvent.tapEnable(tap: others, enable: wanted) }
         }
     }
-    var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading || isPicking }
+    var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading }
     func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key) }; updateOthers() }
     func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key) }; updateOthers() }
     func setReading(active: Bool) { lock.withLock { isReading = active }; updateOthers() }
 
-    func setPicking(_ on: Bool) { lock.withLock { isPicking = on }; updateOthers() }
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
     /// The row of languages opens or closes.
@@ -195,7 +192,6 @@ final class HotkeyMonitor {
             if type == .keyDown {
                 chord.otherKey(); shiftDown = nil
                 if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
-                if isPicking, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isPicking = false; machine.swallow(UInt16(code)); return ([], true, .closeEmojis) }
             }
             let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : [])
             let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)

@@ -205,9 +205,12 @@ import Testing
         #expect(Array(controller.settings.emojis.shown.prefix(3)) == Array(Emojis.usual.prefix(3)), "nothing moves under the mouse")
         try await click(left + EmojiRow.place * CGFloat(EmojiRow.count) + 17); try await Task.sleep(for: .milliseconds(200))
         #expect(controller.picksEmojis && bar.emojis.panel.isVisible && !bar.emojis.panel.isKeyWindow && !bar.panel.frame.intersects(bar.emojis.panel.frame))
-        controller.phase = .idle; for _ in 0..<60 where bar.panel.frame.height != 32 { try await Task.sleep(for: .milliseconds(50)) }
-        #expect(bar.emojis.panel.isVisible && bar.panel.frame.height == 32, "all emojis stay open after the dictation")
-        controller.picksEmojis = false; try await Task.sleep(for: .milliseconds(100)); #expect(!bar.emojis.panel.isVisible)
+        // One from there comes first in the bubble at once.
+        controller.pick("🦄", atOnce: true); #expect(controller.settings.emojis.shown.first == "🦄")
+        controller.pick("🐝"); #expect(controller.settings.emojis.shown.first == "🦄", "from the bubble, nothing moves under the mouse")
+        controller.phase = .recording(handsFree: true); try await Task.sleep(for: .milliseconds(100)); #expect(controller.picksEmojis, "still recording")
+        controller.phase = .working; for _ in 0..<60 where bar.emojis.panel.isVisible { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(!controller.picksEmojis && !bar.emojis.panel.isVisible, "all emojis close with the recording")
         // While someone talks, a clicked one rises from where it was, and is gone after a second.
         let sky = bar.rising.panel, spot = CGPoint(x: bar.panel.frame.midX, y: bar.panel.frame.minY + 17)
         func seen() -> Int {
