@@ -16,6 +16,17 @@ import Testing
         "The ticket costs 6.50. See you at 6.50.": "The ticket costs 6.50. See you at 6:50.", "The iOS meeting is at 9.30.": "The iOS meeting is at 9:30.", "SayPill 0.2.1 came out on 24.12.2026 at 10.30.": "SayPill 0.2.1 came out on 24.12.2026 at 10:30.",
     ]) func writesTimesWithAColon(_ heard: String, _ right: String) { #expect(Self.write(heard) == right) }
 
+    /// Sometimes the model leaves only a space.
+    @Test(arguments: [
+        "My train gets in at 6 15. See you later.": "My train gets in at 6:15. See you later.", "At 6 15.": "At 6:15.", "Let's meet at 10 30 tomorrow.": "Let's meet at 10:30 tomorrow.", "It starts at 6 15 p.m. today.": "It starts at 6:15 p.m. today.", "6 15 pm works for me.": "6:15 pm works for me.", "Open until 18 45.": "Open until 18:45.",
+        "We open from 9 15 to 17 30 on Monday.": "We open from 9:15 to 17:30 on Monday.", "At 6.15 or 6 45?": "At 6:15 or 6:45?", "I'll be back home by 6 30.": "I'll be back home by 6:30.", "I take the 6 15 train.": "I take the 6:15 train.",
+    ]) func writesTimesWithASpace(_ heard: String, _ right: String) { #expect(Self.write(heard) == right) }
+
+    @Test(arguments: [
+        "At 10 20 people came.", "We start at 5 15 minute talks.", "At 6 15 percent.", "At 6 15 euros.", "They sell it at 6 15.", "I bought 6 15 times.", "Pages 6 15 and 20.", "At 6 15 20.", "Call me at 0176 12 34 56.", "Call me at 555 12 30.", "Call me at 12 30 55 10.", "My number is 6 15.", "At 6 5.", "At 6 75.", "At 24 15.", "At 6 155.", "At 6  15.",
+        "We open the new school by 20 25.", "It is 6 15 meters long.", "At $6 15.", "Version 6 15 is out.", "It grew by 2 15 today.", "Seats 6 15.",
+    ]) func leavesOtherNumbersWithASpace(_ text: String) { #expect(Self.write(text) == text) }
+
     @Test(arguments: [
         // Decimal numbers and measures.
         "It is 6.15 meters long.", "The board is cut at 2.15 meters.", "It weighs 3.45.", "Pi is about 3.14.", "It grew by 2.15 percent.", "It grew by 2.15 today.", "The average is at 3.20.", "Interest stays at 4.25.", "Set the threshold at 0.50.", "At 1.25 times the size.", "At 6.5.", "At 6.155.", "At 6.75.", "At 24.15.", "At 3.10 percent.", "At 5.25%.",

@@ -1,7 +1,7 @@
 import Foundation
 import NaturalLanguage
 
-/// "See you at 6.15" becomes "See you at 6:15". The speech models often write English times with a dot. The Mac app and the mobile app have the same file: changes belong in both.
+/// "See you at 6.15" becomes "See you at 6:15". The speech models often write English times with a dot, and sometimes with a space: "at 6 15". The Mac app and the mobile app have the same file: changes belong in both.
 /// Only where the words around make a time likely. In doubt the dot stays, because prices, versions, dates and measures have one too.
 enum ClockTimes {
     static func apply(to text: String, locale: Locale = .current, keep: [String] = []) -> String {
@@ -18,23 +18,23 @@ enum ClockTimes {
             // "2-6.15" is something else, "6.15-7.30" is not.
             if text[..<all[i].lowerBound].last.map({ "-–".contains($0) }) == true, !isLinked(i - 1) { continue }
             if let next = text[all[i].upperBound...].first, "-–".contains(next), !isLinked(i) { continue }
-            out.replaceSubrange(all[i], with: text[all[i]].replacingOccurrences(of: ".", with: ":"))
+            out.replaceSubrange(all[i], with: "\(spots[i].hour):\(spots[i].minutes)")
         }
         return out
     }
 
-    /// 0.00 to 23.59, never a part of something longer like 24.12.2026 or 1.10.2, and never with a currency or a unit right next to it.
-    private static let time = regex("(?<![\\p{L}\\p{N}.,:/_@#$€£¥+])(?<![$€£¥]\\s)(?:[01]?\\d|2[0-3])\\.[0-5]\\d(?=\\s?[ap]\\.?m\\b|(?![\\p{L}\\p{N}_@/:%°$€£¥+]|[.,]\\d|\\s[%°$€£¥]))")
+    /// 0.00 to 23.59 or 6 15, never a part of something longer like 24.12.2026, 1.10.2 or a phone number, and never with a currency or a unit right next to it.
+    private static let time = regex("(?<![\\p{L}\\p{N}.,:/_@#$€£¥+])(?<![$€£¥]\\s)(?:[01]?\\d|2[0-3])(?:\\.|(?<!\\d \\d|\\d \\d\\d) (?=\\d\\d(?! \\d)))[0-5]\\d(?=\\s?[ap]\\.?m\\b|(?![\\p{L}\\p{N}_@/:%°$€£¥+]|[.,]\\d|\\s[%°$€£¥]))")
     private static let link = regex("^(?:\\s?[-–]\\s?|\\s(?:to|and|or|until|till)\\s)$")
     private static let halfDay = regex("^\\s?[ap]\\.?m\\b(?!\\s(?:I|not)\\b)"), partOfDay = regex("^\\s(?:o['’]clock|sharp|in the (?:morning|afternoon|evening)|at night)\\b")
 
     private struct Spot {
-        let hour: String, minute: Int, before: [String], after: [String], rest: Substring
+        let hour: String, minutes: String, hasSpace: Bool, before: [String], after: [String], rest: Substring
 
         /// The words of the same sentence, as far as they are near.
         init(_ text: String, _ range: Range<String.Index>) {
-            let parts = text[range].split(separator: ".")
-            hour = String(parts[0]); minute = Int(parts[1])!; rest = text[range.upperBound...].prefix(300)
+            let parts = text[range].split { !$0.isNumber }
+            hour = String(parts[0]); minutes = String(parts[1]); hasSpace = text[range].contains(" "); rest = text[range.upperBound...].prefix(300)
             let left = text[..<range.lowerBound].suffix(300)
             before = words(left[(ends(left).last ?? left.startIndex)...]); after = words(rest[..<(ends(rest).first ?? rest.endIndex)])
         }
@@ -49,8 +49,9 @@ enum ClockTimes {
             guard let last = near.last else { return false }
             // "At 0.30" is hardly ever half past midnight.
             if ["at", "until", "till"].contains(last) { return hour != "0" || hasCue }
-            // "By 2.15" and "from 2.15" can be anything, so something else has to tell of a time.
-            return ["by", "before", "after", "around", "about", "from", "since", "between"].contains(last) && minute % 5 == 0 && hasCue && !changes
+            // "By 2.15" and "from 2.15" can be anything, so something else has to tell of a time. "By 20 25" is a year.
+            if hasSpace, Int(hour)! > 12 { return false }
+            return ["by", "before", "after", "around", "about", "from", "since", "between"].contains(last) && Int(minutes)! % 5 == 0 && hasCue && !changes
         }
 
         private var next: String? { rest.first?.isWhitespace == true ? after.first : nil }
