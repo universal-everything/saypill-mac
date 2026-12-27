@@ -74,7 +74,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let microphone = item(String(localized: "Microphone"), "mic", nil)
         microphone.submenu = microphones
         return [item(String(localized: "Copy Last Dictation"), "doc.on.doc", hasHistory ? #selector(copyLastDictation) : nil), microphone, .separator(),
-                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.history, #selector(openHistory)), .separator(),
+                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.emojis, #selector(openEmojis)), page(.history, #selector(openHistory)), .separator(),
                 item(String(localized: "Settings…"), "gearshape", #selector(openGeneral), ","), item(String(localized: "Quit SayPill"), "power", #selector(NSApplication.terminate(_:)), "q")]
     }
 
@@ -102,6 +102,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     @objc private func openReading() { place.page = .reading; openSettings() }
     @objc private func openGeneral() { openSettings() }
     @objc private func openDictionary() { place.page = .dictionary; openSettings() }
+    @objc private func openEmojis() { place.page = .emojis; openSettings() }
     @objc private func openHistory() { place.page = .history; openSettings() }
 
     @objc private func openSettings() {

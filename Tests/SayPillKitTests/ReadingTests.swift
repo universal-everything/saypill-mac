@@ -223,7 +223,8 @@ import Testing
     }
     @MainActor @Test func everyMenuEntryHasAnIcon() {
         let items = AppDelegate.menuItems(hasHistory: true).filter { !$0.isSeparatorItem }
-        #expect(items.map(\.title) == ["Copy Last Dictation", "Microphone", "Read Screen…", "Dictionary…", "History…", "Settings…", "Quit SayPill"])
+        #expect(items.map(\.title) == ["Copy Last Dictation", "Microphone", "Read Screen…", "Dictionary…", "Emojis…", "History…", "Settings…", "Quit SayPill"])
+        #expect(items[4].action.map(NSStringFromSelector) == "openEmojis")
         #expect(items.allSatisfy { $0.image != nil && ($0.action != nil || $0.submenu != nil) })
         #expect(SettingsView.Page.allCases.allSatisfy { NSImage(systemSymbolName: $0.icon, accessibilityDescription: nil) != nil })
         #expect(AppDelegate.menuItems(hasHistory: false)[0].action == nil)
