@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Χωρισμός σε παραγράφους";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Προσθέστε λέξεις που το SayPill γράφει συχνά λάθος, όπως θέλετε να γράφονται. Όταν ακούει κάτι παρόμοιο, γράφει τη δική σας λέξη. Το SayPill χρησιμοποιεί τις λέξεις σας και όταν σας διαβάζει την οθόνη.";
 "All emojis" = "Όλα τα emoji";
-"Allow Screen Recording in Settings, under Read Screen" = "Επιτρέψτε την «Εγγραφή οθόνης» στις Ρυθμίσεις, στην «Ανάγνωση»";
 "Allow System & App Protection Override" = "Να επιτρέπεται η Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Allow the microphone in Settings" = "Επιτρέψτε το μικρόφωνο στις Ρυθμίσεις";
 "Allowed" = "Επιτρέπεται";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "Το SayPill διαβάζει μόνο ό,τι φαίνεται στην οθόνη. Για να κάνει κύλιση μόνο του σε μεγαλύτερα κείμενα, χρειάζεται εκτεταμένη πρόσβαση. Χωρίς αυτήν, κάνετε εσείς κύλιση και το SayPill συνεχίζει να διαβάζει.";
 "SayPill can’t play sound right now" = "Το SayPill δεν μπορεί να αναπαράγει ήχο τώρα";
 "SayPill can’t see this window right now" = "Το SayPill δεν μπορεί να δει αυτό το παράθυρο τώρα";
+"SayPill isn’t allowed to see the screen" = "Το SayPill δεν επιτρέπεται να βλέπει την οθόνη";
 "SayPill can’t type yet. Paste it yourself:" = "Το SayPill δεν μπορεί να γράψει ακόμη. Επικολλήστε το:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "Το SayPill ελέγχει ποια εφαρμογή χρησιμοποιείτε, ώστε να ταιριάζει το κείμενο: τα email παίρνουν γραμμή χαιρετισμού και το Τερματικό δεν παίρνει αλλαγές γραμμής. Διαβάζει και τις λέξεις γύρω από τον δρομέα, ώστε τα κενά και τα κεφαλαία να είναι σωστά. Δεν αποθηκεύει ποτέ τίποτα από αυτά.";
 "SayPill doesn’t type into password fields" = "Το SayPill δεν γράφει σε πεδία συνθηματικών";

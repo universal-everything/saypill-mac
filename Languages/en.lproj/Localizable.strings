@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Add paragraphs for me";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you.";
 "All emojis" = "All emojis";
-"Allow Screen Recording in Settings, under Read Screen" = "Allow Screen Recording in Settings, under Read Screen";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Allow the microphone in Settings";
 "Allowed" = "Allowed";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading.";
 "SayPill can’t play sound right now" = "SayPill can’t play sound right now";
 "SayPill can’t see this window right now" = "SayPill can’t see this window right now";
+"SayPill isn’t allowed to see the screen" = "SayPill isn’t allowed to see the screen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill can’t type yet. Paste it yourself:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this.";
 "SayPill doesn’t type into password fields" = "SayPill doesn’t type into password fields";

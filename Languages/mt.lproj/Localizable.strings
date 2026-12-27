@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Aqsam f’paragrafi";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Żid kliem li SayPill spiss tiżbalja, miktub kif tridu. Meta tisma’ xi ħaġa li tixbhu, tikteb il-kelma tiegħek. SayPill tuża kliemek ukoll meta taqralek l-iskrin.";
 "All emojis" = "L-emojis kollha";
-"Allow Screen Recording in Settings, under Read Screen" = "Ippermetti “Screen Recording” fil-Preferenzi, taħt “Aqra l-iskrin”";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Ippermetti l-mikrofonu fil-Preferenzi";
 "Allowed" = "Permess";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill tista’ taqra biss dak li jidher fuq l-iskrin. Biex tiskrollja waħedha f’testi itwal, teħtieġ l-aċċess estiż. Mingħajru, int tiskrollja u SayPill tkompli taqra.";
 "SayPill can’t play sound right now" = "SayPill ma tistax iddoqq ħoss bħalissa";
 "SayPill can’t see this window right now" = "SayPill ma tistax tara din it-tieqa bħalissa";
+"SayPill isn’t allowed to see the screen" = "SayPill m’għandux permess jara l-iskrin";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill għadha ma tistax tikteb. Waħħal it-test int:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tiċċekkja liema app qed tuża, biex it-test ikun jaqbel: l-emails ikollhom linja ta’ tislima, u Terminal ma jirċevix qtugħ ta’ linji. Taqra wkoll il-kliem ta’ madwar il-cursor, biex l-ispazji u l-ittri kbar ikunu korretti. Qatt ma tissejvja xejn minn dan.";
 "SayPill doesn’t type into password fields" = "SayPill ma tiktibx f’kaxxi tal-password";

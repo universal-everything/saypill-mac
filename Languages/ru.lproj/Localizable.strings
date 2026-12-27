@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Делить на абзацы";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Добавьте слова, в которых SayPill часто ошибается, — так, как они должны писаться. Услышав что-то похожее, SayPill напишет ваше слово. Ваши слова пригодятся и тогда, когда SayPill читает вам с экрана.";
 "All emojis" = "Все эмодзи";
-"Allow Screen Recording in Settings, under Read Screen" = "Разрешите запись экрана в настройках, раздел «Чтение вслух»";
 "Allow System & App Protection Override" = "Разрешить обход защиты системы и приложений";
 "Allow the microphone in Settings" = "Разрешите доступ к микрофону в настройках";
 "Allowed" = "Разрешено";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill может читать только то, что видно на экране. Чтобы самому прокручивать длинные тексты, ему нужен расширенный доступ. Без него прокручиваете вы, а SayPill читает дальше.";
 "SayPill can’t play sound right now" = "SayPill сейчас не может воспроизвести звук";
 "SayPill can’t see this window right now" = "SayPill сейчас не видит это окно";
+"SayPill isn’t allowed to see the screen" = "SayPill не разрешено видеть экран";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill пока не может вводить текст. Вставьте сами:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill проверяет, каким приложением вы пользуетесь, чтобы текст подходил: в письмах приветствие идёт отдельной строкой, а в Терминале нет переносов строк. Ещё он читает слова вокруг курсора, чтобы правильно ставить пробелы и заглавные буквы. Ничего из этого никогда не сохраняется.";
 "SayPill doesn’t type into password fields" = "SayPill не вводит текст в поля для паролей";

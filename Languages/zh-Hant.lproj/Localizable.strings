@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "自動分段";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "加入 SayPill 常寫錯的詞彙，寫法由你決定。SayPill 聽到發音相近的內容時，就會寫成你的詞彙。為你朗讀螢幕時，SayPill 也會用到這些詞彙。";
 "All emojis" = "所有表情符號";
-"Allow Screen Recording in Settings, under Read Screen" = "請在「設定」的「朗讀」中允許螢幕錄影";
 "Allow System & App Protection Override" = "允許覆蓋系統與App防護";
 "Allow the microphone in Settings" = "請在「設定」中允許使用麥克風";
 "Allowed" = "已允許";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill 只能朗讀螢幕上顯示的內容。要在較長的文字中自動捲動，它需要擴充權限。沒有此權限時，你來捲動，SayPill 會接著讀。";
 "SayPill can’t play sound right now" = "SayPill 現在無法播放聲音";
 "SayPill can’t see this window right now" = "SayPill 現在看不到此視窗";
+"SayPill isn’t allowed to see the screen" = "SayPill 未獲准查看螢幕";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill 還不能輸入。請自行貼上：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill 會查看你正在使用哪個 App，讓文字更合適：郵件的問候語自成一行，「終端機」中不換行。它也會讀取游標前後的文字，以便正確處理空格和大寫字母。這些內容絕不會儲存。";
 "SayPill doesn’t type into password fields" = "SayPill 不會在密碼欄位中輸入";

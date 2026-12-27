@@ -50,6 +50,7 @@ public struct BarView: View {
         case .translated(_, _, open: false): return CGSize(width: 72, height: 32)
         case .translated(let language, let own, _): return CGSize(width: LanguageTag.width(own ? String(localized: "My own words") : Translation.name(language)) + LanguageTag.width(own ? Translation.name(language) : String(localized: "Use my words")) + 82, height: 44)
         case .preparing: return CGSize(width: fit(Self.preparing, 60, atLeast: 270), height: 44)
+        case .screenNotAllowed: return CGSize(width: fit(Self.noScreen, 60, atLeast: 200) + LanguageTag.width(Self.allow), height: 44)
         case .unwritten: return CGSize(width: fit(Self.unwritten, 60, atLeast: 200) + LanguageTag.width(Self.again), height: 44)
         case .message(let text): return CGSize(width: fit(text, 40, atLeast: 400), height: 44)
         case .pasteYourself(let text): return CGSize(width: fit(text, 172, atLeast: 392), height: 44)
@@ -62,6 +63,8 @@ public struct BarView: View {
     private static let edge: CGFloat = 7
     private static var preparing: String { String(localized: "Preparing the speech model…") }
     private static var noSound: String { String(localized: "No sound from the microphone") }
+    private static var noScreen: String { String(localized: "SayPill isn’t allowed to see the screen") }
+    private static var allow: String { String(localized: "Allow…") }
     private static var unwritten: String { String(localized: "That didn’t work. Your recording is still here.") }
     private static var again: String { String(localized: "Try Again") }
     private static var scrollDown: String { String(localized: "Scroll down to hear more") }
@@ -142,6 +145,13 @@ public struct BarView: View {
             pill { ProgressView().controlSize(.small).colorScheme(.dark); label(Self.preparing) }
         case .message(let text):
             pill { label(text) }
+        case .screenNotAllowed:
+            pill {
+                label(Self.noScreen).padding(.leading, 8).contentShape(Rectangle()).onTapGesture(perform: controller.allowScreen)
+                Spacer(minLength: 0)
+                Button(action: controller.allowScreen) { LanguageTag.text(Self.allow, on: true) }.buttonStyle(.plain)
+                round("xmark", .white.opacity(0.18), String(localized: "Close"), controller.dismissNotice)
+            }
         case .unwritten:
             pill {
                 label(Self.unwritten).padding(.leading, 8)

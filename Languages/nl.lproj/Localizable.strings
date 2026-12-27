@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Maak alinea’s voor me";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Voeg woorden toe die SayPill vaak verkeerd schrijft, gespeld zoals jij wilt. Hoort SayPill iets wat erop lijkt, dan schrijft het jouw woord. SayPill gebruikt je woorden ook als het je scherm voorleest.";
 "All emojis" = "Alle emoji’s";
-"Allow Screen Recording in Settings, under Read Screen" = "Sta ‘Schermopname’ toe in Instellingen, onder ‘Voorlezen’";
 "Allow System & App Protection Override" = "Sta 'Opheffing systeem- en appbeveiliging' toe";
 "Allow the microphone in Settings" = "Sta de microfoon toe in Instellingen";
 "Allowed" = "Toegestaan";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan alleen lezen wat op het scherm staat. Om in langere teksten zelf te scrollen, heeft het uitgebreide toegang nodig. Zonder die toegang scrol jij en leest SayPill verder.";
 "SayPill can’t play sound right now" = "SayPill kan nu geen geluid afspelen";
 "SayPill can’t see this window right now" = "SayPill kan dit venster nu niet zien";
+"SayPill isn’t allowed to see the screen" = "SayPill mag het scherm niet zien";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill kan nog niet typen. Plak de tekst zelf:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kijkt welke app je gebruikt, zodat de tekst past: e-mails krijgen een regel voor de aanhef en Terminal krijgt geen regeleinden. Het leest ook de woorden rond je cursor, zodat spaties en hoofdletters kloppen. Niets hiervan wordt ooit bewaard.";
 "SayPill doesn’t type into password fields" = "SayPill typt niet in wachtwoordvelden";

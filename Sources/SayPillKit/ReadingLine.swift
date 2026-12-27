@@ -204,15 +204,17 @@ struct PageFollower {
         }
     }
     private func take(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) {
-        if sharp || filter == nil {  // the window may have a new size
-            let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-            guard let window = content.windows.first(where: { $0.windowID == id }) else { throw ModelDownloader.Failure(errorDescription: String(localized: "The window was closed")) }
-            filter = SCContentFilter(desktopIndependentWindow: window)
-        }
-        let filter = filter!, setup = SCStreamConfiguration(), scale = sharp ? CGFloat(filter.pointPixelScale) : 1
-        setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
-        setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
-        do { return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size) } catch is CancellationError { throw CancellationError() } catch { throw ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now")) }
+        do {
+            if sharp || filter == nil {  // the window may have a new size
+                let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+                guard let window = content.windows.first(where: { $0.windowID == id }) else { throw ModelDownloader.Failure(errorDescription: String(localized: "The window was closed")) }
+                filter = SCContentFilter(desktopIndependentWindow: window)
+            }
+            let filter = filter!, setup = SCStreamConfiguration(), scale = sharp ? CGFloat(filter.pointPixelScale) : 1
+            setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
+            setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
+            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size)
+        } catch { throw Permissions.screenProblem(error) }
     }
     func forget() { filter = nil }
 }

@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Tự động chia đoạn";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Thêm những từ SayPill hay viết sai, viết đúng theo ý bạn. Khi nghe thấy từ có âm gần giống, SayPill sẽ viết từ của bạn. SayPill cũng dùng các từ này khi đọc màn hình cho bạn.";
 "All emojis" = "Tất cả emoji";
-"Allow Screen Recording in Settings, under Read Screen" = "Hãy cho phép Ghi Màn hình trong Cài đặt, mục “Đọc màn hình”";
 "Allow System & App Protection Override" = "Cho phép Ghi đè biện pháp bảo vệ hệ thống & ứng dụng";
 "Allow the microphone in Settings" = "Hãy cho phép dùng micrô trong Cài đặt";
 "Allowed" = "Đã cho phép";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill chỉ đọc được những gì có trên màn hình. Để tự cuộn trong văn bản dài hơn, SayPill cần quyền truy cập mở rộng. Nếu không có quyền này, bạn cuộn và SayPill đọc tiếp.";
 "SayPill can’t play sound right now" = "SayPill hiện không phát được âm thanh";
 "SayPill can’t see this window right now" = "SayPill hiện không thấy được cửa sổ này";
+"SayPill isn’t allowed to see the screen" = "SayPill không được phép xem màn hình";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill chưa nhập được. Bạn hãy tự dán:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng đọc các từ quanh con trỏ để đặt dấu cách và chữ hoa cho đúng. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
 "SayPill doesn’t type into password fields" = "SayPill không nhập vào ô mật khẩu";

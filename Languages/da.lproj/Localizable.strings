@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Lav afsnit for mig";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Tilføj ord, som SayPill tit får galt fat i, stavet som du vil have dem. Når SayPill hører noget, der lyder på samme måde, skriver den dit ord. SayPill bruger også dine ord, når den læser din skærm op for dig.";
 "All emojis" = "Alle emojis";
-"Allow Screen Recording in Settings, under Read Screen" = "Tillad ”Skærmoptagelse” i Indstillinger under ”Oplæsning”";
 "Allow System & App Protection Override" = "Tillad tilsidesættelse af system- og appbeskyttelse";
 "Allow the microphone in Settings" = "Tillad mikrofonen i Indstillinger";
 "Allowed" = "Tilladt";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan kun læse det, der er på skærmen. For selv at rulle i længere tekster skal den have udvidet adgang. Uden den ruller du, og SayPill læser videre.";
 "SayPill can’t play sound right now" = "SayPill kan ikke afspille lyd lige nu";
 "SayPill can’t see this window right now" = "SayPill kan ikke se dette vindue lige nu";
+"SayPill isn’t allowed to see the screen" = "SayPill har ikke lov til at se skærmen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill kan ikke skrive endnu. Indsæt selv teksten:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill ser, hvilken app du bruger, så teksten passer: Mails får en linje til hilsenen, og Terminal får ingen linjeskift. Den læser også ordene omkring din markør, så mellemrum og store bogstaver bliver rigtige. Den gemmer aldrig noget af dette.";
 "SayPill doesn’t type into password fields" = "SayPill skriver ikke i adgangskodefelter";

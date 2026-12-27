@@ -18,6 +18,8 @@ public final class DictationController: ObservableObject {
     public enum Phase: Equatable { case idle, recording(handsFree: Bool), working, preparing, message(String), pasteYourself(String), reading(ReadingState)
         /// A dictation couldn't be written. Its sound is still there, until the user has decided.
         case unwritten
+        /// Screen Recording is off. One click opens the right page.
+        case screenNotAllowed
         /// Still working, and it takes long enough to say so.
         case patience(String)
         /// A dictation came out in another language. `own`: the user's own words are there now.
@@ -228,7 +230,7 @@ public final class DictationController: ObservableObject {
     func toggleReading() {
         if reader.state != .stopped { reader.stop(); return }
         guard session == nil, !isWorking else { return }
-        guard screenAllowed else { show(String(localized: "Allow Screen Recording in Settings, under Read Screen")); return }
+        guard screenAllowed else { show(.screenNotAllowed, seconds: Self.pasteNoteSeconds); return }
         guard Voice.model.isInstalled else { show(downloads[Voice.model.id] != nil ? String(localized: "The voices are still downloading") : String(localized: "Download the voices in Settings, under Read Screen")); return }
         guard var window = WindowText(under: WindowText.mouse) else { show(String(localized: "There’s no text here")); return }
         let words = ReadingWords(dictionary: settings.dictionary, corrections: settings.corrections)
@@ -261,6 +263,7 @@ public final class DictationController: ObservableObject {
             if isOn { self?.settings.readInOriginal.remove(language) } else { self?.settings.readInOriginal.insert(language) }
         }
         reader.onProblem = { [weak self] in self?.show($0) }
+        reader.onNotAllowed = { [weak self] in self?.show(.screenNotAllowed, seconds: Self.pasteNoteSeconds) }
         reader.onMissing = { [weak self] language in
             guard let self else { return }
             self.languages.want(language)
@@ -805,6 +808,7 @@ public final class DictationController: ObservableObject {
     private(set) var noticeEnds = Date.distantPast
     static let pasteNoteSeconds = 10.0
     func dismissNotice() { phase = .idle }
+    func allowScreen() { dismissNotice(); askForScreen() }
 
     /// During the setup, its window has the button for this.
     var missingModelNote: String {

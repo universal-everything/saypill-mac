@@ -7,6 +7,8 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
 @MainActor final class ReadAloud {
     var onChange: (ReadingState) -> Void = { _ in }
     var onProblem: (String) -> Void = { _ in }
+    /// Screen Recording was turned off.
+    var onNotAllowed: () -> Void = {}
     /// This language has to be downloaded before SayPill can translate it.
     var onMissing: (String) -> Void = { _ in }
     /// The passage that can be heard now is translated, or would be if the person hadn't stopped it. Nil if it is in the right language anyway.
@@ -68,11 +70,12 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         line.start(source); hand.start { [line] in line.panel?.frame }; person = nil; handSeen = .distantPast; settled = 0; isGuess = false; trouble = nil
         self.words = words; self.translation = translation; self.originals = originals; switched = false; nextPiece = nil
         task = Task {
-            var problem: String?, missing: String?
-            do { try await read(source, at: point, voice: voice, speed: speed) } catch is CancellationError { return } catch let error as Translation.Missing { missing = error.language } catch { problem = error.localizedDescription; log.error("reading failed: \(error.localizedDescription)") }
+            var problem: String?, missing: String?, refused = false
+            do { try await read(source, at: point, voice: voice, speed: speed) } catch is CancellationError { return } catch let error as Translation.Missing { missing = error.language } catch is Permissions.ScreenNotAllowed { refused = true; log.error("reading failed: Screen Recording is off") } catch { problem = error.localizedDescription; log.error("reading failed: \(error.localizedDescription)") }
             guard !Task.isCancelled else { return }
             stop()
             if let problem { onProblem(problem) }
+            if refused { onNotAllowed() }
             if let missing { onMissing(missing) }
         }
     }

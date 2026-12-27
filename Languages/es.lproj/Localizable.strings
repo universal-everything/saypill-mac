@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Párrafos automáticos";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Añade palabras que SayPill suele escribir mal, escritas como tú quieras. Cuando SayPill oye algo que suena parecido, escribe tu palabra. SayPill también usa tus palabras cuando te lee la pantalla.";
 "All emojis" = "Todos los emojis";
-"Allow Screen Recording in Settings, under Read Screen" = "Permite la grabación de pantalla en Ajustes, en “Leer pantalla”";
 "Allow System & App Protection Override" = "Permitir anular las protecciones del sistema y las apps";
 "Allow the microphone in Settings" = "Permite el micrófono en Ajustes";
 "Allowed" = "Permitido";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill solo puede leer lo que está en la pantalla. Para desplazarse solo por textos más largos, necesita el acceso ampliado. Sin él, tú te desplazas y SayPill sigue leyendo.";
 "SayPill can’t play sound right now" = "SayPill no puede reproducir sonido ahora mismo";
 "SayPill can’t see this window right now" = "SayPill no puede ver esta ventana ahora mismo";
+"SayPill isn’t allowed to see the screen" = "SayPill no tiene permiso para ver la pantalla";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill aún no puede escribir. Pega tú el texto:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill comprueba qué app estás usando para que el texto encaje: los correos llevan una línea de saludo y Terminal no recibe saltos de línea. También lee las palabras que rodean el cursor, para acertar con los espacios y las mayúsculas. Nunca guarda nada de esto.";
 "SayPill doesn’t type into password fields" = "SayPill no escribe en campos de contraseña";

@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "自動で段落に分ける";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "SayPillがよく間違える言葉を、使いたい表記で追加してください。似た発音が聞こえると、SayPillがその表記で入力します。画面を読み上げるときにも、登録した単語を使います。";
 "All emojis" = "すべての絵文字";
-"Allow Screen Recording in Settings, under Read Screen" = "「設定」の「読み上げ」で画面収録を許可してください";
 "Allow System & App Protection Override" = "システムとアプリの保護の上書きを許可";
 "Allow the microphone in Settings" = "「設定」でマイクを許可してください";
 "Allowed" = "許可済み";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPillが読めるのは、画面に見えているものだけです。長いテキストで自動スクロールするには、拡張アクセスが必要です。なくても、自分でスクロールすればSayPillが続きを読みます。";
 "SayPill can’t play sound right now" = "SayPillは今、音を再生できません";
 "SayPill can’t see this window right now" = "SayPillは今、このウインドウを見られません";
+"SayPill isn’t allowed to see the screen" = "SayPillに画面を見る許可がありません";
 "SayPill can’t type yet. Paste it yourself:" = "SayPillはまだ入力できません。手動でペースト：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPillは、テキストを適切な形にするため、使用中のアプリを確認します。メールでは挨拶を別の行にし、ターミナルでは改行を入れません。空白や大文字を正しく入れるため、カーソルの前後の言葉も読み取ります。どれも決して保存しません。";
 "SayPill doesn’t type into password fields" = "SayPillはパスワード欄には入力しません";

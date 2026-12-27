@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Разделяй на абзаци";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Добавете думи, които SayPill често греши, така, както искате да се пишат. Когато SayPill чуе нещо подобно, пише вашата дума. SayPill използва думите ви и когато ви чете екрана.";
 "All emojis" = "Всички емоджи";
-"Allow Screen Recording in Settings, under Read Screen" = "Позволете Screen Recording в настройките, раздел „Гласно четене“";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Позволете микрофона в настройките";
 "Allowed" = "Позволено";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill може да чете само това, което е на екрана. За да превърта сам в по-дълги текстове, му е нужен разширен достъп. Без него вие превъртате, а SayPill продължава да чете.";
 "SayPill can’t play sound right now" = "SayPill не може да възпроизведе звук в момента";
 "SayPill can’t see this window right now" = "SayPill не вижда този прозорец в момента";
+"SayPill isn’t allowed to see the screen" = "SayPill няма разрешение да вижда екрана";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill още не може да пише. Поставете текста сами:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Прочита и думите около курсора, за да са правилни интервалите и главните букви. Никога не запазва нищо от това.";
 "SayPill doesn’t type into password fields" = "SayPill не пише в полета за парола";

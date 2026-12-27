@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "إضافة الفقرات تلقائيًا";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "أضف الكلمات التي يخطئ فيها SayPill كثيرًا، مكتوبة بالشكل الذي تريده. عندما يسمع SayPill ما يشبهها، يكتب كلمتك. ويستخدم SayPill كلماتك أيضًا عندما يقرأ لك شاشتك.";
 "All emojis" = "كل الإيموجي";
-"Allow Screen Recording in Settings, under Read Screen" = "اسمح بتسجيل الشاشة في الإعدادات، ضمن «قراءة الشاشة»";
 "Allow System & App Protection Override" = "السماح بتجاوز حمايات النظام والتطبيقات";
 "Allow the microphone in Settings" = "اسمح باستخدام الميكروفون في الإعدادات";
 "Allowed" = "مسموح";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "لا يستطيع SayPill أن يقرأ إلا ما يظهر على الشاشة. وللتمرير من تلقاء نفسه في النصوص الأطول، يحتاج إلى الوصول الموسّع. ومن دونه، تمرّر أنت ويواصل SayPill القراءة.";
 "SayPill can’t play sound right now" = "لا يستطيع SayPill تشغيل الصوت الآن";
 "SayPill can’t see this window right now" = "لا يستطيع SayPill رؤية هذه النافذة الآن";
+"SayPill isn’t allowed to see the screen" = "غير مسموح لـ SayPill برؤية الشاشة";
 "SayPill can’t type yet. Paste it yourself:" = "لا يمكن لتطبيق SayPill الكتابة بعد. الصق النص بنفسك:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "يتحقق SayPill من التطبيق الذي تستخدمه ليكون النص مناسبًا: تحصل رسائل البريد الإلكتروني على سطر للتحية، ولا تُضاف فواصل أسطر في الوحدة الطرفية. ويقرأ أيضًا الكلمات المحيطة بالمؤشر ليضبط المسافات والأحرف الكبيرة. ولا يحفظ أيًا من ذلك أبدًا.";
 "SayPill doesn’t type into password fields" = "لا يكتب SayPill في حقول كلمات السر";

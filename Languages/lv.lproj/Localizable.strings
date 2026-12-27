@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Dalīt tekstu rindkopās";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Pievienojiet vārdus, ko SayPill bieži uzraksta nepareizi, tā, kā vēlaties tos rakstīt. Kad SayPill dzird ko līdzīgu, tas raksta jūsu vārdu. SayPill izmanto jūsu vārdus arī tad, kad lasa jums priekšā ekrānu.";
 "All emojis" = "Visas emocijzīmes";
-"Allow Screen Recording in Settings, under Read Screen" = "Atļaujiet “Screen Recording” iestatījumu sadaļā “Lasīt priekšā”";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Atļaujiet mikrofonu iestatījumos";
 "Allowed" = "Atļauts";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill var lasīt tikai to, kas redzams ekrānā. Lai garākos tekstos ritinātu pats, tam vajadzīga paplašināta piekļuve. Bez tās ritināt jūs, un SayPill turpina lasīt.";
 "SayPill can’t play sound right now" = "SayPill pašlaik nevar atskaņot skaņu";
 "SayPill can’t see this window right now" = "SayPill pašlaik neredz šo logu";
+"SayPill isn’t allowed to see the screen" = "SayPill nav atļauts redzēt ekrānu";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill vēl nevar rakstīt. Ielīmējiet tekstu:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill pārbauda, kuru lietotni izmantojat, lai teksts tai derētu: e-pasti saņem uzrunas rindu, bet Terminal nesaņem rindu pārtraukumus. Tas izlasa arī vārdus ap kursoru, lai atstarpes un lielie burti būtu pareizi. Nekas no tā nekad netiek saglabāts.";
 "SayPill doesn’t type into password fields" = "SayPill neraksta paroļu laukos";

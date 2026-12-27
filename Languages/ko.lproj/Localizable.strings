@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "자동으로 문단 나누기";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "SayPill이 자주 틀리는 단어를 원하는 표기로 추가하세요. 비슷한 발음이 들리면 SayPill이 그 단어로 적습니다. 화면을 읽어 줄 때도 내 단어를 사용합니다.";
 "All emojis" = "모든 이모티콘";
-"Allow Screen Recording in Settings, under Read Screen" = "설정의 ‘읽어주기’에서 화면 기록을 허용하세요";
 "Allow System & App Protection Override" = "‘시스템 및 앱 보호 기능 오버라이드’ 허용";
 "Allow the microphone in Settings" = "설정에서 마이크를 허용하세요";
 "Allowed" = "허용됨";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill은 화면에 보이는 것만 읽을 수 있습니다. 긴 텍스트에서 알아서 스크롤하려면 확장 접근이 필요합니다. 없어도 직접 스크롤하면 SayPill이 이어서 읽습니다.";
 "SayPill can’t play sound right now" = "지금은 SayPill이 소리를 재생할 수 없습니다";
 "SayPill can’t see this window right now" = "지금은 SayPill이 이 윈도우를 볼 수 없습니다";
+"SayPill isn’t allowed to see the screen" = "SayPill에 화면을 볼 권한이 없습니다";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill이 아직 입력할 수 없습니다. 직접 붙여넣으세요:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill은 텍스트를 알맞게 넣기 위해 사용 중인 앱을 확인합니다. 이메일에는 인사말 줄을 넣고, 터미널에는 줄바꿈을 넣지 않습니다. 띄어쓰기와 대문자를 올바르게 넣기 위해 커서 주변의 단어도 읽습니다. 이 중 어떤 것도 절대 저장하지 않습니다.";
 "SayPill doesn’t type into password fields" = "SayPill은 암호 필드에 입력하지 않습니다";

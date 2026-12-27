@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Ділити на абзаци";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Додайте слова, у яких SayPill часто помиляється, — так, як їх треба писати. Почувши щось схоже, SayPill напише ваше слово. Ваші слова стануть у пригоді й тоді, коли SayPill читає вам з екрана.";
 "All emojis" = "Усі емодзі";
-"Allow Screen Recording in Settings, under Read Screen" = "Дозвольте запис екрана в параметрах, розділ «Читати вголос»";
 "Allow System & App Protection Override" = "Дозволити обхід захисту системи та програм";
 "Allow the microphone in Settings" = "Дозвольте доступ до мікрофона в параметрах";
 "Allowed" = "Дозволено";
@@ -223,6 +222,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill може читати лише те, що видно на екрані. Щоб самостійно прокручувати довгі тексти, йому потрібен розширений доступ. Без нього прокручуєте ви, а SayPill читає далі.";
 "SayPill can’t play sound right now" = "SayPill зараз не може відтворити звук";
 "SayPill can’t see this window right now" = "SayPill зараз не бачить цього вікна";
+"SayPill isn’t allowed to see the screen" = "SayPill не має дозволу бачити екран";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ще не може вводити текст. Вставте самі:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill перевіряє, якою програмою ви користуєтеся, щоб текст пасував: у листах вітання має окремий рядок, а в Терміналі немає розривів рядків. Також він читає слова навколо курсора, щоб пробіли й великі літери були правильними. Нічого з цього ніколи не зберігається.";
 "SayPill doesn’t type into password fields" = "SayPill не вводить текст у поля для паролів";
