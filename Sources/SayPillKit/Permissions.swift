@@ -1,6 +1,7 @@
 import AppKit
 import ApplicationServices
 import IOKit.hid
+import ScreenCaptureKit
 
 /// SayPill types through SayPill Input, which needs no access to other apps (see InputSource), and notices the dictation key with Input Monitoring.
 /// Access to all apps would cover both, but it lets an app control the whole Mac. Only builds without a certificate still ask for it.
@@ -34,9 +35,18 @@ enum Permissions {
 
     /// Screen Recording, only for reading the screen. A running app often learns about it only at its next start.
     static var screen: Bool { CGPreflightScreenCaptureAccess() }
+    /// Only the attempt itself shows that it was turned off meanwhile. What macOS says about it ("declined TCCs") helps nobody.
+    struct ScreenNotAllowed: Error {}
+    static func screenProblem(_ error: any Error) -> any Error {
+        if error is CancellationError || error is ModelDownloader.Failure { return error }
+        let one = error as NSError
+        if one.domain == SCStreamErrorDomain, one.code == SCStreamError.userDeclined.rawValue { return ScreenNotAllowed() }
+        return ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now"))
+    }
     /// macOS asks only once, like for the keys.
     @MainActor static func askForScreen() {
-        let asked = UserDefaults.standard.bool(forKey: "askedForScreen")
+        // Still allowed as far as this running app knows, but someone turned it off meanwhile: macOS doesn't ask then either.
+        let asked = UserDefaults.standard.bool(forKey: "askedForScreen") || screen
         UserDefaults.standard.set(true, forKey: "askedForScreen")
         _ = CGRequestScreenCaptureAccess()
         if asked { openSystemSettings("com.apple.preference.security?Privacy_ScreenCapture") }

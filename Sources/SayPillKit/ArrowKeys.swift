@@ -1,6 +1,6 @@
 import Carbon.HIToolbox
 
-/// The arrow keys and Tab, only while the row of languages is open. Without access to all apps, SayPill can listen to keys but not keep them from the app in front, and there they would move the cursor. macOS does that for shortcuts, without any permission.
+/// The arrow keys, only while the row of languages is open (then also Tab) or while SayPill reads the screen. Without access to all apps, SayPill can listen to keys but not keep them from the app in front, and there they would move the cursor. macOS does that for shortcuts, without any permission.
 @MainActor final class ArrowKeys {
     /// With Fn held, the arrow keys arrive as Home and End.
     static let steps: [Int: Int] = [kVK_LeftArrow: -1, kVK_Home: -1, kVK_RightArrow: 1, kVK_End: 1, kVK_Tab: 1]
@@ -9,7 +9,7 @@ import Carbon.HIToolbox
     private static let signature: OSType = 0x5361_7950  // SayP
 
     /// `modifiers`: of the dictation key, which may be held. False if another app has one of the keys already.
-    func start(modifiers: Int) -> Bool {
+    func start(modifiers: Int, onlyArrows: Bool = false) -> Bool {
         stop()
         var kind = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, event, me in
@@ -18,7 +18,7 @@ import Carbon.HIToolbox
             MainActor.assumeIsolated { if let step = ArrowKeys.steps[Int(id.id)] { Unmanaged<ArrowKeys>.fromOpaque(me).takeUnretainedValue().onStep(step) } }
             return noErr
         }, 1, &kind, Unmanaged.passUnretained(self).toOpaque(), &handler)
-        for code in Self.steps.keys { for modifiers in Set([0, modifiers]) where code != kVK_Tab || modifiers != cmdKey {  // Command + Tab changes the app
+        for code in Self.steps.keys where !onlyArrows || code == kVK_LeftArrow || code == kVK_RightArrow { for modifiers in Set([0, modifiers]) where code != kVK_Tab || modifiers != cmdKey {  // Command + Tab changes the app
             var key: EventHotKeyRef?
             guard RegisterEventHotKey(UInt32(code), UInt32(modifiers), EventHotKeyID(signature: Self.signature, id: UInt32(code)), GetApplicationEventTarget(), 0, &key) == noErr, let key else {
                 if code == kVK_Tab { continue }  // the arrow keys are enough

@@ -7,10 +7,9 @@ import SwiftUI
 final class BarStage: ObservableObject {
     @Published var phase: DictationController.Phase
     @Published var output: Output
-    @Published var tag: ReadingTag?
     /// The pill is where the emojis were.
     @Published var isCovered = false
-    init(_ phase: DictationController.Phase, _ output: Output = Output(), _ tag: ReadingTag? = nil) { self.phase = phase; self.output = output; self.tag = tag }
+    init(_ phase: DictationController.Phase, _ output: Output = Output()) { self.phase = phase; self.output = output }
 }
 
 public struct BarView: View {
@@ -21,15 +20,16 @@ public struct BarView: View {
     @State private var hovering = false
 
     public init(controller: DictationController, openSettings: @escaping () -> Void = {}) {
-        self.init(controller: controller, stage: BarStage(controller.phase, controller.output, controller.readingTag), openSettings: openSettings)
+        self.init(controller: controller, stage: BarStage(controller.phase, controller.output), openSettings: openSettings)
     }
     init(controller: DictationController, stage: BarStage, openSettings: @escaping () -> Void) {
         self.stage = stage; self.controller = controller; settings = controller.settings; self.openSettings = openSettings
     }
 
     /// The pill, below it the emojis, and above it the row of languages if it is open.
-    static func size(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil, isCovered: Bool = false) -> CGSize {
-        let pill = pillSize(for: phase, output: output, tag: tag)
+    static func size(for phase: DictationController.Phase, output: Output = Output(), isCovered: Bool = false) -> CGSize {
+        let pill = pillSize(for: phase, output: output)
+        if case .reading = phase { return isOpen(phase, output) ? CGSize(width: max(pill.width, LanguageRow.width(output) + 6), height: pill.height + LanguageRow.height + 4) : pill }
         guard case .recording = phase else { return pill }
         return CGSize(width: max(pill.width, isCovered ? 0 : EmojiRow.width + 6, output.isOpen ? LanguageRow.width(output) + 6 : 0), height: pill.height + (isCovered ? 0 : EmojiRow.height) + (output.isOpen ? LanguageRow.height + 4 : 0))
     }
@@ -40,7 +40,7 @@ public struct BarView: View {
         let left = button + (output.isOn ? LanguageTag.width(output) + (free ? 0 : edge) : 0), right = button + WaitingEmojis.width(output.waiting)
         return CGRect(x: left, y: 3, width: max(size.width - left - right, 0), height: size.height - 6)
     }
-    static func pillSize(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
+    static func pillSize(for phase: DictationController.Phase, output: Output = Output()) -> CGSize {
         switch phase {
         case .idle: return CGSize(width: 72, height: 32)
         case .recording(let free) where output.isDeaf: return CGSize(width: fit(Self.noSound, (free ? 92 : 32) + LanguageTag.width(output) + WaitingEmojis.width(output.waiting), atLeast: 190), height: 44)
@@ -50,18 +50,25 @@ public struct BarView: View {
         case .translated(_, _, open: false): return CGSize(width: 72, height: 32)
         case .translated(let language, let own, _): return CGSize(width: LanguageTag.width(own ? String(localized: "My own words") : Translation.name(language)) + LanguageTag.width(own ? Translation.name(language) : String(localized: "Use my words")) + 82, height: 44)
         case .preparing: return CGSize(width: fit(Self.preparing, 60, atLeast: 270), height: 44)
+        case .screenNotAllowed: return CGSize(width: fit(Self.noScreen, 60, atLeast: 200) + LanguageTag.width(Self.allow), height: 44)
         case .unwritten: return CGSize(width: fit(Self.unwritten, 60, atLeast: 200) + LanguageTag.width(Self.again), height: 44)
         case .message(let text): return CGSize(width: fit(text, 40, atLeast: 400), height: 44)
         case .pasteYourself(let text): return CGSize(width: fit(text, 172, atLeast: 392), height: 44)
-        case .reading(let state): return CGSize(width: state == .waitingForScroll ? fit(Self.scrollDown, 100, atLeast: 262) : 170 + (Self.shows(tag, state) ? tag!.width + 8 : 0), height: 44)
+        case .reading(let state): return CGSize(width: state == .waitingForScroll ? fit(Self.scrollDown, 100, atLeast: 262) : 170 + (Self.shows(output, state) ? LanguageTag.width(output) : 0), height: 44)
         }
     }
 
-    private static func shows(_ tag: ReadingTag?, _ state: ReadingState) -> Bool { tag != nil && (state == .reading || state == .paused) }
+    private static func shows(_ output: Output, _ state: ReadingState) -> Bool { output.isOn && (state == .reading || state == .paused) }
+    /// The row of languages is above the pill.
+    static func isOpen(_ phase: DictationController.Phase, _ output: Output) -> Bool {
+        switch phase { case .recording: output.isOpen; case .reading(let state): output.isOpen && shows(output, state); default: false }
+    }
     /// The round end of the pill needs more room next to something with corners.
     private static let edge: CGFloat = 7
     private static var preparing: String { String(localized: "Preparing the speech model…") }
     private static var noSound: String { String(localized: "No sound from the microphone") }
+    private static var noScreen: String { String(localized: "SayPill isn’t allowed to see the screen") }
+    private static var allow: String { String(localized: "Allow…") }
     private static var unwritten: String { String(localized: "That didn’t work. Your recording is still here.") }
     private static var again: String { String(localized: "Try Again") }
     private static var scrollDown: String { String(localized: "Scroll down to hear more") }
@@ -72,10 +79,10 @@ public struct BarView: View {
 
     /// One pill for everything, so it can grow and shrink between states.
     public var body: some View {
-        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output, tag: stage.tag), whole = Self.size(for: stage.phase, output: stage.output, tag: stage.tag, isCovered: stage.isCovered)
+        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output), whole = Self.size(for: stage.phase, output: stage.output, isCovered: stage.isCovered)
         let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
         VStack(spacing: 0) {
-        if isRecording, stage.output.isOpen { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
+        if Self.isOpen(stage.phase, stage.output) { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too
@@ -142,6 +149,13 @@ public struct BarView: View {
             pill { ProgressView().controlSize(.small).colorScheme(.dark); label(Self.preparing) }
         case .message(let text):
             pill { label(text) }
+        case .screenNotAllowed:
+            pill {
+                label(Self.noScreen).padding(.leading, 8).contentShape(Rectangle()).onTapGesture(perform: controller.allowScreen)
+                Spacer(minLength: 0)
+                Button(action: controller.allowScreen) { LanguageTag.text(Self.allow, on: true) }.buttonStyle(.plain)
+                round("xmark", .white.opacity(0.18), String(localized: "Close"), controller.dismissNotice)
+            }
         case .unwritten:
             pill {
                 label(Self.unwritten).padding(.leading, 8)
@@ -152,10 +166,7 @@ public struct BarView: View {
         case .reading(let state):
             pill {
                 round("xmark", .white.opacity(0.18), String(localized: "Stop reading"), controller.reader.stop)
-                if let tag = stage.tag, Self.shows(tag, state) {
-                    Button(action: controller.toggleReadingTranslation) { tag.label.contentShape(Rectangle()) }.buttonStyle(.plain).onHover { controller.pointer(overTag: $0) }
-                        .accessibilityLabel(tag.name).accessibilityHint(tag.translation.canStop ? tag.action : "").help(tag.translation.canStop ? tag.action : tag.name)
-                }
+                if Self.shows(stage.output, state) { LanguageTag(output: stage.output, action: controller.toggleLanguages).onHover { controller.pointer(overKey: $0) } }
                 switch state {
                 case .paused: label(String(localized: "Paused")).frame(maxWidth: .infinity)
                 case .waitingForScroll: label(Self.scrollDown).frame(maxWidth: .infinity)
@@ -292,7 +303,7 @@ final class BarPanel {
         emojis = EmojiPanel(controller: controller, above: panel)
         rising = RisingPanel(controller: controller) { [weak self] in self?.reduceMotion() ?? true }
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
-        controller.$phase.combineLatest(controller.$output, controller.$readingTag).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
+        controller.$phase.combineLatest(controller.$output).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         controller.settings.$showBar.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .sink { [weak self] _ in self?.screen = nil; self?.refresh() }.store(in: &bag)
@@ -322,22 +333,22 @@ final class BarPanel {
     }
 
     /// Looks at the mouse first, so that the translation button and the emojis get small in one movement.
-    private func refresh() { watchMouse(controller.phase); lookAtMouse(); update(controller.phase, controller.output, controller.readingTag) }
+    private func refresh() { watchMouse(controller.phase); lookAtMouse(); update(controller.phase, controller.output) }
 
     /// The window first grows to fit both sizes, then the pill animates inside it, then the window shrinks to fit.
-    private func update(_ phase: DictationController.Phase, _ output: Output, _ tag: ReadingTag?) {
+    private func update(_ phase: DictationController.Phase, _ output: Output) {
         let hide = phase == .idle && !controller.settings.showBar
         if hide, !panel.isVisible { return }
         if screen == nil || phase == .recording(handsFree: false) && stage.phase != phase {
             screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         }
         let isCovered = cover?.isCovered ?? false, slides = isCovered != stage.isCovered && stage.phase == phase, duration = slides ? Self.slide : Self.duration
-        let size = BarView.size(for: phase, output: output, tag: tag, isCovered: isCovered)
+        let size = BarView.size(for: phase, output: output, isCovered: isCovered)
         changes += 1
-        let mine = changes, animated = (phase != stage.phase || output != stage.output || tag != stage.tag || isCovered != stage.isCovered) && !reduceMotion()
+        let mine = changes, animated = (phase != stage.phase || output != stage.output || isCovered != stage.isCovered) && !reduceMotion()
         place(CGSize(width: max(size.width, room.width), height: max(size.height, room.height)))
         if !hide { panel.orderFrontRegardless() }
-        withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.tag = tag; stage.isCovered = isCovered }
+        withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.isCovered = isCovered }
         Task {
             if animated { try? await Task.sleep(for: .seconds(duration + 0.05)) }
             guard mine == changes else { return }

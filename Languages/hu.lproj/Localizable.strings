@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Tagolás bekezdésekre";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Vegyen fel olyan szavakat, amelyeket a SayPill gyakran eltéveszt, úgy, ahogyan látni szeretné őket. Ha a SayPill hasonló hangzásút hall, az Ön szavát írja le. A képernyő felolvasásakor is használja a szavait.";
 "All emojis" = "Összes emoji";
-"Allow Screen Recording in Settings, under Read Screen" = "Engedélyezze a képernyőfelvételt a beállítások „Felolvasás” lapján";
 "Allow System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálásának engedélyezése";
 "Allow the microphone in Settings" = "Engedélyezze a mikrofont a beállításokban";
 "Allowed" = "Engedélyezve";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "A beszédmodell előkészítése…";
 "Press `%@` and `%@`" = "Nyomja meg: `%@` és `%@`";
 "Press `Esc`" = "`Esc` megnyomása";
+"Press `←` or `→` while it reads" = "`←` vagy `→` felolvasás közben";
 "Press them again, or `Esc`" = "Ismételt megnyomás vagy `Esc`";
 "Privacy" = "Adatvédelem";
 "Privacy…" = "Adatvédelem…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "A SayPill csak azt tudja felolvasni, ami a képernyőn látszik. Hosszabb szövegekben a magától görgetéshez kiterjesztett hozzáférés kell. Enélkül Ön görget, a SayPill pedig tovább olvas.";
 "SayPill can’t play sound right now" = "A SayPill most nem tud hangot lejátszani";
 "SayPill can’t see this window right now" = "A SayPill most nem látja ezt az ablakot";
+"SayPill isn’t allowed to see the screen" = "A SayPill nem láthatja a képernyőt";
 "SayPill can’t type yet. Paste it yourself:" = "A SayPill még nem tud írni. Illessze be Ön:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "A SayPill megnézi, melyik appot használja, hogy a szöveg illjen hozzá: az e-mailekbe megszólítási sor kerül, a Terminalba pedig nem kerül sortörés. A kurzor körüli szavakat is elolvassa, hogy a szóközök és a nagybetűk helyesek legyenek. Ebből soha semmit nem ment el.";
 "SayPill doesn’t type into password fields" = "A SayPill nem ír jelszómezőkbe";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "%lld. lépés, összesen %lld";
 "Stop and insert" = "Leállítás és beszúrás";
 "Stop reading" = "Felolvasás leállítása";
-"Stop translating" = "Fordítás leállítása";
 "Stops reading" = "A felolvasás leállítása";
 "Symbols" = "Szimbólumok";
 "System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálása";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Ezt a szöveget nem sikerült lefordítani";
 "Time left: %@" = "Hátralévő idő: %@";
 "Translate" = "Fordítás";
-"Translate again" = "Fordítás újra";
 "Translate to" = "Fordítás erre a nyelvre";
 "Translate while I dictate" = "Fordítás diktálás közben";
 "Translates what you say after it" = "Lefordítja, amit utána mond";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Kikapcsolás: %@";
 "Turn translation on or off" = "Fordítás be- vagy kikapcsolása";
 "Turns on by itself in chats in other languages" = "Más nyelvű csevegésekben magától bekapcsol";
+"Jumps back or ahead 10 seconds" = "10 másodpercet ugrik vissza vagy előre";
 "Turns translation on or off" = "Be- vagy kikapcsolja a fordítást";
 "Typing into your apps" = "Írás az appjaiba";
 "Update to SayPill %@…" = "Frissítés erre: SayPill %@…";

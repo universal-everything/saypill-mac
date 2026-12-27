@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Automatski odlomci";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Dodajte riječi u kojima SayPill često griješi, onako kako ih želite pisati. Kad SayPill čuje nešto slično, napisat će vašu riječ. SayPill koristi vaše riječi i kad vam čita zaslon.";
 "All emojis" = "Svi emotikoni";
-"Allow Screen Recording in Settings, under Read Screen" = "Dozvolite snimanje zaslona u Postavkama, pod „Čitaj naglas”";
 "Allow System & App Protection Override" = "Dozvoli nadjačavanje zaštite sustava i aplikacija";
 "Allow the microphone in Settings" = "Dozvolite mikrofon u Postavkama";
 "Allowed" = "Dozvoljeno";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Priprema govornog modela…";
 "Press `%@` and `%@`" = "Pritisnite `%@` i `%@`";
 "Press `Esc`" = "Pritisnite `Esc`";
+"Press `←` or `→` while it reads" = "Pritisnite `←` ili `→` tijekom čitanja";
 "Press them again, or `Esc`" = "Pritisnite ih ponovno ili `Esc`";
 "Privacy" = "Privatnost";
 "Privacy…" = "Privatnost…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill može čitati samo ono što je na zaslonu. Da bi sam listao dulje tekstove, treba prošireni pristup. Bez njega vi listate, a SayPill čita dalje.";
 "SayPill can’t play sound right now" = "SayPill trenutačno ne može reproducirati zvuk";
 "SayPill can’t see this window right now" = "SayPill trenutačno ne vidi ovaj prozor";
+"SayPill isn’t allowed to see the screen" = "SayPill ne smije vidjeti zaslon";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill još ne može pisati. Zalijepite sami:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill provjerava koju aplikaciju koristite, da tekst odgovara: u e-mailovima pozdrav dobiva svoj redak, a u Terminalu nema prijeloma redaka. Čita i riječi oko pokazivača, da razmaci i velika slova budu ispravni. Ništa od toga nikad ne sprema.";
 "SayPill doesn’t type into password fields" = "SayPill ne piše u polja za lozinku";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Korak %lld od %lld";
 "Stop and insert" = "Završi i umetni";
 "Stop reading" = "Prekini čitanje";
-"Stop translating" = "Prestani prevoditi";
 "Stops reading" = "Prekida čitanje";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "Nadjačavanje zaštite sustava i aplikacija";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Ovaj tekst nije bilo moguće prevesti";
 "Time left: %@" = "Preostalo vrijeme: %@";
 "Translate" = "Prevedi";
-"Translate again" = "Ponovno prevodi";
 "Translate to" = "Prevedi na";
 "Translate while I dictate" = "Prevodi dok diktiram";
 "Translates what you say after it" = "Prevodi ono što kažete nakon toga";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Isključi: %@";
 "Turn translation on or off" = "Uključite ili isključite prijevod";
 "Turns on by itself in chats in other languages" = "Sam se uključuje u razgovorima na drugim jezicima";
+"Jumps back or ahead 10 seconds" = "Skače 10 sekundi natrag ili naprijed";
 "Turns translation on or off" = "Uključuje ili isključuje prijevod";
 "Typing into your apps" = "Pisanje u vašim aplikacijama";
 "Update to SayPill %@…" = "Ažuriraj na SayPill %@…";

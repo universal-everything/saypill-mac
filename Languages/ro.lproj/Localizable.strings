@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Paragrafe automate";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Adăugați cuvinte pe care SayPill le greșește des, scrise așa cum le doriți. Când SayPill aude ceva asemănător, scrie cuvântul adăugat. SayPill folosește aceste cuvinte și când vă citește ecranul.";
 "All emojis" = "Toate emojiurile";
-"Allow Screen Recording in Settings, under Read Screen" = "Permiteți înregistrarea ecranului în Configurări, la „Citire ecran”";
 "Allow System & App Protection Override" = "Permiteți evitarea protecției sistemului și a aplicațiilor";
 "Allow the microphone in Settings" = "Permiteți microfonul în Configurări";
 "Allowed" = "Permis";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Se pregătește modelul vocal…";
 "Press `%@` and `%@`" = "Apăsați `%@` și `%@`";
 "Press `Esc`" = "Apăsați `Esc`";
+"Press `←` or `→` while it reads" = "Apăsați `←` sau `→` în timpul citirii";
 "Press them again, or `Esc`" = "Apăsați-le din nou sau `Esc`";
 "Privacy" = "Intimitate";
 "Privacy…" = "Intimitate…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill poate citi doar ce este pe ecran. Ca să deruleze singur textele mai lungi, are nevoie de acces extins. Fără el, dumneavoastră derulați, iar SayPill citește mai departe.";
 "SayPill can’t play sound right now" = "SayPill nu poate reda sunet acum";
 "SayPill can’t see this window right now" = "SayPill nu poate vedea această fereastră acum";
+"SayPill isn’t allowed to see the screen" = "SayPill nu are permisiunea să vadă ecranul";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill nu poate scrie încă. Lipiți manual textul:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill verifică ce aplicație folosiți, ca textul să se potrivească: e-mailurile primesc un rând de salut, iar Terminal nu primește rânduri noi. Citește și cuvintele din jurul cursorului, ca spațiile și majusculele să fie corecte. Nu salvează niciodată nimic din toate acestea.";
 "SayPill doesn’t type into password fields" = "SayPill nu scrie în câmpurile pentru parole";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Pasul %lld din %lld";
 "Stop and insert" = "Opriți și inserați";
 "Stop reading" = "Opriți citirea";
-"Stop translating" = "Oprește traducerea";
 "Stops reading" = "Oprește citirea";
 "Symbols" = "Simboluri";
 "System & App Protection Override" = "Evitare protecție sistem și aplicații";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Acest text nu a putut fi tradus";
 "Time left: %@" = "Timp rămas: %@";
 "Translate" = "Traduce";
-"Translate again" = "Tradu din nou";
 "Translate to" = "Tradu în";
 "Translate while I dictate" = "Traduce în timp ce dictez";
 "Translates what you say after it" = "Traduce ce spuneți după aceea";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Dezactivați: %@";
 "Turn translation on or off" = "Porniți sau opriți traducerea";
 "Turns on by itself in chats in other languages" = "Pornește singură în conversațiile în alte limbi";
+"Jumps back or ahead 10 seconds" = "Sare 10 secunde înapoi sau înainte";
 "Turns translation on or off" = "Pornește sau oprește traducerea";
 "Typing into your apps" = "Scrierea în aplicații";
 "Update to SayPill %@…" = "Actualizați la SayPill %@…";

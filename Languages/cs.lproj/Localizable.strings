@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Automatické odstavce";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Přidejte slova, která SayPill často plete, tak, jak se mají psát. Když SayPill uslyší něco podobného, napíše vaše slovo. Vaše slova používá i při předčítání z obrazovky.";
 "All emojis" = "Všechny emoji";
-"Allow Screen Recording in Settings, under Read Screen" = "V Nastavení v sekci „Předčítání“ povolte záznam obrazovky";
 "Allow System & App Protection Override" = "Povolit obcházení ochrany systému a aplikací";
 "Allow the microphone in Settings" = "V Nastavení povolte mikrofon";
 "Allowed" = "Povoleno";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Připravuje se řečový model…";
 "Press `%@` and `%@`" = "Stiskněte `%@` a `%@`";
 "Press `Esc`" = "Stiskněte `Esc`";
+"Press `←` or `→` while it reads" = "Při čtení stiskněte `←` nebo `→`";
 "Press them again, or `Esc`" = "Stiskněte je znovu, nebo `Esc`";
 "Privacy" = "Soukromí";
 "Privacy…" = "Soukromí…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill umí číst jen to, co je na obrazovce. Aby mohl delší texty sám posouvat, potřebuje rozšířený přístup. Bez něj posouváte vy a SayPill čte dál.";
 "SayPill can’t play sound right now" = "SayPill teď nemůže přehrávat zvuk";
 "SayPill can’t see this window right now" = "SayPill teď toto okno nevidí";
+"SayPill isn’t allowed to see the screen" = "SayPill nemá povoleno vidět obrazovku";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill zatím nemůže psát. Vložte text ručně:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill zjišťuje, kterou aplikaci používáte, aby se do ní text hodil: e-maily dostanou řádek s oslovením a Terminál žádné zalomení řádků. Čte také slova kolem kurzoru, aby byly správně mezery a velká písmena. Nic z toho nikdy neukládá.";
 "SayPill doesn’t type into password fields" = "SayPill nepíše do polí pro heslo";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Krok %lld z %lld";
 "Stop and insert" = "Ukončit a vložit";
 "Stop reading" = "Ukončit předčítání";
-"Stop translating" = "Přestat překládat";
 "Stops reading" = "Ukončí předčítání";
 "Symbols" = "Symboly";
 "System & App Protection Override" = "Obcházení ochrany systému a aplikací";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Tento text se nepodařilo přeložit";
 "Time left: %@" = "Zbývá: %@";
 "Translate" = "Přeložit";
-"Translate again" = "Znovu překládat";
 "Translate to" = "Překládat do";
 "Translate while I dictate" = "Překládat, když diktuji";
 "Translates what you say after it" = "Přeloží, co řeknete potom";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Vypnout: %@";
 "Turn translation on or off" = "Zapnout nebo vypnout překlad";
 "Turns on by itself in chats in other languages" = "V chatech v jiných jazycích se zapne sám";
+"Jumps back or ahead 10 seconds" = "Skočí o 10 sekund zpět nebo vpřed";
 "Turns translation on or off" = "Zapne nebo vypne překlad";
 "Typing into your apps" = "Psaní do vašich aplikací";
 "Update to SayPill %@…" = "Aktualizovat na SayPill %@…";

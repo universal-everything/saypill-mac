@@ -204,15 +204,17 @@ struct PageFollower {
         }
     }
     private func take(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) {
-        if sharp || filter == nil {  // the window may have a new size
-            let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-            guard let window = content.windows.first(where: { $0.windowID == id }) else { throw ModelDownloader.Failure(errorDescription: String(localized: "The window was closed")) }
-            filter = SCContentFilter(desktopIndependentWindow: window)
-        }
-        let filter = filter!, setup = SCStreamConfiguration(), scale = sharp ? CGFloat(filter.pointPixelScale) : 1
-        setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
-        setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
-        do { return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size) } catch is CancellationError { throw CancellationError() } catch { throw ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now")) }
+        do {
+            if sharp || filter == nil {  // the window may have a new size
+                let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+                guard let window = content.windows.first(where: { $0.windowID == id }) else { throw ModelDownloader.Failure(errorDescription: String(localized: "The window was closed")) }
+                filter = SCContentFilter(desktopIndependentWindow: window)
+            }
+            let filter = filter!, setup = SCStreamConfiguration(), scale = sharp ? CGFloat(filter.pointPixelScale) : 1
+            setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
+            setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
+            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size)
+        } catch { throw Permissions.screenProblem(error) }
     }
     func forget() { filter = nil }
 }
@@ -413,8 +415,12 @@ struct PageFollower {
         let x = min(way / (slow + pause), 1), a = min((slow + pause) / slow, 2)
         return (seconds - slow + slow * (a * x + (1 - a) * x * x)) / seconds
     }
+    /// Someone jumped to another place in this passage. The line is there at once, it doesn't run through all the words in between.
+    func jumped() { target = marks.first { $0.passage == passage }?.begin ?? 0; isNew = true }
+    /// Where this text begins in the window now. Nil if nobody knows.
+    func place(of spots: [Spot]) -> CGFloat? { source == nil || follower.isLost ? nil : spots.first.map { $0.bottom - CGFloat(follower.offset) } }
     /// The passage that was being read begins once more.
-    func again() { marks.forEach { $0.layer.removeFromSuperlayer() }; marks = []; passageSpots = []; unseen = nil; head = 0; target = 0 }
+    func again() { marks.forEach { $0.layer.removeFromSuperlayer() }; marks = []; passageSpots = []; unseen = nil; head = 0; target = 0; isNew = true }
     /// The passage that begins now takes `seconds`, and then there is a pause.
     func read(_ spots: [Spot], seconds: Double, pause: Double = 0.3) {
         guard panel != nil else { return }

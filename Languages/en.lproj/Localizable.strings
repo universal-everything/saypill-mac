@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Add paragraphs for me";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you.";
 "All emojis" = "All emojis";
-"Allow Screen Recording in Settings, under Read Screen" = "Allow Screen Recording in Settings, under Read Screen";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Allow the microphone in Settings";
 "Allowed" = "Allowed";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Preparing the speech model…";
 "Press `%@` and `%@`" = "Press `%@` and `%@`";
 "Press `Esc`" = "Press `Esc`";
+"Press `←` or `→` while it reads" = "Press `←` or `→` while it reads";
 "Press them again, or `Esc`" = "Press them again, or `Esc`";
 "Privacy" = "Privacy";
 "Privacy…" = "Privacy…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading.";
 "SayPill can’t play sound right now" = "SayPill can’t play sound right now";
 "SayPill can’t see this window right now" = "SayPill can’t see this window right now";
+"SayPill isn’t allowed to see the screen" = "SayPill isn’t allowed to see the screen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill can’t type yet. Paste it yourself:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this.";
 "SayPill doesn’t type into password fields" = "SayPill doesn’t type into password fields";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Step %lld of %lld";
 "Stop and insert" = "Stop and insert";
 "Stop reading" = "Stop reading";
-"Stop translating" = "Stop translating";
 "Stops reading" = "Stops reading";
 "Symbols" = "Symbols";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "This text couldn’t be translated";
 "Time left: %@" = "Time left: %@";
 "Translate" = "Translate";
-"Translate again" = "Translate again";
 "Translate to" = "Translate to";
 "Translate while I dictate" = "Translate while I dictate";
 "Translates what you say after it" = "Translates what you say after it";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Turn off: %@";
 "Turn translation on or off" = "Turn translation on or off";
 "Turns on by itself in chats in other languages" = "Turns on by itself in chats in other languages";
+"Jumps back or ahead 10 seconds" = "Jumps back or ahead 10 seconds";
 "Turns translation on or off" = "Turns translation on or off";
 "Typing into your apps" = "Typing into your apps";
 "Update to SayPill %@…" = "Update to SayPill %@…";

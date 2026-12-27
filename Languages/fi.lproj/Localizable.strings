@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Jaa teksti kappaleisiin";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lisää sanoja, jotka SayPill kirjoittaa usein väärin, juuri siinä muodossa kuin haluat. Kun SayPill kuulee jotain samalta kuulostavaa, se kirjoittaa sinun sanasi. SayPill käyttää sanojasi myös, kun se lukee näyttöäsi sinulle.";
 "All emojis" = "Kaikki emojit";
-"Allow Screen Recording in Settings, under Read Screen" = "Salli näyttötallennus asetusten kohdassa ”Ääneenluku”";
 "Allow System & App Protection Override" = "Salli järjestelmä- ja appisuojauksen ohitus";
 "Allow the microphone in Settings" = "Salli mikrofoni asetuksissa";
 "Allowed" = "Sallittu";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Valmistellaan puhemallia…";
 "Press `%@` and `%@`" = "Paina `%@` ja `%@`";
 "Press `Esc`" = "Paina `Esc`";
+"Press `←` or `→` while it reads" = "Paina `←` tai `→` lukemisen aikana";
 "Press them again, or `Esc`" = "Paina niitä uudelleen tai `Esc`";
 "Privacy" = "Tietosuoja";
 "Privacy…" = "Tietosuoja…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill voi lukea vain sen, mikä näkyy näytöllä. Jotta se voi itse vierittää pidempiä tekstejä, se tarvitsee laajan käyttöoikeuden. Ilman sitä sinä vierität ja SayPill jatkaa lukemista.";
 "SayPill can’t play sound right now" = "SayPill ei voi juuri nyt toistaa ääntä";
 "SayPill can’t see this window right now" = "SayPill ei näe tätä ikkunaa juuri nyt";
+"SayPill isn’t allowed to see the screen" = "SayPill ei saa nähdä näyttöä";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ei voi vielä kirjoittaa. Liitä teksti itse:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tarkistaa, mitä appia käytät, jotta teksti sopii siihen: sähköposteihin tulee tervehdysrivi, eikä Päätteeseen tule rivinvaihtoja. Se lukee myös kohdistimen ympärillä olevat sanat, jotta välit ja isot kirjaimet menevät oikein. Se ei koskaan tallenna mitään tästä.";
 "SayPill doesn’t type into password fields" = "SayPill ei kirjoita salasanakenttiin";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Vaihe %lld/%lld";
 "Stop and insert" = "Lopeta ja lisää teksti";
 "Stop reading" = "Lopeta lukeminen";
-"Stop translating" = "Lopeta kääntäminen";
 "Stops reading" = "Lopettaa lukemisen";
 "Symbols" = "Symbolit";
 "System & App Protection Override" = "Järjestelmä- ja appisuojauksen ohitus";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Tätä tekstiä ei voitu kääntää";
 "Time left: %@" = "Aikaa jäljellä: %@";
 "Translate" = "Käännä";
-"Translate again" = "Käännä taas";
 "Translate to" = "Käännä kielelle";
 "Translate while I dictate" = "Käännä, kun sanelen";
 "Translates what you say after it" = "Kääntää sen, mitä sanot sen jälkeen";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Laita pois: %@";
 "Turn translation on or off" = "Käännös päälle tai pois";
 "Turns on by itself in chats in other languages" = "Menee itsestään päälle muunkielisissä keskusteluissa";
+"Jumps back or ahead 10 seconds" = "Hyppää 10 sekuntia taakse- tai eteenpäin";
 "Turns translation on or off" = "Ottaa käännöksen käyttöön tai pois käytöstä";
 "Typing into your apps" = "Kirjoittaminen appeihisi";
 "Update to SayPill %@…" = "Päivitä versioon SayPill %@…";

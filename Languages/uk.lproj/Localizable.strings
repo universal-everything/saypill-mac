@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Ділити на абзаци";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Додайте слова, у яких SayPill часто помиляється, — так, як їх треба писати. Почувши щось схоже, SayPill напише ваше слово. Ваші слова стануть у пригоді й тоді, коли SayPill читає вам з екрана.";
 "All emojis" = "Усі емодзі";
-"Allow Screen Recording in Settings, under Read Screen" = "Дозвольте запис екрана в параметрах, розділ «Читати вголос»";
 "Allow System & App Protection Override" = "Дозволити обхід захисту системи та програм";
 "Allow the microphone in Settings" = "Дозвольте доступ до мікрофона в параметрах";
 "Allowed" = "Дозволено";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Підготовка моделі мовлення…";
 "Press `%@` and `%@`" = "Натисніть `%@` і `%@`";
 "Press `Esc`" = "Натисніть `Esc`";
+"Press `←` or `→` while it reads" = "Натисніть `←` або `→` під час читання";
 "Press them again, or `Esc`" = "Натисніть їх знову або `Esc`";
 "Privacy" = "Приватність";
 "Privacy…" = "Приватність…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill може читати лише те, що видно на екрані. Щоб самостійно прокручувати довгі тексти, йому потрібен розширений доступ. Без нього прокручуєте ви, а SayPill читає далі.";
 "SayPill can’t play sound right now" = "SayPill зараз не може відтворити звук";
 "SayPill can’t see this window right now" = "SayPill зараз не бачить цього вікна";
+"SayPill isn’t allowed to see the screen" = "SayPill не має дозволу бачити екран";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ще не може вводити текст. Вставте самі:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill перевіряє, якою програмою ви користуєтеся, щоб текст пасував: у листах вітання має окремий рядок, а в Терміналі немає розривів рядків. Також він читає слова навколо курсора, щоб пробіли й великі літери були правильними. Нічого з цього ніколи не зберігається.";
 "SayPill doesn’t type into password fields" = "SayPill не вводить текст у поля для паролів";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Крок %lld із %lld";
 "Stop and insert" = "Зупинити й вставити";
 "Stop reading" = "Зупинити читання";
-"Stop translating" = "Зупинити переклад";
 "Stops reading" = "Зупиняє читання";
 "Symbols" = "Символи";
 "System & App Protection Override" = "Обхід захисту системи та програм";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Не вдалося перекласти цей текст";
 "Time left: %@" = "Залишилося: %@";
 "Translate" = "Перекласти";
-"Translate again" = "Перекладати знову";
 "Translate to" = "Перекладати на";
 "Translate while I dictate" = "Перекладати, коли я диктую";
 "Translates what you say after it" = "Перекладає те, що ви скажете далі";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Вимкнути: %@";
 "Turn translation on or off" = "Увімкнути або вимкнути переклад";
 "Turns on by itself in chats in other languages" = "Вмикається сам у чатах іншими мовами";
+"Jumps back or ahead 10 seconds" = "Переходить на 10 секунд назад або вперед";
 "Turns translation on or off" = "Вмикає або вимикає переклад";
 "Typing into your apps" = "Введення тексту у ваші програми";
 "Update to SayPill %@…" = "Оновити до SayPill %@…";

@@ -18,6 +18,8 @@ public final class DictationController: ObservableObject {
     public enum Phase: Equatable { case idle, recording(handsFree: Bool), working, preparing, message(String), pasteYourself(String), reading(ReadingState)
         /// A dictation couldn't be written. Its sound is still there, until the user has decided.
         case unwritten
+        /// Screen Recording is off. One click opens the right page.
+        case screenNotAllowed
         /// Still working, and it takes long enough to say so.
         case patience(String)
         /// A dictation came out in another language. `own`: the user's own words are there now.
@@ -53,7 +55,6 @@ public final class DictationController: ObservableObject {
     /// Only tests put another one here.
     var reader = ReadAloud()
     /// What the reading pill says about the translation. Nil if nothing is translated.
-    @Published private(set) var readingTag: ReadingTag?
     var languages = Languages()
     /// Shows the Read Screen page, or the setup if it is open.
     var showReading: () -> Void = {}
@@ -132,10 +133,10 @@ public final class DictationController: ObservableObject {
             .receive(on: DispatchQueue.main).sink { [weak settings] in MainActor.assumeIsolated { settings?.catchUp() } }.store(in: &bag)
         let monitor = HotkeyMonitor(trigger: settings.trigger)
         monitor.onAction = { [weak self] in self?.handle($0) }
-        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation() } }
+        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.handle(.toggleTranslation); case .back: self?.reader.skip(-ReadAloud.skipSeconds); case .forward: self?.reader.skip(ReadAloud.skipSeconds) } }
         hotkey = monitor
         followReader()
-        settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice() } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
+        settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice(); if let self { Task { await self.languages.refresh(target: self.settings.translateTo) } } } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
         settings.$readKey.sink { [weak self] in self?.hotkey?.setReading(key: $0) }.store(in: &bag)
         settings.$translatesDictation.combineLatest(settings.$recognizesChat).sink { [weak self] on, looks in
             guard let self else { return }
@@ -228,7 +229,7 @@ public final class DictationController: ObservableObject {
     func toggleReading() {
         if reader.state != .stopped { reader.stop(); return }
         guard session == nil, !isWorking else { return }
-        guard screenAllowed else { show(String(localized: "Allow Screen Recording in Settings, under Read Screen")); return }
+        guard screenAllowed else { show(.screenNotAllowed, seconds: Self.pasteNoteSeconds); return }
         guard Voice.model.isInstalled else { show(downloads[Voice.model.id] != nil ? String(localized: "The voices are still downloading") : String(localized: "Download the voices in Settings, under Read Screen")); return }
         guard var window = WindowText(under: WindowText.mouse) else { show(String(localized: "There’s no text here")); return }
         let words = ReadingWords(dictionary: settings.dictionary, corrections: settings.corrections)
@@ -236,13 +237,15 @@ public final class DictationController: ObservableObject {
         reader.start(window, at: window.point, voice: settings.voice, speed: settings.voiceSpeed, words: words, translation: translation, originals: settings.readInOriginal)
     }
     private var translation: Translation? {
-        guard let target = settings.translateTo, let translator = languages.translator else { return nil }
-        return Translation(target: target, translator: translator, declined: languages.wanted)
+        guard let translator = languages.translator else { return nil }
+        return Translation(target: settings.translateTo, translator: translator, declined: languages.wanted)
     }
     func followReader() {
         reader.onChange = { [weak self] state in
             guard let self else { return }
-            self.hotkey?.setReading(active: state != .stopped)
+            self.hotkey?.setReading(active: state != .stopped); self.hotkey?.setReading(skips: state == .reading || state == .waitingForScroll)
+            if state == .waitingForScroll { self.output.close() }  // the arrow keys may be needed for that
+            if state == .preparing, self.session == nil { self.output = Output(); self.beforeReading = nil }  // nothing is left from the last dictation
             if state != .stopped { self.phase = .reading(state) } else if case .reading = self.phase { self.phase = .idle }
             self.readTicker?.invalidate(); self.readTicker = nil
             self.meter.clear()
@@ -251,16 +254,12 @@ public final class DictationController: ObservableObject {
         }
         reader.onTranslation = { [weak self] new in
             guard let self else { return }
-            self.hotkey?.setReading(translates: new?.canStop == true)
-            guard let new else { self.readingTag = nil; return }
-            self.readingTag = ReadingTag(translation: new, isOver: self.readingTag?.isOver ?? false)
-            self.tagTimer?.cancel()
-            self.tagTimer = Task { try? await Task.sleep(for: .seconds(Self.nameSeconds)); if !Task.isCancelled { self.readingTag?.isNamed = false } }
-        }
-        reader.onSwitch = { [weak self] language, isOn in
-            if isOn { self?.settings.readInOriginal.remove(language) } else { self?.settings.readInOriginal.insert(language) }
+            self.hotkey?.setReading(translates: new != nil)
+            guard self.session == nil else { return }
+            if new == nil { self.output = Output() } else { self.showReadingLanguage() }
         }
         reader.onProblem = { [weak self] in self?.show($0) }
+        reader.onNotAllowed = { [weak self] in self?.show(.screenNotAllowed, seconds: Self.pasteNoteSeconds) }
         reader.onMissing = { [weak self] language in
             guard let self else { return }
             self.languages.want(language)
@@ -268,16 +267,42 @@ public final class DictationController: ObservableObject {
             self.showReading()
         }
     }
-    private var readTicker: Timer?, tagTimer: Task<Void, Never>?, leaveTimer: Task<Void, Never>?
-    func pointer(overTag inside: Bool) {
-        leaveTimer?.cancel()
-        if inside { readingTag?.isOver = true } else { leaveTimer = Task { try? await Task.sleep(for: .milliseconds(200)); if !Task.isCancelled { readingTag?.isOver = false } } }
+    private var readTicker: Timer?
+    private var isReading: Bool { session == nil && reader.shown != nil }
+    /// The languages in the menu at the end of the row. Reading needs a voice for them too.
+    var offered: [String] { isReading ? languages.targets : languages.writable }
+    private var usualLanguages: [String] { Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"] }
+    /// The settings before the person chose something in the pill. "Don't translate" goes back to them if the text was fine as it was.
+    private var beforeReading: (target: String?, originals: Set<String>)?
+    /// Waits until the person has stopped stepping through the languages.
+    private var readingChoice: Task<Void, Never>?
+    var stepSeconds = 0.6
+    /// What the row says now counts for the settings as well, so it's the same next time.
+    private func readInChosen(after seconds: Double = 0) {
+        guard let from = reader.shown.map({ Translation.base($0.from) }) else { return }
+        let language = output.chosen
+        readingChoice?.cancel(); readingChoice = nil
+        guard seconds > 0 else { return read(from, in: language) }
+        readingChoice = Task { try? await Task.sleep(for: .seconds(seconds)); if !Task.isCancelled { readingChoice = nil; read(from, in: language) } }
     }
-    /// Afterwards it shows for a moment which language is read now, although the mouse is still there.
-    func toggleReadingTranslation() {
-        guard readingTag?.translation.canStop == true else { return }
-        readingTag?.isOver = false
-        reader.toggleTranslation()
+    private func read(_ from: String, in language: String?) {
+        let before = beforeReading ?? (settings.translateTo, settings.readInOriginal)
+        beforeReading = before
+        if let language {
+            if settings.translateTo != language { settings.translateTo = language }
+            settings.readInOriginal.remove(from)
+        } else if before.target == nil || before.target == from {
+            if settings.translateTo != before.target { settings.translateTo = before.target }
+            settings.readInOriginal = before.originals
+        } else { settings.readInOriginal.insert(from) }
+        reader.change(target: settings.translateTo, originals: settings.readInOriginal)
+        showReadingLanguage()
+    }
+    private func showReadingLanguage() {
+        guard isReading, readingChoice == nil, let now = reader.shown else { return }  // not while the person is choosing
+        let before = output
+        output.follow(Output(reading: now, recent: settings.recentLanguages, usual: usualLanguages, available: Set(languages.targets)))
+        if output.chosen != before.chosen || !before.isOn { output.name(true); nameForAMoment() }
     }
     /// A short example, so that people can choose a voice.
     func tryVoice() {
@@ -331,8 +356,8 @@ public final class DictationController: ObservableObject {
         case .finish: finish()
         case .cancel: cancel()
         case .toggleTranslation: change { $0.toggle() }
-        case .nextLanguage: change { $0.move(1) }
-        case .previousLanguage: change { $0.move(-1) }
+        case .nextLanguage: change(after: stepSeconds) { $0.move(1) }
+        case .previousLanguage: change(after: stepSeconds) { $0.move(-1) }
         }
     }
 
@@ -341,7 +366,7 @@ public final class DictationController: ObservableObject {
     private func startOutput(of new: Session) {
         output = Output()
         guard settings.translatesDictation, languages.translator != nil else { InputSource.wakeUp(); return }
-        output = Output(recent: settings.recentLanguages, usual: Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"], available: Set(languages.writable), home: home(), off: settings.notTranslated)
+        output = Output(recent: settings.recentLanguages, usual: usualLanguages, available: Set(languages.writable), home: home(), off: settings.notTranslated)
         output.name(true); nameForAMoment()
         guard output.isOn, settings.recognizesChat, screenAllowed, let window = ChatWindow() else { InputSource.wakeUp(); return }
         new.isLooking = true
@@ -385,12 +410,17 @@ public final class DictationController: ObservableObject {
         guard done.output.isOn, !done.output.isOffByHand, done.said == nil || done.output.isSpoken else { return nil }
         return SpokenCommand.find(in: text, available: Set(languages.writable.map(Translation.base)))
     }
-    func choose(_ language: String?) { if session != nil { output.choose(language); remember(output); nameForAMoment() } }
+    func choose(_ language: String?) {
+        guard session != nil || isReading else { return }
+        output.choose(language); nameForAMoment()
+        if session != nil { remember(output) } else { readInChosen() }
+    }
     func toggleLanguages() { output.toggleRow(); closeRowSoon() }
-    private func change(_ change: (inout Output) -> Void) {
-        guard session != nil else { return }
+    /// `after`: a text that is read starts anew with every change, so it waits this long for the next step.
+    private func change(after seconds: Double = 0, _ change: (inout Output) -> Void) {
+        guard session != nil || isReading else { return }
         change(&output)
-        remember(output)
+        if session != nil { remember(output) } else { readInChosen(after: seconds) }
         closeRowSoon()
     }
     /// The mouse is on the Shift key in the pill. A slip next to it doesn't count.
@@ -805,6 +835,7 @@ public final class DictationController: ObservableObject {
     private(set) var noticeEnds = Date.distantPast
     static let pasteNoteSeconds = 10.0
     func dismissNotice() { phase = .idle }
+    func allowScreen() { dismissNotice(); askForScreen() }
 
     /// During the setup, its window has the button for this.
     var missingModelNote: String {

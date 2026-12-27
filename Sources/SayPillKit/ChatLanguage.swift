@@ -45,6 +45,22 @@ struct Output: Equatable {
         guard !available.isEmpty else { return }
         choices = [nil] + Self.unique(recent + usual).filter { available.contains(Translation.base($0)) }.prefix(Self.most - 1).map(Optional.some)
     }
+    /// For a text that is read aloud. Its own language is no choice, and neither is the original if the voices don't speak it.
+    init(reading now: ReadingTranslation, recent: [String], usual: [String], available: Set<String>) {
+        let from = Translation.base(now.from), all = [now.to].compactMap { $0 } + (recent + usual).map(Translation.base).filter(available.contains)
+        home = from
+        let others = Self.unique(all).filter { Translation.base($0) != from }.prefix(Self.most - 1).map(Optional.some)
+        guard !others.isEmpty else { return }
+        choices = (now.canStop ? [nil] : []) + others
+        chosen = now.isOn ? now.to : nil
+    }
+    /// The next passage. In the same language, the row stays as it is, so nothing moves under the mouse.
+    mutating func follow(_ new: Output) {
+        guard isOn, home == new.home, choices.contains(nil) == new.choices.contains(nil), new.chosen == nil || choices.contains(new.chosen) else {
+            let over = isOver; self = new; isOver = over; return
+        }
+        chosen = new.chosen
+    }
     /// The language of the chat could still change what comes out.
     var needsChat: Bool { found == nil && (!isDecided || chosen != nil && picked == nil) }
 
@@ -64,6 +80,7 @@ struct Output: Equatable {
     mutating func toggle() {
         guard isOn else { return }
         let others = choices.compactMap { $0 }
+        guard chosen == nil || choices.contains(nil) else { isOpen = true; isNamed = false; return }  // nothing to switch off to
         chosen = chosen == nil ? picked ?? (isAtHome ? nil : found) ?? others.first { !isHome($0) } ?? others.first : nil
         isOpen = true; isDecided = true; isSpoken = false; isNamed = false
     }

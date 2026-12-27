@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Dalīt tekstu rindkopās";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Pievienojiet vārdus, ko SayPill bieži uzraksta nepareizi, tā, kā vēlaties tos rakstīt. Kad SayPill dzird ko līdzīgu, tas raksta jūsu vārdu. SayPill izmanto jūsu vārdus arī tad, kad lasa jums priekšā ekrānu.";
 "All emojis" = "Visas emocijzīmes";
-"Allow Screen Recording in Settings, under Read Screen" = "Atļaujiet “Screen Recording” iestatījumu sadaļā “Lasīt priekšā”";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Atļaujiet mikrofonu iestatījumos";
 "Allowed" = "Atļauts";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Sagatavo runas modeli…";
 "Press `%@` and `%@`" = "Nospiediet `%@` un `%@`";
 "Press `Esc`" = "Nospiediet `Esc`";
+"Press `←` or `→` while it reads" = "Lasīšanas laikā nospiediet `←` vai `→`";
 "Press them again, or `Esc`" = "Nospiediet tos vēlreiz vai `Esc`";
 "Privacy" = "Privātums";
 "Privacy…" = "Privātums…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill var lasīt tikai to, kas redzams ekrānā. Lai garākos tekstos ritinātu pats, tam vajadzīga paplašināta piekļuve. Bez tās ritināt jūs, un SayPill turpina lasīt.";
 "SayPill can’t play sound right now" = "SayPill pašlaik nevar atskaņot skaņu";
 "SayPill can’t see this window right now" = "SayPill pašlaik neredz šo logu";
+"SayPill isn’t allowed to see the screen" = "SayPill nav atļauts redzēt ekrānu";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill vēl nevar rakstīt. Ielīmējiet tekstu:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill pārbauda, kuru lietotni izmantojat, lai teksts tai derētu: e-pasti saņem uzrunas rindu, bet Terminal nesaņem rindu pārtraukumus. Tas izlasa arī vārdus ap kursoru, lai atstarpes un lielie burti būtu pareizi. Nekas no tā nekad netiek saglabāts.";
 "SayPill doesn’t type into password fields" = "SayPill neraksta paroļu laukos";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "%lld. solis no %lld";
 "Stop and insert" = "Beigt un ievietot";
 "Stop reading" = "Beigt lasīšanu";
-"Stop translating" = "Pārtraukt tulkošanu";
 "Stops reading" = "Beidz lasīt";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Šo tekstu neizdevās iztulkot";
 "Time left: %@" = "Atlikušais laiks: %@";
 "Translate" = "Tulkot";
-"Translate again" = "Tulkot vēlreiz";
 "Translate to" = "Tulkot uz";
 "Translate while I dictate" = "Tulkot, kamēr diktēju";
 "Translates what you say after it" = "Tulko to, ko sakāt pēc tam";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Izslēgt: %@";
 "Turn translation on or off" = "Ieslēgt vai izslēgt tulkošanu";
 "Turns on by itself in chats in other languages" = "Pati ieslēdzas sarunās citās valodās";
+"Jumps back or ahead 10 seconds" = "Pārlec 10 sekundes atpakaļ vai uz priekšu";
 "Turns translation on or off" = "Ieslēdz vai izslēdz tulkošanu";
 "Typing into your apps" = "Rakstīšana jūsu lietotnēs";
 "Update to SayPill %@…" = "Atjaunināt uz SayPill %@…";

@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Χωρισμός σε παραγράφους";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Προσθέστε λέξεις που το SayPill γράφει συχνά λάθος, όπως θέλετε να γράφονται. Όταν ακούει κάτι παρόμοιο, γράφει τη δική σας λέξη. Το SayPill χρησιμοποιεί τις λέξεις σας και όταν σας διαβάζει την οθόνη.";
 "All emojis" = "Όλα τα emoji";
-"Allow Screen Recording in Settings, under Read Screen" = "Επιτρέψτε την «Εγγραφή οθόνης» στις Ρυθμίσεις, στην «Ανάγνωση»";
 "Allow System & App Protection Override" = "Να επιτρέπεται η Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Allow the microphone in Settings" = "Επιτρέψτε το μικρόφωνο στις Ρυθμίσεις";
 "Allowed" = "Επιτρέπεται";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Προετοιμασία του μοντέλου ομιλίας…";
 "Press `%@` and `%@`" = "Πατήστε `%@` και `%@`";
 "Press `Esc`" = "Πατήστε `Esc`";
+"Press `←` or `→` while it reads" = "Πατήστε `←` ή `→` κατά την ανάγνωση";
 "Press them again, or `Esc`" = "Πατήστε τα ξανά, ή `Esc`";
 "Privacy" = "Απόρρητο";
 "Privacy…" = "Απόρρητο…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "Το SayPill διαβάζει μόνο ό,τι φαίνεται στην οθόνη. Για να κάνει κύλιση μόνο του σε μεγαλύτερα κείμενα, χρειάζεται εκτεταμένη πρόσβαση. Χωρίς αυτήν, κάνετε εσείς κύλιση και το SayPill συνεχίζει να διαβάζει.";
 "SayPill can’t play sound right now" = "Το SayPill δεν μπορεί να αναπαράγει ήχο τώρα";
 "SayPill can’t see this window right now" = "Το SayPill δεν μπορεί να δει αυτό το παράθυρο τώρα";
+"SayPill isn’t allowed to see the screen" = "Το SayPill δεν επιτρέπεται να βλέπει την οθόνη";
 "SayPill can’t type yet. Paste it yourself:" = "Το SayPill δεν μπορεί να γράψει ακόμη. Επικολλήστε το:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "Το SayPill ελέγχει ποια εφαρμογή χρησιμοποιείτε, ώστε να ταιριάζει το κείμενο: τα email παίρνουν γραμμή χαιρετισμού και το Τερματικό δεν παίρνει αλλαγές γραμμής. Διαβάζει και τις λέξεις γύρω από τον δρομέα, ώστε τα κενά και τα κεφαλαία να είναι σωστά. Δεν αποθηκεύει ποτέ τίποτα από αυτά.";
 "SayPill doesn’t type into password fields" = "Το SayPill δεν γράφει σε πεδία συνθηματικών";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Βήμα %lld από %lld";
 "Stop and insert" = "Διακοπή και εισαγωγή";
 "Stop reading" = "Διακοπή ανάγνωσης";
-"Stop translating" = "Διακοπή μετάφρασης";
 "Stops reading" = "Σταματά την ανάγνωση";
 "Symbols" = "Σύμβολα";
 "System & App Protection Override" = "Παράκαμψη της προστασίας συστήματος και εφαρμογών";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Δεν ήταν δυνατή η μετάφραση αυτού του κειμένου";
 "Time left: %@" = "Απομένουν: %@";
 "Translate" = "Μετάφραση";
-"Translate again" = "Μετάφραση ξανά";
 "Translate to" = "Μετάφραση σε";
 "Translate while I dictate" = "Μετάφραση ενώ υπαγορεύω";
 "Translates what you say after it" = "Μεταφράζει ό,τι πείτε μετά";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Απενεργοποίηση: %@";
 "Turn translation on or off" = "Ενεργοποίηση ή απενεργοποίηση μετάφρασης";
 "Turns on by itself in chats in other languages" = "Ενεργοποιείται μόνο του σε συνομιλίες σε άλλες γλώσσες";
+"Jumps back or ahead 10 seconds" = "Πηγαίνει 10 δευτερόλεπτα πίσω ή μπροστά";
 "Turns translation on or off" = "Ενεργοποιεί ή απενεργοποιεί τη μετάφραση";
 "Typing into your apps" = "Γραφή στις εφαρμογές σας";
 "Update to SayPill %@…" = "Ενημέρωση σε SayPill %@…";

@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Lägg till stycken åt mig";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lägg till ord som SayPill ofta får fel, stavade som du vill ha dem. När SayPill hör något som låter liknande skrivs ditt ord. SayPill använder också dina ord när din skärm läses upp för dig.";
 "All emojis" = "Alla emojier";
-"Allow Screen Recording in Settings, under Read Screen" = "Tillåt ”Skärminspelning” i Inställningar, under ”Uppläsning”";
 "Allow System & App Protection Override" = "Tillåt förbigång av skydd för system och appar";
 "Allow the microphone in Settings" = "Tillåt mikrofonen i Inställningar";
 "Allowed" = "Tillåten";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Förbereder talmodellen…";
 "Press `%@` and `%@`" = "Tryck på `%@` och `%@`";
 "Press `Esc`" = "Tryck på `Esc`";
+"Press `←` or `→` while it reads" = "Tryck på `←` eller `→` under uppläsningen";
 "Press them again, or `Esc`" = "Tryck igen, eller på `Esc`";
 "Privacy" = "Integritet";
 "Privacy…" = "Integritet…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan bara läsa det som syns på skärmen. För att själv rulla i längre texter behöver appen utökad åtkomst. Utan den rullar du och SayPill läser vidare.";
 "SayPill can’t play sound right now" = "SayPill kan inte spela upp ljud just nu";
 "SayPill can’t see this window right now" = "SayPill kan inte se det här fönstret just nu";
+"SayPill isn’t allowed to see the screen" = "SayPill får inte se skärmen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill kan inte skriva än. Klistra in texten själv:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kontrollerar vilken app du använder, så att texten passar: mejl får en hälsningsrad och Terminal får inga radbrytningar. Appen läser också orden runt markören, så att mellanslag och stora bokstäver blir rätt. Inget av detta sparas någonsin.";
 "SayPill doesn’t type into password fields" = "SayPill skriver inte i lösenordsfält";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Steg %lld av %lld";
 "Stop and insert" = "Stoppa och infoga";
 "Stop reading" = "Stoppa uppläsningen";
-"Stop translating" = "Sluta översätta";
 "Stops reading" = "Stoppar uppläsningen";
 "Symbols" = "Symboler";
 "System & App Protection Override" = "Förbigå skydd för system och appar";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Texten kunde inte översättas";
 "Time left: %@" = "%@ kvar";
 "Translate" = "Översätt";
-"Translate again" = "Översätt igen";
 "Translate to" = "Översätt till";
 "Translate while I dictate" = "Översätt medan jag dikterar";
 "Translates what you say after it" = "Översätter det du säger efteråt";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Stäng av: %@";
 "Turn translation on or off" = "Slå på eller av översättning";
 "Turns on by itself in chats in other languages" = "Slås på av sig själv i chattar på andra språk";
+"Jumps back or ahead 10 seconds" = "Hoppar 10 sekunder bakåt eller framåt";
 "Turns translation on or off" = "Slår på eller av översättning";
 "Typing into your apps" = "Skriva i dina appar";
 "Update to SayPill %@…" = "Uppdatera till SayPill %@…";

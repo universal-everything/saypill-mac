@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Absätze für mich einfügen";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Füge Wörter hinzu, die SayPill oft falsch versteht, so geschrieben, wie du sie haben willst. Hört SayPill etwas, das ähnlich klingt, schreibt es dein Wort. SayPill nutzt deine Wörter auch, wenn es dir deinen Bildschirm vorliest.";
 "All emojis" = "Alle Emojis";
-"Allow Screen Recording in Settings, under Read Screen" = "Erlaube „Bildschirmaufnahme“ in den Einstellungen unter „Vorlesen“";
 "Allow System & App Protection Override" = "Umgehen der Schutzfunktionen für System und Apps erlauben";
 "Allow the microphone in Settings" = "Erlaube das Mikrofon in den Einstellungen";
 "Allowed" = "Erlaubt";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Sprachmodell wird vorbereitet…";
 "Press `%@` and `%@`" = "`%@` und `%@` drücken";
 "Press `Esc`" = "`Esc` drücken";
+"Press `←` or `→` while it reads" = "`←` oder `→` beim Vorlesen drücken";
 "Press them again, or `Esc`" = "Noch mal drücken oder `Esc`";
 "Privacy" = "Datenschutz";
 "Privacy…" = "Datenschutz…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kann nur lesen, was auf dem Bildschirm zu sehen ist. Um in längeren Texten selbst zu scrollen, braucht es erweiterten Zugriff. Ohne ihn scrollst du, und SayPill liest weiter.";
 "SayPill can’t play sound right now" = "SayPill kann gerade keinen Ton abspielen";
 "SayPill can’t see this window right now" = "SayPill kann dieses Fenster gerade nicht sehen";
+"SayPill isn’t allowed to see the screen" = "SayPill darf den Bildschirm nicht sehen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill darf noch nicht schreiben. Setz den Text selbst ein:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill schaut, welche App du gerade benutzt, damit der Text passt: E-Mails bekommen eine Zeile für die Anrede, das Terminal bekommt keine Zeilenumbrüche. Es liest auch die Wörter um deinen Cursor, damit Leerzeichen und Großbuchstaben stimmen. Nichts davon wird je gesichert.";
 "SayPill doesn’t type into password fields" = "SayPill schreibt nicht in Passwortfelder";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Schritt %lld von %lld";
 "Stop and insert" = "Stoppen und einfügen";
 "Stop reading" = "Vorlesen stoppen";
-"Stop translating" = "Übersetzung beenden";
 "Stops reading" = "Stoppt das Vorlesen";
 "Symbols" = "Symbole";
 "System & App Protection Override" = "Umgehen von Schutzfunktionen für System und Apps";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Dieser Text konnte nicht übersetzt werden";
 "Time left: %@" = "Noch %@";
 "Translate" = "Übersetzen";
-"Translate again" = "Wieder übersetzen";
 "Translate to" = "Übersetzen in";
 "Translate while I dictate" = "Beim Diktieren übersetzen";
 "Translates what you say after it" = "Übersetzt, was du danach sagst";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Ausschalten: %@";
 "Turn translation on or off" = "Übersetzung ein- oder ausschalten";
 "Turns on by itself in chats in other languages" = "Schaltet sich in Chats in anderen Sprachen von selbst ein";
+"Jumps back or ahead 10 seconds" = "Springt 10 Sekunden zurück oder vor";
 "Turns translation on or off" = "Schaltet die Übersetzung ein oder aus";
 "Typing into your apps" = "In deine Apps schreiben";
 "Update to SayPill %@…" = "Auf SayPill %@ aktualisieren…";

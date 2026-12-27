@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Aqsam f’paragrafi";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Żid kliem li SayPill spiss tiżbalja, miktub kif tridu. Meta tisma’ xi ħaġa li tixbhu, tikteb il-kelma tiegħek. SayPill tuża kliemek ukoll meta taqralek l-iskrin.";
 "All emojis" = "L-emojis kollha";
-"Allow Screen Recording in Settings, under Read Screen" = "Ippermetti “Screen Recording” fil-Preferenzi, taħt “Aqra l-iskrin”";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Ippermetti l-mikrofonu fil-Preferenzi";
 "Allowed" = "Permess";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Qed inħejju l-mudell tad-diskors…";
 "Press `%@` and `%@`" = "Agħfas `%@` u `%@`";
 "Press `Esc`" = "Agħfas `Esc`";
+"Press `←` or `→` while it reads" = "Agħfas `←` jew `→` waqt il-qari";
 "Press them again, or `Esc`" = "Erġa’ agħfashom, jew `Esc`";
 "Privacy" = "Privatezza";
 "Privacy…" = "Privatezza…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill tista’ taqra biss dak li jidher fuq l-iskrin. Biex tiskrollja waħedha f’testi itwal, teħtieġ l-aċċess estiż. Mingħajru, int tiskrollja u SayPill tkompli taqra.";
 "SayPill can’t play sound right now" = "SayPill ma tistax iddoqq ħoss bħalissa";
 "SayPill can’t see this window right now" = "SayPill ma tistax tara din it-tieqa bħalissa";
+"SayPill isn’t allowed to see the screen" = "SayPill m’għandux permess jara l-iskrin";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill għadha ma tistax tikteb. Waħħal it-test int:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tiċċekkja liema app qed tuża, biex it-test ikun jaqbel: l-emails ikollhom linja ta’ tislima, u Terminal ma jirċevix qtugħ ta’ linji. Taqra wkoll il-kliem ta’ madwar il-cursor, biex l-ispazji u l-ittri kbar ikunu korretti. Qatt ma tissejvja xejn minn dan.";
 "SayPill doesn’t type into password fields" = "SayPill ma tiktibx f’kaxxi tal-password";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "Pass %lld minn %lld";
 "Stop and insert" = "Waqqaf u daħħal";
 "Stop reading" = "Waqqaf il-qari";
-"Stop translating" = "Waqqaf it-traduzzjoni";
 "Stops reading" = "Twaqqaf il-qari";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Dan it-test ma setax jiġi tradott";
 "Time left: %@" = "Ħin li fadal: %@";
 "Translate" = "Ittraduċi";
-"Translate again" = "Erġa’ ttraduċi";
 "Translate to" = "Ittraduċi għal";
 "Translate while I dictate" = "Ittraduċi waqt li niddetta";
 "Translates what you say after it" = "Jittraduċi dak li tgħid wara";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Itfi: %@";
 "Turn translation on or off" = "Ixgħel jew itfi t-traduzzjoni";
 "Turns on by itself in chats in other languages" = "Jinxtegħel waħdu f’chats b’lingwi oħra";
+"Jumps back or ahead 10 seconds" = "Jaqbeż 10 sekondi lura jew ’il quddiem";
 "Turns translation on or off" = "Jixgħel jew jitfi t-traduzzjoni";
 "Typing into your apps" = "Kitba fl-apps tiegħek";
 "Update to SayPill %@…" = "Aġġorna għal SayPill %@…";

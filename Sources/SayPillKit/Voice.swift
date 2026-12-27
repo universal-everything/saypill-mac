@@ -160,6 +160,7 @@ actor VoiceHost {
     func play(_ samples: [Float], speed: Double = 1, volume: Float = 1) async throws {
         let player = try AVAudioPlayer(data: Self.wav(samples, rate: Int(VoiceHost.sampleRate)))
         player.enableRate = true; player.rate = Float(speed); player.volume = volume
+        if begin > 0 { player.currentTime = min(begin, player.duration) }
         self.player = player
         isPaused = false
         defer { player.stop(); if self.player === player { self.player = nil; isPaused = false } }
@@ -168,7 +169,22 @@ actor VoiceHost {
     }
     var isPlaying: Bool { player?.isPlaying ?? false }
     /// Seconds of the passage that were played.
-    var time: Double { player?.currentTime ?? 0 }
+    var time: Double { player?.currentTime ?? begin }
+    /// Where the next passage starts, if someone jumps into the middle of it.
+    var begin = 0.0
+    var onSeek: (Double) -> Void = { _ in }
+    /// Goes on at another place of the same passage, or stays paused there.
+    func seek(to seconds: Double) { begin = seconds; player?.currentTime = seconds; onSeek(seconds) }
+    /// The quietest place nearby, so that it doesn't go on in the middle of a word.
+    nonisolated static func quiet(_ samples: [Float], near seconds: Double, rate: Double) -> Double {
+        let part = Int(rate * 0.03), first = max(Int((seconds - 0.5) * rate), 0), last = min(Int((seconds + 0.5) * rate), samples.count) - part
+        guard seconds > 0, part > 0, first < last else { return max(seconds, 0) }
+        let best = stride(from: first, to: last, by: part / 2).min { a, b in
+            func loud(_ n: Int) -> Float { samples[n..<n + part].reduce(0) { $0 + $1 * $1 } }
+            return loud(a) < loud(b)
+        }
+        return best.map { Double($0 + part / 2) / rate } ?? seconds
+    }
     private(set) var isPaused = false
     /// Goes on later at exactly the same place.
     func pause() { if let player, player.isPlaying { player.pause(); isPaused = true } }

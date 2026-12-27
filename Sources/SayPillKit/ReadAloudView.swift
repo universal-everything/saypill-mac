@@ -34,7 +34,11 @@ struct ReadAloudSections: View {
             KeyChoice(title: "Keys", keys: ReadKey.allCases.map { ($0, $0.label) }, chosen: $settings.readKey, with: TriggerKey.fn.label)
             KeyRow(keys: "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", does: "Reads from that sentence on")
             KeyRow(keys: "Press them again, or `Esc`", does: "Stops reading")
-            if settings.translateTo != nil { KeyRow(keys: "Tap `⇧ Shift` while it reads", does: "Turns translation on or off") }
+            KeyRow(keys: "Press `←` or `→` while it reads", does: "Jumps back or ahead 10 seconds")
+            if controller.languages.translator != nil {
+                KeyRow(keys: "Tap `⇧ Shift` while it reads", does: "Turns translation on or off")
+                KeyRow(keys: "Then press `⇥ Tab`, `←` or `→`", does: "Changes the language")
+            }
         }
         TranslationSection(settings: settings, languages: controller.languages)
         if Voice.model.isInstalled {

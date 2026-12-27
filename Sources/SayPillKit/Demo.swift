@@ -249,9 +249,9 @@ struct FilmScene: View {
     private var isNamed: Bool { switch clip { case .translate: during(1.2, 3.8); case .shift: t < 1.65; case .pick: t < 0.95; default: false } }
     private var tagName: String { clip == .pick && chosen == nil ? String(localized: "Translate") : Translation.name(chosen ?? Self.other) }
     private var nameWidth: CGFloat { isNamed ? LanguageTag.nameWidth(tagName) : 0 }
-    private var readingTag: ReadingTag { ReadingTag(translation: ReadingTranslation(from: Self.other, to: Self.own, canStop: true), isNamed: during(2.1, 5)) }
+    private var readingWidth: CGFloat { during(2.1, 5) ? LanguageTag.nameWidth(Translation.name(Self.own)) : 0 }
     private var pillWidth: CGFloat {
-        if clip.isReading { return 150 + (clip == .readTranslated ? readingTag.width + 7 : 0) }
+        if clip.isReading { return 150 + (clip == .readTranslated ? LanguageTag.keyWidth + 7 + readingWidth : 0) }
         return (isHandsFree ? 172 : 112) + (clip.translates ? LanguageTag.keyWidth + 12 + nameWidth : 0)
     }
     private var pill: some View {
@@ -262,7 +262,7 @@ struct FilmScene: View {
                 HStack(spacing: 7) {
                     if clip.isReading || isHandsFree { BarView.circle("xmark", .white.opacity(0.18)) }
                     if clip.translates { LanguageTag.label(tagName, width: nameWidth, on: chosen != nil).padding(.leading, isHandsFree ? 0 : 5) }
-                    if clip == .readTranslated { readingTag.label }
+                    if clip == .readTranslated { LanguageTag.label(Translation.name(Self.own), width: readingWidth, on: true) }
                     wave.frame(maxWidth: .infinity)
                     if clip.isReading || isHandsFree { BarView.circle(clip.isReading ? "pause.fill" : "checkmark", .white) }
                 }.padding(.horizontal, 5).transition(.opacity)

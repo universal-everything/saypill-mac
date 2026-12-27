@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "自動で段落に分ける";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "SayPillがよく間違える言葉を、使いたい表記で追加してください。似た発音が聞こえると、SayPillがその表記で入力します。画面を読み上げるときにも、登録した単語を使います。";
 "All emojis" = "すべての絵文字";
-"Allow Screen Recording in Settings, under Read Screen" = "「設定」の「読み上げ」で画面収録を許可してください";
 "Allow System & App Protection Override" = "システムとアプリの保護の上書きを許可";
 "Allow the microphone in Settings" = "「設定」でマイクを許可してください";
 "Allowed" = "許可済み";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "音声モデルを準備中…";
 "Press `%@` and `%@`" = "`%@` と `%@` を押す";
 "Press `Esc`" = "`Esc`を押す";
+"Press `←` or `→` while it reads" = "読み上げ中に`←`または`→`を押す";
 "Press them again, or `Esc`" = "もう一度押すか、`Esc`を押す";
 "Privacy" = "プライバシー";
 "Privacy…" = "プライバシー…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPillが読めるのは、画面に見えているものだけです。長いテキストで自動スクロールするには、拡張アクセスが必要です。なくても、自分でスクロールすればSayPillが続きを読みます。";
 "SayPill can’t play sound right now" = "SayPillは今、音を再生できません";
 "SayPill can’t see this window right now" = "SayPillは今、このウインドウを見られません";
+"SayPill isn’t allowed to see the screen" = "SayPillに画面を見る許可がありません";
 "SayPill can’t type yet. Paste it yourself:" = "SayPillはまだ入力できません。手動でペースト：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPillは、テキストを適切な形にするため、使用中のアプリを確認します。メールでは挨拶を別の行にし、ターミナルでは改行を入れません。空白や大文字を正しく入れるため、カーソルの前後の言葉も読み取ります。どれも決して保存しません。";
 "SayPill doesn’t type into password fields" = "SayPillはパスワード欄には入力しません";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "ステップ%lld/%lld";
 "Stop and insert" = "停止して挿入";
 "Stop reading" = "読み上げを停止";
-"Stop translating" = "翻訳をやめる";
 "Stops reading" = "読み上げを停止します";
 "Symbols" = "記号";
 "System & App Protection Override" = "システムとアプリの保護の上書き";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "このテキストを翻訳できませんでした";
 "Time left: %@" = "残り時間：%@";
 "Translate" = "翻訳";
-"Translate again" = "もう一度翻訳する";
 "Translate to" = "翻訳先の言語";
 "Translate while I dictate" = "音声入力しながら翻訳";
 "Translates what you say after it" = "そのあとに話した内容を翻訳";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "オフにする：%@";
 "Turn translation on or off" = "翻訳をオン／オフにする";
 "Turns on by itself in chats in other languages" = "ほかの言語のチャットでは自動でオンになります";
+"Jumps back or ahead 10 seconds" = "10秒戻る／進む";
 "Turns translation on or off" = "翻訳をオン／オフにします";
 "Typing into your apps" = "アプリへの入力";
 "Update to SayPill %@…" = "SayPill %@にアップデート…";

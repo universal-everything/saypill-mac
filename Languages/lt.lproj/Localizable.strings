@@ -16,7 +16,6 @@
 "Add paragraphs for me" = "Skirstyti tekstą pastraipomis";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Pridėkite žodžių, kuriuos SayPill dažnai parašo neteisingai, taip, kaip norite juos rašyti. Išgirdusi ką nors panašaus, SayPill parašo jūsų žodį. Jūsų žodžius ji naudoja ir tada, kai jums skaito ekraną.";
 "All emojis" = "Visi jaustukai";
-"Allow Screen Recording in Settings, under Read Screen" = "Leiskite „Screen Recording“ nustatymų skiltyje „Skaitymas“";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Leiskite mikrofoną nustatymuose";
 "Allowed" = "Leista";
@@ -194,6 +193,7 @@
 "Preparing the speech model…" = "Ruošiamas kalbos modelis…";
 "Press `%@` and `%@`" = "Paspauskite `%@` ir `%@`";
 "Press `Esc`" = "Paspauskite `Esc`";
+"Press `←` or `→` while it reads" = "Skaitymo metu paspauskite `←` arba `→`";
 "Press them again, or `Esc`" = "Paspauskite juos vėl arba `Esc`";
 "Privacy" = "Privatumas";
 "Privacy…" = "Privatumas…";
@@ -223,6 +223,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill gali skaityti tik tai, kas matoma ekrane. Kad ilgesniuose tekstuose slinktų pati, jai reikia išplėstinės prieigos. Be jos slenkate jūs, o SayPill skaito toliau.";
 "SayPill can’t play sound right now" = "SayPill dabar negali paleisti garso";
 "SayPill can’t see this window right now" = "SayPill dabar nemato šio lango";
+"SayPill isn’t allowed to see the screen" = "SayPill neleidžiama matyti ekrano";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill dar negali rašyti. Įklijuokite tekstą patys:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill patikrina, kurią programą naudojate, kad tekstas tiktų: laiškuose atsiranda pasisveikinimo eilutė, o „Terminal“ negauna eilučių lūžių. Ji perskaito ir žodžius aplink žymeklį, kad tarpai ir didžiosios raidės būtų teisingi. Nieko iš to ji niekada neišsaugo.";
 "SayPill doesn’t type into password fields" = "SayPill nerašo slaptažodžių laukuose";
@@ -271,7 +272,6 @@
 "Step %lld of %lld" = "%lld žingsnis iš %lld";
 "Stop and insert" = "Baigti ir įterpti";
 "Stop reading" = "Baigti skaitymą";
-"Stop translating" = "Nebeversti";
 "Stops reading" = "Baigia skaityti";
 "Symbols" = "Simboliai";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +320,6 @@
 "This text couldn’t be translated" = "Šio teksto išversti nepavyko";
 "Time left: %@" = "Liko laiko: %@";
 "Translate" = "Versti";
-"Translate again" = "Versti vėl";
 "Translate to" = "Versti į";
 "Translate while I dictate" = "Versti, kai diktuoju";
 "Translates what you say after it" = "Verčia tai, ką pasakote po to";
@@ -334,6 +333,7 @@
 "Turn off: %@" = "Išjungti: %@";
 "Turn translation on or off" = "Įjungti arba išjungti vertimą";
 "Turns on by itself in chats in other languages" = "Pats įsijungia pokalbiuose kitomis kalbomis";
+"Jumps back or ahead 10 seconds" = "Peršoka 10 sekundžių atgal arba pirmyn";
 "Turns translation on or off" = "Įjungia arba išjungia vertimą";
 "Typing into your apps" = "Rašymas jūsų programose";
 "Update to SayPill %@…" = "Atnaujinti į SayPill %@…";

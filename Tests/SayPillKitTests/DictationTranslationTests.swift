@@ -104,6 +104,11 @@ import Testing
         }
         #expect(tap(1, 1.1) == nil, "not translated"); m.setReading(translates: true)
         #expect(tap(2, 2.1) == .translate && tap(3, 3.2) == .translate)
+        // With the row open, Tab and the arrow keys belong to it. Before and after, they belong to the app.
+        var keys = HotkeyMachine(); keys.isReading = true
+        #expect(!keys.key(48, down: true).swallow); keys.isChoosing = true
+        for (code, action) in [(48, .nextLanguage), (124, .nextLanguage), (123, .previousLanguage)] as [(UInt16, HotkeyMachine.Action)] { let result = keys.key(code, down: true); #expect(result.actions == [action] && result.swallow && keys.key(code, down: false).swallow) }
+        #expect(!keys.key(48, down: true, isShortcut: true).swallow && !keys.key(0, down: true).swallow, "Command + Tab changes the app"); keys.isReading = false; #expect(!keys.key(48, down: true).swallow)
         #expect(tap(4, 4.2, key: true) == nil, "a capital letter"); #expect(tap(5, 6) == nil, "held for another reason"); #expect(tap(7, 7.1, with: CGEventFlags.maskCommand.rawValue) == nil, "a shortcut")
         m.setReading(active: false); #expect(tap(8, 8.1) == nil)
     }
