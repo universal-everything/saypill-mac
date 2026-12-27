@@ -88,6 +88,8 @@
 "Download the speech model" = "Lataa puhemalli";
 "Download the voices in Settings, under Read Screen" = "Lataa äänet asetusten kohdassa ”Ääneenluku”";
 "Download…" = "Lataa…";
+"Emojis" = "Emojit";
+"English names always work too." = "Myös englanninkieliset nimet toimivat aina.";
 "Everything runs on this Mac" = "Kaikki toimii tässä Macissa";
 "Extended access" = "Laaja käyttöoikeus";
 "Extended access (optional)" = "Laaja käyttöoikeus (valinnainen)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Toimii kokonaan tässä Macissa";
 "Same as this Mac" = "Sama kuin tässä Macissa";
 "Say something" = "Sano jotain";
+"Say “emoji” as well" = "Sano myös ”emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Sano ”sydän-emoji” tai pelkkä ”sydän” lauseen lopussa.";
 "Say “in Spanish” first" = "Sano ensin ”espanjaksi”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sano vaikka ”sähköpostini”, niin SayPill kirjoittaa sähköpostiosoitteesi.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Keskustelu, kun se kääntää sinulle";
 "The download didn’t work. %@" = "Lataus ei onnistunut. %@";
 "The market opens at eight." = "Tori aukeaa kahdeksalta.";
+"The name is enough" = "Nimi riittää";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pilleri on pieni kuvio näytön alareunassa. Jos laitat tämän pois päältä, se näkyy vain, kun SayPill on työssä tai sillä on sinulle viesti.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pilleri näyttää, millä kielellä sanasi kirjoitetaan. Käännös tehdään tässä Macissa.";
 "The server answered with code %@." = "Palvelin vastasi koodilla %@.";

@@ -88,6 +88,8 @@
 "Download the speech model" = "음성 모델 다운로드";
 "Download the voices in Settings, under Read Screen" = "설정의 ‘읽어주기’에서 목소리를 다운로드하세요";
 "Download…" = "다운로드…";
+"Emojis" = "이모티콘";
+"English names always work too." = "영어 이름도 항상 사용할 수 있습니다.";
 "Everything runs on this Mac" = "모든 것이 이 Mac에서 실행됩니다";
 "Extended access" = "확장 접근";
 "Extended access (optional)" = "확장 접근(선택 사항)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "이 Mac에서만 실행됩니다";
 "Same as this Mac" = "이 Mac과 동일";
 "Say something" = "아무 말이나 해 보세요";
+"Say “emoji” as well" = "“이모지”도 함께 말하세요";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "“하트 이모지”라고 말하거나 문장 끝에 “하트”라고만 말하세요.";
 "Say “in Spanish” first" = "먼저 “스페인어로”라고 말하기";
 "Say “my email”, for example, and SayPill writes your email address." = "예를 들어 “내 이메일”이라고 말하면 SayPill이 이메일 주소를 적습니다.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "번역할 때의 대화";
 "The download didn’t work. %@" = "다운로드하지 못했습니다. %@";
 "The market opens at eight." = "시장은 여덟 시에 엽니다.";
+"The name is enough" = "이름만 말하면 됩니다";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "캡슐은 화면 아래에 있는 작고 둥근 표시입니다. 이 기능을 끄면 SayPill이 작업 중이거나 알릴 내용이 있을 때만 나타납니다.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "말한 내용이 어떤 언어로 입력될지 캡슐에 표시됩니다. 번역은 이 Mac에서 이루어집니다.";
 "The server answered with code %@." = "서버가 응답한 코드: %@.";

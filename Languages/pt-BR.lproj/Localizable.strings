@@ -88,6 +88,8 @@
 "Download the speech model" = "Baixe o modelo de voz";
 "Download the voices in Settings, under Read Screen" = "Baixe as vozes nos Ajustes, em “Ler a tela”";
 "Download…" = "Baixar…";
+"Emojis" = "Emojis";
+"English names always work too." = "Os nomes em inglês também sempre funcionam.";
 "Everything runs on this Mac" = "Tudo funciona neste Mac";
 "Extended access" = "Acesso ampliado";
 "Extended access (optional)" = "Acesso ampliado (opcional)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Funciona inteiramente neste Mac";
 "Same as this Mac" = "O mesmo deste Mac";
 "Say something" = "Diga alguma coisa";
+"Say “emoji” as well" = "Diga também “emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Diga “emoji de coração” ou só “coração” no fim de uma frase.";
 "Say “in Spanish” first" = "Diga primeiro “em espanhol”";
 "Say “my email”, for example, and SayPill writes your email address." = "Diga “meu e-mail”, por exemplo, e o SayPill escreve seu endereço de e-mail.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "A conversa, quando traduz para você";
 "The download didn’t work. %@" = "O download não deu certo. %@";
 "The market opens at eight." = "A feira abre às oito.";
+"The name is enough" = "Só o nome já basta";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "A pílula é a pequena forma na parte inferior da tela. Se você desativar isto, ela só aparece enquanto o SayPill trabalha ou tem uma mensagem para você.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "A pílula mostra em que idioma suas palavras vão sair. A tradução acontece neste Mac.";
 "The server answered with code %@." = "O servidor respondeu com o código %@.";

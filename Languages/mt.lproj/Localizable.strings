@@ -88,6 +88,8 @@
 "Download the speech model" = "Niżżel il-mudell tad-diskors";
 "Download the voices in Settings, under Read Screen" = "Niżżel l-ilħna fil-Preferenzi, taħt “Aqra l-iskrin”";
 "Download…" = "Niżżel…";
+"Emojis" = "Emojis";
+"English names always work too." = "L-ismijiet bl-Ingliż jaħdmu dejjem ukoll.";
 "Everything runs on this Mac" = "Kollox jaħdem fuq dan il-Mac";
 "Extended access" = "Aċċess estiż";
 "Extended access (optional)" = "Aċċess estiż (mhux obbligatorju)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Jaħdem kompletament fuq dan il-Mac";
 "Same as this Mac" = "L-istess bħal dan il-Mac";
 "Say something" = "Għid xi ħaġa";
+"Say “emoji” as well" = "Għid ukoll “emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Għid “qalb emoji”, jew sempliċiment “qalb” fi tmiem sentenza.";
 "Say “in Spanish” first" = "L-ewwel għid “bl-Ispanjol”";
 "Say “my email”, for example, and SayPill writes your email address." = "Għid, pereżempju, “l-email tiegħi”, u SayPill tikteb l-indirizz tal-email tiegħek.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Iċ-chat, meta tittraduċi għalik";
 "The download didn’t work. %@" = "It-tniżżil ma rnexxiex. %@";
 "The market opens at eight." = "Is-suq jiftaħ fit-tmienja.";
+"The name is enough" = "L-isem biżżejjed";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Il-pillola hija l-forma ż-żgħira fil-qiegħ tal-iskrin. Jekk titfi dan, tidher biss waqt li SayPill tkun qed taħdem jew ikollha messaġġ għalik.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Il-pillola turi b’liema lingwa se joħroġ kliemek. It-traduzzjoni ssir fuq dan il-Mac.";
 "The server answered with code %@." = "Is-server wieġeb bil-kodiċi %@.";

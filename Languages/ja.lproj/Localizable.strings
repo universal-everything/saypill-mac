@@ -88,6 +88,8 @@
 "Download the speech model" = "音声モデルをダウンロード";
 "Download the voices in Settings, under Read Screen" = "「設定」の「読み上げ」で声をダウンロードしてください";
 "Download…" = "ダウンロード…";
+"Emojis" = "絵文字";
+"English names always work too." = "英語の名前もいつでも使えます。";
 "Everything runs on this Mac" = "すべてこのMacの中で処理";
 "Extended access" = "拡張アクセス";
 "Extended access (optional)" = "拡張アクセス（オプション）";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "このMacの中だけで動作";
 "Same as this Mac" = "このMacと同じ";
 "Say something" = "何か話してください";
+"Say “emoji” as well" = "「絵文字」も付けて言う";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "「ハートの絵文字」と言うか、文の最後に「ハート」とだけ言ってください。";
 "Say “in Spanish” first" = "最初に「スペイン語で」と言う";
 "Say “my email”, for example, and SayPill writes your email address." = "たとえば「私のメール」と言うと、SayPillがメールアドレスを入力します。";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "翻訳するときのチャット";
 "The download didn’t work. %@" = "ダウンロードできませんでした。%@";
 "The market opens at eight." = "市場は8時に開きます。";
+"The name is enough" = "名前だけでOK";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "カプセルは、画面の下にある小さな丸い表示です。オフにすると、SayPillの動作中か、お知らせがあるときだけ表示されます。";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "どの言語で入力されるかがカプセルに表示されます。翻訳はこのMacの中で行われます。";
 "The server answered with code %@." = "サーバーがコード%@を返しました。";

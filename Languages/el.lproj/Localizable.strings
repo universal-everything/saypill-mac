@@ -88,6 +88,8 @@
 "Download the speech model" = "Κατεβάστε το μοντέλο ομιλίας";
 "Download the voices in Settings, under Read Screen" = "Κατεβάστε τις φωνές στις Ρυθμίσεις, στην «Ανάγνωση»";
 "Download…" = "Λήψη…";
+"Emojis" = "Emoji";
+"English names always work too." = "Τα αγγλικά ονόματα λειτουργούν πάντα επίσης.";
 "Everything runs on this Mac" = "Όλα γίνονται σε αυτό το Mac";
 "Extended access" = "Εκτεταμένη πρόσβαση";
 "Extended access (optional)" = "Εκτεταμένη πρόσβαση (προαιρετικά)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Λειτουργεί εξ ολοκλήρου σε αυτό το Mac";
 "Same as this Mac" = "Ίδια με αυτό το Mac";
 "Say something" = "Πείτε κάτι";
+"Say “emoji” as well" = "Πείτε και «emoji»";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Πείτε «emoji καρδιά» ή απλώς «καρδιά» στο τέλος μιας πρότασης.";
 "Say “in Spanish” first" = "Πείτε πρώτα «στα ισπανικά»";
 "Say “my email”, for example, and SayPill writes your email address." = "Πείτε, για παράδειγμα, «το email μου» και το SayPill γράφει τη διεύθυνση email σας.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Η συνομιλία, όταν μεταφράζει για εσάς";
 "The download didn’t work. %@" = "Η λήψη δεν πέτυχε. %@";
 "The market opens at eight." = "Η αγορά ανοίγει στις οκτώ.";
+"The name is enough" = "Αρκεί το όνομα";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Η κάψουλα είναι το μικρό σχήμα στο κάτω μέρος της οθόνης. Αν το απενεργοποιήσετε, εμφανίζεται μόνο όσο το SayPill εργάζεται ή έχει ένα μήνυμα για εσάς.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Η κάψουλα δείχνει σε ποια γλώσσα θα γραφτούν τα λόγια σας. Η μετάφραση γίνεται στο Mac σας.";
 "The server answered with code %@." = "Ο διακομιστής απάντησε με κωδικό %@.";

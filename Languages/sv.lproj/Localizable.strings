@@ -88,6 +88,8 @@
 "Download the speech model" = "Hämta talmodellen";
 "Download the voices in Settings, under Read Screen" = "Hämta rösterna i Inställningar, under ”Uppläsning”";
 "Download…" = "Hämta…";
+"Emojis" = "Emojier";
+"English names always work too." = "Engelska namn fungerar också alltid.";
 "Everything runs on this Mac" = "Allt körs på denna Mac";
 "Extended access" = "Utökad åtkomst";
 "Extended access (optional)" = "Utökad åtkomst (valfritt)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Körs helt på denna Mac";
 "Same as this Mac" = "Samma som på denna Mac";
 "Say something" = "Säg något";
+"Say “emoji” as well" = "Säg också ”emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Säg ”hjärta-emoji” eller bara ”hjärta” i slutet av en mening.";
 "Say “in Spanish” first" = "Säg först ”på spanska”";
 "Say “my email”, for example, and SayPill writes your email address." = "Säg till exempel ”min mejl” så skriver SayPill din e-postadress.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Chatten, när den översätter åt dig";
 "The download didn’t work. %@" = "Hämtningen misslyckades. %@";
 "The market opens at eight." = "Marknaden öppnar klockan åtta.";
+"The name is enough" = "Namnet räcker";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Kapseln är den lilla formen längst ned på skärmen. Om du stänger av detta visas den bara medan SayPill arbetar eller har ett meddelande till dig.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Kapseln visar vilket språk dina ord kommer ut på. Översättningen sker på denna Mac.";
 "The server answered with code %@." = "Servern svarade med kod %@.";

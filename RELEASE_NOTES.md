@@ -5,7 +5,7 @@
 - The dictionary knows web addresses, and SayPill.com is in it from the start.
 - If you turn translation off for a language, it stays off, for dictations and for reading.
 - **A clearer pill:** the X on the left stops, the white button on the right does what you want most: insert your text, or pause the reading.
-- Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. “5 plus 3” becomes 5 + 3.
+- Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. The new page Emojis in the settings shows all of them with their names. “5 plus 3” becomes 5 + 3.
 - Music on your AirPods plays on while you dictate or listen.
 - No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
 - A new setup with short films shows what each key does.

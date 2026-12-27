@@ -88,6 +88,8 @@
 "Download the speech model" = "Stiahnite rečový model";
 "Download the voices in Settings, under Read Screen" = "V Nastaveniach v sekcii „Predčítanie“ stiahnite hlasy";
 "Download…" = "Stiahnuť…";
+"Emojis" = "Emotikony";
+"English names always work too." = "Anglické názvy fungujú vždy tiež.";
 "Everything runs on this Mac" = "Všetko beží na tomto Macu";
 "Extended access" = "Rozšírený prístup";
 "Extended access (optional)" = "Rozšírený prístup (nepovinný)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Beží len na tomto Macu";
 "Same as this Mac" = "Rovnaký ako na tomto Macu";
 "Say something" = "Povedzte niečo";
+"Say “emoji” as well" = "Povedzte aj „emoji“";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Povedzte „emoji srdce“ alebo na konci vety len „srdce“.";
 "Say “in Spanish” first" = "Najprv povedzte „po španielsky“";
 "Say “my email”, for example, and SayPill writes your email address." = "Povedzte napríklad „môj e-mail“ a SayPill napíše vašu adresu.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Chat, keď vám prekladá";
 "The download didn’t work. %@" = "Sťahovanie sa nepodarilo. %@";
 "The market opens at eight." = "Trh sa otvára o ôsmej.";
+"The name is enough" = "Stačí názov";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pilulka je ten malý tvar dole na obrazovke. Keď to vypnete, zobrazí sa, len keď SayPill pracuje alebo má pre vás správu.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pilulka ukazuje, v akom jazyku sa vaše slová objavia. Preklad prebieha na tomto Macu.";
 "The server answered with code %@." = "Server odpovedal kódom %@.";

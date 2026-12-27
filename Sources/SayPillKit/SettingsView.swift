@@ -7,16 +7,16 @@ import SwiftUI
 }
 
 public struct SettingsView: View {
-    public enum Page: String, CaseIterable { case general = "General", reading = "Read Screen", dictionary = "Dictionary", history = "History", models = "Models", privacy = "Privacy", about = "About"
+    public enum Page: String, CaseIterable { case general = "General", reading = "Read Screen", dictionary = "Dictionary", emojis = "Emojis", history = "History", models = "Models", privacy = "Privacy", about = "About"
         var label: String {
             switch self {
-            case .general: return String(localized: "General"); case .reading: return String(localized: "Read Screen"); case .dictionary: return String(localized: "Dictionary"); case .history: return String(localized: "History")
+            case .general: return String(localized: "General"); case .reading: return String(localized: "Read Screen"); case .dictionary: return String(localized: "Dictionary"); case .emojis: return String(localized: "Emojis"); case .history: return String(localized: "History")
             case .models: return String(localized: "Models"); case .privacy: return String(localized: "Privacy"); case .about: return String(localized: "About")
             }
         }
         var icon: String {
             switch self {
-            case .general: return "gearshape"; case .reading: return "speaker.wave.2"; case .dictionary: return "character.book.closed"; case .history: return "clock"
+            case .general: return "gearshape"; case .reading: return "speaker.wave.2"; case .dictionary: return "character.book.closed"; case .emojis: return "face.smiling"; case .history: return "clock"
             case .models: return "cpu"; case .privacy: return "lock"; case .about: return "info.circle"
             }
         }
@@ -41,6 +41,7 @@ public struct SettingsView: View {
             case .general: general
             case .models: models
             case .dictionary: dictionary
+            case .emojis: EmojisView(settings: settings)
             case .history: history
             case .reading: Form { ReadAloudSections(controller: controller, canStop: true) }.formStyle(.grouped).downloadsLanguages(controller.languages, target: settings.translateTo)
             case .privacy: PrivacyView()
@@ -53,7 +54,7 @@ public struct SettingsView: View {
                 Spacer()
                 Button("Quit SayPill") { NSApp.terminate(nil) }
             }.padding(.horizontal, 20).padding(.vertical, 12)
-        }.frame(width: 560, height: 610)
+        }.frame(width: 640, height: 610)
         .onAppear { controller.watching = true; controller.refreshPermissions() }
         .onDisappear { controller.watching = false }
     }
@@ -91,10 +92,6 @@ public struct SettingsView: View {
                 Toggle(isOn: $settings.formatting) {
                     Text("Add paragraphs for me")
                     Text("Splits longer dictations into short paragraphs. Your words stay the same. In English and German, greetings and sign-offs also get their own lines, and you can say “new paragraph” or “new line”.")
-                }
-                Toggle(isOn: $settings.writesEmojis) {
-                    Text("Write emojis")
-                    Text("Say “heart emoji”, or just “heart” at the end of a sentence.")
                 }
             }
             DictationTranslation(controller: controller)

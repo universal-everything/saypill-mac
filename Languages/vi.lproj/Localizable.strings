@@ -88,6 +88,8 @@
 "Download the speech model" = "Tải mô hình giọng nói";
 "Download the voices in Settings, under Read Screen" = "Hãy tải giọng đọc trong Cài đặt, mục “Đọc màn hình”";
 "Download…" = "Tải về…";
+"Emojis" = "Emoji";
+"English names always work too." = "Tên tiếng Anh cũng luôn dùng được.";
 "Everything runs on this Mac" = "Mọi thứ đều chạy trên máy Mac này";
 "Extended access" = "Quyền truy cập mở rộng";
 "Extended access (optional)" = "Quyền truy cập mở rộng (tùy chọn)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Chạy hoàn toàn trên máy Mac này";
 "Same as this Mac" = "Giống máy Mac này";
 "Say something" = "Hãy nói gì đó";
+"Say “emoji” as well" = "Nói thêm “emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Nói “emoji trái tim”, hoặc chỉ “trái tim” ở cuối câu.";
 "Say “in Spanish” first" = "Trước tiên hãy nói “bằng tiếng Tây Ban Nha”";
 "Say “my email”, for example, and SayPill writes your email address." = "Ví dụ, khi bạn nói “email của tôi”, SayPill sẽ viết địa chỉ email của bạn.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Cuộc trò chuyện, khi dịch cho bạn";
 "The download didn’t work. %@" = "Tải về không thành công. %@";
 "The market opens at eight." = "Chợ mở cửa lúc tám giờ.";
+"The name is enough" = "Chỉ cần nói tên";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Thanh nổi là hình nhỏ ở cuối màn hình. Nếu bạn tắt mục này, thanh nổi chỉ hiện khi SayPill đang làm việc hoặc có thông báo cho bạn.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Thanh nổi cho biết lời của bạn sẽ hiện ra bằng ngôn ngữ nào. Việc dịch diễn ra trên máy Mac này.";
 "The server answered with code %@." = "Máy chủ trả về mã %@.";

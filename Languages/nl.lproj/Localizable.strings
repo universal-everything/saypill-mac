@@ -88,6 +88,8 @@
 "Download the speech model" = "Download het spraakmodel";
 "Download the voices in Settings, under Read Screen" = "Download de stemmen in Instellingen, onder ‘Voorlezen’";
 "Download…" = "Download…";
+"Emojis" = "Emoji";
+"English names always work too." = "Engelse namen werken ook altijd.";
 "Everything runs on this Mac" = "Alles werkt op deze Mac";
 "Extended access" = "Uitgebreide toegang";
 "Extended access (optional)" = "Uitgebreide toegang (optioneel)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Werkt volledig op deze Mac";
 "Same as this Mac" = "Zoals op deze Mac";
 "Say something" = "Zeg iets";
+"Say “emoji” as well" = "Zeg ook ‘emoji’";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Zeg ‘hartje emoji’, of alleen ‘hartje’ aan het eind van een zin.";
 "Say “in Spanish” first" = "Zeg eerst ‘in het Spaans’";
 "Say “my email”, for example, and SayPill writes your email address." = "Zeg bijvoorbeeld ‘mijn mail’ en SayPill schrijft je e-mailadres.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "De chat, als het voor je vertaalt";
 "The download didn’t work. %@" = "De download is niet gelukt. %@";
 "The market opens at eight." = "De markt gaat om acht uur open.";
+"The name is enough" = "De naam is genoeg";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "De capsule is het kleine vormpje onderaan je scherm. Zet je dit uit, dan verschijnt hij alleen als SayPill bezig is of een bericht voor je heeft.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "De capsule toont in welke taal je woorden verschijnen. Het vertalen gebeurt op deze Mac.";
 "The server answered with code %@." = "De server antwoordde met code %@.";

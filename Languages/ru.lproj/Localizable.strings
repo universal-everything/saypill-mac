@@ -88,6 +88,8 @@
 "Download the speech model" = "Загрузите речевую модель";
 "Download the voices in Settings, under Read Screen" = "Загрузите голоса в настройках, раздел «Чтение вслух»";
 "Download…" = "Загрузить…";
+"Emojis" = "Эмодзи";
+"English names always work too." = "Английские названия тоже всегда работают.";
 "Everything runs on this Mac" = "Всё работает на этом Mac";
 "Extended access" = "Расширенный доступ";
 "Extended access (optional)" = "Расширенный доступ (необязательно)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Работает полностью на этом Mac";
 "Same as this Mac" = "Как на этом Mac";
 "Say something" = "Скажите что-нибудь";
+"Say “emoji” as well" = "Скажите также «эмодзи»";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Скажите «сердце эмодзи» или просто «сердце» в конце предложения.";
 "Say “in Spanish” first" = "Сначала скажите «на испанском»";
 "Say “my email”, for example, and SayPill writes your email address." = "Скажите, например, «моя почта», и SayPill напишет ваш адрес электронной почты.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Чат, когда SayPill переводит для вас";
 "The download didn’t work. %@" = "Загрузка не удалась. %@";
 "The market opens at eight." = "Рынок открывается в восемь.";
+"The name is enough" = "Достаточно названия";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Капсула — это маленькая фигура внизу экрана. Если это выключить, она будет появляться, только когда SayPill работает или хочет вам что-то сообщить.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Капсула показывает, на каком языке появятся ваши слова. Перевод выполняется на этом Mac.";
 "The server answered with code %@." = "Сервер ответил кодом %@.";

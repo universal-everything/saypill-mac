@@ -88,6 +88,8 @@
 "Download the speech model" = "Atsisiųskite kalbos modelį";
 "Download the voices in Settings, under Read Screen" = "Atsisiųskite balsus nustatymų skiltyje „Skaitymas“";
 "Download…" = "Atsisiųsti…";
+"Emojis" = "Jaustukai";
+"English names always work too." = "Angliški pavadinimai taip pat visada veikia.";
 "Everything runs on this Mac" = "Viskas vyksta šiame „Mac“";
 "Extended access" = "Išplėstinė prieiga";
 "Extended access (optional)" = "Išplėstinė prieiga (nebūtina)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Visiškai veikia šiame „Mac“";
 "Same as this Mac" = "Kaip šiame „Mac“";
 "Say something" = "Pasakykite ką nors";
+"Say “emoji” as well" = "Pasakykite ir „emoji“";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Pasakykite „širdis emoji“ arba sakinio gale tiesiog „širdis“.";
 "Say “in Spanish” first" = "Pirmiausia pasakykite „ispaniškai“";
 "Say “my email”, for example, and SayPill writes your email address." = "Pavyzdžiui, pasakykite „mano paštas“, ir SayPill parašys jūsų el. pašto adresą.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Pokalbis, kai ji jums verčia";
 "The download didn’t work. %@" = "Atsisiųsti nepavyko. %@";
 "The market opens at eight." = "Turgus atidaromas aštuntą.";
+"The name is enough" = "Užtenka pavadinimo";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Kapsulė yra maža figūra ekrano apačioje. Jei tai išjungsite, ji pasirodys tik tada, kai SayPill dirba arba turi jums ką pranešti.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Kapsulė rodo, kuria kalba pasirodys jūsų žodžiai. Verčiama šiame „Mac“.";
 "The server answered with code %@." = "Serveris atsakė kodu %@.";

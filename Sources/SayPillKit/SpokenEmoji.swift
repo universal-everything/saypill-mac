@@ -6,12 +6,12 @@ import Foundation
 enum SpokenEmoji {
     /// Everyday things that people also say as a whole answer ("Coffee."), and words that only describe a face. They need the word "emoji", except names with an equals sign.
     /// The iPhone app has the same rules and names: changes belong in both.
-    private static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
+    static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
     /// The word itself. "Emojis" stays: "these are cool emojis" isn't about one of them.
     private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|إيموجي|ايموجي|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
     private static let links = "(?:mit|von|with|of|a|de|du|del|de la|la|el|le|un|una|une|con|di|do|da|com|met|van|z|ze|s|se|sa|с|со|з|із|på|med|av|af|cu|cu o|hình|ir|su|με|της|του|مع)"
     /// Laughing is written in many ways.
-    private static let laughs: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
+    private static let laughing: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
     private static let laughsInAsia = "ハハハ+|ははは+|하하+|ㅋㅋ+|哈哈+"
 
     /// `languages`: in which names are looked for. English is always one of them, because everybody says "sparkles". `keep`: words of the user's own dictionary.
@@ -114,7 +114,7 @@ enum SpokenEmoji {
             return stems.first { $0.0.firstMatch(in: found, range: all) != nil }?.1
         }
     }
-    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughs[0].1))|(?<lol>\(laughs[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
+    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughing[0].1))|(?<lol>\(laughing[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
     private static let lock = NSLock()
     nonisolated(unsafe) private static var books: [String: Book] = [:], patterns: [String: NSRegularExpression] = [:]
     private static func book(_ code: String) -> Book { lock.withLock { if let known = books[code] { return known }; let new = Book(code); books[code] = new; return new } }

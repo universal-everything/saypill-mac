@@ -88,6 +88,8 @@
 "Download the speech model" = "Laadi alla kõnemudel";
 "Download the voices in Settings, under Read Screen" = "Laadi hääled alla seadete jaotises „Ettelugemine“";
 "Download…" = "Laadi alla…";
+"Emojis" = "Emojid";
+"English names always work too." = "Ingliskeelsed nimed toimivad samuti alati.";
 "Everything runs on this Mac" = "Kõik toimub selles Macis";
 "Extended access" = "Laiendatud juurdepääs";
 "Extended access (optional)" = "Laiendatud juurdepääs (valikuline)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Töötab täielikult selles Macis";
 "Same as this Mac" = "Sama mis selles Macis";
 "Say something" = "Ütle midagi";
+"Say “emoji” as well" = "Ütle ka „emoji“";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Ütle „süda emoji“ või lause lõpus lihtsalt „süda“.";
 "Say “in Spanish” first" = "Ütle kõigepealt „hispaania keeles“";
 "Say “my email”, for example, and SayPill writes your email address." = "Ütle näiteks „minu e-post“ ja SayPill kirjutab su e-posti aadressi.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Vestlus, kui ta sinu jaoks tõlgib";
 "The download didn’t work. %@" = "Allalaadimine ei õnnestunud. %@";
 "The market opens at eight." = "Turg avatakse kell kaheksa.";
+"The name is enough" = "Nimest piisab";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Kapsel on väike kujund ekraani allservas. Kui lülitad selle välja, ilmub kapsel ainult siis, kui SayPill töötab või tahab sulle midagi öelda.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Kapsel näitab, mis keeles sinu sõnad ilmuvad. Tõlkimine toimub selles Macis.";
 "The server answered with code %@." = "Server vastas koodiga %@.";

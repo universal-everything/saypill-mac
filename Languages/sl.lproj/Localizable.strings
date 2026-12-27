@@ -88,6 +88,8 @@
 "Download the speech model" = "Prenesite govorni model";
 "Download the voices in Settings, under Read Screen" = "V Nastavitvah v razdelku »Glasno branje« prenesite glasove";
 "Download…" = "Prenesi…";
+"Emojis" = "Emodžiji";
+"English names always work too." = "Angleška imena prav tako vedno delujejo.";
 "Everything runs on this Mac" = "Vse deluje v tem Macu";
 "Extended access" = "Razširjeni dostop";
 "Extended access (optional)" = "Razširjeni dostop (izbirno)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "V celoti deluje v tem Macu";
 "Same as this Mac" = "Enak kot v tem Macu";
 "Say something" = "Povejte kaj";
+"Say “emoji” as well" = "Recite tudi »emoji«";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Recite »emoji srce« ali na koncu stavka samo »srce«.";
 "Say “in Spanish” first" = "Najprej recite »v španščini«";
 "Say “my email”, for example, and SayPill writes your email address." = "Recite na primer »moj e-naslov« in SayPill zapiše vaš naslov.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Klepet, ko prevaja za vas";
 "The download didn’t work. %@" = "Prenos ni uspel. %@";
 "The market opens at eight." = "Tržnica se odpre ob osmih.";
+"The name is enough" = "Dovolj je ime";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Tabletka je majhna oblika na dnu zaslona. Če to izklopite, se prikaže samo, ko SayPill dela ali ima za vas sporočilo.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Tabletka kaže, v katerem jeziku bodo zapisane vaše besede. Prevajanje poteka v tem Macu.";
 "The server answered with code %@." = "Strežnik je odgovoril s kodo %@.";

@@ -88,6 +88,8 @@
 "Download the speech model" = "Descărcați modelul vocal";
 "Download the voices in Settings, under Read Screen" = "Descărcați vocile în Configurări, la „Citire ecran”";
 "Download…" = "Descărcați…";
+"Emojis" = "Emoji";
+"English names always work too." = "Numele în engleză funcționează și ele întotdeauna.";
 "Everything runs on this Mac" = "Totul rulează pe acest Mac";
 "Extended access" = "Acces extins";
 "Extended access (optional)" = "Acces extins (opțional)";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "Rulează în întregime pe acest Mac";
 "Same as this Mac" = "La fel ca pe acest Mac";
 "Say something" = "Spuneți ceva";
+"Say “emoji” as well" = "Spuneți și „emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Spuneți „emoji inimă” sau doar „inimă” la sfârșitul unei propoziții.";
 "Say “in Spanish” first" = "Spuneți mai întâi „în spaniolă”";
 "Say “my email”, for example, and SayPill writes your email address." = "Spuneți, de exemplu, „e-mailul meu”, iar SayPill scrie adresa de e-mail.";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "Conversația, când traduce pentru dumneavoastră";
 "The download didn’t work. %@" = "Descărcarea nu a mers. %@";
 "The market opens at eight." = "Piața se deschide la opt.";
+"The name is enough" = "Numele este suficient";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pastila este forma mică din partea de jos a ecranului. Dacă dezactivați opțiunea, apare doar când SayPill lucrează sau are un mesaj pentru dumneavoastră.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pastila arată în ce limbă vor apărea cuvintele dumneavoastră. Traducerea se face pe acest Mac.";
 "The server answered with code %@." = "Serverul a răspuns cu codul %@.";

@@ -11,6 +11,9 @@ if args[1] == "render" {
 } else if args[1] == "screenshots" {
     NSApplication.shared.setActivationPolicy(.prohibited)
     try Screenshots.make(in: folder, icon: URL(fileURLWithPath: "Icon.icns"))
+} else if args[1] == "page" {  // page <folder> <general, emojis, …>: one page of the settings
+    NSApplication.shared.setActivationPolicy(.prohibited)
+    try Screenshots.page(args[3], in: folder)
 } else if args[1] == "waveforms" {
     try DevTools.waveforms(folder)
 } else if args[1] == "layout" {

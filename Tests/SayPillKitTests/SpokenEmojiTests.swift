@@ -45,6 +45,18 @@ struct SpokenEmojiTests {
     func faces(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == written) }
     @Test(arguments: ["She had a sad face.", "I like smileys.", "Ich mag den Smiley auf dem Bild.", "What a party.", "That's cool.", "Cool.", "Party.", "Er macht ein trauriges Gesicht.", "The party is at eight, and it's cool."])
     func facesInSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said) }
+    /// The page with all emojis promises only what works.
+    @Test func thePageTellsTheTruth() {
+        for code in SpokenEmoji.names.keys.sorted() {
+            let guide = SpokenEmoji.guide(code)
+            #expect(guide.short.count + guide.long.count == SpokenEmoji.all.count, "\(code)")
+            for one in guide.short { for name in one.names { #expect(SpokenEmoji.apply(to: "Abc def. " + name + ".", languages: [code]) == "Abc def. " + one.emoji, "\(code) \(name)") } }
+            for one in guide.long { for name in one.names {
+                #expect([name + " emoji", "emoji " + name].contains { SpokenEmoji.apply(to: $0, languages: [code]) == one.emoji }, "\(code) \(name) emoji")
+            } }
+        }
+        #expect(SpokenEmoji.guide("mk").short.first?.names.first == SpokenEmoji.guide("en").short.first?.names.first)
+    }
     @Test func theirOwnWordsWin() { #expect(SpokenEmoji.apply(to: "Bis morgen, Stern.", languages: ["de"], keep: ["Stern"]) == "Bis morgen, Stern.") }
     @Test func isFast() {
         let long = String(repeating: "Ich komme morgen etwas später, weil mein Zug ausfällt. ", count: 200); _ = SpokenEmoji.apply(to: long, languages: ["de", "fr"])

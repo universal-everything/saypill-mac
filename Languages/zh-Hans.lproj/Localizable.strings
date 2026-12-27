@@ -88,6 +88,8 @@
 "Download the speech model" = "下载语音模型";
 "Download the voices in Settings, under Read Screen" = "请在“设置”的“朗读”中下载嗓音";
 "Download…" = "下载…";
+"Emojis" = "表情符号";
+"English names always work too." = "英文名称也始终可用。";
 "Everything runs on this Mac" = "一切都在这台 Mac 上运行";
 "Extended access" = "扩展权限";
 "Extended access (optional)" = "扩展权限（可选）";
@@ -197,6 +199,7 @@
 "Runs entirely on this Mac" = "完全在这台 Mac 上运行";
 "Same as this Mac" = "与这台 Mac 相同";
 "Say something" = "说点什么";
+"Say “emoji” as well" = "还要说“表情”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "说“爱心表情”，或在句末只说“爱心”。";
 "Say “in Spanish” first" = "先说“用西班牙语”";
 "Say “my email”, for example, and SayPill writes your email address." = "例如，说“我的邮箱”，SayPill 就会写出你的邮箱地址。";
@@ -272,6 +275,7 @@
 "The chat, when it translates for you" = "翻译时的聊天内容";
 "The download didn’t work. %@" = "下载没有成功。%@";
 "The market opens at eight." = "市场八点开门。";
+"The name is enough" = "只说名称即可";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "胶囊是屏幕底部的小图形。关闭此选项后，只有在 SayPill 工作或有消息告诉你时，它才会出现。";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "胶囊会显示你的话将以哪种语言输入。翻译在这台 Mac 上进行。";
 "The server answered with code %@." = "服务器返回了代码 %@。";
