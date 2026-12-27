@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Dacă alegeți „Traducere mai bună”, traduce în schimb un model din SayPill, tot pe acest Mac. SayPill îl descarcă de pe huggingface.co. Traducerea de la Apple intervine când acel model nu poate traduce ceva.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Dacă dictați în germană, Mac-ul dumneavoastră poate descărca de la Apple date despre cuvinte, ca majusculele să fie corecte. Textul dumneavoastră nu este trimis niciodată.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Dacă o activați, SayPill traduce ceea ce dictați sau ceea ce vă citește. Asta se petrece pe acest Mac, cu traducerea de la Apple. Mac-ul dumneavoastră poate descărca limbi de la Apple pentru asta. Apple poate afla că SayPill traduce și între ce limbi, dar niciodată textul.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "În engleză, „200,000” devine „200K”, iar „2,300,000” devine „2.3 million”. În germană se scurtează doar milioanele. Numerele exacte rămân așa cum sunt.";
 "In System Settings, switch on SayPill under **%@**." = "În Configurări sistem, activați SayPill la **%@**.";
 "In use" = "Folosit";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Poate funcționa cu acces mai restrâns, dar o eroare din macOS 27.0 împiedică asta. După ce actualizați macOS, puteți face schimbarea în configurările SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Configurări…";
 "Short messages" = "Mesaje scurte";
 "Shortcuts" = "Abrevieri";
+"Shorten round numbers" = "Scurtează numerele rotunde";
 "Should SayPill also read your screen?" = "Vreți ca SayPill să vă citească și ecranul?";
 "Should SayPill also translate for you?" = "Vreți ca SayPill să și traducă pentru dumneavoastră?";
 "Show Setup Again…" = "Reluați configurarea…";

@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Om du väljer ”Bättre översättning” översätter i stället en modell i SayPill, också på denna Mac. SayPill hämtar den från huggingface.co. Apples översättning tar över när modellen inte kan översätta något.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Om du dikterar på tyska kan din Mac hämta orddata från Apple, så att stora bokstäver blir rätt. Din text skickas aldrig.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Om du slår på den översätter SayPill det du dikterar eller det som läses upp för dig. Det sker på denna Mac, med Apples översättning. Din Mac kan hämta språk från Apple för det. Apple kan få veta att SayPill översätter och mellan vilka språk, men aldrig texten.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "På engelska blir ”200,000” till ”200K” och ”2,300,000” till ”2.3 million”. På tyska förkortas bara miljoner. Exakta tal förblir som de är.";
 "In System Settings, switch on SayPill under **%@**." = "Slå på SayPill under **%@** i Systeminställningar.";
 "In use" = "Används";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill kan fungera med mindre åtkomst, men ett fel i macOS 27.0 hindrar det. När du har uppdaterat macOS kan du byta i SayPills inställningar.";
@@ -251,6 +252,7 @@
 "Settings…" = "Inställningar…";
 "Short messages" = "Korta meddelanden";
 "Shortcuts" = "Textgenvägar";
+"Shorten round numbers" = "Förkorta runda tal";
 "Should SayPill also read your screen?" = "Ska SayPill också läsa upp din skärm?";
 "Should SayPill also translate for you?" = "Ska SayPill också översätta åt dig?";
 "Show Setup Again…" = "Visa introduktionen igen…";

@@ -56,7 +56,7 @@ public enum DevTools {
             let audio = try AudioConverter().resampleAudioFile(file)
             var early: [String] = []
             for seconds in [2, 4] where audio.count > seconds * 16_000 { early.append(SpokenCommand.find(in: try await host.transcribe(Array(audio.prefix(seconds * 16_000)), with: model, language: .auto), available: all, isBeginning: true)?.target ?? "-") }
-            let heard = Signs.apply(to: Numbers.apply(to: try await host.transcribe(audio, with: model, language: .auto)))
+            let heard = SpokenEmail.apply(to: Numbers.written(try await host.transcribe(audio, with: model, language: .auto)))
             func emojis(_ text: String) -> String { SpokenEmoji.apply(to: text, languages: [ChatLanguage.spoken(text, chosen: .auto) ?? "en", String(file.lastPathComponent.prefix(2))]) }
             var out = emojis(heard)
             if let command = SpokenCommand.find(in: heard, available: all), let source = SpokenCommand.source(of: command.rest, command, chosen: .auto), let translator {

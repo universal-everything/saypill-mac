@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "إذا اخترت «ترجمة أفضل»، يترجم نموذج داخل SayPill بدلًا من ذلك، على جهاز Mac هذا أيضًا. ينزّله SayPill من huggingface.co. وتتولى ترجمة Apple المهمة عندما يتعذر على هذا النموذج ترجمة شيء ما.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "إذا كنت تملي بالألمانية، فقد ينزّل جهاز Mac بيانات كلمات من Apple لضبط الأحرف الكبيرة. ولا يُرسَل نصك أبدًا.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "عند تشغيلها، يترجم SayPill ما تمليه أو ما يقرؤه لك. ويحدث ذلك على جهاز Mac هذا باستخدام ترجمة Apple. وقد ينزّل جهاز Mac لغات من Apple لهذا الغرض. ويمكن أن تعرف Apple أن SayPill يترجم وبين أي لغات، لكنها لا تعرف النص أبدًا.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "في الإنجليزية تصبح “200,000” هكذا: “200K”، و“2,300,000” هكذا: “2.3 million”. في الألمانية تُختصر الملايين فقط. الأرقام الدقيقة تبقى كما هي.";
 "In System Settings, switch on SayPill under **%@**." = "في إعدادات النظام، شغّل SayPill ضمن **%@**.";
 "In use" = "قيد الاستخدام";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "يمكنه العمل بوصول أقل، لكن خطأً في macOS 27.0 يمنع ذلك. بعد تحديث macOS، يمكنك التبديل في إعدادات SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "الإعدادات…";
 "Short messages" = "رسائل قصيرة";
 "Shortcuts" = "الاختصارات";
+"Shorten round numbers" = "اختصار الأرقام المقرّبة";
 "Should SayPill also read your screen?" = "هل تريد أن يقرأ لك SayPill شاشتك أيضًا؟";
 "Should SayPill also translate for you?" = "هل تريد أن يترجم لك SayPill أيضًا؟";
 "Show Setup Again…" = "عرض الإعداد مرة أخرى…";

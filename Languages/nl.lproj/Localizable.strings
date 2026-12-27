@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Als je ‘Betere vertaling’ kiest, vertaalt in plaats daarvan een model in SayPill, ook op deze Mac. SayPill downloadt het van huggingface.co. De vertaling van Apple springt bij als dat model iets niet kan vertalen.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Als je in het Duits dicteert, downloadt je Mac misschien woordgegevens van Apple, zodat hoofdletters kloppen. Je tekst wordt nooit verzonden.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Als je dit inschakelt, vertaalt SayPill wat je dicteert of wat het aan je voorleest. Dat gebeurt op deze Mac, met de vertaling van Apple. Je Mac downloadt daarvoor misschien talen van Apple. Apple kan te weten komen dat SayPill vertaalt en tussen welke talen, maar nooit de tekst.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "In het Engels wordt ‘200,000’ ‘200K’ en ‘2,300,000’ ‘2.3 million’. In het Duits worden alleen miljoenen korter. Exacte getallen blijven zoals ze zijn.";
 "In System Settings, switch on SayPill under **%@**." = "Zet SayPill in Systeeminstellingen aan onder **%@**.";
 "In use" = "In gebruik";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill kan met minder toegang werken, maar een fout in macOS 27.0 verhindert dat. Zodra je macOS hebt bijgewerkt, kun je overschakelen in de instellingen van SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Instellingen…";
 "Short messages" = "Korte berichten";
 "Shortcuts" = "Afkortingen";
+"Shorten round numbers" = "Ronde getallen inkorten";
 "Should SayPill also read your screen?" = "Moet SayPill ook je scherm voorlezen?";
 "Should SayPill also translate for you?" = "Moet SayPill ook voor je vertalen?";
 "Show Setup Again…" = "Toon configuratie opnieuw…";

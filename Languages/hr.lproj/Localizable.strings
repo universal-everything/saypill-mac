@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Ako odaberete „Bolji prijevod”, umjesto toga prevodi model u SayPillu, također na ovom Macu. SayPill ga preuzima s huggingface.co. Appleov prijevod uskače kada taj model nešto ne može prevesti.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Ako diktirate na njemačkom, vaš Mac može preuzeti podatke o riječima od Applea, da velika slova budu ispravna. Vaš tekst nikad se ne šalje.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Ako ga uključite, SayPill prevodi ono što diktirate ili ono što vam čita. To se odvija na ovom Macu, uz Appleov prijevod. Vaš Mac za to može preuzeti jezike od Applea. Apple može saznati da SayPill prevodi i između kojih jezika, ali nikada sam tekst.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Na engleskom „200,000” postaje „200K”, a „2,300,000” postaje „2.3 million”. Na njemačkom se skraćuju samo milijuni. Točni brojevi ostaju kakvi jesu.";
 "In System Settings, switch on SayPill under **%@**." = "U Postavkama sustava uključite SayPill pod **%@**.";
 "In use" = "U upotrebi";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill može raditi i s manjim pristupom, ali to sprječava greška u sustavu macOS 27.0. Kad ažurirate macOS, pristup možete promijeniti u postavkama aplikacije SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Postavke…";
 "Short messages" = "Kratke poruke";
 "Shortcuts" = "Kratice";
+"Shorten round numbers" = "Skrati okrugle brojeve";
 "Should SayPill also read your screen?" = "Želite li da vam SayPill čita i zaslon?";
 "Should SayPill also translate for you?" = "Želite li da SayPill i prevodi za vas?";
 "Show Setup Again…" = "Ponovno prikaži postavljanje…";

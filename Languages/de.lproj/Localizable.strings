@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Wenn du „Bessere Übersetzung“ wählst, übersetzt stattdessen ein Modell in SayPill, ebenfalls auf diesem Mac. SayPill lädt es von huggingface.co. Kann dieses Modell etwas nicht übersetzen, springt die Übersetzung von Apple ein.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Wenn du auf Deutsch diktierst, lädt dein Mac vielleicht Wortdaten von Apple, damit Großbuchstaben stimmen. Dein Text wird nie gesendet.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Wenn du sie einschaltest, übersetzt SayPill, was du diktierst oder was es dir vorliest. Das passiert auf diesem Mac, mit der Übersetzung von Apple. Dein Mac lädt dafür vielleicht Sprachen von Apple. Apple kann erfahren, dass SayPill übersetzt und zwischen welchen Sprachen, aber nie den Text.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Auf Englisch wird aus „200,000“ „200K“ und aus „2,300,000“ „2.3 million“. Auf Deutsch werden nur Millionen kürzer: „2,3 Millionen“. Genaue Zahlen bleiben, wie sie sind.";
 "In System Settings, switch on SayPill under **%@**." = "Schalte SayPill in den Systemeinstellungen unter **%@** ein.";
 "In use" = "Wird verwendet";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Es kommt auch mit weniger Zugriff aus, aber ein Fehler in macOS 27.0 verhindert das. Sobald du macOS aktualisiert hast, kannst du in den Einstellungen von SayPill wechseln.";
@@ -251,6 +252,7 @@
 "Settings…" = "Einstellungen…";
 "Short messages" = "Kurze Nachrichten";
 "Shortcuts" = "Kürzel";
+"Shorten round numbers" = "Runde Zahlen abkürzen";
 "Should SayPill also read your screen?" = "Soll SayPill auch deinen Bildschirm vorlesen?";
 "Should SayPill also translate for you?" = "Soll SayPill auch für dich übersetzen?";
 "Show Setup Again…" = "Einrichtung erneut zeigen…";

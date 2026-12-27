@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jeśli wybierzesz „Lepsze tłumaczenie”, zamiast tego tłumaczy model w SayPill, również na tym Macu. SayPill pobiera go z huggingface.co. Tłumaczenie Apple wkracza, gdy ten model nie może czegoś przetłumaczyć.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jeśli dyktujesz po niemiecku, Twój Mac może pobrać od Apple dane o słowach, aby wielkie litery były poprawne. Twój tekst nigdy nie jest wysyłany.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jeśli je włączysz, SayPill tłumaczy to, co dyktujesz lub co ci czyta. Dzieje się to na tym Macu, za pomocą tłumaczenia Apple. Twój Mac może w tym celu pobrać języki od Apple. Apple może się dowiedzieć, że SayPill tłumaczy i między jakimi językami, ale nigdy nie pozna tekstu.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Po angielsku „200,000” zmienia się w „200K”, a „2,300,000” w „2.3 million”. Po niemiecku skracane są tylko miliony. Dokładne liczby pozostają bez zmian.";
 "In System Settings, switch on SayPill under **%@**." = "W Ustawieniach systemowych włącz SayPill w sekcji **%@**.";
 "In use" = "W użyciu";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Wystarczyłby mu mniejszy dostęp, ale uniemożliwia to błąd w macOS 27.0. Po aktualizacji macOS możesz to zmienić w ustawieniach SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Ustawienia…";
 "Short messages" = "Krótkie wiadomości";
 "Shortcuts" = "Skróty tekstowe";
+"Shorten round numbers" = "Skracaj okrągłe liczby";
 "Should SayPill also read your screen?" = "Czy SayPill ma też czytać tekst z ekranu?";
 "Should SayPill also translate for you?" = "Czy SayPill ma też tłumaczyć dla Ciebie?";
 "Show Setup Again…" = "Pokaż konfigurację ponownie…";

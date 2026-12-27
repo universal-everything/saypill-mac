@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Ja izvēlaties “Labāks tulkojums”, tā vietā tulko modelis programmā SayPill, arī šajā Mac. SayPill to lejupielādē no huggingface.co. Apple tulkošanas funkcija palīdz, ja šis modelis kaut ko nevar iztulkot.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Ja diktējat vāciski, jūsu Mac var lejupielādēt vārdu datus no Apple, lai lielie burti būtu pareizi. Jūsu teksts nekad netiek nosūtīts.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Ja to ieslēdzat, SayPill tulko to, ko diktējat vai ko tas jums lasa. Tas notiek šajā Mac ar Apple tulkošanas funkciju. Jūsu Mac šim nolūkam var lejupielādēt valodas no Apple. Apple var uzzināt, ka SayPill tulko un starp kurām valodām, bet nekad neuzzina tekstu.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Angļu valodā “200,000” kļūst par “200K”, bet “2,300,000” – par “2.3 million”. Vācu valodā saīsina tikai miljonus. Precīzi skaitļi paliek, kā ir.";
 "In System Settings, switch on SayPill under **%@**." = "Atveriet “System Settings” un ieslēdziet SayPill sadaļā **%@**.";
 "In use" = "Tiek lietots";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Tas var darboties ar mazāku piekļuvi, bet to neļauj kļūda macOS 27.0. Pēc macOS atjaunināšanas to varēsiet pārslēgt SayPill iestatījumos.";
@@ -251,6 +252,7 @@
 "Settings…" = "Iestatījumi…";
 "Short messages" = "Īsas ziņas";
 "Shortcuts" = "Saīsinājumi";
+"Shorten round numbers" = "Saīsināt apaļus skaitļus";
 "Should SayPill also read your screen?" = "Vai SayPill lai lasa priekšā arī ekrānu?";
 "Should SayPill also translate for you?" = "Vai SayPill lai jums arī tulko?";
 "Show Setup Again…" = "Vēlreiz rādīt iestatīšanu…";

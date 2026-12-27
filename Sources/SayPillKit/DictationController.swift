@@ -617,8 +617,11 @@ public final class DictationController: ObservableObject {
             return
         }
         let raw = done.words.text
-        let fixed = TextRules.apply(settings.corrections, to: Signs.apply(to: Numbers.apply(to: raw, keep: settings.dictionary + settings.corrections.map(\.heard), locale: .current)))
-        let said = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
+        let own = settings.dictionary + settings.corrections.map(\.heard)
+        let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers))
+        let words = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
+        // After the dictionary, so that the name of a company is right already.
+        let said = SpokenEmail.apply(to: words, keep: ownWords)
         let (text, other) = await worded(said, for: done)
         if isWorking { phase = .idle }
         if !raw.isEmpty { practiced.insert(done.style) }

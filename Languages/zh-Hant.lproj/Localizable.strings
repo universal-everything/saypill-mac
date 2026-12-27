@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "如果選擇「更好的翻譯」，則改由 SayPill 中的模型翻譯，同樣在這台 Mac 上進行。SayPill 會從 huggingface.co 下載該模型。當該模型無法翻譯某些內容時，由 Apple 的翻譯功能代替。";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "如果你用德語聽寫，你的 Mac 可能會從 Apple 下載單字資料，以便正確使用大寫字母。你的文字絕不會被傳送。";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "開啟後，SayPill 會翻譯你聽寫的內容或它朗讀的內容。翻譯使用 Apple 的翻譯功能，在這台 Mac 上進行。為此，你的 Mac 可能會從 Apple 下載語言。Apple 可能會知道 SayPill 在翻譯以及涉及哪些語言，但絕不會知道文字內容。";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "在英文中，「200,000」會寫成「200K」，「2,300,000」會寫成「2.3 million」。在德文中，只有百萬以上的數會縮短。精確的數字保持不變。";
 "In System Settings, switch on SayPill under **%@**." = "在「系統設定」的**%@**中，開啟 SayPill。";
 "In use" = "使用中";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill 可以用更少的權限運作，但 macOS 27.0 的一個錯誤導致目前做不到。更新 macOS 後，你可以在 SayPill 的設定中切換。";
@@ -251,6 +252,7 @@
 "Settings…" = "設定…";
 "Short messages" = "短訊息";
 "Shortcuts" = "快捷用語";
+"Shorten round numbers" = "縮短整萬、整百萬的數字";
 "Should SayPill also read your screen?" = "要讓 SayPill 也朗讀螢幕嗎？";
 "Should SayPill also translate for you?" = "要讓 SayPill 也為你翻譯嗎？";
 "Show Setup Again…" = "再次顯示初始設定…";

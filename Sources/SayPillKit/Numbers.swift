@@ -25,6 +25,12 @@ enum Numbers {
         guard let language = language == .english || language == .german ? language : words.count > 6 ? nil : guess(text) else { return out }
         return RegionNumbers.apply(to: out, from: language == .german ? .german : .english, locale: locale, skip: keep.filter { !$0.isEmpty }.flatMap { out.ranges(of: $0, options: .caseInsensitive) })
     }
+    /// All steps for numbers and dates, in the order they need.
+    static func written(_ text: String, keep: [String] = [], locale: Locale = .current, short: Bool = true) -> String {
+        var out = Signs.apply(to: apply(to: text, keep: keep, locale: locale))
+        if short, let group = locale.groupingSeparator, let decimal = locale.decimalSeparator { out = Amounts.apply(to: out, group: group, decimal: decimal, keep: keep) }
+        return SpokenDates.apply(to: out, locale: locale, keep: keep)
+    }
     private static func guess(_ text: String) -> NLLanguage? {
         let recognizer = NLLanguageRecognizer()
         recognizer.languageConstraints = [.english, .german]

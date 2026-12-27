@@ -148,6 +148,15 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         for (said, written) in ["The shop is open until 9.30.": "The shop is open until 9:30.", "See you at 6.15.": "See you at 6:15.", "It starts at 6.15 pm and I am ready.": "It starts at 6:15 pm and I am ready."] { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
     }
 
+    /// All steps together: what the speech models wrote, and what arrives in the text field.
+    @Test(arguments: [
+        ("en_US", "We raised three and a half million and have 200,000 users.", "We raised 3.5 million and have 200K users."), ("en_US", "It was two million three hundred thousand.", "It was 2.3 million."), ("en_US", "Exactly 200,345 people voted.", "Exactly 200,345 people voted."), ("en_US", "The invoice is €12,350.", "The invoice is €12,350."),
+        ("en_US@rg=dezzzz", "She has 200,000 followers and made $2,300,000.", "She has 200K followers and made $2,3 million."), ("en_US", "The deadline is March twenty first twenty twenty seven.", "The deadline is March 21, 2027."), ("en_US@rg=dezzzz", "The deadline is March 21, 2027.", "The deadline is 21 March 2027."),
+        ("en_US", "From the third to the fifth of June we are away.", "From the 3rd to the 5th of June we are away."), ("de_DE", "Das kostet ungefähr 200.000 Euro, am dritten Januar.", "Das kostet ungefähr 200.000 Euro, am 3. Januar."), ("de_DE", "Es waren zwei Millionen dreihunderttausend Leute da.", "Es waren 2,3 Millionen Leute da."),
+        ("en_US", "My email is Fabian at universe heavy.io.", "My email is fabian@universeheavy.io."), ("en_US", "Fabian at universeheavy.io.", "fabian@universeheavy.io"), ("en_US", "He works at Apple.com.", "He works at Apple.com."),
+    ]) func wholeDictations(_ region: String, _ heard: String, _ right: String) { #expect(Fit.withoutStop(SpokenEmail.apply(to: Numbers.written(heard, locale: Locale(identifier: region))), names: []) == right) }
+    @Test func shortNumbersCanBeOff() { #expect(Numbers.written("We have 200,000 users and need more.", locale: Locale(identifier: "en_US"), short: false) == "We have 200,000 users and need more.") }
+
     @Test func numbersInTheDictionaryStay() {
         #expect(Numbers.apply(to: "We met at Studio Fifty Four with twenty people.", keep: ["Studio Fifty Four"]) == "We met at Studio Fifty Four with 20 people.")
     }

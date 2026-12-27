@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Якщо вибрати «Кращий переклад», натомість перекладає модель у SayPill, також на цьому Mac. SayPill завантажує її з huggingface.co. Якщо ця модель не може щось перекласти, допомагає переклад від Apple.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Якщо ви диктуєте німецькою, ваш Mac може завантажити від Apple дані про слова, щоб великі літери були правильними. Ваш текст ніколи не надсилається.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Якщо його ввімкнути, SayPill перекладає те, що ви диктуєте, або те, що читає вам. Це відбувається на цьому Mac за допомогою перекладу від Apple. Для цього ваш Mac може завантажити мови від Apple. Apple може дізнатися, що SayPill перекладає і між якими мовами, але ніколи не дізнається сам текст.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Англійською «200,000» стає «200K», а «2,300,000» — «2.3 million». Німецькою скорочуються лише мільйони. Точні числа залишаються як є.";
 "In System Settings, switch on SayPill under **%@**." = "У Системних параметрах увімкніть SayPill у розділі **%@**.";
 "In use" = "Вибрано";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill може працювати й з меншим доступом, але цьому заважає помилка в macOS 27.0. Коли ви оновите macOS, доступ можна буде змінити в параметрах SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Параметри…";
 "Short messages" = "Короткі повідомлення";
 "Shortcuts" = "Скорочення";
+"Shorten round numbers" = "Скорочувати круглі числа";
 "Should SayPill also read your screen?" = "Хочете, щоб SayPill читав вам з екрана?";
 "Should SayPill also translate for you?" = "Хочете, щоб SayPill ще й перекладав для вас?";
 "Show Setup Again…" = "Показати налаштування знову…";

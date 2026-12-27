@@ -234,7 +234,7 @@ enum ChatLanguage {
             var new = ""
             for piece in pieces(line, into: to, own: own) {
                 guard all || piece.isForeign, piece.text.contains(where: \.isLetter) else { new += piece.text; continue }
-                new += try await translator.translate(piece.text, from: from, to: to).trimmingCharacters(in: .whitespacesAndNewlines) + piece.text.reversed().prefix(while: \.isWhitespace)
+                new += try await translator.translate(FullNumbers.write(piece.text, from: from), from: from, to: to).trimmingCharacters(in: .whitespacesAndNewlines) + piece.text.reversed().prefix(while: \.isWhitespace)
             }
             lines.append(new)
         }

@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are.";
 "In System Settings, switch on SayPill under **%@**." = "In System Settings, switch on SayPill under **%@**.";
 "In use" = "In use";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings.";
@@ -251,6 +252,7 @@
 "Settings…" = "Settings…";
 "Short messages" = "Short messages";
 "Shortcuts" = "Shortcuts";
+"Shorten round numbers" = "Shorten round numbers";
 "Should SayPill also read your screen?" = "Should SayPill also read your screen?";
 "Should SayPill also translate for you?" = "Should SayPill also translate for you?";
 "Show Setup Again…" = "Show Setup Again…";

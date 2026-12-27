@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Ha a „Jobb fordítás” lehetőséget választja, helyette a SayPill egyik modellje fordít, szintén ezen a Macen. A SayPill a huggingface.co oldalról tölti le. Az Apple fordítója lép be, ha ez a modell valamit nem tud lefordítani.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Ha németül diktál, a Mac szóadatokat tölthet le az Apple-től, hogy a nagybetűk helyesek legyenek. A szövegét soha nem küldi el.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Ha bekapcsolja, a SayPill lefordítja, amit diktál, vagy amit felolvas Önnek. Ez ezen a Macen történik, az Apple fordítójával. A Mac ehhez nyelveket tölthet le az Apple-től. Az Apple megtudhatja, hogy a SayPill fordít, és mely nyelvek között, de a szöveget soha.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Angolul a „200,000” „200K” lesz, a „2,300,000” pedig „2.3 million”. Németül csak a milliók rövidülnek. A pontos számok változatlanok maradnak.";
 "In System Settings, switch on SayPill under **%@**." = "Kapcsolja be a SayPillt a Rendszerbeállításokban, itt: **%@**.";
 "In use" = "Használatban";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Kisebb hozzáféréssel is működne, de ezt a macOS 27.0 egyik hibája megakadályozza. A macOS frissítése után átválthat a SayPill beállításaiban.";
@@ -251,6 +252,7 @@
 "Settings…" = "Beállítások…";
 "Short messages" = "Rövid üzenetek";
 "Shortcuts" = "Rövidítések";
+"Shorten round numbers" = "Kerek számok rövidítése";
 "Should SayPill also read your screen?" = "A SayPill a képernyőt is felolvassa?";
 "Should SayPill also translate for you?" = "A SayPill fordítson is Önnek?";
 "Show Setup Again…" = "Beállítás megjelenítése újra…";

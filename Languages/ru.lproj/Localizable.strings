@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Если выбрать «Улучшенный перевод», вместо этого переводит модель в SayPill, тоже на этом Mac. SayPill загружает её с huggingface.co. Если эта модель не может что-то перевести, подключается перевод от Apple.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Если вы диктуете на немецком, ваш Mac может загрузить от Apple данные о словах, чтобы правильно ставить заглавные буквы. Ваш текст никогда не отправляется.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Если его включить, SayPill переводит то, что вы диктуете, или то, что читает вам. Это происходит на этом Mac с помощью перевода от Apple. Для этого ваш Mac может загрузить языки от Apple. Apple может узнать, что SayPill переводит и между какими языками, но никогда не узнает сам текст.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "На английском «200,000» превращается в «200K», а «2,300,000» — в «2.3 million». На немецком сокращаются только миллионы. Точные числа остаются как есть.";
 "In System Settings, switch on SayPill under **%@**." = "В Системных настройках включите SayPill в разделе **%@**.";
 "In use" = "Используется";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill может работать и с меньшим доступом, но этому мешает ошибка в macOS 27.0. Когда вы обновите macOS, доступ можно будет сменить в настройках SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Настройки…";
 "Short messages" = "Короткие сообщения";
 "Shortcuts" = "Сокращения";
+"Shorten round numbers" = "Сокращать круглые числа";
 "Should SayPill also read your screen?" = "Хотите, чтобы SayPill читал вам с экрана?";
 "Should SayPill also translate for you?" = "Хотите, чтобы SayPill ещё и переводил для вас?";
 "Show Setup Again…" = "Показать настройку снова…";

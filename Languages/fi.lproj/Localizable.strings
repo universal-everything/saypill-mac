@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jos valitset ”Parempi käännös”, sen sijaan kääntää SayPillin oma malli, myös tässä Macissa. SayPill lataa sen osoitteesta huggingface.co. Applen käännöstoiminto auttaa, kun malli ei pysty kääntämään jotakin.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jos sanelet saksaksi, Macisi saattaa ladata Applelta sanatietoja, jotta isot kirjaimet menevät oikein. Tekstiäsi ei koskaan lähetetä.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jos otat sen käyttöön, SayPill kääntää sen, mitä sanelet tai mitä se lukee sinulle. Se tapahtuu tässä Macissa Applen käännöstoiminnolla. Macisi saattaa ladata sitä varten kieliä Applelta. Apple voi saada tietää, että SayPill kääntää ja minkä kielten välillä, mutta ei koskaan tekstiä.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Englanniksi ”200,000” on ”200K” ja ”2,300,000” on ”2.3 million”. Saksaksi vain miljoonat lyhenevät. Tarkat luvut pysyvät ennallaan.";
 "In System Settings, switch on SayPill under **%@**." = "Laita SayPill päälle Järjestelmäasetusten kohdassa **%@**.";
 "In use" = "Käytössä";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Se voi toimia pienemmilläkin oikeuksilla, mutta macOS 27.0:n virhe estää sen. Kun olet päivittänyt macOS:n, voit vaihtaa SayPill-apin asetuksissa.";
@@ -251,6 +252,7 @@
 "Settings…" = "Asetukset…";
 "Short messages" = "Lyhyet viestit";
 "Shortcuts" = "Lyhenteet";
+"Shorten round numbers" = "Lyhennä pyöreät luvut";
 "Should SayPill also read your screen?" = "Haluatko, että SayPill lukee myös näyttöäsi?";
 "Should SayPill also translate for you?" = "Haluatko, että SayPill myös kääntää puolestasi?";
 "Show Setup Again…" = "Näytä käyttöönotto uudelleen…";

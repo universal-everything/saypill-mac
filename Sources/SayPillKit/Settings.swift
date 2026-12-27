@@ -31,6 +31,8 @@ public final class Settings: ObservableObject {
     @Published public var writesEmojis: Bool { didSet { store.set(writesEmojis, forKey: "writesEmojis") } }
     /// The emojis used last.
     let emojis: Emojis
+    /// "200K" instead of "200,000".
+    @Published public var shortNumbers: Bool { didSet { store.set(shortNumbers, forKey: "shortNumbers") } }
     @Published public var formatting: Bool { didSet { store.set(formatting, forKey: "formatting") } }
     @Published public var sounds: Bool { didSet { store.set(sounds, forKey: "sounds") } }
     /// Minutes without dictation before the model leaves memory. 0 keeps it loaded.
@@ -108,6 +110,7 @@ public final class Settings: ObservableObject {
         modelID = store.string(forKey: "model").map { SpeechModel.with(id: $0).id } ?? SpeechModel.first().id
         showBar = store.bool(forKey: "showBar")
         formatting = store.bool(forKey: "formatting")
+        shortNumbers = store.object(forKey: "shortNumbers") as? Bool ?? true
         writesEmojis = store.object(forKey: "writesEmojis") as? Bool ?? true
         sounds = store.bool(forKey: "sounds")
         idleMinutes = store.integer(forKey: "idleMinutes")

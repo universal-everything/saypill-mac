@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jekk tagħżel “Traduzzjoni aħjar”, minflok jittraduċi mudell f’SayPill, ukoll fuq dan il-Mac. SayPill tniżżlu minn huggingface.co. It-traduzzjoni ta’ Apple tidħol meta dak il-mudell ma jkunx jista’ jittraduċi xi ħaġa.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jekk tiddetta bil-Ġermaniż, il-Mac tiegħek jista’ jniżżel dejta dwar il-kliem mingħand Apple, biex l-ittri kbar ikunu korretti. It-test tiegħek qatt ma jintbagħat.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jekk tixgħelha, SayPill tittraduċi dak li tiddetta jew dak li taqralek. Dan isir fuq dan il-Mac, bit-traduzzjoni ta’ Apple. Il-Mac tiegħek jista’ jniżżel lingwi mingħand Apple għal dan. Apple tista’ tkun taf li SayPill tittraduċi u bejn liema lingwi, iżda qatt it-test.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Bl-Ingliż, “200,000” isir “200K” u “2,300,000” isir “2.3 million”. Bil-Ġermaniż jitqassru biss il-miljuni. In-numri eżatti jibqgħu kif inhuma.";
 "In System Settings, switch on SayPill under **%@**." = "F’“System Settings”, ixgħel SayPill taħt **%@**.";
 "In use" = "Qed jintuża";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Tista’ taħdem b’inqas aċċess, iżda żball f’macOS 27.0 ma jħallix. Ladarba taġġorna macOS, tista’ taqleb fil-preferenzi ta’ SayPill.";
@@ -251,6 +252,7 @@
 "Settings…" = "Preferenzi…";
 "Short messages" = "Messaġġi qosra";
 "Shortcuts" = "Abbrevjazzjonijiet";
+"Shorten round numbers" = "Qassar in-numri tondi";
 "Should SayPill also read your screen?" = "Trid li SayPill taqralek l-iskrin ukoll?";
 "Should SayPill also translate for you?" = "Trid li SayPill tittraduċi għalik ukoll?";
 "Show Setup Again…" = "Erġa’ uri s-setup…";

@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jei pasirinksite „Geresnis vertimas“, vietoj to vers SayPill modelis, taip pat šiame „Mac“. SayPill jį atsisiunčia iš huggingface.co. „Apple“ vertimas pasitelkiamas, kai šis modelis ko nors negali išversti.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jei diktuojate vokiškai, jūsų „Mac“ gali atsisiųsti žodžių duomenų iš „Apple“, kad didžiosios raidės būtų teisingos. Jūsų tekstas niekada nesiunčiamas.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jei įjungsite, SayPill vers tai, ką diktuojate arba ką jums skaito. Tai vyksta šiame „Mac“, naudojant „Apple“ vertimą. Tam jūsų „Mac“ gali atsisiųsti kalbų iš „Apple“. „Apple“ gali sužinoti, kad SayPill verčia ir iš kokios kalbos į kokią, bet niekada nesužino teksto.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Anglų kalba „200,000“ tampa „200K“, o „2,300,000“ – „2.3 million“. Vokiečių kalba trumpinami tik milijonai. Tikslūs skaičiai lieka, kokie yra.";
 "In System Settings, switch on SayPill under **%@**." = "Atidarykite „System Settings“ ir įjunkite SayPill skiltyje **%@**.";
 "In use" = "Naudojamas";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Ji gali veikti ir su mažesne prieiga, bet tam trukdo „macOS 27.0“ klaida. Atnaujinę „macOS“, galėsite tai perjungti SayPill nustatymuose.";
@@ -251,6 +252,7 @@
 "Settings…" = "Nustatymai…";
 "Short messages" = "Trumpos žinutės";
 "Shortcuts" = "Trumpiniai";
+"Shorten round numbers" = "Trumpinti apvalius skaičius";
 "Should SayPill also read your screen?" = "Ar SayPill turėtų balsu skaityti ir ekraną?";
 "Should SayPill also translate for you?" = "Ar SayPill turėtų jums ir versti?";
 "Show Setup Again…" = "Vėl rodyti sąranką…";

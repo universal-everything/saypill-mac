@@ -173,7 +173,7 @@ private final class Room: @unchecked Sendable {
     @Test func laysOutHoursOfTextQuickly() async {
         let one = ["My older sister opened the window on a cold morning, and then everybody went home and talked about it for a while.", "It cost twenty five euros.", "By the way, Anna called.", "The young doctor repaired the roof with great pleasure."]
         let text = (0..<3600).map { one[$0 % 4] }.joined(separator: " "), start = Date()
-        let numbers = Numbers.apply(to: text, keep: ["SayPill"], locale: Locale(identifier: "en_US"))
+        let numbers = SpokenEmail.apply(to: Numbers.written(text, keep: ["SayPill"], locale: Locale(identifier: "en_US")), keep: ["SayPill"])
         let a = Date(); let words = WordList.apply(["SayPill", "Universal Everything"], to: numbers, judge: { _ in .unknown })
         let b = Date(); let out = await TextLayout.format(words, for: .text) { _ in nil }
         let end = Date(), whole = [a.timeIntervalSince(start), b.timeIntervalSince(a), end.timeIntervalSince(b)]

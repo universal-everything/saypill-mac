@@ -129,6 +129,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Kui valid „Parem tõlge“, tõlgib selle asemel SayPilli mudel, samuti selles Macis. SayPill laadib selle alla saidilt huggingface.co. Apple’i tõlge tuleb appi, kui see mudel ei saa midagi tõlkida.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Kui dikteerid saksa keeles, võib sinu Mac Apple’ilt sõnaandmeid alla laadida, et suured tähed oleksid õiged. Sinu teksti ei saadeta kunagi.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Kui selle sisse lülitad, tõlgib SayPill seda, mida dikteerid või mida ta sulle ette loeb. See toimub selles Macis, Apple’i tõlke abil. Selleks võib sinu Mac Apple’ilt keeli alla laadida. Apple võib teada saada, et SayPill tõlgib ja milliste keelte vahel, kuid mitte kunagi teksti.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Inglise keeles saab „200,000“ kujule „200K“ ja „2,300,000“ kujule „2.3 million“. Saksa keeles lühenevad ainult miljonid. Täpsed arvud jäävad samaks.";
 "In System Settings, switch on SayPill under **%@**." = "Ava „System Settings“ ja lülita SayPill sisse jaotises **%@**.";
 "In use" = "Kasutusel";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "See saab töötada ka väiksema juurdepääsuga, kuid macOS 27.0 viga takistab seda. Kui oled macOS-i uuendanud, saad selle SayPilli seadetes ümber lülitada.";
@@ -251,6 +252,7 @@
 "Settings…" = "Seaded…";
 "Short messages" = "Lühikesed sõnumid";
 "Shortcuts" = "Lühendid";
+"Shorten round numbers" = "Lühenda ümmargusi arve";
 "Should SayPill also read your screen?" = "Kas SayPill võiks ka ekraani ette lugeda?";
 "Should SayPill also translate for you?" = "Kas SayPill võiks sinu jaoks ka tõlkida?";
 "Show Setup Again…" = "Näita seadistamist uuesti…";
