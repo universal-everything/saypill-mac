@@ -13,7 +13,8 @@ struct PrivacyView: View {
             Section {
                 fact("lock.fill", "Everything runs on this Mac", "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads.")
                 fact("waveform", "Your voice is never saved", "SayPill keeps the sound only until it has turned it into text. Then it’s gone.")
-                fact("network", "When SayPill goes online", "It downloads speech models and voices from huggingface.co, or from GitHub if that doesn’t work. Once a day, it asks saypill.com whether there’s an update, and updates come from GitHub. Your voice and your text are never sent. You can turn off the daily check under General.")
+                fact("network", "When SayPill goes online", "It downloads speech models and voices from huggingface.co, or from GitHub if that doesn’t work. Once a day, it asks saypill.com whether there’s an update, and updates come from GitHub. Your voice and your text are never sent. You can turn off the daily check under General.",
+                     "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent.")
             }
             Section("What SayPill looks at") {
                 fact("keyboard", "Your keyboard", "SayPill notices when you press the dictation key. While you dictate, it also notices other keys, so that you can cancel with `Esc`. It never saves what you type.")
