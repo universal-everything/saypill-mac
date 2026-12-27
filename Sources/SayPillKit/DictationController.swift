@@ -358,6 +358,7 @@ public final class DictationController: ObservableObject {
         case .toggleTranslation: change { $0.toggle() }
         case .nextLanguage: change(after: stepSeconds) { $0.move(1) }
         case .previousLanguage: change(after: stepSeconds) { $0.move(-1) }
+        case .takeLanguage: takeLanguage()
         }
     }
 
@@ -414,6 +415,12 @@ public final class DictationController: ObservableObject {
         guard session != nil || isReading else { return }
         output.choose(language); nameForAMoment()
         if session != nil { remember(output) } else { readInChosen() }
+    }
+    /// The language is right, so the row goes away and the arrow keys are free again.
+    func takeLanguage() {
+        guard output.isOpen else { return }
+        if readingChoice != nil { readInChosen() }
+        rowTimer?.cancel(); output.close(); isOverRow = false; output.name(true); nameForAMoment()
     }
     func toggleLanguages() { output.toggleRow(); closeRowSoon() }
     /// `after`: a text that is read starts anew with every change, so it waits this long for the next step.

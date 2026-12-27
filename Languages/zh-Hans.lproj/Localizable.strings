@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "按 `%@` 和 `%@`";
 "Press `Esc`" = "按 `Esc`";
 "Press `←` or `→` while it reads" = "朗读时按 `←` 或 `→`";
+"Press `↩ Return`" = "按 `↩ Return`";
 "Press them again, or `Esc`" = "再按一次，或按 `Esc`";
 "Privacy" = "隐私";
 "Privacy…" = "隐私…";
@@ -275,6 +276,7 @@
 "Stops reading" = "停止朗读";
 "Symbols" = "符号";
 "System & App Protection Override" = "系统与App保护覆盖";
+"Takes this language" = "选定这种语言";
 "Talk" = "说话";
 "Talk in your language" = "用你的语言说话";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "你说话，SayPill 就会输入到你正在使用的 App 中。一切都在这台 Mac 上进行。你的语音和文字绝不会离开这台 Mac。";

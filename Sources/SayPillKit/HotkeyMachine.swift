@@ -6,12 +6,13 @@ import Foundation
 ///   Esc                     -> discard
 ///   Shift                   -> translate or not, if translation is on
 ///   Tab, arrow left, right  -> through the languages, while their row is open
+///   Return                  -> takes the language and closes the row
 ///   key + anything else     -> it was a normal shortcut (Fn + arrow), so discard, but never after a few seconds of talking
 public struct HotkeyMachine {
-    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel, toggleTranslation, nextLanguage, previousLanguage }
+    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel, toggleTranslation, nextLanguage, previousLanguage, takeLanguage }
     public enum State: Equatable { case idle, holding(since: TimeInterval), locked }
 
-    static let space: UInt16 = 49, escape: UInt16 = 53, tab: UInt16 = 48
+    static let space: UInt16 = 49, escape: UInt16 = 53, tab: UInt16 = 48, returns: Set<UInt16> = [36, 76]
     static let tapLimit = 0.35, doubleTapGap = 0.5
 
     public private(set) var state = State.idle
@@ -24,7 +25,7 @@ public struct HotkeyMachine {
     var isChoosing = false, arrowsElsewhere = false
     /// Something is being read, and the row belongs to that.
     var isReading = false
-    static let arrows: [UInt16: Action] = [123: .previousLanguage, 115: .previousLanguage, 124: .nextLanguage, 119: .nextLanguage, tab: .nextLanguage]  // with Fn they are Home and End
+    static let arrows: [UInt16: Action] = [123: .previousLanguage, 115: .previousLanguage, 124: .nextLanguage, 119: .nextLanguage, tab: .nextLanguage, 36: .takeLanguage, 76: .takeLanguage]  // with Fn they are Home and End
 
     public init() {}
 
@@ -68,11 +69,13 @@ public struct HotkeyMachine {
     public mutating func key(_ code: UInt16, down: Bool, at time: TimeInterval = 0, isShortcut: Bool = false) -> (actions: [Action], swallow: Bool) {
         shiftAlone = false
         guard down else { return ([], swallowed.remove(code) != nil) }
-        if isChoosing, state != .idle || isReading, let step = Self.arrows[code], code != Self.tab || !isShortcut {
+        if isChoosing, state != .idle || isReading, let step = Self.arrows[code], !isShortcut || code != Self.tab && !Self.returns.contains(code) {
             guard !arrowsElsewhere else { return ([], false) }
             swallowed.insert(code)
             return ([step], true)
         }
+        // Return has closed the row and is still held down. It must not send anything.
+        if Self.returns.contains(code), swallowed.contains(code) { return ([], true) }
         switch (state, code) {
         case (.holding, Self.space):
             state = .locked

@@ -73,9 +73,33 @@ import Testing
         for other in [CGEventFlags.maskCommand, .maskShift, .maskAlternate, .maskControl] { #expect(press(123, other.rawValue) == nil) }
         m.choosesForTests(true)
         let step = m.process(.keyDown, code: 124, flags: always, at: 3); #expect(step.read == nil && step.actions == [.nextLanguage], "while the row of languages is open, the arrow keys belong to it")
+        let take = m.process(.keyDown, code: 36, flags: 0, at: 3.2); #expect(take.actions == [.takeLanguage] && take.swallow)
+        m.choosesForTests(false); #expect(m.process(.keyDown, code: 36, flags: 0, at: 3.6).swallow, "held down, it must not send anything")
+        #expect(m.process(.keyUp, code: 36, flags: 0, at: 3.7).swallow && !m.process(.keyDown, code: 36, flags: 0, at: 3.8).swallow, "a normal Return again"); m.choosesForTests(true)
         _ = m.process(.keyUp, code: 124, flags: always, at: 3.1); m.choosesForTests(false); #expect(press(124) == .forward)
         m.setSkips(true, elsewhere: true); #expect(press(124) == nil, "macOS brings it already, never twice")
         m.setSkips(false, elsewhere: false); #expect(press(124) == nil)
+    }
+    /// Without access to all apps, macOS gives the arrow keys to SayPill, each to only one of the two.
+    @MainActor private final class Given: ArrowKeys {
+        var isOn = false
+        override func start(modifiers: Int, onlyArrows: Bool) -> Bool { isOn = true; return true }
+        override func stop() { isOn = false }
+    }
+    @MainActor @Test func arrowsJumpOrChangeTheLanguageWithoutAccess() {
+        let m = monitor(), jumps = Given(), languages = Given(); m.skipArrows = jumps; m.arrows = languages
+        var got: [String] = []
+        m.onRead = { got.append("\($0)") }; m.onAction = { got.append("\($0)") }
+        func press() -> [String] { got = []; for keys in [jumps, languages] where keys.isOn { keys.onStep(1); keys.onStep(-1) }; return got }
+        m.setReading(active: true); m.setReading(skips: true); #expect(press() == ["forward", "back"])
+        for _ in 0..<2 {
+            m.setChoosing(true); #expect(press() == ["nextLanguage", "previousLanguage"])
+            m.setChoosing(false); #expect(press() == ["forward", "back"], "they jump again after the row has closed")
+        }
+        m.setChoosing(true); m.setReading(skips: false); #expect(press() == ["nextLanguage", "previousLanguage"], "paused with the row open")
+        m.setReading(skips: true); #expect(press() == ["nextLanguage", "previousLanguage"], "goes on, and the row is still open")
+        m.setChoosing(false); #expect(press() == ["forward", "back"])
+        m.setReading(skips: false); m.setReading(active: false); #expect(press() == [], "the arrow keys are free again")
     }
     @Test func startsInAQuietPlace() {
         var sound = [Float](repeating: 0.5, count: 10_000); for i in 5_200..<5_260 { sound[i] = 0 }
@@ -83,8 +107,10 @@ import Testing
         #expect(VoicePlayer.quiet(sound, near: 0, rate: 1000) == 0 && VoicePlayer.quiet([], near: 3, rate: 1000) == 3)
     }
     @Test func theOtherWayRound() async {
+        let two = [Spot(from: 0, to: 9, top: 615, bottom: 634, letters: 1), Spot(from: 0, to: 9, top: 645, bottom: 664, letters: 1)]
+        #expect(ReadingPath.fits(284, top: 235, spots: two) && !ReadingPath.fits(664, top: 235, spots: two) && ReadingPath.fits(.infinity, top: 235, spots: two) && ReadingPath.fits(664, top: 235, spots: []))
         #expect(ReadingPath.scrollBack(height: 1000, word: 500) == nil && ReadingPath.scrollBack(height: 1000, word: 1200) == nil && ReadingPath.scrollBack(height: 1000, word: .infinity) == nil)
-        #expect(ReadingPath.scrollBack(height: 1000, word: 20) == -280 && ReadingPath.scrollBack(height: 1000, word: -900) == -500)
+        #expect(ReadingPath.scrollBack(height: 1000, word: 20) == -400 && ReadingPath.scrollBack(height: 1000, word: 150) == -270 && ReadingPath.scrollBack(height: 1000, word: 250) == nil && ReadingPath.scrollBack(height: 1000, word: -900) == -500)
         var done = 0; await WindowText.glide(-60) { done += $0 }; #expect(done == -60)
         #expect(ScrollingHand.isPerson(mark: 0, delta: -3, gliding: true, up: true) && !ScrollingHand.isPerson(mark: 0, delta: 3, gliding: true, up: true))
     }

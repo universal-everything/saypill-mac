@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Nospiediet `%@` un `%@`";
 "Press `Esc`" = "Nospiediet `Esc`";
 "Press `←` or `→` while it reads" = "Lasīšanas laikā nospiediet `←` vai `→`";
+"Press `↩ Return`" = "Nospiediet `↩ Return`";
 "Press them again, or `Esc`" = "Nospiediet tos vēlreiz vai `Esc`";
 "Privacy" = "Privātums";
 "Privacy…" = "Privātums…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Beidz lasīt";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
+"Takes this language" = "Izvēlas šo valodu";
 "Talk" = "Runājiet";
 "Talk in your language" = "Runājiet savā valodā";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Runājiet, un SayPill raksta lietotnē, kuru izmantojat. Viss notiek šajā Mac. Jūsu balss un teksts to nekad nepamet.";

@@ -116,7 +116,7 @@ final class HotkeyMonitor {
     @MainActor private var wantsSkips = false
     /// `elsewhere`: macOS already gives the arrow keys to SayPill in another way.
     func setSkips(_ on: Bool, elsewhere: Bool) { lock.withLock { skips = on; skipsElsewhere = elsewhere; if !on { skipKeys = [] } } }
-    @MainActor private lazy var skipArrows = ArrowKeys()
+    @MainActor lazy var skipArrows = ArrowKeys()
 
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
@@ -127,13 +127,14 @@ final class HotkeyMonitor {
         if on { lock.withLock { machine.isChoosing = true }; updateSkips() }  // macOS gives each key to only one of them
         defer { if !on { updateSkips() } }
         if on, !full {
-            arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : .nextLanguage) }
+            arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : $0 > 0 ? .nextLanguage : .takeLanguage) }
             let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : 0)
             lock.withLock { machine.arrowsElsewhere = works }
         } else { arrows.stop(); lock.withLock { machine.arrowsElsewhere = false } }
         lock.withLock { machine.isChoosing = on }
     }
-    @MainActor private lazy var arrows = ArrowKeys()
+    /// Only tests put others here.
+    @MainActor lazy var arrows = ArrowKeys()
     /// Without taking the real arrow keys away from anybody.
     func choosesForTests(_ on: Bool) { lock.withLock { machine.isChoosing = on } }
     func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }

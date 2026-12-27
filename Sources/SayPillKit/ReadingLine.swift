@@ -390,6 +390,8 @@ struct PageFollower {
         guard source != nil, let mark = marks.last(where: { $0.passage == passage && $0.begin <= head }) ?? marks.first(where: { $0.passage == passage }) else { return nil }
         return follower.isLost ? .infinity : mark.spot.bottom - CGFloat(follower.offset)
     }
+    /// Of the window.
+    var height: CGFloat { size.height }
     /// Seconds until the passage is over.
     var left: Double { length - time() }
     /// For checks: whether the line can be seen now.

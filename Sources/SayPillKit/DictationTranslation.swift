@@ -23,6 +23,7 @@ struct DictationTranslation: View {
                     if showsKeys {
                     KeyRow(keys: "Tap `⇧ Shift` while you talk", does: "Turns translation on or off")
                     KeyRow(keys: "Then press `⇥ Tab`, `←` or `→`", does: "Changes the language")
+                    KeyRow(keys: "Press `↩ Return`", does: "Takes this language")
                     KeyRow(keys: "Say “in Spanish” first", does: "Translates what you say after it")
                     }
                     Toggle(isOn: $settings.recognizesChat) {

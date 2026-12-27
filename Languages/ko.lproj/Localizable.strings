@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "`%@` 및 `%@` 누르기";
 "Press `Esc`" = "`Esc` 누름";
 "Press `←` or `→` while it reads" = "읽는 동안 `←` 또는 `→` 누르기";
+"Press `↩ Return`" = "`↩ Return` 누르기";
 "Press them again, or `Esc`" = "다시 누르거나 `Esc` 누르기";
 "Privacy" = "개인정보";
 "Privacy…" = "개인정보 보호…";
@@ -275,6 +276,7 @@
 "Stops reading" = "읽기를 중단합니다";
 "Symbols" = "기호";
 "System & App Protection Override" = "시스템 및 앱 보호 기능 오버라이드";
+"Takes this language" = "이 언어를 선택합니다";
 "Talk" = "말하기";
 "Talk in your language" = "내 언어로 말하기";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "말하면 SayPill이 사용 중인 앱에 입력합니다. 모든 작업은 이 Mac에서 이루어집니다. 음성과 텍스트는 절대 Mac을 벗어나지 않습니다.";

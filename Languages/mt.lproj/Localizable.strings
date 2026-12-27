@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Agħfas `%@` u `%@`";
 "Press `Esc`" = "Agħfas `Esc`";
 "Press `←` or `→` while it reads" = "Agħfas `←` jew `→` waqt il-qari";
+"Press `↩ Return`" = "Agħfas `↩ Return`";
 "Press them again, or `Esc`" = "Erġa’ agħfashom, jew `Esc`";
 "Privacy" = "Privatezza";
 "Privacy…" = "Privatezza…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Twaqqaf il-qari";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
+"Takes this language" = "Tagħżel din il-lingwa";
 "Talk" = "Tkellem";
 "Talk in your language" = "Tkellem bil-lingwa tiegħek";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Tkellem, u SayPill tikteb fl-app li qed tuża. Kollox isir fuq dan il-Mac. Leħnek u t-test tiegħek qatt ma joħorġu minnu.";

@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Натиснете `%@` и `%@`";
 "Press `Esc`" = "Натиснете `Esc`";
 "Press `←` or `→` while it reads" = "Натиснете `←` или `→` по време на четенето";
+"Press `↩ Return`" = "Натиснете `↩ Return`";
 "Press them again, or `Esc`" = "Натиснете ги пак или `Esc`";
 "Privacy" = "Лични данни";
 "Privacy…" = "Лични данни…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Спира четенето";
 "Symbols" = "Символи";
 "System & App Protection Override" = "System & App Protection Override";
+"Takes this language" = "Избира този език";
 "Talk" = "Говорете";
 "Talk in your language" = "Говорете на своя език";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Говорете и SayPill пише думите ви в приложението, което използвате. Всичко става на този Mac. Гласът и текстът ви никога не го напускат.";

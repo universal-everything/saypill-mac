@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "`%@` und `%@` drücken";
 "Press `Esc`" = "`Esc` drücken";
 "Press `←` or `→` while it reads" = "`←` oder `→` beim Vorlesen drücken";
+"Press `↩ Return`" = "`↩ Eingabe` drücken";
 "Press them again, or `Esc`" = "Noch mal drücken oder `Esc`";
 "Privacy" = "Datenschutz";
 "Privacy…" = "Datenschutz…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Stoppt das Vorlesen";
 "Symbols" = "Symbole";
 "System & App Protection Override" = "Umgehen von Schutzfunktionen für System und Apps";
+"Takes this language" = "Übernimmt diese Sprache";
 "Talk" = "Sprechen";
 "Talk in your language" = "In deiner Sprache sprechen";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Sprich, und SayPill schreibt es in die App, die du gerade benutzt. Alles passiert auf diesem Mac. Deine Stimme und dein Text verlassen ihn nie.";

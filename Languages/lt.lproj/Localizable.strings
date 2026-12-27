@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Paspauskite `%@` ir `%@`";
 "Press `Esc`" = "Paspauskite `Esc`";
 "Press `←` or `→` while it reads" = "Skaitymo metu paspauskite `←` arba `→`";
+"Press `↩ Return`" = "Paspauskite `↩ Return`";
 "Press them again, or `Esc`" = "Paspauskite juos vėl arba `Esc`";
 "Privacy" = "Privatumas";
 "Privacy…" = "Privatumas…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Baigia skaityti";
 "Symbols" = "Simboliai";
 "System & App Protection Override" = "System & App Protection Override";
+"Takes this language" = "Pasirenka šią kalbą";
 "Talk" = "Kalbėkite";
 "Talk in your language" = "Kalbėkite savo kalba";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Kalbėkite, o SayPill rašys į programą, kurią naudojate. Viskas vyksta šiame „Mac“. Jūsų balsas ir tekstas niekada jo nepalieka.";
