@@ -160,6 +160,27 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         for same in ["You look so good, and the cloud is gone.", "We whisper and it flows.", "Use the max size, I have ben there on macOS.", "Jane said: say. Pill two.", ""] { #expect(fix(same) == same) }
         #expect(WordList.apply(["", " ", "+"], to: "Hello +.") { _ in .unknown } == "Hello +.")
     }
+    /// What the speech models really wrote for "say pill dot com", in five languages.
+    @MainActor @Test func dictionaryKnowsAddresses() {
+        func fix(_ s: String, _ words: [String] = [Settings.address]) -> String { WordList.apply(words, to: s, judge: WordList.spelling(for: s)) }
+        for heard in ["saypill.com", "sapil.com", "saipil.com", "seipil.com", "Seipel.com", "saypil.com", "Say pill.com", "say-pill.COM", "say pill com"] {
+            #expect(fix("Go to \(heard) and click download.").lowercased() == "go to saypill.com and click download.", "\(heard)")
+            #expect(fix("Du kannst es auf \(heard) herunterladen.").contains("auf SayPill."), "\(heard)")
+        }
+        #expect(fix("Saypill.com") == "SayPill.com" && fix("See sapil.com.", ["saypill", Settings.address]) == "See SayPill.com.", "wins over the user's own word without the ending")
+        for same in ["Herr Seipel kommt morgen.", "Sibyl.com, supple.com, simple.com, sample.com, paypal.com and apple.com.", "Did you say pill or bill?", "Seipel.community", "I like sapil.", "saipil.de"] { #expect(fix(same) == same) }
+        #expect(fix("We use node.js here.", ["Node.js"]) == "We use Node.js here." && fix("Write to tom@sapil.com", ["tom@example.com"]) == "Write to tom@sapil.com")
+    }
+    /// Once for everyone, also for people who had SayPill before. Whoever removes it doesn't get it back.
+    @MainActor @Test func addressIsThereFromTheStart() {
+        let store = UserDefaults(suiteName: "saypill-address-\(UUID())")!, folder = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-address-\(UUID())")
+        store.set(["LUKSO", "saypill"], forKey: "dictionary")
+        let old = Settings(store: store, folder: folder)
+        #expect(old.dictionary == ["LUKSO", "saypill", "SayPill.com"] && Settings(store: store, folder: folder).dictionary == old.dictionary)
+        old.dictionary.removeLast()
+        #expect(Settings(store: store, folder: folder).dictionary == ["LUKSO", "saypill"])
+        #expect(Settings(store: UserDefaults(suiteName: "saypill-address-\(UUID())")!, folder: folder).dictionary == ["SayPill.com"])
+    }
     @MainActor @Test func dictionaryKnowsRealWords() {
         let text = "The weather is nice. I met John Miller in Berlin, and Vajlstiller called."
         let judge = WordList.spelling(for: text)

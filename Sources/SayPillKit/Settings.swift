@@ -35,6 +35,7 @@ public final class Settings: ObservableObject {
     @Published public var idleMinutes: Int { didSet { store.set(idleMinutes, forKey: "idleMinutes") } }
     @Published public var corrections: [Correction] { didSet { store.set(try? JSONEncoder().encode(corrections), forKey: "corrections") } }
     /// Names and other words, spelled the way the user wants them. See WordList.
+    static let address = "SayPill.com"
     @Published public var dictionary: [String] { didSet { store.set(dictionary, forKey: "dictionary") } }
     @Published public var keepHistory: Bool { didSet { store.set(keepHistory, forKey: "keepHistory"); if !keepHistory { history = [] } } }
     @Published public var history: [HistoryEntry] { didSet { saveHistory() } }
@@ -100,7 +101,13 @@ public final class Settings: ObservableObject {
         idleMinutes = store.integer(forKey: "idleMinutes")
         corrections = store.data(forKey: "corrections").flatMap { try? JSONDecoder().decode([Correction].self, from: $0) }
             ?? []
-        dictionary = store.stringArray(forKey: "dictionary") ?? []
+        var words = store.stringArray(forKey: "dictionary") ?? []
+        // People tell others about SayPill. Only once, so that it stays away if someone removes it.
+        if !store.bool(forKey: "knowsSayPill") {
+            store.set(true, forKey: "knowsSayPill")
+            if !words.contains(where: { $0.caseInsensitiveCompare(Self.address) == .orderedSame }) { words.append(Self.address); store.set(words, forKey: "dictionary") }
+        }
+        dictionary = words
         keepHistory = store.bool(forKey: "keepHistory")
         history = []
         if let old = entries(in: historyFile) { history = old } else { isUnread = true }

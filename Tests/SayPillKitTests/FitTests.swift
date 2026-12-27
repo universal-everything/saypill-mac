@@ -44,6 +44,7 @@ import Testing
         #expect(write("Will.", into: "Ask [him] about it.", names: ["Will Smith"], language: "en") == "Ask Will about it.")
         #expect(write("Around 5 p.m.", into: "Come [later] today.", language: "en") == "Come around 5 p.m. today." && write("Really?", into: "It is [good] so.", language: "en") == "It is really so.")
     }
+    @Test func addresses() { #expect(write("SayPill.com.", into: "Go to [it] now.", language: "en") == "Go to SayPill.com now.") }
     /// The language is found in the field when none is picked.
     @Test func findsTheLanguage() {
         #expect(write("Termin.", into: "Leider kann ich den [Tag] morgen nicht einhalten.") == "Leider kann ich den Termin morgen nicht einhalten.")

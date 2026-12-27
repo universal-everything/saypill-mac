@@ -42,10 +42,10 @@ enum Fit {
         guard let old = selected.last(where: { !$0.isWhitespace }), !".!?…".contains(old), isOne else { return false }
         return next != nil || goesOn
     }
-    /// "Well...", "p.m." and "etc." keep theirs.
+    /// "Well...", "p.m." and "etc." keep theirs, but not "SayPill.com."
     private static func needsStop(_ text: String) -> Bool {
         let word = text.split(whereSeparator: \.isWhitespace).last.map { $0.dropLast() } ?? ""
-        return word.isEmpty || word.contains(".") || ["etc", "usw", "bzw", "ca", "inkl", "evtl", "dr", "mr", "mrs", "inc", "nr"].contains(word.lowercased())
+        return word.isEmpty || word.hasSuffix(".") || word.contains(".") && word.split(separator: ".").allSatisfy { $0.count <= 2 } || ["etc", "usw", "bzw", "ca", "inkl", "evtl", "dr", "mr", "mrs", "inc", "nr"].contains(word.lowercased())
     }
     /// Nil unless the text starts with a word that has a capital letter only at the beginning. "USA", "iPhone" and "McDonald" stay.
     private static func firstWord(of text: String) -> String? {

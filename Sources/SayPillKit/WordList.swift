@@ -8,7 +8,8 @@ enum WordList {
     typealias Judge = (String) -> Kind
 
     static func apply(_ words: [String], to text: String, judge: Judge) -> String {
-        let entries = words.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }.map(Entry.init).filter { $0.sound.count >= 2 }
+        let clean = words.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let entries = clean.flatMap { word in Entry.address(word).map { [$0, Entry(word, exactly: true)] } ?? [Entry(word)] }.filter { $0.sound.count >= 2 }
         guard !entries.isEmpty else { return text }
         let tokens = tokens(text), widest = entries.map(\.parts).max()! + 2
         var kinds: [String: Kind] = [:], found: [Match] = []
@@ -19,14 +20,18 @@ enum WordList {
                 if end > start, !tokens[end].joined { break }
                 sound = squeezed(sound + tokens[end].sound); letters += tokens[end].letters
                 for entry in entries where end - start < entry.parts + 2 {
+                    // "sapil.com": the ending is right, so the name in front of it may be wrong. It wins over the same word without an ending.
+                    let bonus = entry.ending.isEmpty ? 0 : 0.5
+                    if !entry.ending.isEmpty, !follows(entry.ending, in: text, at: tokens[end].range.upperBound) { continue }
                     if letters == entry.letters {  // only capitals or a space differ. "max" and "ben" can be ordinary words
-                        if letters.count >= 5 || kind(tokens[start].word) != .common { found.append(Match(range: start...end, entry: entry.text, score: 2)) }
+                        if letters.count >= 5 || !entry.ending.isEmpty || kind(tokens[start].word) != .common { found.append(Match(range: start...end, entry: entry.text, score: 2 + bonus)) }
                         continue
                     }
+                    if entry.exactly { continue }
                     guard abs(sound.count - entry.sound.count) <= max(1, entry.sound.count / 3), let a = sound.first, let b = entry.sound.first, swap(a, b) <= 0.5 else { continue }
                     let score = 1 - distance(sound, entry.sound) / Double(max(sound.count, entry.sound.count))
-                    guard score >= 0.8, score >= needed(tokens[start...end].map { kind($0.word) }, tokens[start...end].map(\.word), entry) else { continue }
-                    found.append(Match(range: start...end, entry: entry.text, score: score))
+                    guard score >= 0.8, score == 1 && !entry.ending.isEmpty || score >= needed(tokens[start...end].map { kind($0.word) }, tokens[start...end].map(\.word), entry) else { continue }
+                    found.append(Match(range: start...end, entry: entry.text, score: score + bonus))
                 }
             }
         }
@@ -77,12 +82,26 @@ enum WordList {
 
     private struct Entry {
         let text: String, sound: [Character], letters: String, parts: Int
-        init(_ text: String) {
+        /// What has to follow, such as ".com".
+        let ending: String
+        /// Only the same letters count. "Seipel kommt" sounds much like "SayPill.com".
+        let exactly: Bool
+        /// The name in "SayPill.com" or "Node.js".
+        static func address(_ text: String) -> Entry? {
+            guard let ending = text.range(of: "(?<=[\\p{L}\\p{N}])(?:\\.\\p{L}{2,})+$", options: .regularExpression), !text.contains(where: { $0.isWhitespace || "@/".contains($0) }) else { return nil }
+            return Entry(String(text[..<ending.lowerBound]), ending: String(text[ending]))
+        }
+        init(_ text: String, ending: String = "", exactly: Bool = false) {
+            self.ending = ending; self.exactly = exactly
             let tokens = WordList.tokens(text)
             self.text = text; parts = max(1, tokens.count)
             sound = tokens.reduce([]) { squeezed($0 + $1.sound) }
             letters = tokens.map { $0.letters }.joined()
         }
+    }
+    private static func follows(_ ending: String, in text: String, at place: String.Index) -> Bool {
+        guard let range = text.range(of: ending, options: [.anchored, .caseInsensitive], range: place..<text.endIndex) else { return false }
+        return text[range.upperBound...].first.map { !$0.isLetter && !$0.isNumber } ?? true
     }
     private struct Match { let range: ClosedRange<Int>, entry: String, score: Double }
     private struct Token {
