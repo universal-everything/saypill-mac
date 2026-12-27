@@ -289,7 +289,10 @@
 "The speech model is missing" = "缺少语音模型";
 "The speech model is missing." = "缺少语音模型。";
 "The speech model is still downloading" = "语音模型仍在下载";
-"The voices above don’t speak this language." = "上面的声音不会说这种语言。";
+"Default voice" = "默认声音";
+"Reads every language that has no voice of its own below." = "朗读下面没有专用声音的所有语言。";
+"The default voice doesn’t speak this language." = "默认声音不会说这种语言。";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "每个声音专为一种语言制作，听起来更像真人。下载后，可以在上面选择。";
 "The voices are still downloading" = "嗓音仍在下载";
 "The voices don’t speak this language" = "这些嗓音不支持此语言";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "警告看起来吓人，是因为 macOS 列出了拥有此权限的 App 可能做到的所有事情。";
@@ -298,7 +301,6 @@
 "There’s no text here" = "这里没有文字";
 "These also stay on this Mac." = "这些内容也保留在这台 Mac 上。";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "这些部分归各自作者所有，不附带任何担保。出现作者的名称并不表示他们为 SayPill 背书。";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "它们只会说这里列出的语言。其他所有语言，SayPill 都用你在上面选择的声音朗读。";
 "This is how I sound when I read to you." = "我为你朗读时，就是这个声音。";
 "This needs extended access. You can set it up below." = "这需要扩展权限。你可以在下方设置。";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "此权限比其他权限大得多。它允许 App 控制你的整台 Mac，因此 Mac 会显示强烈警告。没有更小的权限可以替代。SayPill 只用它来粘贴文字、在为你朗读时滚动、留意听写键，以及查看光标所在栏的类型。在浏览器中，它还会查看窗口标题，以便识别邮件。这些内容都不会被存储或发送。";

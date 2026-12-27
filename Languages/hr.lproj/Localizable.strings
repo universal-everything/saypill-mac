@@ -289,7 +289,10 @@
 "The speech model is missing" = "Nedostaje govorni model";
 "The speech model is missing." = "Nedostaje govorni model.";
 "The speech model is still downloading" = "Govorni model još se preuzima";
-"The voices above don’t speak this language." = "Glasovi iznad ne govore ovaj jezik.";
+"Default voice" = "Zadani glas";
+"Reads every language that has no voice of its own below." = "Čita sve jezike koji ispod nemaju svoj glas.";
+"The default voice doesn’t speak this language." = "Zadani glas ne govori ovaj jezik.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Svaki je napravljen za jedan jezik i zvuči ljudskije. Nakon preuzimanja birate ih iznad.";
 "The voices are still downloading" = "Glasovi se još preuzimaju";
 "The voices don’t speak this language" = "Glasovi ne govore ovaj jezik";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Upozorenje izgleda zastrašujuće jer macOS navodi sve što bi aplikacija s ovim pristupom mogla učiniti.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Ovdje nema teksta";
 "These also stay on this Mac." = "I to ostaje na ovom Macu.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Ovi dijelovi pripadaju svojim autorima i dolaze bez jamstva. Njihovi nazivi ne znače da autori preporučuju SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Govore samo jezike navedene ovdje. Sve ostale jezike SayPill čita glasom koji ste odabrali iznad.";
 "This is how I sound when I read to you." = "Ovako zvučim kad vam čitam.";
 "This needs extended access. You can set it up below." = "Za to je potreban prošireni pristup. Možete ga postaviti u nastavku.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Ova je dozvola mnogo šira od ostalih. Aplikaciji omogućuje da upravlja cijelim Macom, pa vaš Mac prikazuje ozbiljno upozorenje. Uža dozvola za ovo ne postoji. SayPill je koristi samo da zalijepi vaš tekst, lista dok vam čita, primijeti tipku za diktiranje i vidi u kakvom je polju pokazivač. U preglednicima provjerava i naslov prozora, da prepozna e-mailove. Ništa od toga se ne sprema i ne šalje.";

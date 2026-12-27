@@ -24,7 +24,8 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
                                    megabytes: 219, credit: "By Supertone, OpenRAIL-M. Core ML version by FluidInference.", languages: [],
                                    load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
 
-    static func speaks(_ language: String) -> Bool { Supertonic3Constants.availableLanguages.contains(language) || KokoroPack.active(for: language) != nil }
+    static func speaks(_ language: String) -> Bool { speaksByDefault(language) || KokoroPack.active(for: language) != nil }
+    static func speaksByDefault(_ language: String) -> Bool { Supertonic3Constants.availableLanguages.contains(language) }
     var isMale: Bool { rawValue.first == "M" }
     /// The language to read a text in, or nil if the voice doesn't speak it. Short texts are easy to mistake, so they follow what was read before.
     static func language(of text: String, after previous: String?) -> String? {
@@ -99,8 +100,8 @@ actor VoiceHost {
     }
 
     /// Always at the voice's natural speed. Asked to hurry, it swallows the end of every sentence, so `VoicePlayer` plays faster instead.
-    func speak(_ text: String, language: String, voice: Voice, speed: Double = 1, steps: Int = 16) async throws -> [Float] {
-        if KokoroPack.active(for: language) != nil, let name = KokoroPack.voice(language, male: voice.isMale) {
+    func speak(_ text: String, language: String, voice: Voice, speed: Double = 1, steps: Int = 16, natural useNatural: Bool = true) async throws -> [Float] {
+        if useNatural, KokoroPack.active(for: language) != nil, let name = KokoroPack.voice(language, male: voice.isMale) {
             do { return try await natural.speak(Voice.spoken(text, language: language), language: language, voice: name) } catch {
                 try Task.checkCancellation()
                 Logger(subsystem: "io.universaleverything.saypill", category: "reading").error("natural voice failed: \((error as NSError).domain, privacy: .public) \((error as NSError).code)")

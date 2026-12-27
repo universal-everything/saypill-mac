@@ -57,9 +57,11 @@ public enum Screenshots {
         try save(backdrop { picture(shot) }, folder.appendingPathComponent("extended.png"))
 
         settings.readAloud = true
-        let voices = DictationController(settings: settings)
+        let voices = DictationController(settings: settings), before = settings.voice
+        (settings.voice, settings.naturalVoices, settings.naturalVoice) = (.f4, [KokoroPack.western.id], ["en": "am_puck", "es": KokoroPack.usual])
         let choice = window("SayPill", size: CGSize(width: 560, height: 1400), before: { voices.screenAllowed = true }) { Form { ReadAloudSections(controller: voices, canStop: true) }.formStyle(.grouped) }
         try save(backdrop { picture(choice) }, folder.appendingPathComponent("voices.png"))
+        (settings.voice, settings.naturalVoices, settings.naturalVoice) = (before, [], [:])
         for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
             let c = DictationController(settings: settings)
             let shot = window("SayPill", size: CGSize(width: 640, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }

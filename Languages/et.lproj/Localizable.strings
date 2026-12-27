@@ -289,7 +289,10 @@
 "The speech model is missing" = "Kõnemudel on puudu";
 "The speech model is missing." = "Kõnemudel on puudu.";
 "The speech model is still downloading" = "Kõnemudelit laaditakse veel alla";
-"The voices above don’t speak this language." = "Ülal olevad hääled ei räägi seda keelt.";
+"Default voice" = "Vaikehääl";
+"Reads every language that has no voice of its own below." = "Loeb kõiki keeli, millel allpool oma häält ei ole.";
+"The default voice doesn’t speak this language." = "Vaikehääl ei räägi seda keelt.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Igaüks neist on tehtud ühe keele jaoks ja kõlab inimlikumalt. Pärast allalaadimist valid need ülal.";
 "The voices are still downloading" = "Hääli laaditakse veel alla";
 "The voices don’t speak this language" = "Hääled ei räägi seda keelt";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Hoiatus tundub hirmutav, sest macOS loetleb kõik, mida sellise juurdepääsuga äpp teha võiks.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Siin pole teksti";
 "These also stay on this Mac." = "Ka need jäävad sellesse Maci.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Need osad kuuluvad oma autoritele ja on ilma garantiita. Autorite nimed ei tähenda, et nad SayPilli soovitavad.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Need räägivad ainult siin nimetatud keeli. Kõiki teisi keeli loeb SayPill häälega, mille ülal valisid.";
 "This is how I sound when I read to you." = "Nii ma kõlan, kui sulle ette loen.";
 "This needs extended access. You can set it up below." = "Selleks on vaja laiendatud juurdepääsu. Saad selle seadistada allpool.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "See luba on palju suurem kui teised. See lubab äpil juhtida kogu su Maci, seega näitab Mac tõsist hoiatust. Väiksemat luba selleks ei ole. SayPill kasutab seda ainult selleks, et kleepida su tekst, kerida, kui sulle ette loeb, märgata dikteerimisklahvi ja näha, mis liiki väljal on kursor. Brauserites kontrollib see e-kirjade äratundmiseks ka akna pealkirja. Midagi sellest ei salvestata ega saadeta.";

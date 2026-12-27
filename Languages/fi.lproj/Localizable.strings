@@ -289,7 +289,10 @@
 "The speech model is missing" = "Puhemalli puuttuu";
 "The speech model is missing." = "Puhemalli puuttuu.";
 "The speech model is still downloading" = "Puhemallia ladataan vielä";
-"The voices above don’t speak this language." = "Yllä olevat äänet eivät puhu tätä kieltä.";
+"Default voice" = "Oletusääni";
+"Reads every language that has no voice of its own below." = "Lukee kaikki kielet, joilla ei ole alla omaa ääntä.";
+"The default voice doesn’t speak this language." = "Oletusääni ei puhu tätä kieltä.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Jokainen on tehty yhtä kieltä varten ja kuulostaa ihmismäisemmältä. Latauksen jälkeen valitset ne yllä.";
 "The voices are still downloading" = "Ääniä ladataan vielä";
 "The voices don’t speak this language" = "Äänet eivät puhu tätä kieltä";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Varoitus näyttää hälyttävältä, koska macOS luettelee kaiken, mitä appi voisi tällä oikeudella tehdä.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Tässä ei ole tekstiä";
 "These also stay on this Mac." = "Nämäkin pysyvät tässä Macissa.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Nämä osat kuuluvat tekijöilleen, eikä niillä ole takuuta. Nimet eivät tarkoita, että tekijät suosittelevat SayPill-appia.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Ne puhuvat vain tässä mainittuja kieliä. Kaikki muut kielet SayPill lukee yllä valitsemallasi äänellä.";
 "This is how I sound when I read to you." = "Tältä kuulostan, kun luen sinulle.";
 "This needs extended access. You can set it up below." = "Tämä vaatii laajan käyttöoikeuden. Voit ottaa sen käyttöön alempana.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Tämä käyttöoikeus on paljon suurempi kuin muut. Se antaa apin hallita koko Maciasi, joten Macisi näyttää vahvan varoituksen. Pienempää käyttöoikeutta tähän ei ole. SayPill käyttää sitä vain liittääkseen tekstisi, vierittääkseen, kun se lukee sinulle, huomatakseen sanelunäppäimen ja nähdäkseen, millaisessa kentässä kohdistimesi on. Selaimissa se tarkistaa myös ikkunan otsikon tunnistaakseen sähköpostit. Mitään tästä ei tallenneta eikä lähetetä.";

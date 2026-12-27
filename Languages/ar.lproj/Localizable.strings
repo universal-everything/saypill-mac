@@ -289,7 +289,10 @@
 "The speech model is missing" = "نموذج الكلام غير موجود";
 "The speech model is missing." = "نموذج الكلام غير موجود.";
 "The speech model is still downloading" = "لا يزال تنزيل نموذج الكلام جاريًا";
-"The voices above don’t speak this language." = "الأصوات أعلاه لا تتحدث هذه اللغة.";
+"Default voice" = "الصوت الافتراضي";
+"Reads every language that has no voice of its own below." = "يقرأ كل لغة ليس لها صوت خاص بها أدناه.";
+"The default voice doesn’t speak this language." = "الصوت الافتراضي لا يتحدث هذه اللغة.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "كل صوت منها مصمم للغة واحدة ويبدو أقرب إلى صوت الإنسان. بعد التنزيل، يمكنك اختيارها أعلاه.";
 "The voices are still downloading" = "لا يزال تنزيل الأصوات جاريًا";
 "The voices don’t speak this language" = "الأصوات لا تتحدث هذه اللغة";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "يبدو التحذير مقلقًا لأن macOS يسرد كل ما يمكن أن يفعله تطبيق لديه هذا الوصول.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "لا يوجد نص هنا";
 "These also stay on this Mac." = "تبقى هذه أيضًا على جهاز Mac هذا.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "هذه الأجزاء ملك لأصحابها وتأتي دون ضمان. ولا تعني أسماؤهم أنهم يؤيدون SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "تتحدث اللغات المذكورة هنا فقط. ويقرأ SayPill جميع اللغات الأخرى بالصوت الذي اخترته أعلاه.";
 "This is how I sound when I read to you." = "هكذا يبدو صوتي عندما أقرأ لك.";
 "This needs extended access. You can set it up below." = "يتطلب هذا الوصول الموسّع. يمكنك إعداده أدناه.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "هذا الإذن أكبر بكثير من الأذونات الأخرى. فهو يتيح للتطبيق التحكم في جهاز Mac بالكامل، لذلك يعرض Mac تحذيرًا شديدًا. ولا يوجد إذن أصغر لهذا الغرض. يستخدمه SayPill فقط للصق نصك، وللتمرير عندما يقرأ لك، ولملاحظة مفتاح الإملاء، ولمعرفة نوع الحقل الذي يوجد فيه المؤشر. وفي المتصفحات، يتحقق أيضًا من عنوان النافذة للتعرّف على رسائل البريد الإلكتروني. لا يُحفظ أي من ذلك ولا يُرسل.";

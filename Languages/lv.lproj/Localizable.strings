@@ -289,7 +289,10 @@
 "The speech model is missing" = "Trūkst runas modeļa";
 "The speech model is missing." = "Trūkst runas modeļa.";
 "The speech model is still downloading" = "Runas modelis vēl tiek lejupielādēts";
-"The voices above don’t speak this language." = "Iepriekš norādītās balsis nerunā šajā valodā.";
+"Default voice" = "Noklusējuma balss";
+"Reads every language that has no voice of its own below." = "Lasa visas valodas, kurām zemāk nav savas balss.";
+"The default voice doesn’t speak this language." = "Noklusējuma balss nerunā šajā valodā.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Katra ir veidota vienai valodai un izklausās cilvēciskāka. Pēc lejupielādes tās var izvēlēties augstāk.";
 "The voices are still downloading" = "Balsis vēl tiek lejupielādētas";
 "The voices don’t speak this language" = "Balsis nerunā šajā valodā";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Brīdinājums izskatās biedējošs, jo macOS uzskaita visu, ko lietotne ar šādu piekļuvi varētu darīt.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Šeit nav teksta";
 "These also stay on this Mac." = "Arī tie paliek šajā Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Šīs daļas pieder to autoriem un tiek nodrošinātas bez garantijas. Autoru vārdi nenozīmē, ka viņi iesaka SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Tās runā tikai šeit norādītajās valodās. Visas pārējās valodas SayPill lasa ar iepriekš izvēlēto balsi.";
 "This is how I sound when I read to you." = "Šādi es skanu, kad lasu jums priekšā.";
 "This needs extended access. You can set it up below." = "Tam vajadzīga paplašināta piekļuve. To varat iestatīt zemāk.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Šī atļauja ir daudz lielāka nekā citas. Tā ļauj lietotnei vadīt visu jūsu Mac, tāpēc Mac rāda stingru brīdinājumu. Mazākas atļaujas šim nolūkam nav. SayPill to izmanto tikai, lai ielīmētu jūsu tekstu, ritinātu, kad lasa jums priekšā, pamanītu diktēšanas taustiņu un redzētu, kāda veida laukā ir kursors. Pārlūkos tas pārbauda arī loga nosaukumu, lai atpazītu e-pastus. Nekas no tā netiek ne saglabāts, ne nosūtīts.";

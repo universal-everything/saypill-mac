@@ -289,7 +289,10 @@
 "The speech model is missing" = "음성 모델이 없습니다";
 "The speech model is missing." = "음성 모델이 없습니다.";
 "The speech model is still downloading" = "음성 모델을 아직 다운로드하고 있습니다";
-"The voices above don’t speak this language." = "위의 음성은 이 언어를 말하지 못합니다.";
+"Default voice" = "기본 음성";
+"Reads every language that has no voice of its own below." = "아래에 전용 음성이 없는 모든 언어를 읽어 줍니다.";
+"The default voice doesn’t speak this language." = "기본 음성은 이 언어를 말하지 못합니다.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "각각 한 언어를 위해 만들어져 더 사람처럼 들립니다. 다운로드한 후 위에서 선택하세요.";
 "The voices are still downloading" = "목소리를 아직 다운로드하고 있습니다";
 "The voices don’t speak this language" = "이 언어를 지원하는 목소리가 없습니다";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "경고가 무섭게 보이는 이유는 이 권한을 가진 앱이 할 수 있는 모든 일을 macOS가 나열하기 때문입니다.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "여기에는 텍스트가 없습니다";
 "These also stay on this Mac." = "이 항목도 이 Mac에 보관됩니다.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "이 구성요소는 각 제작자의 소유이며 보증 없이 제공됩니다. 이름이 표시되었다고 해서 SayPill을 보증한다는 뜻은 아닙니다.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "여기에 표시된 언어만 말합니다. 다른 모든 언어는 위에서 선택한 음성으로 SayPill이 읽어 줍니다.";
 "This is how I sound when I read to you." = "이런 목소리로 읽어 드려요.";
 "This needs extended access. You can set it up below." = "확장 접근이 필요합니다. 아래에서 설정할 수 있습니다.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "이 권한은 다른 권한보다 훨씬 강력합니다. 앱이 Mac 전체를 제어할 수 있게 하므로 Mac이 강한 경고를 표시합니다. 이를 위한 더 작은 권한은 없습니다. SayPill은 텍스트를 붙여넣고, 읽어 줄 때 스크롤하고, 받아쓰기 키를 감지하고, 커서가 있는 입력란의 종류를 확인하는 데에만 사용합니다. 브라우저에서는 이메일을 알아보기 위해 윈도우 제목도 확인합니다. 이 중 어떤 것도 저장되거나 전송되지 않습니다.";
