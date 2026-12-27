@@ -83,6 +83,16 @@ import Testing
         e.use("🚀"); e.use("🦄"); e.use("🚀"); #expect(e.shown == Emojis.usual, "nothing moves under the mouse")
         e.settle(); #expect(Array(e.shown.prefix(3)) == ["🚀", "🦄", "😂"] && Emojis(store: s).shown == e.shown)
     }
+    /// Addresses and short numbers have other words than what was said. An emoji stays where it was clicked, and never breaks one apart.
+    @Test(arguments: [("My email is Fabian at example.com thanks a lot", 4, "My email is fabian@example.com 🎉 thanks a lot"), ("My email is Fabian at example.com thanks a lot", 6, "My email is fabian@example.com 🎉 thanks a lot"),
+                      ("My email is Fabian at example.com thanks a lot", 7, "My email is fabian@example.com 🎉 thanks a lot"), ("My email is Fabian at example.com thanks a lot", 8, "My email is fabian@example.com thanks 🎉 a lot"),
+                      ("We have 2,300,000 followers now and it grows", 6, "We have 2.3 million followers 🎉 now and it grows"), ("We have 200,000 followers now and it grows", 2, "We have 🎉 200K followers now and it grows"),
+                      ("We have 200,000 followers now and it grows", 5, "We have 200K followers 🎉 now and it grows"), ("Meet me at 6:15 or call a well-known friend", 4, "Meet me at 6:15 🎉 or call a well-known friend"),
+                      ("Meet me at 6:15 or call a well-known friend of mine", 9, "Meet me at 6:15 or call a well-known 🎉 friend of mine"), ("See you on the third of January at my place", 7, "See you on the 3rd of January 🎉 at my place")])
+    func staysNextToAddressesAndNumbers(_ said: String, _ place: Int, _ written: String) {
+        let text = SpokenEmail.apply(to: Numbers.written(said, locale: Locale(identifier: "en_US")))
+        #expect(EmojiPlaces.put([("🎉", EmojiPlaces.moved(place, from: EmojiPlaces.words(said).map(\.text), to: EmojiPlaces.words(text).map(\.text)))], into: text) == written)
+    }
 }
 
 /// When the pill slides over the emojis.

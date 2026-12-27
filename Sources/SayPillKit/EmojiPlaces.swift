@@ -113,8 +113,10 @@ enum EmojiPlaces {
         return out
     }
     private static func settled(_ place: Int, _ words: [Word], _ text: String) -> Int {
-        let place = min(max(place, 0), words.count)
+        var place = min(max(place, 0), words.count)
         guard place > 0 else { return 0 }
+        // Never inside of "fabian@example.com", "2,300,000", "6:15" or "well-known".
+        while place < words.count, isJoined(text[words[place - 1].range.upperBound..<words[place].range.lowerBound]) { place += 1 }
         func isEnd(_ n: Int) -> Bool {
             guard n < words.count else { return true }
             let between = text[words[n - 1].range.upperBound..<words[n].range.lowerBound]
@@ -125,6 +127,7 @@ enum EmojiPlaces {
         for step in 0...reach { for n in [place - step, place + step] where n > 0 && n <= words.count && isEnd(n) { return n } }
         return place
     }
+    private static func isJoined(_ between: Substring) -> Bool { !between.isEmpty && between.allSatisfy { "@.,:/_+&'’-‑".contains($0) } }
     /// A translator can leave out an emoji. Nobody should lose what they clicked, so it goes to the end.
     static func keep(_ emojis: [String], in text: String) -> String {
         var there = Dictionary(grouping: text, by: { String($0) }).mapValues(\.count), missing = ""
