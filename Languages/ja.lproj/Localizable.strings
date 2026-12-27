@@ -122,6 +122,7 @@
 "How to allow it" = "許可の方法";
 "If a chat is in another language, your words can come out in that language. You can also change this later in Settings." = "チャットがほかの言語のとき、話した言葉をその言語で入力できます。これはあとから「設定」で変更することもできます。";
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "「より自然な翻訳」を選ぶと、代わりにSayPill内のモデルが翻訳します。これもこのMacの中で行われます。モデルはhuggingface.coからダウンロードします。このモデルで翻訳できないときは、Appleの翻訳機能が代わりに翻訳します。";
+"If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "ドイツ語で音声入力すると、大文字を正しく書くために、MacがAppleから単語データをダウンロードすることがあります。テキストが送信されることはありません。";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "オンにすると、SayPillは音声入力した内容や読み上げる内容を翻訳します。翻訳はAppleの翻訳機能を使って、このMacの中で行われます。そのためにMacがAppleから言語をダウンロードすることがあります。SayPillが翻訳していることと、どの言語間の翻訳かはAppleに伝わることがありますが、テキストが伝わることはありません。";
 "In System Settings, switch on SayPill under **%@**." = "システム設定の**%@**で、SayPillをオンにします。";
 "In use" = "使用中";

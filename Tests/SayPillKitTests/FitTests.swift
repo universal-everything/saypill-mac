@@ -62,11 +62,23 @@ import Testing
         #expect(write("Termin.", into: "Leider kann ich den [Tag] morgen nicht einhalten.") == "Leider kann ich den Termin morgen nicht einhalten.")
         #expect(write("Appointment.", into: "Unfortunately I can't make the [day] tomorrow.") == "Unfortunately I can't make the appointment tomorrow.")
     }
+    /// Asked for only when they're missing and someone dictates in German, at most once an hour.
+    @Test func getsGermanWordTypes() async throws {
+        let words = GermanWords(), start = Date(); var here = false, asked = 0
+        words.areHere = { here }; words.request = { asked += 1 }
+        func need(_ language: String?, after seconds: Double) async -> Int { words.need(for: language, now: start + seconds); for _ in 0..<20 { await Task.yield() }; return asked }
+        var counts: [Int] = []
+        for (language, seconds) in [("en", 0), (nil, 0), ("de", 1), ("de", 60), ("de", 3700)] as [(String?, Double)] { counts.append(await need(language, after: seconds)) }
+        #expect(counts == [0, 0, 1, 1, 2], "again after an hour: maybe there was no internet")
+        here = true
+        #expect(await need("de", after: 9000) == 2)
+    }
     /// Real sentences: each word is replaced by itself, spoken alone. FIT=1 prints what goes wrong.
     @Test(arguments: ["de", "fr", "es", "it", "nl", "pl", "ru", "sv", "pt-BR"]) func realTexts(_ language: String) async throws {
         // GitHub's Mac doesn't have Apple's German word types. If they can't be loaded, SayPill only has a short list of small words.
         if language == "de" { _ = try? await NLTagger.requestAssets(for: .german, tagScheme: .lexicalClass) }
         let limit = language != "de" || Fit.Words.system.kind("Das Haus ist groß.", 4, "de") == .noun ? 0.06 : 0.4
+        if language == "de" { print("German word types on this Mac: \(GermanWords().areHere()), allowed \(limit)") }
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Languages/\(language).lproj/Localizable.strings").standardizedFileURL
         let texts = try #require(NSDictionary(contentsOf: file) as? [String: String]), base = Translation.base(language)
         var all = 0, wrong: [String] = []

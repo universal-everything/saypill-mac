@@ -122,6 +122,7 @@
 "How to allow it" = "如何允許";
 "If a chat is in another language, your words can come out in that language. You can also change this later in Settings." = "如果聊天使用另一種語言，你的話可以用那種語言輸入。你也可以稍後在「設定」中更改。";
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "如果選擇「更好的翻譯」，則改由 SayPill 中的模型翻譯，同樣在這台 Mac 上進行。SayPill 會從 huggingface.co 下載該模型。當該模型無法翻譯某些內容時，由 Apple 的翻譯功能代替。";
+"If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "如果你用德語聽寫，你的 Mac 可能會從 Apple 下載單字資料，以便正確使用大寫字母。你的文字絕不會被傳送。";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "開啟後，SayPill 會翻譯你聽寫的內容或它朗讀的內容。翻譯使用 Apple 的翻譯功能，在這台 Mac 上進行。為此，你的 Mac 可能會從 Apple 下載語言。Apple 可能會知道 SayPill 在翻譯以及涉及哪些語言，但絕不會知道文字內容。";
 "In System Settings, switch on SayPill under **%@**." = "在「系統設定」的**%@**中，開啟 SayPill。";
 "In use" = "使用中";

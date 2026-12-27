@@ -94,6 +94,8 @@ public final class DictationController: ObservableObject {
     var home: () -> String? = { Translation.home() }
     var microphones = Microphones(), insert: (String, Fit.Rule) async -> Inserter.Outcome = { await Inserter.insert($0, $1) }
     var recognizer: (SpeechModel, SpokenLanguage) -> Transcript.Recognizer = { _, _ in { _, _ in "" } }
+    /// Nil in previews and tests.
+    var germanWords: GermanWords?
     /// Dictations that couldn't be written.
     private var unwritten: [Session] = []
 
@@ -115,6 +117,7 @@ public final class DictationController: ObservableObject {
 
     /// Connects to the keyboard and warms up the model. Not used by previews and tests.
     func activate() {
+        germanWords = GermanWords()
         settings.recoverUnfinished()
         // Two signs that the Mac was unlocked, in case macOS sends only one. Doing it twice changes nothing.
         NotificationCenter.default.publisher(for: .NSApplicationProtectedDataDidBecomeAvailable).map { _ in }
@@ -660,6 +663,7 @@ public final class DictationController: ObservableObject {
         if case .yes(let words, let target) = other { text = Fit.withoutStop(words, names: ownWords); translation = text; rule.language = target }
         guard !text.isEmpty else { if phase == .idle { show(String(localized: "Didn’t hear anything"), seconds: 1.5) }; return }
         settings.remember(text, original: translation == nil ? nil : own)
+        germanWords?.need(for: rule.language ?? ChatLanguage.spoken(text, chosen: .auto))
         swap = nil
         let outcome = await insert(text, rule)
         log.info("insert: \(String(describing: outcome), privacy: .public)")
