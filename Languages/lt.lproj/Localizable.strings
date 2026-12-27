@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Ruošiamas kalbos modelis…";
 "Press `%@` and `%@`" = "Paspauskite `%@` ir `%@`";
 "Press `Esc`" = "Paspauskite `Esc`";
+"Press `←` or `→` while it reads" = "Skaitymo metu paspauskite `←` arba `→`";
 "Press them again, or `Esc`" = "Paspauskite juos vėl arba `Esc`";
 "Privacy" = "Privatumas";
 "Privacy…" = "Privatumas…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Išjungti: %@";
 "Turn translation on or off" = "Įjungti arba išjungti vertimą";
 "Turns on by itself in chats in other languages" = "Pats įsijungia pokalbiuose kitomis kalbomis";
+"Jumps back or ahead 10 seconds" = "Peršoka 10 sekundžių atgal arba pirmyn";
 "Turns translation on or off" = "Įjungia arba išjungia vertimą";
 "Typing into your apps" = "Rašymas jūsų programose";
 "Update to SayPill %@…" = "Atnaujinti į SayPill %@…";

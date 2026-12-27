@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Preparando el modelo de voz…";
 "Press `%@` and `%@`" = "Pulsa `%@` y `%@`";
 "Press `Esc`" = "Pulsa `Esc`";
+"Press `←` or `→` while it reads" = "Pulsa `←` o `→` mientras lee";
 "Press them again, or `Esc`" = "Púlsalas otra vez, o `Esc`";
 "Privacy" = "Privacidad";
 "Privacy…" = "Privacidad…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Desactivar: %@";
 "Turn translation on or off" = "Activar o desactivar la traducción";
 "Turns on by itself in chats in other languages" = "Se activa solo en chats en otros idiomas";
+"Jumps back or ahead 10 seconds" = "Retrocede o avanza 10 segundos";
 "Turns translation on or off" = "Activa o desactiva la traducción";
 "Typing into your apps" = "Escribir en tus apps";
 "Update to SayPill %@…" = "Actualizar a SayPill %@…";

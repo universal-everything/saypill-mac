@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "음성 모델 준비 중…";
 "Press `%@` and `%@`" = "`%@` 및 `%@` 누르기";
 "Press `Esc`" = "`Esc` 누름";
+"Press `←` or `→` while it reads" = "읽는 동안 `←` 또는 `→` 누르기";
 "Press them again, or `Esc`" = "다시 누르거나 `Esc` 누르기";
 "Privacy" = "개인정보";
 "Privacy…" = "개인정보 보호…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "끄기: %@";
 "Turn translation on or off" = "번역 켜기 또는 끄기";
 "Turns on by itself in chats in other languages" = "다른 언어의 대화에서 저절로 켜집니다";
+"Jumps back or ahead 10 seconds" = "10초 뒤로 또는 앞으로 건너뜁니다";
 "Turns translation on or off" = "번역을 켜거나 끕니다";
 "Typing into your apps" = "앱에 입력하기";
 "Update to SayPill %@…" = "SayPill %@ 버전으로 업데이트…";

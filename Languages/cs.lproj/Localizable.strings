@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Připravuje se řečový model…";
 "Press `%@` and `%@`" = "Stiskněte `%@` a `%@`";
 "Press `Esc`" = "Stiskněte `Esc`";
+"Press `←` or `→` while it reads" = "Při čtení stiskněte `←` nebo `→`";
 "Press them again, or `Esc`" = "Stiskněte je znovu, nebo `Esc`";
 "Privacy" = "Soukromí";
 "Privacy…" = "Soukromí…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Vypnout: %@";
 "Turn translation on or off" = "Zapnout nebo vypnout překlad";
 "Turns on by itself in chats in other languages" = "V chatech v jiných jazycích se zapne sám";
+"Jumps back or ahead 10 seconds" = "Skočí o 10 sekund zpět nebo vpřed";
 "Turns translation on or off" = "Zapne nebo vypne překlad";
 "Typing into your apps" = "Psaní do vašich aplikací";
 "Update to SayPill %@…" = "Aktualizovat na SayPill %@…";

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Qed inħejju l-mudell tad-diskors…";
 "Press `%@` and `%@`" = "Agħfas `%@` u `%@`";
 "Press `Esc`" = "Agħfas `Esc`";
+"Press `←` or `→` while it reads" = "Agħfas `←` jew `→` waqt il-qari";
 "Press them again, or `Esc`" = "Erġa’ agħfashom, jew `Esc`";
 "Privacy" = "Privatezza";
 "Privacy…" = "Privatezza…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Itfi: %@";
 "Turn translation on or off" = "Ixgħel jew itfi t-traduzzjoni";
 "Turns on by itself in chats in other languages" = "Jinxtegħel waħdu f’chats b’lingwi oħra";
+"Jumps back or ahead 10 seconds" = "Jaqbeż 10 sekondi lura jew ’il quddiem";
 "Turns translation on or off" = "Jixgħel jew jitfi t-traduzzjoni";
 "Typing into your apps" = "Kitba fl-apps tiegħek";
 "Update to SayPill %@…" = "Aġġorna għal SayPill %@…";

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "A beszédmodell előkészítése…";
 "Press `%@` and `%@`" = "Nyomja meg: `%@` és `%@`";
 "Press `Esc`" = "`Esc` megnyomása";
+"Press `←` or `→` while it reads" = "`←` vagy `→` felolvasás közben";
 "Press them again, or `Esc`" = "Ismételt megnyomás vagy `Esc`";
 "Privacy" = "Adatvédelem";
 "Privacy…" = "Adatvédelem…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Kikapcsolás: %@";
 "Turn translation on or off" = "Fordítás be- vagy kikapcsolása";
 "Turns on by itself in chats in other languages" = "Más nyelvű csevegésekben magától bekapcsol";
+"Jumps back or ahead 10 seconds" = "10 másodpercet ugrik vissza vagy előre";
 "Turns translation on or off" = "Be- vagy kikapcsolja a fordítást";
 "Typing into your apps" = "Írás az appjaiba";
 "Update to SayPill %@…" = "Frissítés erre: SayPill %@…";

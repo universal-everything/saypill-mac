@@ -133,7 +133,7 @@ public final class DictationController: ObservableObject {
             .receive(on: DispatchQueue.main).sink { [weak settings] in MainActor.assumeIsolated { settings?.catchUp() } }.store(in: &bag)
         let monitor = HotkeyMonitor(trigger: settings.trigger)
         monitor.onAction = { [weak self] in self?.handle($0) }
-        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.handle(.toggleTranslation) } }
+        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.handle(.toggleTranslation); case .back: self?.reader.skip(-ReadAloud.skipSeconds); case .forward: self?.reader.skip(ReadAloud.skipSeconds) } }
         hotkey = monitor
         followReader()
         settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice(); if let self { Task { await self.languages.refresh(target: self.settings.translateTo) } } } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
@@ -243,7 +243,7 @@ public final class DictationController: ObservableObject {
     func followReader() {
         reader.onChange = { [weak self] state in
             guard let self else { return }
-            self.hotkey?.setReading(active: state != .stopped)
+            self.hotkey?.setReading(active: state != .stopped); self.hotkey?.setReading(skips: state == .reading || state == .waitingForScroll)
             if state == .waitingForScroll { self.output.close() }  // the arrow keys may be needed for that
             if state == .preparing, self.session == nil { self.output = Output(); self.beforeReading = nil }  // nothing is left from the last dictation
             if state != .stopped { self.phase = .reading(state) } else if case .reading = self.phase { self.phase = .idle }

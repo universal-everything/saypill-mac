@@ -415,8 +415,12 @@ struct PageFollower {
         let x = min(way / (slow + pause), 1), a = min((slow + pause) / slow, 2)
         return (seconds - slow + slow * (a * x + (1 - a) * x * x)) / seconds
     }
+    /// Someone jumped to another place in this passage. The line is there at once, it doesn't run through all the words in between.
+    func jumped() { target = marks.first { $0.passage == passage }?.begin ?? 0; isNew = true }
+    /// Where this text begins in the window now. Nil if nobody knows.
+    func place(of spots: [Spot]) -> CGFloat? { source == nil || follower.isLost ? nil : spots.first.map { $0.bottom - CGFloat(follower.offset) } }
     /// The passage that was being read begins once more.
-    func again() { marks.forEach { $0.layer.removeFromSuperlayer() }; marks = []; passageSpots = []; unseen = nil; head = 0; target = 0 }
+    func again() { marks.forEach { $0.layer.removeFromSuperlayer() }; marks = []; passageSpots = []; unseen = nil; head = 0; target = 0; isNew = true }
     /// The passage that begins now takes `seconds`, and then there is a pause.
     func read(_ spots: [Spot], seconds: Double, pause: Double = 0.3) {
         guard panel != nil else { return }

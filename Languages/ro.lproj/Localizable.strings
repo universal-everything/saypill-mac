@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Se pregătește modelul vocal…";
 "Press `%@` and `%@`" = "Apăsați `%@` și `%@`";
 "Press `Esc`" = "Apăsați `Esc`";
+"Press `←` or `→` while it reads" = "Apăsați `←` sau `→` în timpul citirii";
 "Press them again, or `Esc`" = "Apăsați-le din nou sau `Esc`";
 "Privacy" = "Intimitate";
 "Privacy…" = "Intimitate…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Dezactivați: %@";
 "Turn translation on or off" = "Porniți sau opriți traducerea";
 "Turns on by itself in chats in other languages" = "Pornește singură în conversațiile în alte limbi";
+"Jumps back or ahead 10 seconds" = "Sare 10 secunde înapoi sau înainte";
 "Turns translation on or off" = "Pornește sau oprește traducerea";
 "Typing into your apps" = "Scrierea în aplicații";
 "Update to SayPill %@…" = "Actualizați la SayPill %@…";

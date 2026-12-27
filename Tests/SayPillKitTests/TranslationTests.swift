@@ -139,6 +139,53 @@ private actor FakeTranslator: Translator {
         #expect(spoken.last == "en→de: " + second && played == 4 && reader.shown == nil && tags.last! == nil, "\(spoken)")
         #expect(states == [.preparing, .reading, .stopped], "the pill stays calm")
     }
+    /// A page that is longer than its window.
+    private final class LongPage: TextSource {
+        let texts: [String]; var offset: CGFloat = 0, scrolls: [CGFloat] = []
+        init(_ texts: [String]) { self.texts = texts }
+        var end: CGFloat { max(CGFloat(texts.count) * 80 + 150 - 500, 0) }
+        func look() async throws -> (lines: [ScreenLine], height: CGFloat) {
+            (texts.enumerated().map { ScreenLine(text: $1, box: CGRect(x: 100, y: 100 + CGFloat($0) * 80 - offset, width: CGFloat($1.count) * 9, height: 16)) }.filter { $0.box.minY > 0 && $0.box.maxY < 500 }, 500)
+        }
+        func scroll(by points: CGFloat, until stopped: () -> Bool) async -> Bool { scrolls.append(points); offset = min(max(offset + points, 0), end); return true }
+    }
+    /// The arrow keys: into other passages, within one, several at once, in a pause, and past the end. The page follows both ways.
+    @Test func jumps() async throws {
+        let numbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+        let page = LongPage(numbers.map { "House number \($0) belongs to a friendly family from the north of the country." })
+        var clock = 0.0, plays = 0, finish = false
+        let mine = ReadAloud(play: { _, _ in plays += 1; while !finish { try await Task.sleep(for: .milliseconds(5)) }; finish = false })
+        mine.line.time = { clock }; mine.player.onSeek = { clock = $0 }
+        func house() -> Int { numbers.firstIndex { mine.saying?.text.contains("number \($0) ") == true } ?? -1 }
+        func wait(_ count: Int) async throws { for _ in 0..<1000 where plays < count && mine.state != .stopped { try await Task.sleep(for: .milliseconds(10)) }; clock = mine.player.begin }
+        mine.start(page, at: CGPoint(x: 110, y: 105), voice: .f1, speed: 1)
+        try await wait(1); #expect(house() == 0)
+        clock = 2; mine.skip(-10); #expect(plays == 1 && clock == 0, "back to the very beginning")
+        clock = 1; mine.skip(10); try await wait(2)
+        let there = house(), at = clock; #expect(there > 0 && there < 5 && at < 8, "\(there) at \(at)")
+        mine.skip(-10); try await wait(3); #expect(house() == 0 && abs(clock - 1) < 0.9, "exactly the same way back: \(house()) at \(clock)")
+        mine.skip(10); mine.skip(10); mine.skip(10); mine.skip(10); try await wait(4)
+        let far = house(); #expect(far > there + 3 && page.offset > 0, "\(far), \(page.offset)")
+        mine.togglePause(); mine.skip(-10); try await Task.sleep(for: .milliseconds(700))
+        #expect(mine.state == .paused && plays == 4 && house() < far && house() >= 0, "it stays paused, at the new place")
+        mine.togglePause(); try await wait(5); #expect(mine.state == .reading)
+        page.scrolls = []; for _ in 0..<8 { mine.skip(-10) }; try await wait(6); #expect(house() == 0 && clock == 0)
+        for _ in 0..<500 where page.offset > 40 { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(page.offset <= 40 && page.scrolls.contains { $0 < 0 }, "the page goes back up: \(page.offset), \(page.scrolls)")
+        finish = true; try await wait(7); #expect(house() == 1, "and from there it reads on")
+        for _ in 0..<30 { mine.skip(10) }; for _ in 0..<1000 where mine.state != .stopped { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(mine.state == .stopped && plays == 7, "past the end it is over")
+        mine.skip(-10); #expect(mine.state == .stopped)
+    }
+    /// The real player, with silence: it starts in the middle, jumps on, and stays where it is in a pause.
+    @Test func thePlayerJumps() async throws {
+        let player = VoicePlayer(), silence = VoiceHost.silence(6), start = Date(); player.begin = 2
+        let playing = Task { try await player.play(silence) }
+        for _ in 0..<200 where !player.isPlaying { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(player.time >= 2 && player.time < 3.5, "\(player.time)")
+        player.pause(); player.seek(to: 4.5); try await Task.sleep(for: .milliseconds(200)); #expect(player.isPaused && abs(player.time - 4.5) < 0.05, "\(player.time)")
+        player.resume(); try await playing.value; #expect(Date().timeIntervalSince(start) < 5)
+    }
     @Test func stoppingWhilePausedStaysPaused() async throws {
         var played = 0; let reader = ReadAloud(play: { _, _ in played += 1; try await Task.sleep(for: .milliseconds(played == 1 ? 20_000 : 100)) })
         reader.start(Page([english]), at: CGPoint(x: 110, y: 105), voice: .f1, speed: 1, translation: Translation(target: "de", translator: FakeTranslator()))

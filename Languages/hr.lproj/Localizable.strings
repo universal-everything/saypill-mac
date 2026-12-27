@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Priprema govornog modela…";
 "Press `%@` and `%@`" = "Pritisnite `%@` i `%@`";
 "Press `Esc`" = "Pritisnite `Esc`";
+"Press `←` or `→` while it reads" = "Pritisnite `←` ili `→` tijekom čitanja";
 "Press them again, or `Esc`" = "Pritisnite ih ponovno ili `Esc`";
 "Privacy" = "Privatnost";
 "Privacy…" = "Privatnost…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Isključi: %@";
 "Turn translation on or off" = "Uključite ili isključite prijevod";
 "Turns on by itself in chats in other languages" = "Sam se uključuje u razgovorima na drugim jezicima";
+"Jumps back or ahead 10 seconds" = "Skače 10 sekundi natrag ili naprijed";
 "Turns translation on or off" = "Uključuje ili isključuje prijevod";
 "Typing into your apps" = "Pisanje u vašim aplikacijama";
 "Update to SayPill %@…" = "Ažuriraj na SayPill %@…";

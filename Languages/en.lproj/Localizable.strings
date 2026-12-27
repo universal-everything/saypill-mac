@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Preparing the speech model…";
 "Press `%@` and `%@`" = "Press `%@` and `%@`";
 "Press `Esc`" = "Press `Esc`";
+"Press `←` or `→` while it reads" = "Press `←` or `→` while it reads";
 "Press them again, or `Esc`" = "Press them again, or `Esc`";
 "Privacy" = "Privacy";
 "Privacy…" = "Privacy…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Turn off: %@";
 "Turn translation on or off" = "Turn translation on or off";
 "Turns on by itself in chats in other languages" = "Turns on by itself in chats in other languages";
+"Jumps back or ahead 10 seconds" = "Jumps back or ahead 10 seconds";
 "Turns translation on or off" = "Turns translation on or off";
 "Typing into your apps" = "Typing into your apps";
 "Update to SayPill %@…" = "Update to SayPill %@…";

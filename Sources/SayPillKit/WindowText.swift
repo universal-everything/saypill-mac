@@ -5,7 +5,7 @@ import Vision
 /// Something with text that may scroll: a window, or a web page in tests.
 @MainActor protocol TextSource {
     func look() async throws -> (lines: [ScreenLine], height: CGFloat)
-    /// Scrolls down by that many points, or less if `stopped` becomes true. False if SayPill may not do that.
+    /// Scrolls down by that many points, or up if it is below zero, or less if `stopped` becomes true. False if SayPill may not do that.
     func scroll(by points: CGFloat, until stopped: () -> Bool) async -> Bool
 }
 
@@ -56,12 +56,12 @@ struct WindowText: FollowedSource {
     }
     /// Moves in many small parts, slowly at the beginning and at the end, so that the eye can follow.
     static func glide(_ points: CGFloat, until stopped: () -> Bool = { false }, _ move: (Int) async -> Void) async {
-        let start = Date(), seconds = glideTime(points)
+        let way = abs(points), start = Date(), seconds = glideTime(way)
         var done = 0
-        while done < Int(points), !Task.isCancelled, !stopped() {
-            let to = glidePlace(points, at: Date().timeIntervalSince(start) / seconds)
+        while done < Int(way), !Task.isCancelled, !stopped() {
+            let to = glidePlace(way, at: Date().timeIntervalSince(start) / seconds)
             let part = min(to - done, 16)  // on a busy Mac it takes longer, but it never jumps
-            if part > 0 { await move(part); done += part }
+            if part > 0 { await move(points < 0 ? -part : part); done += part }
             try? await Task.sleep(for: .milliseconds(12))
         }
     }
@@ -125,16 +125,16 @@ struct WindowText: FollowedSource {
     nonisolated static let mark: Int64 = 0x5361_7950
     private(set) var last: Date?
     private var watching: Any?
-    /// SayPill is scrolling down right now.
-    var gliding = false
-    /// While SayPill scrolls down, only scrolling up counts. So it can never take its own scrolling for the person's.
-    nonisolated static func isPerson(mark: Int64, delta: CGFloat, gliding: Bool) -> Bool { mark != Self.mark && (gliding ? delta > 0 : delta != 0) }
+    /// SayPill is scrolling right now, usually down.
+    var gliding = false, glidesUp = false
+    /// While SayPill scrolls down, only scrolling up counts, and the other way round. So it can never take its own scrolling for the person's.
+    nonisolated static func isPerson(mark: Int64, delta: CGFloat, gliding: Bool, up: Bool = false) -> Bool { mark != Self.mark && (gliding ? (up ? delta < 0 : delta > 0) : delta != 0) }
 
     func start(in window: @escaping () -> NSRect?) {
         stop()
         watching = NSEvent.addGlobalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
             MainActor.assumeIsolated {
-                guard let self, Self.isPerson(mark: event.cgEvent?.getIntegerValueField(.eventSourceUserData) ?? 0, delta: event.scrollingDeltaY, gliding: self.gliding), window()?.contains(NSEvent.mouseLocation) ?? true else { return }
+                guard let self, Self.isPerson(mark: event.cgEvent?.getIntegerValueField(.eventSourceUserData) ?? 0, delta: event.scrollingDeltaY, gliding: self.gliding, up: self.glidesUp), window()?.contains(NSEvent.mouseLocation) ?? true else { return }
                 self.last = Date()
             }
         }

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Đang chuẩn bị mô hình giọng nói…";
 "Press `%@` and `%@`" = "Nhấn `%@` và `%@`";
 "Press `Esc`" = "Nhấn `Esc`";
+"Press `←` or `→` while it reads" = "Nhấn `←` hoặc `→` khi đang đọc";
 "Press them again, or `Esc`" = "Nhấn lại các phím đó, hoặc `Esc`";
 "Privacy" = "Riêng tư";
 "Privacy…" = "Quyền riêng tư…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Tắt: %@";
 "Turn translation on or off" = "Bật hoặc tắt bản dịch";
 "Turns on by itself in chats in other languages" = "Tự bật trong các cuộc trò chuyện bằng ngôn ngữ khác";
+"Jumps back or ahead 10 seconds" = "Lùi hoặc tiến 10 giây";
 "Turns translation on or off" = "Bật hoặc tắt bản dịch";
 "Typing into your apps" = "Nhập vào các ứng dụng của bạn";
 "Update to SayPill %@…" = "Cập nhật lên SayPill %@…";

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Spraakmodel voorbereiden…";
 "Press `%@` and `%@`" = "Druk op `%@` en `%@`";
 "Press `Esc`" = "Druk op `Esc`";
+"Press `←` or `→` while it reads" = "Druk op `←` of `→` tijdens het voorlezen";
 "Press them again, or `Esc`" = "Druk er weer op, of op `Esc`";
 "Privacy" = "Privacy";
 "Privacy…" = "Privacy…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Zet uit: %@";
 "Turn translation on or off" = "Vertalen aan- of uitzetten";
 "Turns on by itself in chats in other languages" = "Gaat vanzelf aan in chats in andere talen";
+"Jumps back or ahead 10 seconds" = "Springt 10 seconden terug of vooruit";
 "Turns translation on or off" = "Zet vertalen aan of uit";
 "Typing into your apps" = "Typen in je apps";
 "Update to SayPill %@…" = "Werk bij naar SayPill %@…";

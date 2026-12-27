@@ -59,6 +59,35 @@ import Testing
         let up = m.process(.flagsChanged, code: 63, flags: control, at: 1.2)
         #expect(up.read == nil && up.actions == [.cancel])
     }
+    /// Only while something is read, and only by themselves. Everywhere else they stay what they are.
+    @Test func arrowsJump() {
+        let m = monitor(), always = CGEventFlags([.maskSecondaryFn, .maskNumericPad]).rawValue  // macOS sends these with every arrow key
+        func press(_ code: Int64, _ flags: UInt64 = 0) -> HotkeyMonitor.Read? {
+            let down = m.process(.keyDown, code: code, flags: flags | always, at: 1), held = m.process(.keyDown, code: code, flags: flags | always, at: 1.5), up = m.process(.keyUp, code: code, flags: flags | always, at: 2)
+            #expect(held.read == nil && up.read == nil && down.actions.isEmpty && down.swallow == (down.read != nil) && held.swallow == down.swallow && up.swallow == down.swallow)
+            return down.read
+        }
+        #expect(press(124) == nil, "nothing is read"); m.setReading(active: true); #expect(press(124) == nil, "paused")
+        m.setSkips(true, elsewhere: false)
+        #expect(press(124) == .forward && press(123) == .back && press(126) == nil && press(0) == nil)
+        for other in [CGEventFlags.maskCommand, .maskShift, .maskAlternate, .maskControl] { #expect(press(123, other.rawValue) == nil) }
+        m.choosesForTests(true)
+        let step = m.process(.keyDown, code: 124, flags: always, at: 3); #expect(step.read == nil && step.actions == [.nextLanguage], "while the row of languages is open, the arrow keys belong to it")
+        _ = m.process(.keyUp, code: 124, flags: always, at: 3.1); m.choosesForTests(false); #expect(press(124) == .forward)
+        m.setSkips(true, elsewhere: true); #expect(press(124) == nil, "macOS brings it already, never twice")
+        m.setSkips(false, elsewhere: false); #expect(press(124) == nil)
+    }
+    @Test func startsInAQuietPlace() {
+        var sound = [Float](repeating: 0.5, count: 10_000); for i in 5_200..<5_260 { sound[i] = 0 }
+        #expect(abs(VoicePlayer.quiet(sound, near: 5, rate: 1000) - 5.23) < 0.03)
+        #expect(VoicePlayer.quiet(sound, near: 0, rate: 1000) == 0 && VoicePlayer.quiet([], near: 3, rate: 1000) == 3)
+    }
+    @Test func theOtherWayRound() async {
+        #expect(ReadingPath.scrollBack(height: 1000, word: 500) == nil && ReadingPath.scrollBack(height: 1000, word: 1200) == nil && ReadingPath.scrollBack(height: 1000, word: .infinity) == nil)
+        #expect(ReadingPath.scrollBack(height: 1000, word: 20) == -280 && ReadingPath.scrollBack(height: 1000, word: -900) == -500)
+        var done = 0; await WindowText.glide(-60) { done += $0 }; #expect(done == -60)
+        #expect(ScrollingHand.isPerson(mark: 0, delta: -3, gliding: true, up: true) && !ScrollingHand.isPerson(mark: 0, delta: 3, gliding: true, up: true))
+    }
     @Test func escapeStopsReadingOnce() {
         let m = monitor()
         m.setReading(active: true); #expect(m.listensToOthers)

@@ -461,9 +461,15 @@ public enum DevTools {
         var source = TestWindow(web: web, window: window, point: point)
         let host = voiceHost; _ = try await host.prepare(); await WindowText.prepare(); await host.warmUp()
         var began = Date()
-        let reader = ReadAloud(host: host, play: { samples, speed in began = Date(); try await Task.sleep(for: .seconds(Double(samples.count) / VoiceHost.sampleRate / speed)) })
+        var starts = { 0.0 }
+        let reader = ReadAloud(host: host, play: { samples, speed in
+            began = Date().addingTimeInterval(-starts() / speed)
+            while Date().timeIntervalSince(began) * speed < Double(samples.count) / VoiceHost.sampleRate { try await Task.sleep(for: .milliseconds(10)) }
+        })
+        starts = { reader.player.begin }
         source.place = { Double(reader.line.place ?? -1) / window.frame.height }
-        reader.line.time = { Date().timeIntervalSince(began) * 1.05 }
+        reader.line.time = { reader.hears ? Date().timeIntervalSince(began) * 1.05 : 0 }
+        reader.player.onSeek = { began = Date().addingTimeInterval(-$0 / 1.05) }
         var problems = 0; reader.onProblem = { print("problem:", $0); problems += 1 }
         var pieces: [String] = []
         reader.onPiece = { pieces.append($0.text); print("         next: \($0.text.prefix(40)), \(Int($0.top))") }
@@ -504,6 +510,19 @@ public enum DevTools {
             await check(name)
         }
         await check("start")
+        if let jumps = ProcessInfo.processInfo.environment["JUMPS"] {
+            // + and - are the arrow keys, a point waits a second, p pauses or goes on. Every sentence has a number, so it's easy to see where it goes.
+            func number() -> Int { reader.saying.flatMap { $0.text.components(separatedBy: "since ").dropFirst().first.flatMap { Int($0.prefix { $0.isNumber }) } } ?? -1 }
+            func state(_ name: String) async {
+                let now = number(), at = reader.line.time(), real = (try? await web.evaluateJavaScript("(()=>{const w=document.createTreeWalker(document.body,4);let t;while(t=w.nextNode()){const i=t.data.indexOf('since \(now)');if(i>=0){const g=document.createRange();g.setStart(t,i);g.setEnd(t,i+6);return g.getBoundingClientRect().bottom}}return -1})()")) as? Double ?? -1
+                let place = Double(reader.line.place ?? -1) - Double(window.frame.height - web.frame.height), isFine = reader.line.isShown && place >= real - 30 && place < real + 60 && place > 0 && place < web.frame.height
+                print(String(format: "%5.1f s  %@: sentence %d at %.1f s, there %.0f, line %.0f, page %.0f, %@%@", Date().timeIntervalSince(first), name, now, at, real, place, await Self.place(web), reader.line.isShown ? "shown" : "HIDDEN " + reader.line.reason, isFine ? "" : "  <-- LOOK"))
+            }
+            for key in jumps {
+                switch key { case "+": reader.skip(10); case "-": reader.skip(-10); case "p": reader.togglePause(); case ".": try await Task.sleep(for: .seconds(1)); await state("  ·"); continue; default: continue }
+                print("KEY \(key)")
+            }
+        }
         if ProcessInfo.processInfo.environment["CALM"] == nil {
         try await Task.sleep(for: .seconds(3)); await scroll(150, 0.8, "slowly down")
         try await Task.sleep(for: .seconds(2)); await scroll(-120, 0.4, "quickly up")
@@ -595,6 +614,7 @@ public enum DevTools {
         try? await stream?.stopCapture(); try await Task.sleep(for: .milliseconds(500))
         reader.stop(); window.close()
     }
+    @MainActor private static func place(_ web: WKWebView) async -> Double { (try? await web.evaluateJavaScript("window.scrollY")) as? Double ?? 0 }
     private static func cpu() -> Double { var r = rusage(); getrusage(RUSAGE_SELF, &r); return Double(r.ru_utime.tv_sec + r.ru_stime.tv_sec) + Double(r.ru_utime.tv_usec + r.ru_stime.tv_usec) / 1e6 }
     @available(macOS 15, *) private final class Filming: NSObject, SCRecordingOutputDelegate { func recordingOutput(_ output: SCRecordingOutput, didFailWithError error: any Error) { print("film:", error.localizedDescription) } }
     @MainActor private struct TestWindow: FollowedSource {

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Sagatavo runas modeli…";
 "Press `%@` and `%@`" = "Nospiediet `%@` un `%@`";
 "Press `Esc`" = "Nospiediet `Esc`";
+"Press `←` or `→` while it reads" = "Lasīšanas laikā nospiediet `←` vai `→`";
 "Press them again, or `Esc`" = "Nospiediet tos vēlreiz vai `Esc`";
 "Privacy" = "Privātums";
 "Privacy…" = "Privātums…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Izslēgt: %@";
 "Turn translation on or off" = "Ieslēgt vai izslēgt tulkošanu";
 "Turns on by itself in chats in other languages" = "Pati ieslēdzas sarunās citās valodās";
+"Jumps back or ahead 10 seconds" = "Pārlec 10 sekundes atpakaļ vai uz priekšu";
 "Turns translation on or off" = "Ieslēdz vai izslēdz tulkošanu";
 "Typing into your apps" = "Rakstīšana jūsu lietotnēs";
 "Update to SayPill %@…" = "Atjaunināt uz SayPill %@…";

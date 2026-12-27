@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Valmistan kõnemudelit ette…";
 "Press `%@` and `%@`" = "Vajuta `%@` ja `%@`";
 "Press `Esc`" = "Vajuta `Esc`";
+"Press `←` or `→` while it reads" = "Vajuta ettelugemise ajal `←` või `→`";
 "Press them again, or `Esc`" = "Vajuta neid uuesti või `Esc`";
 "Privacy" = "Privaatsus";
 "Privacy…" = "Privaatsus…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Lülita välja: %@";
 "Turn translation on or off" = "Tõlkimine sisse või välja";
 "Turns on by itself in chats in other languages" = "Lülitub teistes keeltes vestlustes ise sisse";
+"Jumps back or ahead 10 seconds" = "Hüppab 10 sekundit tagasi või edasi";
 "Turns translation on or off" = "Lülitab tõlkimise sisse või välja";
 "Typing into your apps" = "Äppidesse kirjutamine";
 "Update to SayPill %@…" = "Uuenda SayPill versioonile %@…";

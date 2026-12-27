@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Valmistellaan puhemallia…";
 "Press `%@` and `%@`" = "Paina `%@` ja `%@`";
 "Press `Esc`" = "Paina `Esc`";
+"Press `←` or `→` while it reads" = "Paina `←` tai `→` lukemisen aikana";
 "Press them again, or `Esc`" = "Paina niitä uudelleen tai `Esc`";
 "Privacy" = "Tietosuoja";
 "Privacy…" = "Tietosuoja…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Laita pois: %@";
 "Turn translation on or off" = "Käännös päälle tai pois";
 "Turns on by itself in chats in other languages" = "Menee itsestään päälle muunkielisissä keskusteluissa";
+"Jumps back or ahead 10 seconds" = "Hyppää 10 sekuntia taakse- tai eteenpäin";
 "Turns translation on or off" = "Ottaa käännöksen käyttöön tai pois käytöstä";
 "Typing into your apps" = "Kirjoittaminen appeihisi";
 "Update to SayPill %@…" = "Päivitä versioon SayPill %@…";

@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "正在准备语音模型…";
 "Press `%@` and `%@`" = "按 `%@` 和 `%@`";
 "Press `Esc`" = "按 `Esc`";
+"Press `←` or `→` while it reads" = "朗读时按 `←` 或 `→`";
 "Press them again, or `Esc`" = "再按一次，或按 `Esc`";
 "Privacy" = "隐私";
 "Privacy…" = "隐私…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "关闭：%@";
 "Turn translation on or off" = "打开或关闭翻译";
 "Turns on by itself in chats in other languages" = "在其他语言的聊天中自动打开";
+"Jumps back or ahead 10 seconds" = "后退或前进 10 秒";
 "Turns translation on or off" = "打开或关闭翻译";
 "Typing into your apps" = "在你的 App 中输入";
 "Update to SayPill %@…" = "更新到 SayPill %@…";

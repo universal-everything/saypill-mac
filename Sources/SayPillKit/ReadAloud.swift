@@ -36,7 +36,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         self.play = play ?? { try await player.play($0, speed: $1) }
     }
 
-    func stop() { translatorUse.release(holding, for: "reading"); holding = nil; line.stop(); hand.stop(); task?.cancel(); task = nil; sounding?.cancel(); following?.cancel(); shown = nil; ahead?.cancel(); ahead = nil; paused = false; state = .stopped }
+    func stop() { translatorUse.release(holding, for: "reading"); holding = nil; line.stop(); hand.stop(); task?.cancel(); task = nil; sounding?.cancel(); following?.cancel(); shown = nil; ahead?.cancel(); ahead = nil; paused = false; heard = []; kept = []; jump = nil; arriving = 0; player.begin = 0; source = nil; state = .stopped }
     /// Since the first passage that had to be translated.
     private var holding: (any Translator)?
     private let translatorUse = TranslatorUse()
@@ -52,21 +52,111 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         let from = Translation.base(now.from), to = target.flatMap { Translation.base($0) == from ? nil : $0 }
         if target != translation?.target { translation?.target = target; states = [:] }
         self.originals = originals
-        shown = ReadingTranslation(from: now.from, to: to, isOn: to != nil && !(now.canStop && originals.contains(from)), canStop: now.canStop); switched = true
+        shown = ReadingTranslation(from: now.from, to: to, isOn: to != nil && !(now.canStop && originals.contains(from)), canStop: now.canStop); switched = true; saysAgain = isSaying
         log.info("reading in \(to ?? "the original", privacy: .public), on: \(self.shown?.isOn == true)")
         sounding?.cancel()
+    }
+
+    /// How far the arrow keys jump, in seconds of speech.
+    nonisolated static let skipSeconds = 10.0
+    /// Goes on some seconds later or earlier, also in another passage and further than the window shows. Several quick jumps add up.
+    func skip(_ seconds: Double) {
+        guard state == .reading || state == .paused || state == .waitingForScroll && seconds < 0, let current = heard.last else { return }
+        person = nil; handSeen = Date()  // who jumps wants to see it, wherever they have scrolled before
+        // Everything counts from the end of the passage that is being said.
+        let place = jump ?? (isSaying ? line.time() - current.seconds : arriving), to = place + seconds
+        log.info("jumps by \(Int(seconds)) s")
+        if jump == nil, isSaying, let sound = current.sound {
+            let new = to + current.seconds
+            if new < current.seconds - current.pause - 0.4, new >= 0 || heard.count == 1 {
+                player.seek(to: VoicePlayer.quiet(sound, near: new, rate: VoiceHost.sampleRate)); line.jumped()
+                if seconds < 0 { lookUp(current.piece) }
+                return
+            }
+        }
+        jump = to
+        sounding?.cancel(); following?.cancel()
+    }
+    private func place(of piece: ReadingPath.Piece) -> CGFloat? { path.map { line.place(of: piece.spots) ?? piece.top - $0.scrolled } }
+    /// Above the window: the page goes back up. It may have been at its end already, and has to go on from here once more.
+    private func lookUp(_ piece: ReadingPath.Piece) {
+        guard let source, let place = place(of: piece), place < 0 else { return }
+        landing = piece; ended = false
+        if !waits { lookAhead(source) }
+    }
+
+    /// A passage with its sound, or only about how long it is, if someone jumped over it.
+    private struct Passage { var piece: ReadingPath.Piece, sound: [Float]?, seconds: Double, pause: Double, translation: ReadingTranslation? }
+    /// All that was read or jumped over, up to the passage that is being said.
+    private var heard: [Passage] = []
+    /// The latest sounds, so that nobody has to wait after jumping back.
+    private var kept: [Passage] = []
+    /// Where someone wants to go, and where to start in the next passage. In seconds after the end of `heard`.
+    private var jump: Double?, arriving = 0.0
+    /// The last of `heard` is being said, or would be if it wasn't paused.
+    private var isSaying = false, saysAgain = false
+    private var source: (any TextSource)?
+    /// The page goes back up to this passage.
+    private var landing: ReadingPath.Piece?
+    private func seconds(of piece: ReadingPath.Piece) -> Double {
+        if let known = kept.first(where: { $0.piece == piece }) { return known.seconds }
+        let known = heard.filter { $0.sound != nil }, letters = known.reduce(0) { $0 + $1.piece.text.count }
+        return Double(piece.text.count) * (letters > 0 ? known.reduce(0) { $0 + $1.seconds } / Double(letters) : 1 / 15.0)
+    }
+    /// Makes the passage at the new place the next one.
+    private func go(to place: Double, _ source: any TextSource) async throws {
+        var place = place
+        while place < 0, let last = heard.popLast() { place += last.seconds; waiting.insert(last.piece, at: 0) }
+        arriving = max(place, 0)
+        landing = nil
+        if let first = waiting.first { lookUp(first) }
+        while arriving > 0 {
+            try await fill(source)
+            guard jump == nil, let piece = waiting.first else { return }
+            let long = seconds(of: piece)
+            guard arriving >= long - 0.4 else { return }
+            waiting.removeFirst(); arriving = max(arriving - long, 0)
+            heard.append(Passage(piece: piece, sound: nil, seconds: long, pause: 0.3, translation: nil))
+        }
+    }
+    /// The passage that comes next, also if someone jumps or changes the language while it gets ready.
+    private func upcoming(_ source: any TextSource, _ voice: Voice) async throws -> Passage? {
+        while true {
+            try Task.checkCancellation()  // after that, everything belongs to the next reading
+            if jump != nil || switched {
+                following?.cancel(); _ = try? await following?.value
+                try Task.checkCancellation()
+                following = nil
+                if let piece = nextPiece { waiting.insert(piece, at: 0); nextPiece = nil }
+                line.again()
+            }
+            if switched {
+                switched = false; kept = []
+                if saysAgain, jump == nil, let last = heard.popLast() { waiting.insert(last.piece, at: 0) }
+                saysAgain = false
+            }
+            if let place = jump { jump = nil; try await go(to: place, source); if jump != nil { continue } }
+            if following == nil { following = Task { try await next(source, voice) } }
+            do {
+                let new = try await following!.value
+                try Task.checkCancellation()
+                if jump != nil || switched { continue }
+                following = nil
+                return new
+            } catch { if Task.isCancelled || jump == nil && !switched { throw error } }
+        }
     }
     /// Languages that the person wants to hear as they are.
     private var originals: Set<String> = [], switched = false
     /// The passage that is being said, and the one that gets ready meanwhile.
-    private var sounding: Task<Void, any Error>?, following: Task<[Float]?, any Error>?
+    private var sounding: Task<Void, any Error>?, following: Task<Passage?, any Error>?
     private var nextPiece: ReadingPath.Piece?, nextTranslation: ReadingTranslation?
 
     func start(_ source: any TextSource, at point: CGPoint, voice: Voice, speed: Double, words: ReadingWords = ReadingWords(), translation: Translation? = nil, originals: Set<String> = []) {
         stop()
         state = .preparing
         line.start(source); hand.start { [line] in line.panel?.frame }; person = nil; handSeen = .distantPast; settled = 0; isGuess = false; trouble = nil
-        self.words = words; self.translation = translation; self.originals = originals; switched = false; nextPiece = nil
+        self.words = words; self.translation = translation; self.originals = originals; switched = false; saysAgain = false; isSaying = false; landing = nil; nextPiece = nil; following = nil; sounding = nil; self.source = source
         task = Task {
             var problem: String?, missing: String?, refused = false
             do { try await read(source, at: point, voice: voice, speed: speed) } catch is CancellationError { return } catch let error as Translation.Missing { missing = error.language } catch is Permissions.ScreenNotAllowed { refused = true; log.error("reading failed: Screen Recording is off") } catch { problem = error.localizedDescription; log.error("reading failed: \(error.localizedDescription)") }
@@ -98,36 +188,34 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         guard var path = ReadingPath(lines, at: point, isWord: Self.isWord) else { throw ModelDownloader.Failure(errorDescription: String(localized: "There’s no text here")) }
         _ = try await ready
         waiting = path.take(height: height, final: false).map { placed($0, path.scrolled) }; ended = false; waits = false; language = nil; ahead = nil; states = [:]
-        reading = waiting.first?.top; prepared = reading
+        reading = waiting.first?.top
         self.path = path
 
-        var sound = try await next(source, voice)
+        var next = try await upcoming(source, voice)
         log.info("first sound after \(Int(Date().timeIntervalSince(started) * 1000)) ms")
-        while let now = sound {
-            while paused { try await Task.sleep(for: .milliseconds(50)) }  // paused between two passages
-            state = .reading
-            guard let piece = nextPiece else { return }
+        while let now = next, let sound = now.sound {
             nextPiece = nil
-            if switched {  // between two passages
-                switched = false; waiting.insert(piece, at: 0)
-                sound = try await next(source, voice)
-                continue
+            heard.append(now); isSaying = true
+            for i in heard.indices.dropLast() { heard[i].sound = heard[i].sound.map { _ in [] } }  // only its length matters now
+            // After a jump it starts somewhere in the middle.
+            player.begin = arriving > 0 ? VoicePlayer.quiet(sound, near: min(arriving, max(now.seconds - now.pause - 1, 0)), rate: VoiceHost.sampleRate) : 0
+            arriving = 0
+            reading = now.piece.top; shown = now.translation
+            line.read(now.piece.spots, seconds: now.seconds - now.pause, pause: now.pause)
+            while paused, jump == nil, !switched { try await Task.sleep(for: .milliseconds(50)) }  // paused between two passages
+            if jump == nil, !switched {
+                state = .reading
+                // The next passage gets ready while this one is playing.
+                following = Task { try await self.next(source, voice) }
+                let sounding = Task { try await play(sound, speed) }
+                self.sounding = sounding
+                do { try await sounding.value } catch { if Task.isCancelled || jump == nil && !switched { throw error } }
+                try Task.checkCancellation()
+                self.sounding = nil
             }
-            reading = prepared; shown = nextTranslation
-            line.read(spots, seconds: Double(now.count) / VoiceHost.sampleRate - pause, pause: pause)
-            // The next passage gets ready while this one is playing.
-            let following = Task { try await next(source, voice) }, sounding = Task { try await play(now, speed) }
-            self.following = following; self.sounding = sounding
-            do { try await sounding.value } catch { if !switched || Task.isCancelled { following.cancel(); throw error } }
-            try Task.checkCancellation()
-            guard switched else { reading = nil; sound = try await following.value; continue }
-            // The same passage again, in the other language.
-            following.cancel(); _ = try? await following.value
-            try Task.checkCancellation()
-            switched = false
-            waiting.insert(contentsOf: [piece, nextPiece].compactMap { $0 }, at: 0); nextPiece = nil
-            line.again()
-            sound = try await next(source, voice)
+            isSaying = false; player.begin = 0
+            reading = nil
+            next = try await upcoming(source, voice)
         }
     }
 
@@ -137,41 +225,51 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     private var waiting: [ReadingPath.Piece] = []
     /// `waits`: SayPill can't scroll here, so the person does.
     private var ended = false, waits = false, language: String?
-    /// Where the passage begins that can be heard now, and the one that comes after it. Nil in a pause.
-    private var reading: CGFloat?, prepared: CGFloat?
+    /// Where the passage begins that can be heard now. Nil in a pause.
+    private var reading: CGFloat?
     /// Is a passage being said right now, not the pause after it?
     var hears: Bool { reading != nil }
-    private var spots: [Spot] = [], pause = 0.3
+    /// For checks.
+    var saying: ReadingPath.Piece? { isSaying ? heard.last?.piece : nil }
     /// There is nothing left to say after this passage.
     private var needsMore = false
     private func placed(_ piece: ReadingPath.Piece, _ scrolled: CGFloat) -> ReadingPath.Piece { var new = piece; new.spots = line.placed(piece.spots, scrolled: scrolled); return new }
     private func take(height: CGFloat, final: Bool, visible: Bool = false) -> [ReadingPath.Piece] { path.take(height: height, final: final, visible: visible).map { placed($0, path.scrolled) } }
     private var translation: Translation?, states: [String: LanguageState] = [:]
 
-    private func next(_ source: any TextSource, _ voice: Voice) async throws -> [Float]? {
+    /// Waits until there is text, and scrolls on for it if necessary.
+    private func fill(_ source: any TextSource) async throws {
         // Always knows where the word is, and looks further down the page in time, so that nobody has to wait.
         if !waits { lookAhead(source) }
         needsMore = waiting.isEmpty
-        while waiting.isEmpty, !ended {
+        defer { needsMore = false }
+        while waiting.isEmpty, !ended, jump == nil {
             lookAhead(source)
             try await Task.sleep(for: .milliseconds(20))
             if let trouble { throw trouble }
         }
-        needsMore = false
+    }
+    private func next(_ source: any TextSource, _ voice: Voice) async throws -> Passage? {
+        try await fill(source)
         guard !waiting.isEmpty else { return nil }
         var piece = waiting.removeFirst()
         // In Japanese or Korean, a dozen letters are a whole sentence. Alone, the first one is translated and heard sooner.
         let soon = translation != nil && language == nil && piece.text.count > 11 && !Translation.isLatin(piece.text)
         while !soon, let next = waiting.first, let both = Self.together(piece, next) { piece = both; waiting.removeFirst() }
         nextPiece = piece
+        let original = piece
+        if let known = kept.first(where: { $0.piece == original }) { onPiece(piece); return known }
         piece.text = words.corrected(piece.text, judge: WordList.spelling(for: piece.text))
-        prepared = piece.top; spots = piece.spots; pause = piece.endsParagraph ? 0.7 : 0.3
+        let pause = piece.endsParagraph ? 0.7 : 0.3
         onPiece(piece)
         let (text, spoken) = try await said(piece.text)
         onSpoken(text, spoken)
         let sound = try await host.speak(words.spoken(text), language: spoken, voice: voice)
         try Task.checkCancellation()
-        return sound + VoiceHost.silence(pause)
+        let all = sound + VoiceHost.silence(pause), new = Passage(piece: original, sound: all, seconds: Double(all.count) / VoiceHost.sampleRate, pause: pause, translation: nextTranslation)
+        kept.append(new)
+        while kept.count > 1, kept.reduce(0, { $0 + $1.seconds }) > 90 { kept.removeFirst() }
+        return new
     }
 
     /// What the voice says for a passage, and in which language. Only this is translated: where the text goes on is always decided by the original on the screen.
@@ -267,8 +365,9 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             }
             let before = hand.last, start = line.offset, old = lines
             person = nil
-            hand.gliding = true; defer { hand.gliding = false }
-            guard await source.scroll(by: step!, until: { [hand] in hand.last != before }) else { waits = true; return try await waitForScroll(source) }
+            let goesBack = step! < 0, way = abs(step!)
+            hand.gliding = true; hand.glidesUp = goesBack; defer { hand.gliding = false; hand.glidesUp = false }
+            guard await source.scroll(by: step!, until: { [hand] in hand.last != before }) else { landing = nil; waits = true; return try await waitForScroll(source) }
             scrolls += 1
             var moved: CGFloat = 0, still = 0
             isGuess = false
@@ -278,16 +377,22 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
                 var d = path.see(lines) ?? .nan
                 if d.isNaN {
                     isGuess = true  // no text from before is left, for example above a picture
-                    d = abs(line.offset - start) > 2 ? max(step! - moved, 0) : 0
+                    d = abs(line.offset - start) > 2 ? (goesBack ? min(step! - moved, 0) : max(step! - moved, 0)) : 0
                     path.move(by: d)
                 }
                 moved += d
                 still = abs(d) < 2 ? still + 1 : 0
-                if still >= (moved > step! * 0.8 ? 1 : moved > 2 ? 2 : 4) || hand.last != before { break }
+                if still >= (abs(moved) > way * 0.8 ? 1 : abs(moved) > 2 ? 2 : 4) || hand.last != before { break }
             }
             let stopped = hand.last != before
             // Only a menu is left of the old text, and it stays in place. But the picture shows that the page has moved.
-            if moved < 2, abs(line.offset - start) > 2 { path.move(by: step!); path.stay(old, lines); moved = step!; isGuess = true }
+            if abs(moved) < 2, abs(line.offset - start) > 2 { path.move(by: step!); path.stay(old, lines); moved = step!; isGuess = true }
+            if goesBack {
+                if stopped { person = hand.last }
+                if stopped || moved > -2 { landing = nil }  // the top of the page, or the person wants something else
+                log.info("scrolled back \(Int(moved)) of \(Int(step!))")
+                return
+            }
             // Moved back meanwhile, for example with the keyboard.
             if !isGuess, line.offset >= start, CGFloat(line.offset - start) < step! / 2, moved > step! / 2 { person = Date() }
             if stopped { person = hand.last }
@@ -309,6 +414,10 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     private var isGuess = false
     private let hand = ScrollingHand()
     private func decision(_ height: CGFloat) -> ReadingPath.Scroll {
+        if let landing, let place = place(of: landing) {
+            if let back = ReadingPath.scrollBack(height: height, word: place) { return .by(back) }
+            self.landing = nil
+        }
         if paused { return .wait }
         if let last = hand.last, last > person ?? .distantPast, last > handSeen { person = last; handSeen = last }
         let word = line.place ?? reading.map { $0 - path.scrolled } ?? path.lowest
@@ -326,7 +435,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             let new = take(height: height, final: true)
             waiting += new
             if !new.isEmpty { return }
-            if player.isPlaying || paused || !waiting.isEmpty { try await Task.sleep(for: .milliseconds(200)); continue }  // the last passage is still being read
+            if player.isPlaying || isSaying || paused || !waiting.isEmpty { end = nil; try await Task.sleep(for: .milliseconds(200)); continue }  // the last passage is still being read
             state = .waitingForScroll
             if end == nil { end = Date().addingTimeInterval(Self.patience) }
             guard Date() < end! else { ended = true; return }

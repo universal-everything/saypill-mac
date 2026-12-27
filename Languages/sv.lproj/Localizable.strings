@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Förbereder talmodellen…";
 "Press `%@` and `%@`" = "Tryck på `%@` och `%@`";
 "Press `Esc`" = "Tryck på `Esc`";
+"Press `←` or `→` while it reads" = "Tryck på `←` eller `→` under uppläsningen";
 "Press them again, or `Esc`" = "Tryck igen, eller på `Esc`";
 "Privacy" = "Integritet";
 "Privacy…" = "Integritet…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Stäng av: %@";
 "Turn translation on or off" = "Slå på eller av översättning";
 "Turns on by itself in chats in other languages" = "Slås på av sig själv i chattar på andra språk";
+"Jumps back or ahead 10 seconds" = "Hoppar 10 sekunder bakåt eller framåt";
 "Turns translation on or off" = "Slår på eller av översättning";
 "Typing into your apps" = "Skriva i dina appar";
 "Update to SayPill %@…" = "Uppdatera till SayPill %@…";

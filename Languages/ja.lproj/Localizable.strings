@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "音声モデルを準備中…";
 "Press `%@` and `%@`" = "`%@` と `%@` を押す";
 "Press `Esc`" = "`Esc`を押す";
+"Press `←` or `→` while it reads" = "読み上げ中に`←`または`→`を押す";
 "Press them again, or `Esc`" = "もう一度押すか、`Esc`を押す";
 "Privacy" = "プライバシー";
 "Privacy…" = "プライバシー…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "オフにする：%@";
 "Turn translation on or off" = "翻訳をオン／オフにする";
 "Turns on by itself in chats in other languages" = "ほかの言語のチャットでは自動でオンになります";
+"Jumps back or ahead 10 seconds" = "10秒戻る／進む";
 "Turns translation on or off" = "翻訳をオン／オフにします";
 "Typing into your apps" = "アプリへの入力";
 "Update to SayPill %@…" = "SayPill %@にアップデート…";

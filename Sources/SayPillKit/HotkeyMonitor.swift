@@ -28,7 +28,7 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
 /// With access to all apps, it also keeps Fn from macOS: two taps would otherwise open Apple's dictation if that is switched on.
 final class HotkeyMonitor {
     var onAction: (@MainActor (HotkeyMachine.Action) -> Void)?
-    enum Read { case toggle, stop, translate }
+    enum Read { case toggle, stop, translate, back, forward }
     var onRead: (@MainActor (Read) -> Void)?
 
     private let lock = NSLock()
@@ -36,6 +36,8 @@ final class HotkeyMonitor {
     private var chord = ReadChord()
     /// Reading the screen is turned on, and something is being read right now.
     private var canRead = false, isReading = false
+    /// The arrow keys jump. Not in a pause: someone may write something meanwhile.
+    private var skips = false, skipsElsewhere = false, skipKeys: Set<Int64> = []
     /// Shift turns the translation on or off.
     private var canTranslate = false
     /// What is being read is translated, and Shift by itself turns that off and on. When it went down, unless anything else was pressed since.
@@ -101,6 +103,20 @@ final class HotkeyMonitor {
     func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key) }; updateOthers() }
     func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key) }; updateOthers() }
     func setReading(active: Bool) { lock.withLock { isReading = active; machine.isReading = active }; updateOthers() }
+    @MainActor func setReading(skips on: Bool) { wantsSkips = on; updateSkips() }
+    /// While the row of languages is open, the arrow keys belong to it.
+    @MainActor private func updateSkips() {
+        let (full, before, choosing) = lock.withLock { (self.full, skips, machine.isChoosing) }, on = wantsSkips && !choosing
+        guard on != before else { return }
+        if on, !full {
+            skipArrows.onStep = { [weak self] in self?.onRead?($0 < 0 ? .back : .forward) }
+            setSkips(true, elsewhere: skipArrows.start(modifiers: 0, onlyArrows: true))
+        } else { skipArrows.stop(); setSkips(on, elsewhere: false) }
+    }
+    @MainActor private var wantsSkips = false
+    /// `elsewhere`: macOS already gives the arrow keys to SayPill in another way.
+    func setSkips(_ on: Bool, elsewhere: Bool) { lock.withLock { skips = on; skipsElsewhere = elsewhere; if !on { skipKeys = [] } } }
+    @MainActor private lazy var skipArrows = ArrowKeys()
 
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
@@ -108,6 +124,8 @@ final class HotkeyMonitor {
     @MainActor func setChoosing(_ on: Bool) {
         let (full, trigger, before) = lock.withLock { (self.full, self.trigger, machine.isChoosing) }
         guard on != before else { return }
+        if on { lock.withLock { machine.isChoosing = true }; updateSkips() }  // macOS gives each key to only one of them
+        defer { if !on { updateSkips() } }
         if on, !full {
             arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : .nextLanguage) }
             let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : 0)
@@ -116,6 +134,8 @@ final class HotkeyMonitor {
         lock.withLock { machine.isChoosing = on }
     }
     @MainActor private lazy var arrows = ArrowKeys()
+    /// Without taking the real arrow keys away from anybody.
+    func choosesForTests(_ on: Bool) { lock.withLock { machine.isChoosing = on } }
     func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }
     func click() { send(lock.withLock { machine.click() }) }
     func reset() { lock.withLock { machine.reset() }; updateOthers() }
@@ -192,6 +212,12 @@ final class HotkeyMonitor {
             if type == .keyDown {
                 chord.otherKey(); shiftDown = nil
                 if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
+            }
+            if code == Int64(kVK_LeftArrow) || code == Int64(kVK_RightArrow), !skipsElsewhere {
+                let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskShift]).rawValue
+                if type == .keyDown, skipKeys.contains(code) { return ([], true, nil) }  // held down
+                if type == .keyDown, skips, isReading, !machine.isChoosing, machine.state == .idle, flags & modifiers == 0 { skipKeys.insert(code); return ([], true, code == Int64(kVK_LeftArrow) ? .back : .forward) }
+                if type == .keyUp, skipKeys.remove(code) != nil { return ([], true, nil) }
             }
             let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : [])
             let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)

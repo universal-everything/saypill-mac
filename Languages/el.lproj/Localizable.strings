@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Προετοιμασία του μοντέλου ομιλίας…";
 "Press `%@` and `%@`" = "Πατήστε `%@` και `%@`";
 "Press `Esc`" = "Πατήστε `Esc`";
+"Press `←` or `→` while it reads" = "Πατήστε `←` ή `→` κατά την ανάγνωση";
 "Press them again, or `Esc`" = "Πατήστε τα ξανά, ή `Esc`";
 "Privacy" = "Απόρρητο";
 "Privacy…" = "Απόρρητο…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Απενεργοποίηση: %@";
 "Turn translation on or off" = "Ενεργοποίηση ή απενεργοποίηση μετάφρασης";
 "Turns on by itself in chats in other languages" = "Ενεργοποιείται μόνο του σε συνομιλίες σε άλλες γλώσσες";
+"Jumps back or ahead 10 seconds" = "Πηγαίνει 10 δευτερόλεπτα πίσω ή μπροστά";
 "Turns translation on or off" = "Ενεργοποιεί ή απενεργοποιεί τη μετάφραση";
 "Typing into your apps" = "Γραφή στις εφαρμογές σας";
 "Update to SayPill %@…" = "Ενημέρωση σε SayPill %@…";

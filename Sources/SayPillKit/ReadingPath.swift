@@ -175,6 +175,8 @@ struct ReadingPath {
     }
 
     enum Scroll: Equatable { case wait, by(CGFloat), askThePerson }
+    /// After a jump, the page follows, wherever it was: up to a place above the window. Nil if the word is in sight or further down, where the page goes anyway.
+    static func scrollBack(height: CGFloat, word: CGFloat) -> CGFloat? { word.isFinite && word < height * 0.08 ? max(word - height * 0.3, -height * 0.5) : nil }
     /// Whether to scroll now, and how far. All places are in the window right now; at least half of the text from before always stays.
     /// - word: where the word is that is being said, or was said last. Infinite if it's out of sight.
     /// - speaking: false in the pause after a passage.

@@ -155,6 +155,8 @@ import Testing
         }
         // The button is 26 points wide and ends 9 points from the right edge of the window.
         var failed: [String] = []
+        // The very first pill of a new process takes a moment longer to appear. In the app, that was long before.
+        controller.show(.pasteYourself("No text field. Select one and press"), seconds: 10); try await Task.sleep(for: .milliseconds(1500)); controller.phase = .idle; try await Task.sleep(for: .milliseconds(400))
         for wait in [300, 1500] { for hold in [10, 90, 300] { for (dx, dy, slip) in [(0.0, 0.0, 0.0), (10, 10, 0), (0, 0, 2), (15, 0, 0)] {
             controller.show(.pasteYourself("No text field. Select one and press"), seconds: 10)
             try await Task.sleep(for: .milliseconds(wait))

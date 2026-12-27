@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Підготовка моделі мовлення…";
 "Press `%@` and `%@`" = "Натисніть `%@` і `%@`";
 "Press `Esc`" = "Натисніть `Esc`";
+"Press `←` or `→` while it reads" = "Натисніть `←` або `→` під час читання";
 "Press them again, or `Esc`" = "Натисніть їх знову або `Esc`";
 "Privacy" = "Приватність";
 "Privacy…" = "Приватність…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Вимкнути: %@";
 "Turn translation on or off" = "Увімкнути або вимкнути переклад";
 "Turns on by itself in chats in other languages" = "Вмикається сам у чатах іншими мовами";
+"Jumps back or ahead 10 seconds" = "Переходить на 10 секунд назад або вперед";
 "Turns translation on or off" = "Вмикає або вимикає переклад";
 "Typing into your apps" = "Введення тексту у ваші програми";
 "Update to SayPill %@…" = "Оновити до SayPill %@…";

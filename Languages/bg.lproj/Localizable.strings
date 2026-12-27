@@ -193,6 +193,7 @@
 "Preparing the speech model…" = "Подготовка на речевия модел…";
 "Press `%@` and `%@`" = "Натиснете `%@` и `%@`";
 "Press `Esc`" = "Натиснете `Esc`";
+"Press `←` or `→` while it reads" = "Натиснете `←` или `→` по време на четенето";
 "Press them again, or `Esc`" = "Натиснете ги пак или `Esc`";
 "Privacy" = "Лични данни";
 "Privacy…" = "Лични данни…";
@@ -332,6 +333,7 @@
 "Turn off: %@" = "Изключи: %@";
 "Turn translation on or off" = "Включване или изключване на превода";
 "Turns on by itself in chats in other languages" = "Включва се сам в чатове на други езици";
+"Jumps back or ahead 10 seconds" = "Връща назад или прескача напред с 10 секунди";
 "Turns translation on or off" = "Включва или изключва превода";
 "Typing into your apps" = "Писане в приложенията ви";
 "Update to SayPill %@…" = "Актуализирай до SayPill %@…";
