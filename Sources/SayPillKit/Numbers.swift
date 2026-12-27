@@ -19,6 +19,8 @@ enum Numbers {
             if !kept.contains(where: { $0.overlaps(range) }) { out.replaceSubrange(range, with: change.text) }
         }
         guard let locale else { return out }
+        // Before the region's format, which would make "until 9,30" of a time.
+        out = ClockTimes.apply(to: out, locale: locale, keep: keep)
         // Other languages keep the format the speech model chose.
         guard let language = language == .english || language == .german ? language : words.count > 6 ? nil : guess(text) else { return out }
         return RegionNumbers.apply(to: out, from: language == .german ? .german : .english, locale: locale, skip: keep.filter { !$0.isEmpty }.flatMap { out.ranges(of: $0, options: .caseInsensitive) })

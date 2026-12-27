@@ -137,10 +137,15 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     ]) func numbersFollowTheRegion(_ region: String, _ said: String, _ written: String) { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
 
     /// Versions, dates, times, addresses, years, postcodes and phone numbers are not amounts.
-    @Test(arguments: ["Please install macOS 27.3 and version 0.2 today.", "We released SayPill 0.2.1 on 24.12.2026 at 10.30.", "The server is 192.168.100.200 on port 8080.", "She was born in 1984 and lives in 10317 Berlin.",
+    @Test(arguments: ["Please install macOS 27.3 and version 0.2 today.", "We released SayPill 0.2.1 on 24.12.2026 at 10:30.", "The server is 192.168.100.200 on port 8080.", "She was born in 1984 and lives in 10317 Berlin.",
                       "Das Treffen ist am 24.12.2026 um 10:30 Uhr in 10317 Berlin.", "My number is 017623456789, call me at 2:30.", "I like Claude Opus 5.5 and Python 3.12 best.", "It works with versions 1.5, 1.6 and 2.0 of the app.", "Please run curl --max-time 2.5 for me today."])
     func otherNumbersKeepTheirFormat(_ text: String) {
         for region in ["de_DE", "en_US", "de_CH"] { #expect(Numbers.apply(to: text, locale: Locale(identifier: region)) == text) }
+    }
+
+    /// "Until 9.30" would be "until 9,30" with German numbers.
+    @Test(arguments: ["en_US", "de_DE", "de_CH", "en_US@rg=dezzzz"]) func timesAreNotDecimals(_ region: String) {
+        for (said, written) in ["The shop is open until 9.30.": "The shop is open until 9:30.", "See you at 6.15.": "See you at 6:15.", "It starts at 6.15 pm and I am ready.": "It starts at 6:15 pm and I am ready."] { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
     }
 
     @Test func numbersInTheDictionaryStay() {
