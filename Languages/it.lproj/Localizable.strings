@@ -9,11 +9,13 @@
 "About" = "Info";
 "Access to all apps" = "Accesso a tutte le app";
 "Accessibility" = "Accessibilità";
+"Activity" = "Attività";
 "Add" = "Aggiungi";
 "Add Shortcut" = "Aggiungi abbreviazione";
 "Add a name or word" = "Aggiungi un nome o una parola";
 "Add paragraphs for me" = "Paragrafi automatici";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Aggiungi le parole che SayPill sbaglia spesso, scritte come le vuoi tu. Quando SayPill sente qualcosa di simile, scrive la tua parola. SayPill usa le tue parole anche quando ti legge lo schermo.";
+"All emojis" = "Tutte le emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Consenti la registrazione schermo in Impostazioni, sotto “Leggi schermo”";
 "Allow System & App Protection Override" = "Consenti di ignorare le protezioni di sistema e app";
 "Allow the microphone in Settings" = "Consenti il microfono in Impostazioni";
@@ -21,6 +23,7 @@
 "Allow…" = "Consenti…";
 "Always Show" = "Mostra sempre";
 "Always show the pill" = "Mostra sempre la pillola";
+"Animals & nature" = "Animali e natura";
 "Answer in any language" = "Rispondi in qualsiasi lingua";
 "App" = "App";
 "App language" = "Lingua dell’app";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Di Cohere e Cohere Labs. Un modello vocale. SayPill lo scarica solo se lo scegli. Convertito per Mac da FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Di Cohere, Apache 2.0. Versione Core ML di FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Di FluidInference. Fa funzionare i modelli vocali e le voci. Incluso senza modifiche.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Scaricandole, accetti le [regole d’uso](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Di hexgrad, Apache 2.0. Versione Core ML di FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Di hexgrad. Voci più naturali per alcune lingue. SayPill le scarica solo se le scegli. FluidInference lo ha convertito per Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Di Moondream, basato su NVIDIA Parakeet, CC BY 4.0. Versione Core ML di FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Più veloce, e capisce 25 lingue. Download più grande.";
 "Female" = "Femminili";
 "First turn on “%@” below" = "Prima attiva “%@” qui sotto";
+"Flags" = "Bandiere";
+"Food & drink" = "Cibo e bevande";
 "Free up memory after" = "Libera la memoria dopo";
 "Free, and without an account" = "Gratis e senza account";
 "General" = "Generali";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Se scegli “Traduzione migliore”, traduce invece un modello in SayPill, sempre su questo Mac. SayPill lo scarica da huggingface.co. La traduzione di Apple interviene quando quel modello non riesce a tradurre qualcosa.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Se detti in tedesco, il tuo Mac potrebbe scaricare da Apple dei dati sulle parole, per mettere correttamente le maiuscole. Il tuo testo non viene mai inviato.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Se la attivi, SayPill traduce ciò che detti o ciò che ti legge. Avviene su questo Mac, con la traduzione di Apple. Il tuo Mac potrebbe scaricare delle lingue da Apple. Apple può sapere che SayPill traduce e tra quali lingue, ma mai il testo.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "In inglese “200,000” diventa “200K” e “2,300,000” diventa “2.3 million”. In tedesco si accorciano solo i milioni. I numeri esatti restano come sono.";
 "In System Settings, switch on SayPill under **%@**." = "In Impostazioni di Sistema, attiva SayPill in **%@**.";
 "In use" = "In uso";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Può funzionare con un accesso minore, ma un bug di macOS 27.0 lo impedisce. Dopo aver aggiornato macOS, puoi cambiare nelle impostazioni di SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Normale";
 "Not done yet" = "Non ancora fatto";
 "Not translated" = "Non tradotto";
+"Objects" = "Oggetti";
 "OK" = "OK";
 "Off" = "No";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Con macOS 26 o versioni successive, l’IA di Apple può aiutare a dividere i dettati lunghi in paragrafi. Anche questo avviene su questo Mac.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Legge da quella frase in poi";
 "Ready" = "Pronto";
 "Recently Requested" = "Richieste recenti";
+"Recently used" = "Usate di recente";
 "Recognize the language of the chat" = "Riconosci la lingua della chat";
 "Records until you let go" = "Registra finché non lo rilasci";
 "Records until you tap it again" = "Registra finché non lo premi di nuovo";
@@ -244,12 +253,14 @@
 "Settings…" = "Impostazioni…";
 "Short messages" = "Messaggi brevi";
 "Shortcuts" = "Abbreviazioni";
+"Shorten round numbers" = "Abbrevia i numeri tondi";
 "Should SayPill also read your screen?" = "SayPill deve leggerti anche lo schermo?";
 "Should SayPill also translate for you?" = "SayPill deve anche tradurre per te?";
 "Show Setup Again…" = "Rivedi la configurazione…";
 "Shows how it works" = "Mostra come funziona";
 "Skip" = "Salta";
 "Slower" = "Più lenta";
+"Smileys & people" = "Faccine e persone";
 "Source" = "Sorgente";
 "Source code" = "Codice sorgente";
 "Speech model" = "Modello vocale";
@@ -262,6 +273,7 @@
 "Stop reading" = "Ferma la lettura";
 "Stop translating" = "Interrompi la traduzione";
 "Stops reading" = "Interrompe la lettura";
+"Symbols" = "Simboli";
 "System & App Protection Override" = "Ignora protezioni di sistema e app";
 "Talk" = "Parla";
 "Talk in your language" = "Parla nella tua lingua";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Traduzione in corso. Può volerci qualche minuto.";
 "Translating. This can take a minute." = "Traduzione in corso. Può volerci un minuto.";
 "Translation" = "Traduzione";
+"Travel & places" = "Viaggi e luoghi";
 "Try Again" = "Riprova";
 "Try it" = "Provalo";
 "Turn Off" = "Disattiva";

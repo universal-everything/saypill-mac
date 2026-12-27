@@ -9,11 +9,13 @@
 "About" = "Tietoja";
 "Access to all apps" = "Pääsy kaikkiin appeihin";
 "Accessibility" = "Käyttöapu";
+"Activity" = "Aktiviteetit";
 "Add" = "Lisää";
 "Add Shortcut" = "Lisää lyhenne";
 "Add a name or word" = "Nimi tai sana";
 "Add paragraphs for me" = "Jaa teksti kappaleisiin";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lisää sanoja, jotka SayPill kirjoittaa usein väärin, juuri siinä muodossa kuin haluat. Kun SayPill kuulee jotain samalta kuulostavaa, se kirjoittaa sinun sanasi. SayPill käyttää sanojasi myös, kun se lukee näyttöäsi sinulle.";
+"All emojis" = "Kaikki emojit";
 "Allow Screen Recording in Settings, under Read Screen" = "Salli näyttötallennus asetusten kohdassa ”Ääneenluku”";
 "Allow System & App Protection Override" = "Salli järjestelmä- ja appisuojauksen ohitus";
 "Allow the microphone in Settings" = "Salli mikrofoni asetuksissa";
@@ -21,6 +23,7 @@
 "Allow…" = "Salli…";
 "Always Show" = "Näytä aina";
 "Always show the pill" = "Näytä pilleri aina";
+"Animals & nature" = "Eläimet ja luonto";
 "Answer in any language" = "Vastaa millä kielellä tahansa";
 "App" = "Appi";
 "App language" = "Apin kieli";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Tekijät: Cohere ja Cohere Labs. Puhemalli. SayPill lataa sen vain, jos valitset sen. FluidInference on muuntanut sen Maceille (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Tekijä: Cohere, Apache 2.0. Core ML -versio: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Tekijä: FluidInference. Pyörittää puhemalleja ja ääniä. Mukana muuttamattomana.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Lataamalla ne hyväksyt niiden [käyttösäännöt](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Tekijä: hexgrad, Apache 2.0. Core ML -version teki FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Tekijä: hexgrad. Luonnollisempia ääniä joillekin kielille. SayPill lataa ne vain, jos valitset ne. FluidInference muunsi sen Maceille (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Tekijä: Moondream, pohjana NVIDIA Parakeet, CC BY 4.0. Core ML -versio: FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Nopeampi ja ymmärtää 25 kieltä. Suurempi lataus.";
 "Female" = "Naisäänet";
 "First turn on “%@” below" = "Ota ensin alla käyttöön ”%@”";
+"Flags" = "Liput";
+"Food & drink" = "Ruoka ja juoma";
 "Free up memory after" = "Vapauta muisti";
 "Free, and without an account" = "Ilmainen, ei vaadi tiliä";
 "General" = "Yleiset";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jos valitset ”Parempi käännös”, sen sijaan kääntää SayPillin oma malli, myös tässä Macissa. SayPill lataa sen osoitteesta huggingface.co. Applen käännöstoiminto auttaa, kun malli ei pysty kääntämään jotakin.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jos sanelet saksaksi, Macisi saattaa ladata Applelta sanatietoja, jotta isot kirjaimet menevät oikein. Tekstiäsi ei koskaan lähetetä.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jos otat sen käyttöön, SayPill kääntää sen, mitä sanelet tai mitä se lukee sinulle. Se tapahtuu tässä Macissa Applen käännöstoiminnolla. Macisi saattaa ladata sitä varten kieliä Applelta. Apple voi saada tietää, että SayPill kääntää ja minkä kielten välillä, mutta ei koskaan tekstiä.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Englanniksi ”200,000” on ”200K” ja ”2,300,000” on ”2.3 million”. Saksaksi vain miljoonat lyhenevät. Tarkat luvut pysyvät ennallaan.";
 "In System Settings, switch on SayPill under **%@**." = "Laita SayPill päälle Järjestelmäasetusten kohdassa **%@**.";
 "In use" = "Käytössä";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Se voi toimia pienemmilläkin oikeuksilla, mutta macOS 27.0:n virhe estää sen. Kun olet päivittänyt macOS:n, voit vaihtaa SayPill-apin asetuksissa.";
@@ -165,6 +172,7 @@
 "Normal" = "Normaali";
 "Not done yet" = "Ei vielä valmis";
 "Not translated" = "Ei käännetty";
+"Objects" = "Esineet";
 "OK" = "OK";
 "Off" = "Pois";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26:ssa ja uudemmissa Applen tekoäly voi auttaa jakamaan pitkät sanelut kappaleisiin. Sekin tapahtuu tässä Macissa.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Lukee siitä virkkeestä eteenpäin";
 "Ready" = "Valmis";
 "Recently Requested" = "Äskettäin pyydetty";
+"Recently used" = "Viimeksi käytetyt";
 "Recognize the language of the chat" = "Tunnista keskustelun kieli";
 "Records until you let go" = "Äänittää, kunnes päästät irti";
 "Records until you tap it again" = "Äänittää, kunnes painat uudelleen";
@@ -244,12 +253,14 @@
 "Settings…" = "Asetukset…";
 "Short messages" = "Lyhyet viestit";
 "Shortcuts" = "Lyhenteet";
+"Shorten round numbers" = "Lyhennä pyöreät luvut";
 "Should SayPill also read your screen?" = "Haluatko, että SayPill lukee myös näyttöäsi?";
 "Should SayPill also translate for you?" = "Haluatko, että SayPill myös kääntää puolestasi?";
 "Show Setup Again…" = "Näytä käyttöönotto uudelleen…";
 "Shows how it works" = "Näyttää, miten se toimii";
 "Skip" = "Ohita";
 "Slower" = "Hitaampi";
+"Smileys & people" = "Hymiöt ja ihmiset";
 "Source" = "Lähde";
 "Source code" = "Lähdekoodi";
 "Speech model" = "Puhemalli";
@@ -262,6 +273,7 @@
 "Stop reading" = "Lopeta lukeminen";
 "Stop translating" = "Lopeta kääntäminen";
 "Stops reading" = "Lopettaa lukemisen";
+"Symbols" = "Symbolit";
 "System & App Protection Override" = "Järjestelmä- ja appisuojauksen ohitus";
 "Talk" = "Puhu";
 "Talk in your language" = "Puhu omalla kielelläsi";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Käännetään. Tämä voi kestää muutaman minuutin.";
 "Translating. This can take a minute." = "Käännetään. Tämä voi kestää minuutin.";
 "Translation" = "Käännös";
+"Travel & places" = "Matkailu ja paikat";
 "Try Again" = "Yritä uudelleen";
 "Try it" = "Kokeile";
 "Turn Off" = "Laita pois";

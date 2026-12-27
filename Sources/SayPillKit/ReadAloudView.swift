@@ -7,6 +7,7 @@ struct ReadAloudSections: View {
     /// In the settings, permissions can also be turned off again.
     var canStop = false
     @State private var showAccess = false
+    @State private var showRules = false
     init(controller: DictationController, canStop: Bool = false) { self.controller = controller; settings = controller.settings; self.canStop = canStop }
 
     var body: some View {
@@ -135,7 +136,15 @@ struct ReadAloudSections: View {
                 if let progress = controller.downloads[Voice.model.id] { ProgressView(value: progress).frame(width: 110) }
                 else if Voice.model.isInstalled { Label("Ready", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
                 else { Button("Download \(Voice.model.megabytes) MB") { controller.download(Voice.model) } }
-            } label: { Text("Voices"); Text(Voice.model.note); Text(Voice.model.credit).font(.caption) }
+            } label: {
+                Text("Voices"); Text(Voice.model.note)
+                VStack(alignment: .leading, spacing: 2) {  // one text for the label, a fourth one would be too pale
+                    Text(Voice.model.credit)
+                    if !Voice.model.isInstalled { Text("By downloading them, you accept the [rules for their use](voices:rules).") }
+                }.font(.caption)
+            }
+            .environment(\.openURL, OpenURLAction { _ in showRules = true; return .handled })
+            .sheet(isPresented: $showRules) { LicenceText(text: Credit.voiceRules) { showRules = false } }
             if settings.scrolls || controller.fullAccess { LabeledContent {
                 if controller.fullAccess { Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
                 else { Button(showAccess ? "Hide" : "Set Up…") { showAccess.toggle() } }

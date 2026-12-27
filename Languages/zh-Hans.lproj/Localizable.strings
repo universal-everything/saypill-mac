@@ -9,11 +9,13 @@
 "About" = "关于";
 "Access to all apps" = "访问所有 App";
 "Accessibility" = "无障碍";
+"Activity" = "活动";
 "Add" = "添加";
 "Add Shortcut" = "添加快捷短语";
 "Add a name or word" = "添加名字或词语";
 "Add paragraphs for me" = "自动分段";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "添加 SayPill 经常写错的词语，写法由你决定。SayPill 听到发音相近的内容时，就会写成你的词语。为你朗读屏幕时，SayPill 也会用到这些词语。";
+"All emojis" = "所有表情符号";
 "Allow Screen Recording in Settings, under Read Screen" = "请在“设置”的“朗读”中允许录屏";
 "Allow System & App Protection Override" = "允许系统与App保护覆盖";
 "Allow the microphone in Settings" = "请在“设置”中允许使用麦克风";
@@ -21,6 +23,7 @@
 "Allow…" = "允许…";
 "Always Show" = "始终显示";
 "Always show the pill" = "始终显示胶囊";
+"Animals & nature" = "动物与自然";
 "Answer in any language" = "用任何语言回复";
 "App" = "App";
 "App language" = "App 语言";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "由 Cohere 和 Cohere Labs 开发的语音模型。只有在你选择它时，SayPill 才会下载。由 FluidInference 转换为 Mac 版本（Core ML）。";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Cohere，Apache 2.0。Core ML 版：FluidInference。";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "由 FluidInference 开发。用来运行语音模型和嗓音。原样收录，未经改动。";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "下载即表示你接受[使用规则](voices:rules)。";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "由 hexgrad 开发，Apache 2.0。Core ML 版本由 FluidInference 制作。";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "由 hexgrad 开发。为部分语言提供更自然的声音。只有在你选择后，SayPill 才会下载。FluidInference 将其转换为 Mac 版本（Core ML）。";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Moondream，基于 NVIDIA Parakeet，CC BY 4.0。Core ML 版：FluidInference。";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "速度更快，支持 25 种语言。下载文件更大。";
 "Female" = "女声";
 "First turn on “%@” below" = "请先在下方打开“%@”";
+"Flags" = "旗帜";
+"Food & drink" = "食物与饮料";
 "Free up memory after" = "闲置多久后释放内存";
 "Free, and without an account" = "免费，无需账户";
 "General" = "通用";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "如果选择“更好的翻译”，则改由 SayPill 中的模型翻译，同样在这台 Mac 上进行。SayPill 会从 huggingface.co 下载该模型。当该模型无法翻译某些内容时，由 Apple 的翻译功能代替。";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "如果你用德语听写，你的 Mac 可能会从 Apple 下载单词数据，以便正确使用大写字母。你的文字绝不会被发送。";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "打开后，SayPill 会翻译你听写的内容或它朗读的内容。翻译使用 Apple 的翻译功能，在这台 Mac 上进行。为此，你的 Mac 可能会从 Apple 下载语言。Apple 可能会知道 SayPill 在翻译以及涉及哪些语言，但绝不会知道文字内容。";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "在英语中，“200,000”会写成“200K”，“2,300,000”会写成“2.3 million”。在德语中，只有百万以上的数会缩短。精确的数字保持不变。";
 "In System Settings, switch on SayPill under **%@**." = "在“系统设置”的**%@**中，打开 SayPill。";
 "In use" = "使用中";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill 可以用更少的权限工作，但 macOS 27.0 的一个错误导致目前做不到。更新 macOS 后，你可以在 SayPill 的设置中切换。";
@@ -165,6 +172,7 @@
 "Normal" = "正常";
 "Not done yet" = "尚未完成";
 "Not translated" = "未翻译";
+"Objects" = "物品";
 "OK" = "好";
 "Off" = "关闭";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "在 macOS 26 或更高版本上，Apple 的 AI 可以帮助给较长的听写分段。这也在这台 Mac 上进行。";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "从那一句开始朗读";
 "Ready" = "已就绪";
 "Recently Requested" = "最近请求";
+"Recently used" = "最近使用";
 "Recognize the language of the chat" = "识别聊天的语言";
 "Records until you let go" = "持续录音，直到你松开";
 "Records until you tap it again" = "持续录音，直到你再按一下";
@@ -244,12 +253,14 @@
 "Settings…" = "设置…";
 "Short messages" = "短消息";
 "Shortcuts" = "快捷短语";
+"Shorten round numbers" = "缩短整万、整百万的数字";
 "Should SayPill also read your screen?" = "要让 SayPill 也朗读屏幕吗？";
 "Should SayPill also translate for you?" = "要让 SayPill 也为你翻译吗？";
 "Show Setup Again…" = "再次显示初始设置…";
 "Shows how it works" = "演示使用方法";
 "Skip" = "跳过";
 "Slower" = "较慢";
+"Smileys & people" = "表情与人物";
 "Source" = "来源";
 "Source code" = "源代码";
 "Speech model" = "语音模型";
@@ -262,6 +273,7 @@
 "Stop reading" = "停止朗读";
 "Stop translating" = "停止翻译";
 "Stops reading" = "停止朗读";
+"Symbols" = "符号";
 "System & App Protection Override" = "系统与App保护覆盖";
 "Talk" = "说话";
 "Talk in your language" = "用你的语言说话";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "正在翻译，可能需要几分钟。";
 "Translating. This can take a minute." = "正在翻译，可能需要一分钟。";
 "Translation" = "翻译";
+"Travel & places" = "旅行与地点";
 "Try Again" = "重试";
 "Try it" = "试一试";
 "Turn Off" = "关闭";

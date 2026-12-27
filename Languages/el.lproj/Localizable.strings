@@ -9,11 +9,13 @@
 "About" = "Σχετικά";
 "Access to all apps" = "Πρόσβαση σε όλες τις εφαρμογές";
 "Accessibility" = "Προσβασιμότητα";
+"Activity" = "Δραστηριότητες";
 "Add" = "Προσθήκη";
 "Add Shortcut" = "Προσθήκη συντομογραφίας";
 "Add a name or word" = "Όνομα ή λέξη";
 "Add paragraphs for me" = "Χωρισμός σε παραγράφους";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Προσθέστε λέξεις που το SayPill γράφει συχνά λάθος, όπως θέλετε να γράφονται. Όταν ακούει κάτι παρόμοιο, γράφει τη δική σας λέξη. Το SayPill χρησιμοποιεί τις λέξεις σας και όταν σας διαβάζει την οθόνη.";
+"All emojis" = "Όλα τα emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Επιτρέψτε την «Εγγραφή οθόνης» στις Ρυθμίσεις, στην «Ανάγνωση»";
 "Allow System & App Protection Override" = "Να επιτρέπεται η Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Allow the microphone in Settings" = "Επιτρέψτε το μικρόφωνο στις Ρυθμίσεις";
@@ -21,6 +23,7 @@
 "Allow…" = "Επιτρέψτε…";
 "Always Show" = "Να εμφανίζεται πάντα";
 "Always show the pill" = "Να εμφανίζεται πάντα η κάψουλα";
+"Animals & nature" = "Ζώα και φύση";
 "Answer in any language" = "Απαντήστε σε κάθε γλώσσα";
 "App" = "Εφαρμογή";
 "App language" = "Γλώσσα εφαρμογής";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Από την Cohere και τα Cohere Labs. Μοντέλο ομιλίας. Το SayPill το κατεβάζει μόνο αν το επιλέξετε. Μετατροπή για Mac από τη FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Από την Cohere, Apache 2.0. Έκδοση Core ML από τη FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Από τη FluidInference. Εκτελεί τα μοντέλα ομιλίας και τις φωνές. Περιλαμβάνεται χωρίς αλλαγές.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Με τη λήψη τους, αποδέχεστε τους [κανόνες χρήσης τους](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Από τον hexgrad, Apache 2.0. Έκδοση Core ML από τη FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Από τον hexgrad. Πιο φυσικές φωνές για ορισμένες γλώσσες. Το SayPill τις κατεβάζει μόνο αν τις επιλέξετε. Η FluidInference το μετέτρεψε για Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Από τη Moondream, με βάση το NVIDIA Parakeet, CC BY 4.0. Έκδοση Core ML από τη FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Πιο γρήγορο, καταλαβαίνει 25 γλώσσες. Μεγαλύτερη λήψη.";
 "Female" = "Γυναικεία";
 "First turn on “%@” below" = "Πρώτα ενεργοποιήστε παρακάτω «%@»";
+"Flags" = "Σημαίες";
+"Food & drink" = "Φαγητό και ποτό";
 "Free up memory after" = "Αποδέσμευση μνήμης μετά από";
 "Free, and without an account" = "Δωρεάν και χωρίς λογαριασμό";
 "General" = "Γενικά";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Αν επιλέξετε «Καλύτερη μετάφραση», μεταφράζει ένα μοντέλο μέσα στο SayPill, επίσης στο Mac σας. Το SayPill το κατεβάζει από το huggingface.co. Η μετάφραση της Apple αναλαμβάνει όταν αυτό το μοντέλο δεν μπορεί να μεταφράσει κάτι.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Αν υπαγορεύετε στα γερμανικά, το Mac σας μπορεί να κατεβάσει δεδομένα λέξεων από την Apple, ώστε τα κεφαλαία να είναι σωστά. Το κείμενό σας δεν αποστέλλεται ποτέ.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Αν την ενεργοποιήσετε, το SayPill μεταφράζει ό,τι υπαγορεύετε ή ό,τι σας διαβάζει. Αυτό γίνεται στο Mac σας, με τη μετάφραση της Apple. Το Mac σας μπορεί να κατεβάσει γλώσσες από την Apple για αυτό. Η Apple μπορεί να μάθει ότι το SayPill μεταφράζει και μεταξύ ποιων γλωσσών, αλλά ποτέ το κείμενο.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Στα αγγλικά, το «200,000» γίνεται «200K» και το «2,300,000» γίνεται «2.3 million». Στα γερμανικά συντομεύονται μόνο τα εκατομμύρια. Οι ακριβείς αριθμοί μένουν όπως είναι.";
 "In System Settings, switch on SayPill under **%@**." = "Στις Ρυθμίσεις συστήματος, ενεργοποιήστε το SayPill στο **%@**.";
 "In use" = "Σε χρήση";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Μπορεί να λειτουργεί με λιγότερη πρόσβαση, αλλά ένα σφάλμα στο macOS 27.0 το εμποδίζει. Μόλις ενημερώσετε το macOS, μπορείτε να το αλλάξετε στις ρυθμίσεις του SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Κανονικά";
 "Not done yet" = "Δεν έγινε ακόμη";
 "Not translated" = "Δεν μεταφράστηκε";
+"Objects" = "Αντικείμενα";
 "OK" = "OK";
 "Off" = "Ανενεργό";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Σε macOS 26 ή νεότερο, η τεχνητή νοημοσύνη της Apple μπορεί να βοηθά στον χωρισμό μεγάλων υπαγορεύσεων σε παραγράφους. Κι αυτό γίνεται στο Mac σας.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Ξεκινά από την πρόταση που δείχνετε";
 "Ready" = "Έτοιμο";
 "Recently Requested" = "Πρόσφατα αιτήματα";
+"Recently used" = "Πρόσφατα";
 "Recognize the language of the chat" = "Αναγνώριση της γλώσσας της συνομιλίας";
 "Records until you let go" = "Εγγραφή μέχρι να το αφήσετε";
 "Records until you tap it again" = "Εγγραφή μέχρι να το ξαναπατήσετε";
@@ -244,12 +253,14 @@
 "Settings…" = "Ρυθμίσεις…";
 "Short messages" = "Σύντομα μηνύματα";
 "Shortcuts" = "Συντομογραφίες";
+"Shorten round numbers" = "Σύντμηση στρογγυλών αριθμών";
 "Should SayPill also read your screen?" = "Να σας διαβάζει το SayPill και την οθόνη;";
 "Should SayPill also translate for you?" = "Να μεταφράζει επίσης το SayPill για εσάς;";
 "Show Setup Again…" = "Νέα εμφάνιση οδηγού…";
 "Shows how it works" = "Δείχνει πώς λειτουργεί";
 "Skip" = "Παράλειψη";
 "Slower" = "Πιο αργά";
+"Smileys & people" = "Φατσούλες και άτομα";
 "Source" = "Κώδικας";
 "Source code" = "Πηγαίος κώδικας";
 "Speech model" = "Μοντέλο ομιλίας";
@@ -262,6 +273,7 @@
 "Stop reading" = "Διακοπή ανάγνωσης";
 "Stop translating" = "Διακοπή μετάφρασης";
 "Stops reading" = "Σταματά την ανάγνωση";
+"Symbols" = "Σύμβολα";
 "System & App Protection Override" = "Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Talk" = "Μιλήστε";
 "Talk in your language" = "Μιλήστε στη γλώσσα σας";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Γίνεται μετάφραση. Μπορεί να πάρει λίγα λεπτά.";
 "Translating. This can take a minute." = "Γίνεται μετάφραση. Μπορεί να πάρει ένα λεπτό.";
 "Translation" = "Μετάφραση";
+"Travel & places" = "Ταξίδια και μέρη";
 "Try Again" = "Νέα προσπάθεια";
 "Try it" = "Δοκιμάστε το";
 "Turn Off" = "Απενεργοποίηση";

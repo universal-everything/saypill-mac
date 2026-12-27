@@ -9,7 +9,8 @@ import Testing
         let view = bar.panel.contentView!, image = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
         view.cacheDisplay(in: view.bounds, to: image)
         var count = 0
-        for x in 0..<image.pixelsWide { for y in 0..<image.pixelsHigh {
+        // Only the pill, which is on top, not the emojis below it.
+        for x in 0..<image.pixelsWide { for y in 0..<min(image.pixelsHigh, 44 * image.pixelsWide / Int(view.bounds.width)) {
             if let c = image.colorAt(x: x, y: y), c.alphaComponent > 0.9, c.brightnessComponent > 0.9 { count += 1 }
         } }
         return count
@@ -31,14 +32,25 @@ import Testing
         controller.phase = .idle
         #expect(try await whitePixels(bar) < 50, "back to the small pill")
     }
-    /// Width of the dark pill and how far its middle is from the middle of the window, in points.
-    private func pill(_ bar: BarPanel) -> (width: Double, offset: Double, window: Double) {
+    /// Width of the dark pill and how far its middle is from the middle of the window, in points. `below`: how many other bubbles are above it.
+    /// `upper`: its width near the upper edge, where the emojis below it never touch it.
+    private func pill(_ bar: BarPanel, below: Int = 0) -> (width: Double, offset: Double, window: Double, upper: Double) {
         let view = bar.panel.contentView!, image = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
         view.cacheDisplay(in: view.bounds, to: image)
-        let scale = Double(image.pixelsWide) / view.bounds.width, y = image.pixelsHigh - Int(17 * scale)
-        let dark = (0..<image.pixelsWide).filter { (image.colorAt(x: $0, y: y)?.alphaComponent ?? 0) > 0.12 }
-        guard let first = dark.first, let last = dark.last else { return (0, 0, view.bounds.width) }
-        return (Double(last - first + 1) / scale, (Double(first + last + 1) / 2 / scale) - view.bounds.width / 2, view.bounds.width)
+        let scale = Double(image.pixelsWide) / view.bounds.width
+        func isDark(_ x: Int, _ y: Int) -> Bool { (image.colorAt(x: x, y: y)?.alphaComponent ?? 0) > 0.12 }
+        var top = 0, end = 0
+        for _ in 0...below { top = end; while top < image.pixelsHigh, !isDark(image.pixelsWide / 2, top) { top += 1 }; end = top; while end < image.pixelsHigh, isDark(image.pixelsWide / 2, end) { end += 1 } }
+        let dark = (0..<image.pixelsWide).filter { isDark($0, (top + end) / 2) }
+        // It slides over the emojis while they fade out, so its middle is measured near its upper edge, and only what belongs together counts.
+        let y = top + Int(3 * scale), middle = image.pixelsWide / 2
+        guard y < image.pixelsHigh, isDark(middle, y) else { return (0, 0, view.bounds.width, 0) }
+        // Emojis that fade out right beside it are fainter than the pill and don't count.
+        let edge = (image.colorAt(x: middle, y: y)?.alphaComponent ?? 0) * 0.7
+        func isPill(_ x: Int) -> Bool { (image.colorAt(x: x, y: y)?.alphaComponent ?? 0) > edge }
+        let left = (0...middle).reversed().first { !isPill($0) }.map { $0 + 1 } ?? 0, right = (middle..<image.pixelsWide).first { !isPill($0) }.map { $0 - 1 } ?? image.pixelsWide - 1
+        guard let first = dark.first, let last = dark.last else { return (0, 0, view.bounds.width, 0) }
+        return (Double(last - first + 1) / scale, (Double(left + right + 1) / 2 / scale) - view.bounds.width / 2, view.bounds.width, Double(right - left + 1) / scale)
     }
     @Test(arguments: [false, true]) func growsAndShrinksInPlace(reduceMotion: Bool) async throws {
         let name = "saypill-grow-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
@@ -51,18 +63,18 @@ import Testing
         try await Task.sleep(for: .milliseconds(400))
         #expect(abs(pill(bar).width - 42) < 3 && pill(bar).window == 72)
         for (phase, target) in [(DictationController.Phase.recording(handsFree: false), 124.0), (.recording(handsFree: true), 184), (.idle, 42)] {
-            let start = pill(bar).width
+            let start = pill(bar).upper
             controller.phase = phase
-            var widths: [Double] = []
+            var widths: [Double] = [], upper: [Double] = []
             for _ in 0..<45 {
                 try await Task.sleep(for: .milliseconds(8))
                 let now = pill(bar)
-                widths.append(now.width)
+                widths.append(now.width); upper.append(now.upper)
                 #expect(abs(now.offset) < 1.5, "stays centred, was off by \(now.offset)")
             }
-            let between = Set(widths.filter { $0 > min(start, target) + 4 && $0 < max(start, target) - 4 })
-            // It glides instead of jumping. A slow Mac shows few steps of it.
-            #expect(between.isEmpty == reduceMotion, "\(start) to \(target): \(widths)")
+            let end = upper.last!, between = Set(upper.filter { $0 > min(start, end) + 4 && $0 < max(start, end) - 4 })
+            // It glides instead of jumping. A slow Mac shows few steps of it, and in the first ones the emojis still touch the pill.
+            #expect(between.isEmpty == reduceMotion, "\(start) to \(end): \(upper)")
             #expect(abs(widths.last! - target) < 3, "ends at \(widths.last!)")
         }
         #expect(pill(bar).window == 72, "the idle window covers no more than the small pill")
@@ -80,10 +92,10 @@ import Testing
         output.find("de"); output.toggle(); controller.output = output
         try await Task.sleep(for: .milliseconds(700))
         #expect(bar.panel.frame.height == low + LanguageRow.height + 4 && bar.panel.frame.minY == bottom && bar.panel.frame.width >= LanguageRow.width(output))
-        #expect(abs(pill(bar).width - (BarView.pillSize(for: controller.phase, output: output).width - 6)) < 3 && abs(pill(bar).offset) < 1.5)
+        #expect(abs(pill(bar, below: 1).width - (BarView.pillSize(for: controller.phase, output: output).width - 6)) < 3 && abs(pill(bar, below: 1).offset) < 1.5)
         output.close(); controller.output = output; controller.phase = .working
         try await Task.sleep(for: .milliseconds(700))
-        #expect(bar.panel.frame.height == low && abs(pill(bar).width - 124) < 3)
+        #expect(bar.panel.frame.height == low - EmojiRow.height && abs(pill(bar).width - 124) < 3, "the emojis are only there while someone talks")
     }
     /// After a translation, only the small pill is there. It grows under the mouse and shrinks when the mouse leaves.
     @Test func theWayBackIsSmall() async throws {
@@ -170,10 +182,95 @@ import Testing
             return image.colorAt(x: Int(x * scale), y: Int(22 * scale))?.usingColorSpace(.deviceRGB)?.brightnessComponent ?? 0
         }
         for phase in [DictationController.Phase.recording(handsFree: true), .reading(.reading), .reading(.paused)] {
-            controller.phase = phase; try await Task.sleep(for: .milliseconds(600)); let width = bar.panel.frame.width
-            #expect(light(22 - 9) < 0.4 && light(width - 22 + 9) > 0.95, "\(phase): grey on the left, white on the right")
+            controller.phase = phase; try await Task.sleep(for: .milliseconds(600)); let width = bar.panel.frame.width, edge = (width - BarView.pillSize(for: phase).width) / 2
+            #expect(light(edge + 22 - 9) < 0.4 && light(width - edge - 22 + 9) > 0.95, "\(phase): grey on the left, white on the right")
         }
         controller.phase = .idle
+    }
+    /// Real clicks on the bubble below the pill, and the window with all emojis.
+    @Test func emojisBelowThePill() async throws {
+        let name = "saypill-emoji-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
+        var typed: [String] = []; controller.insert = { text, _ in typed.append(text); return .inserted }
+        controller.mouse = { .zero }; bar.coverAfter = 60
+        controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600))
+        let window = bar.panel.frame.size, left = (window.width - EmojiRow.width) / 2 + 4
+        #expect(window == CGSize(width: EmojiRow.width + 6, height: 44 + EmojiRow.height))
+        func click(_ x: CGFloat) async throws {
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                bar.panel.sendEvent(NSEvent.mouseEvent(with: type, location: CGPoint(x: x, y: EmojiRow.height / 2), modifierFlags: [.function], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: bar.panel.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1)!)
+                try await Task.sleep(for: .milliseconds(60))
+            }
+        }
+        for n in 0..<EmojiRow.count { try await click(left + EmojiRow.place * (CGFloat(n) + 0.5)) }
+        #expect(typed == Array(Emojis.usual.prefix(EmojiRow.count)), "each click hits its emoji, also while Fn is held")
+        #expect(Array(controller.settings.emojis.shown.prefix(3)) == Array(Emojis.usual.prefix(3)), "nothing moves under the mouse")
+        try await click(left + EmojiRow.place * CGFloat(EmojiRow.count) + 17); try await Task.sleep(for: .milliseconds(200))
+        #expect(controller.picksEmojis && bar.emojis.panel.isVisible && !bar.emojis.panel.isKeyWindow && !bar.panel.frame.intersects(bar.emojis.panel.frame))
+        // One from there comes first in the bubble at once.
+        controller.pick("🦄", atOnce: true); #expect(controller.settings.emojis.shown.first == "🦄")
+        controller.pick("🐝"); #expect(controller.settings.emojis.shown.first == "🦄", "from the bubble, nothing moves under the mouse")
+        controller.phase = .recording(handsFree: true); try await Task.sleep(for: .milliseconds(100)); #expect(controller.picksEmojis, "still recording")
+        controller.phase = .working; for _ in 0..<60 where bar.emojis.panel.isVisible { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(!controller.picksEmojis && !bar.emojis.panel.isVisible, "all emojis close with the recording")
+        // While someone talks, a clicked one rises from where it was, and is gone after a second.
+        let sky = bar.rising.panel, spot = CGPoint(x: bar.panel.frame.midX, y: bar.panel.frame.minY + 17)
+        func seen() -> Int {
+            guard let view = sky.contentView, view.bounds.width > 0, let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return 0 }
+            view.cacheDisplay(in: view.bounds, to: image)
+            return (0..<image.pixelsHigh).first { y in stride(from: 0, to: image.pixelsWide, by: 2).contains { (image.colorAt(x: $0, y: y)?.alphaComponent ?? 0) > 0.05 } } ?? -1
+        }
+        controller.risen.send(Rising(emoji: "❤️", from: spot)); try await Task.sleep(for: .milliseconds(60)); let low = seen()
+        #expect(sky.isVisible && sky.ignoresMouseEvents && !sky.isKeyWindow && sky.frame.contains(spot))
+        controller.risen.send(Rising(emoji: "🎉", from: CGPoint(x: spot.x + 60, y: spot.y))); try await Task.sleep(for: .milliseconds(250)); let high = seen()
+        #expect(low > high && high >= 0, "it moves up: \(low) to \(high)")
+        try await Task.sleep(for: .milliseconds(1100)); #expect(!sky.isVisible && sky.contentView?.subviews.isEmpty != false, "nothing is left over")
+        #expect(RisingEmoji.look(1).opacity == 0 && RisingEmoji.look(0).up == 0 && RisingEmoji.look(0.5, reduceMotion: true).up == 0)
+        // Emojis that wait make the pill wider.
+        let free = DictationController.Phase.recording(handsFree: true); var output = Output(), widths: [CGFloat] = []
+        for _ in 0..<6 { widths.append(BarView.pillSize(for: free, output: output).width); output.waiting.append("🎉") }
+        #expect(widths[0] == 190 && widths[1] > 190 && widths[4] > widths[3] && widths[5] == widths[4], "never wider than three and a number: \(widths)")
+    }
+    /// The pill slides over the emojis and back, with the mouse where someone would have it.
+    @Test func pillSlidesOverTheEmojis() async throws {
+        let name = "saypill-cover-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
+        var mouse = CGPoint(x: -500, y: -500); controller.mouse = { mouse }; bar.coverAfter = 0.8
+        func film(_ name: String) async throws {
+            guard let place = ProcessInfo.processInfo.environment["SAYPILL_FILM"], let view = bar.panel.contentView else { return }
+            for n in 0..<12 {
+                if let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) { view.cacheDisplay(in: view.bounds, to: image); try image.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: place).appendingPathComponent("\(name)-\(10 + n).png")) }
+                try await Task.sleep(for: .milliseconds(35))
+            }
+        }
+        func until(_ covered: Bool) async throws { for _ in 0..<150 where bar.cover?.isCovered != covered { try await Task.sleep(for: .milliseconds(20)) } }
+        let narrow = CGSize(width: BarView.pillSize(for: .recording(handsFree: false), output: controller.output).width, height: 44)
+        controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(500))
+        let open = bar.panel.frame; #expect(bar.cover?.isCovered == false && open.height == 44 + EmojiRow.height)
+        try await until(true); try await film("down"); for _ in 0..<60 where bar.panel.frame.size != narrow { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(bar.panel.frame.size == narrow && bar.panel.frame.minY == open.minY && bar.panel.frame.midX == open.midX, "the pill is where the emojis were: \(bar.panel.frame), \(open)")
+        // With the mouse on it, the emojis come back right under the mouse.
+        mouse = CGPoint(x: open.midX, y: open.minY + 17); try await until(false); try await film("up"); try await Task.sleep(for: .milliseconds(500))
+        #expect(bar.panel.frame == open && bar.cover?.isCovered == false, "they stay while the mouse is there")
+        try await Task.sleep(for: .milliseconds(900)); #expect(bar.cover?.isCovered == false)
+        mouse = CGPoint(x: -500, y: -500); let left = Date(); try await until(true)
+        #expect(bar.cover?.isCovered == true && Date().timeIntervalSince(left) > 0.5, "a moment after the mouse left")
+        // Each recording begins with the emojis.
+        controller.phase = .working; try await Task.sleep(for: .milliseconds(100)); #expect(bar.cover == nil)
+        // With translation, the button gets small in the same movement.
+        bar.coverAfter = 60; var output = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"]); output.name(true)
+        controller.output = output; controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600)); #expect(bar.cover?.isCovered == false)
+        output.name(false); controller.output = output; await Task.yield(); try await until(true); try await film("both")
+        for _ in 0..<60 where bar.panel.frame.height != 44 { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(bar.cover?.isCovered == true && bar.panel.frame.size == BarView.pillSize(for: controller.phase, output: output), "\(bar.panel.frame)")
+        controller.output = Output(); controller.phase = .working; try await Task.sleep(for: .milliseconds(100))
+        controller.phase = .recording(handsFree: false); try await until(false); #expect(bar.cover?.isCovered == false)
     }
     /// Runs in real time.
     @Test func pasteNoteDisappearsAfterTenSeconds() async throws {

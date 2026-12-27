@@ -9,11 +9,13 @@
 "About" = "Om";
 "Access to all apps" = "Adgang til alle apps";
 "Accessibility" = "Tilgængelighed";
+"Activity" = "Aktiviteter";
 "Add" = "Tilføj";
 "Add Shortcut" = "Tilføj tekstgenvej";
 "Add a name or word" = "Tilføj et navn eller ord";
 "Add paragraphs for me" = "Lav afsnit for mig";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Tilføj ord, som SayPill tit får galt fat i, stavet som du vil have dem. Når SayPill hører noget, der lyder på samme måde, skriver den dit ord. SayPill bruger også dine ord, når den læser din skærm op for dig.";
+"All emojis" = "Alle emojis";
 "Allow Screen Recording in Settings, under Read Screen" = "Tillad ”Skærmoptagelse” i Indstillinger under ”Oplæsning”";
 "Allow System & App Protection Override" = "Tillad tilsidesættelse af system- og appbeskyttelse";
 "Allow the microphone in Settings" = "Tillad mikrofonen i Indstillinger";
@@ -21,6 +23,7 @@
 "Allow…" = "Tillad…";
 "Always Show" = "Vis altid";
 "Always show the pill" = "Vis altid kapslen";
+"Animals & nature" = "Dyr og natur";
 "Answer in any language" = "Svar på alle sprog";
 "App" = "App";
 "App language" = "Appens sprog";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Af Cohere og Cohere Labs. En talemodel. SayPill henter den kun, hvis du vælger den. FluidInference har konverteret den til Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Af Cohere, Apache 2.0. Core ML-version af FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Af FluidInference. Kører talemodellerne og stemmerne. Medfølger uændret.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Når du henter dem, accepterer du [reglerne for brug af dem](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Af hexgrad, Apache 2.0. Core ML-version af FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Af hexgrad. Mere naturlige stemmer til nogle sprog. SayPill henter dem kun, hvis du vælger dem. FluidInference har konverteret det til Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Af Moondream, baseret på NVIDIA Parakeet, CC BY 4.0. Core ML-version af FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Hurtigere og forstår 25 sprog. Fylder mere at hente.";
 "Female" = "Kvinde";
 "First turn on “%@” below" = "Slå først “%@” til nedenfor";
+"Flags" = "Flag";
+"Food & drink" = "Mad og drikke";
 "Free up memory after" = "Frigør hukommelse efter";
 "Free, and without an account" = "Gratis og uden konto";
 "General" = "Generelt";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Hvis du vælger “Bedre oversættelse”, oversætter en model i SayPill i stedet, også på denne Mac. SayPill henter den fra huggingface.co. Apples oversættelse træder til, når modellen ikke kan oversætte noget.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Hvis du dikterer på tysk, henter din Mac måske orddata fra Apple, så store bogstaver bliver rigtige. Din tekst sendes aldrig.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Hvis du slår den til, oversætter SayPill det, du dikterer, eller det, der læses op for dig. Det sker på denne Mac med Apples oversættelse. Din Mac henter måske sprog fra Apple til det. Apple kan få at vide, at SayPill oversætter og mellem hvilke sprog, men aldrig teksten.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "På engelsk bliver “200,000” til “200K” og “2,300,000” til “2.3 million”. På tysk forkortes kun millioner. Præcise tal forbliver, som de er.";
 "In System Settings, switch on SayPill under **%@**." = "Slå SayPill til under **%@** i Systemindstillinger.";
 "In use" = "I brug";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Den kan klare sig med mindre adgang, men en fejl i macOS 27.0 forhindrer det. Når du har opdateret macOS, kan du skifte i SayPills indstillinger.";
@@ -165,6 +172,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Ikke gjort endnu";
 "Not translated" = "Ikke oversat";
+"Objects" = "Genstande";
 "OK" = "OK";
 "Off" = "Fra";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "På macOS 26 og nyere kan Apples AI hjælpe med at dele lange diktater op i afsnit. Det sker også på denne Mac.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Læser op fra den sætning";
 "Ready" = "Klar";
 "Recently Requested" = "Senest anmodet";
+"Recently used" = "Senest brugt";
 "Recognize the language of the chat" = "Genkend chattens sprog";
 "Records until you let go" = "Optager, indtil du slipper";
 "Records until you tap it again" = "Optager, indtil du trykker igen";
@@ -244,12 +253,14 @@
 "Settings…" = "Indstillinger…";
 "Short messages" = "Korte beskeder";
 "Shortcuts" = "Tekstgenveje";
+"Shorten round numbers" = "Forkort runde tal";
 "Should SayPill also read your screen?" = "Skal SayPill også læse din skærm op?";
 "Should SayPill also translate for you?" = "Skal SayPill også oversætte for dig?";
 "Show Setup Again…" = "Vis opsætningen igen…";
 "Shows how it works" = "Viser, hvordan det virker";
 "Skip" = "Spring over";
 "Slower" = "Langsommere";
+"Smileys & people" = "Smileys og personer";
 "Source" = "Kildekode";
 "Source code" = "Kildekode";
 "Speech model" = "Talemodel";
@@ -262,6 +273,7 @@
 "Stop reading" = "Stop oplæsning";
 "Stop translating" = "Stop oversættelsen";
 "Stops reading" = "Stopper oplæsningen";
+"Symbols" = "Symboler";
 "System & App Protection Override" = "Tilsidesættelse af system- og appbeskyttelse";
 "Talk" = "Tal";
 "Talk in your language" = "Tal på dit eget sprog";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Oversætter. Det kan tage et par minutter.";
 "Translating. This can take a minute." = "Oversætter. Det kan tage et minut.";
 "Translation" = "Oversættelse";
+"Travel & places" = "Rejser og steder";
 "Try Again" = "Prøv igen";
 "Try it" = "Prøv det";
 "Turn Off" = "Slå fra";

@@ -24,11 +24,19 @@ struct Credit: Identifiable {
                source: URL(string: "https://huggingface.co/moondream/parakeet-ultra")!, licenseURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!),
         Credit(name: "Supertonic 3", use: "By Supertone. The voices that read your screen to you. SayPill downloads them only if you turn that on. The licence forbids some uses, such as deceiving or harming people. FluidInference converted it for Macs (Core ML).", license: "OpenRAIL-M", file: "OpenRAIL-M",
                source: URL(string: "https://huggingface.co/Supertone/supertonic-3")!, licenseURL: URL(string: "https://huggingface.co/FluidInference/supertonic-3-coreml/blob/main/LICENSE")!),
-        Credit(name: "Kokoro", use: "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0", file: "Apache-2.0",
+        Credit(name: "Kokoro", use: "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0, MIT, BSD", file: "Kokoro",
                source: URL(string: "https://huggingface.co/hexgrad/Kokoro-82M")!, licenseURL: apache),
         Credit(name: "Index-Translate 2B", use: "By the Index team of Bilibili. The model for better translation. SayPill downloads it only if you choose it.", license: "Apache 2.0", file: "Apache-2.0",
                source: URL(string: "https://huggingface.co/IndexTeam/Index-Translate-2B")!, licenseURL: apache),
     ]
+    /// The licence of the default voices limits what people may do with them and wants everyone to agree to that. The rules are at its end, so they come first here.
+    static func rulesFirst(_ license: String) -> String {
+        guard let rules = license.range(of: "\nAttachment A\n") else { return license }
+        // Each rule in one piece, so that the window can break the lines where they fit.
+        let whole = license[rules.upperBound...].trimmingCharacters(in: .newlines).replacingOccurrences(of: #"(?<=[^\n:])\n(?=[^\n(])"#, with: " ", options: .regularExpression)
+        return whole.replacingOccurrences(of: "\n(", with: "\n\n(") + "\n\n\n" + license
+    }
+    static var voiceRules: String { rulesFirst(all.first { $0.name == Voice.model.name }?.text ?? "") }
     var text: String? {
         file.flatMap { Bundle.main.url(forResource: $0, withExtension: "txt", subdirectory: "Licenses") }.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
     }
@@ -73,11 +81,19 @@ struct AboutView: View {
             }
         }.formStyle(.grouped)
         .sheet(item: $reading) { credit in
-            VStack(spacing: 0) {
-                ScrollView { Text(verbatim: credit.text ?? "").font(.system(size: 11, design: .monospaced)).textSelection(.enabled).padding(20) }
-                Divider()
-                Button("Done") { reading = nil }.keyboardShortcut(.defaultAction).padding(14)
-            }.frame(width: 600, height: 520)
+            LicenceText(text: credit.text ?? "") { reading = nil }
         }
+    }
+}
+
+/// The full text of a licence, in a sheet.
+struct LicenceText: View {
+    let text: String, done: () -> Void
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView { Text(verbatim: text).font(.system(size: 11, design: .monospaced)).textSelection(.enabled).padding(20) }
+            Divider()
+            Button("Done", action: done).keyboardShortcut(.defaultAction).padding(14)
+        }.frame(width: 600, height: 520)
     }
 }

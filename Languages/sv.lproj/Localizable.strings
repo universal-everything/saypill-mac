@@ -9,11 +9,13 @@
 "About" = "Om";
 "Access to all apps" = "Åtkomst till alla appar";
 "Accessibility" = "Hjälpmedel";
+"Activity" = "Aktiviteter";
 "Add" = "Lägg till";
 "Add Shortcut" = "Lägg till textgenväg";
 "Add a name or word" = "Lägg till ett namn eller ord";
 "Add paragraphs for me" = "Lägg till stycken åt mig";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lägg till ord som SayPill ofta får fel, stavade som du vill ha dem. När SayPill hör något som låter liknande skrivs ditt ord. SayPill använder också dina ord när din skärm läses upp för dig.";
+"All emojis" = "Alla emojier";
 "Allow Screen Recording in Settings, under Read Screen" = "Tillåt ”Skärminspelning” i Inställningar, under ”Uppläsning”";
 "Allow System & App Protection Override" = "Tillåt förbigång av skydd för system och appar";
 "Allow the microphone in Settings" = "Tillåt mikrofonen i Inställningar";
@@ -21,6 +23,7 @@
 "Allow…" = "Tillåt…";
 "Always Show" = "Visa alltid";
 "Always show the pill" = "Visa alltid kapseln";
+"Animals & nature" = "Djur och natur";
 "Answer in any language" = "Svara på alla språk";
 "App" = "App";
 "App language" = "Appens språk";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Av Cohere och Cohere Labs. En talmodell. SayPill hämtar den bara om du väljer den. FluidInference har konverterat den för Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Av Cohere, Apache 2.0. Core ML-version av FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Av FluidInference. Kör talmodellerna och rösterna. Ingår oförändrat.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "När du hämtar dem godkänner du [reglerna för hur de får användas](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Av hexgrad, Apache 2.0. Core ML-version av FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Av hexgrad. Naturligare röster för vissa språk. SayPill hämtar dem bara om du väljer dem. FluidInference har konverterat det för Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Av Moondream, baserad på NVIDIA Parakeet, CC BY 4.0. Core ML-version av FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Snabbare och förstår 25 språk. Större att hämta.";
 "Female" = "Kvinna";
 "First turn on “%@” below" = "Slå först på ”%@” nedan";
+"Flags" = "Flaggor";
+"Food & drink" = "Mat och dryck";
 "Free up memory after" = "Frigör minne efter";
 "Free, and without an account" = "Gratis och utan konto";
 "General" = "Allmänt";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Om du väljer ”Bättre översättning” översätter i stället en modell i SayPill, också på denna Mac. SayPill hämtar den från huggingface.co. Apples översättning tar över när modellen inte kan översätta något.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Om du dikterar på tyska kan din Mac hämta orddata från Apple, så att stora bokstäver blir rätt. Din text skickas aldrig.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Om du slår på den översätter SayPill det du dikterar eller det som läses upp för dig. Det sker på denna Mac, med Apples översättning. Din Mac kan hämta språk från Apple för det. Apple kan få veta att SayPill översätter och mellan vilka språk, men aldrig texten.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "På engelska blir ”200,000” till ”200K” och ”2,300,000” till ”2.3 million”. På tyska förkortas bara miljoner. Exakta tal förblir som de är.";
 "In System Settings, switch on SayPill under **%@**." = "Slå på SayPill under **%@** i Systeminställningar.";
 "In use" = "Används";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill kan fungera med mindre åtkomst, men ett fel i macOS 27.0 hindrar det. När du har uppdaterat macOS kan du byta i SayPills inställningar.";
@@ -165,6 +172,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Inte klart än";
 "Not translated" = "Inte översatt";
+"Objects" = "Föremål";
 "OK" = "OK";
 "Off" = "Av";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "I macOS 26 eller senare kan Apples AI hjälpa till att dela upp långa dikteringar i stycken. Det sker också på denna Mac.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Läser upp från den meningen";
 "Ready" = "Klar";
 "Recently Requested" = "Senast begärda";
+"Recently used" = "Senast använda";
 "Recognize the language of the chat" = "Känn igen chattens språk";
 "Records until you let go" = "Spelar in tills du släpper";
 "Records until you tap it again" = "Spelar in tills du trycker igen";
@@ -244,12 +253,14 @@
 "Settings…" = "Inställningar…";
 "Short messages" = "Korta meddelanden";
 "Shortcuts" = "Textgenvägar";
+"Shorten round numbers" = "Förkorta runda tal";
 "Should SayPill also read your screen?" = "Ska SayPill också läsa upp din skärm?";
 "Should SayPill also translate for you?" = "Ska SayPill också översätta åt dig?";
 "Show Setup Again…" = "Visa introduktionen igen…";
 "Shows how it works" = "Visar hur det fungerar";
 "Skip" = "Hoppa över";
 "Slower" = "Långsammare";
+"Smileys & people" = "Smileyer och personer";
 "Source" = "Källkod";
 "Source code" = "Källkod";
 "Speech model" = "Talmodell";
@@ -262,6 +273,7 @@
 "Stop reading" = "Stoppa uppläsningen";
 "Stop translating" = "Sluta översätta";
 "Stops reading" = "Stoppar uppläsningen";
+"Symbols" = "Symboler";
 "System & App Protection Override" = "Förbigå skydd för system och appar";
 "Talk" = "Prata";
 "Talk in your language" = "Prata på ditt eget språk";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Översätter. Det kan ta några minuter.";
 "Translating. This can take a minute." = "Översätter. Det kan ta en minut.";
 "Translation" = "Översättning";
+"Travel & places" = "Resor och platser";
 "Try Again" = "Försök igen";
 "Try it" = "Prova";
 "Turn Off" = "Stäng av";

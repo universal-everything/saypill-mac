@@ -9,11 +9,13 @@
 "About" = "Despre";
 "Access to all apps" = "Acces la toate aplicațiile";
 "Accessibility" = "Accesibilitate";
+"Activity" = "Activități";
 "Add" = "Adăugați";
 "Add Shortcut" = "Adăugați o abreviere";
 "Add a name or word" = "Adăugați un nume sau un cuvânt";
 "Add paragraphs for me" = "Paragrafe automate";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Adăugați cuvinte pe care SayPill le greșește des, scrise așa cum le doriți. Când SayPill aude ceva asemănător, scrie cuvântul adăugat. SayPill folosește aceste cuvinte și când vă citește ecranul.";
+"All emojis" = "Toate emojiurile";
 "Allow Screen Recording in Settings, under Read Screen" = "Permiteți înregistrarea ecranului în Configurări, la „Citire ecran”";
 "Allow System & App Protection Override" = "Permiteți evitarea protecției sistemului și a aplicațiilor";
 "Allow the microphone in Settings" = "Permiteți microfonul în Configurări";
@@ -21,6 +23,7 @@
 "Allow…" = "Permiteți…";
 "Always Show" = "Afișați mereu";
 "Always show the pill" = "Afișați mereu pastila";
+"Animals & nature" = "Animale și natură";
 "Answer in any language" = "Răspundeți în orice limbă";
 "App" = "Aplicație";
 "App language" = "Limba aplicației";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "De la Cohere și Cohere Labs. Un model vocal. SayPill îl descarcă doar dacă îl alegeți. Convertit pentru Mac de FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "De la Cohere, Apache 2.0. Versiune Core ML de la FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "De la FluidInference. Rulează modelele vocale și vocile. Inclus fără modificări.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Descărcându-le, acceptați [regulile de utilizare](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "De hexgrad, Apache 2.0. Versiunea Core ML de la FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "De hexgrad. Voci mai naturale pentru unele limbi. SayPill le descarcă numai dacă le alegeți. FluidInference l-a convertit pentru Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "De la Moondream, bazat pe NVIDIA Parakeet, CC BY 4.0. Versiune Core ML de la FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Mai rapid și înțelege 25 de limbi. Descărcare mai mare.";
 "Female" = "Feminine";
 "First turn on “%@” below" = "Mai întâi activați „%@” mai jos";
+"Flags" = "Steaguri";
+"Food & drink" = "Mâncare și băutură";
 "Free up memory after" = "Eliberați memoria după";
 "Free, and without an account" = "Gratuit și fără cont";
 "General" = "General";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Dacă alegeți „Traducere mai bună”, traduce în schimb un model din SayPill, tot pe acest Mac. SayPill îl descarcă de pe huggingface.co. Traducerea de la Apple intervine când acel model nu poate traduce ceva.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Dacă dictați în germană, Mac-ul dumneavoastră poate descărca de la Apple date despre cuvinte, ca majusculele să fie corecte. Textul dumneavoastră nu este trimis niciodată.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Dacă o activați, SayPill traduce ceea ce dictați sau ceea ce vă citește. Asta se petrece pe acest Mac, cu traducerea de la Apple. Mac-ul dumneavoastră poate descărca limbi de la Apple pentru asta. Apple poate afla că SayPill traduce și între ce limbi, dar niciodată textul.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "În engleză, „200,000” devine „200K”, iar „2,300,000” devine „2.3 million”. În germană se scurtează doar milioanele. Numerele exacte rămân așa cum sunt.";
 "In System Settings, switch on SayPill under **%@**." = "În Configurări sistem, activați SayPill la **%@**.";
 "In use" = "Folosit";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Poate funcționa cu acces mai restrâns, dar o eroare din macOS 27.0 împiedică asta. După ce actualizați macOS, puteți face schimbarea în configurările SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Încă nu e gata";
 "Not translated" = "Netradus";
+"Objects" = "Obiecte";
 "OK" = "OK";
 "Off" = "Dezactivat";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Pe macOS 26 sau ulterior, IA Apple poate ajuta la împărțirea dictărilor lungi în paragrafe. Și asta se petrece tot pe acest Mac.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Citește de la acea propoziție";
 "Ready" = "Gata";
 "Recently Requested" = "Solicitări recente";
+"Recently used" = "Folosite recent";
 "Recognize the language of the chat" = "Recunoaște limba conversației";
 "Records until you let go" = "Înregistrează până când eliberați tasta";
 "Records until you tap it again" = "Înregistrează până o apăsați din nou";
@@ -244,12 +253,14 @@
 "Settings…" = "Configurări…";
 "Short messages" = "Mesaje scurte";
 "Shortcuts" = "Abrevieri";
+"Shorten round numbers" = "Scurtează numerele rotunde";
 "Should SayPill also read your screen?" = "Vreți ca SayPill să vă citească și ecranul?";
 "Should SayPill also translate for you?" = "Vreți ca SayPill să și traducă pentru dumneavoastră?";
 "Show Setup Again…" = "Reluați configurarea…";
 "Shows how it works" = "Arată cum funcționează";
 "Skip" = "Omiteți";
 "Slower" = "Mai lent";
+"Smileys & people" = "Fețe și persoane";
 "Source" = "Sursă";
 "Source code" = "Cod sursă";
 "Speech model" = "Model vocal";
@@ -262,6 +273,7 @@
 "Stop reading" = "Opriți citirea";
 "Stop translating" = "Oprește traducerea";
 "Stops reading" = "Oprește citirea";
+"Symbols" = "Simboluri";
 "System & App Protection Override" = "Evitare protecție sistem și aplicații";
 "Talk" = "Vorbiți";
 "Talk in your language" = "Vorbiți în limba dumneavoastră";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Se traduce. Poate dura câteva minute.";
 "Translating. This can take a minute." = "Se traduce. Poate dura un minut.";
 "Translation" = "Traducere";
+"Travel & places" = "Călătorii și locuri";
 "Try Again" = "Reîncercați";
 "Try it" = "Încercați";
 "Turn Off" = "Dezactivați";

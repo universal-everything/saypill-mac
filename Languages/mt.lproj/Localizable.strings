@@ -9,11 +9,13 @@
 "About" = "Dwar";
 "Access to all apps" = "Aċċess għall-apps kollha";
 "Accessibility" = "Accessibility";
+"Activity" = "Attivitajiet";
 "Add" = "Żid";
 "Add Shortcut" = "Żid abbrevjazzjoni";
 "Add a name or word" = "Isem jew kelma";
 "Add paragraphs for me" = "Aqsam f’paragrafi";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Żid kliem li SayPill spiss tiżbalja, miktub kif tridu. Meta tisma’ xi ħaġa li tixbhu, tikteb il-kelma tiegħek. SayPill tuża kliemek ukoll meta taqralek l-iskrin.";
+"All emojis" = "L-emojis kollha";
 "Allow Screen Recording in Settings, under Read Screen" = "Ippermetti “Screen Recording” fil-Preferenzi, taħt “Aqra l-iskrin”";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Ippermetti l-mikrofonu fil-Preferenzi";
@@ -21,6 +23,7 @@
 "Allow…" = "Ippermetti…";
 "Always Show" = "Uri dejjem";
 "Always show the pill" = "Uri dejjem il-pillola";
+"Animals & nature" = "Annimali u natura";
 "Answer in any language" = "Wieġeb b’kull lingwa";
 "App" = "App";
 "App language" = "Lingwa tal-app";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Minn Cohere u Cohere Labs. Mudell tad-diskors. SayPill tniżżlu biss jekk tagħżlu int. Ikkonvertit għall-Mac minn FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Minn Cohere, Apache 2.0. Verżjoni Core ML minn FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Minn FluidInference. Iħaddem il-mudelli tad-diskors u l-ilħna. Inkluż mingħajr tibdil.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Meta tniżżilhom, taċċetta r-[regoli dwar l-użu tagħhom](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Minn hexgrad, Apache 2.0. Verżjoni Core ML minn FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Minn hexgrad. Vuċijiet aktar naturali għal xi lingwi. SayPill tniżżilhom biss jekk tagħżilhom. FluidInference ikkonvertietu għall-Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Minn Moondream, ibbażat fuq NVIDIA Parakeet, CC BY 4.0. Verżjoni Core ML minn FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Aktar mgħaġġel, u jifhem 25 lingwa. Tniżżil akbar.";
 "Female" = "Femminili";
 "First turn on “%@” below" = "L-ewwel ixgħel “%@” hawn taħt";
+"Flags" = "Bnadar";
+"Food & drink" = "Ikel u xorb";
 "Free up memory after" = "Eħles il-memorja wara";
 "Free, and without an account" = "B’xejn u mingħajr kont";
 "General" = "Ġenerali";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jekk tagħżel “Traduzzjoni aħjar”, minflok jittraduċi mudell f’SayPill, ukoll fuq dan il-Mac. SayPill tniżżlu minn huggingface.co. It-traduzzjoni ta’ Apple tidħol meta dak il-mudell ma jkunx jista’ jittraduċi xi ħaġa.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Jekk tiddetta bil-Ġermaniż, il-Mac tiegħek jista’ jniżżel dejta dwar il-kliem mingħand Apple, biex l-ittri kbar ikunu korretti. It-test tiegħek qatt ma jintbagħat.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Jekk tixgħelha, SayPill tittraduċi dak li tiddetta jew dak li taqralek. Dan isir fuq dan il-Mac, bit-traduzzjoni ta’ Apple. Il-Mac tiegħek jista’ jniżżel lingwi mingħand Apple għal dan. Apple tista’ tkun taf li SayPill tittraduċi u bejn liema lingwi, iżda qatt it-test.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Bl-Ingliż, “200,000” isir “200K” u “2,300,000” isir “2.3 million”. Bil-Ġermaniż jitqassru biss il-miljuni. In-numri eżatti jibqgħu kif inhuma.";
 "In System Settings, switch on SayPill under **%@**." = "F’“System Settings”, ixgħel SayPill taħt **%@**.";
 "In use" = "Qed jintuża";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Tista’ taħdem b’inqas aċċess, iżda żball f’macOS 27.0 ma jħallix. Ladarba taġġorna macOS, tista’ taqleb fil-preferenzi ta’ SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Normali";
 "Not done yet" = "Għadu mhux lest";
 "Not translated" = "Mhux tradott";
+"Objects" = "Oġġetti";
 "OK" = "OK";
 "Off" = "Mitfi";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Fuq macOS 26 jew aktar ġdid, l-AI ta’ Apple tista’ tgħin taqsam dettaturi twal f’paragrafi. Dan isir ukoll fuq dan il-Mac.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Taqra mis-sentenza li tipponta lejha";
 "Ready" = "Lest";
 "Recently Requested" = "Recently Requested";
+"Recently used" = "Użati dan l-aħħar";
 "Recognize the language of the chat" = "Agħraf il-lingwa taċ-chat";
 "Records until you let go" = "Tirreġistra sakemm terħi";
 "Records until you tap it again" = "Tirreġistra sakemm terġa’ tagħfas";
@@ -244,12 +253,14 @@
 "Settings…" = "Preferenzi…";
 "Short messages" = "Messaġġi qosra";
 "Shortcuts" = "Abbrevjazzjonijiet";
+"Shorten round numbers" = "Qassar in-numri tondi";
 "Should SayPill also read your screen?" = "Trid li SayPill taqralek l-iskrin ukoll?";
 "Should SayPill also translate for you?" = "Trid li SayPill tittraduċi għalik ukoll?";
 "Show Setup Again…" = "Erġa’ uri s-setup…";
 "Shows how it works" = "Juri kif jaħdem";
 "Skip" = "Aqbeż";
 "Slower" = "Aktar bil-mod";
+"Smileys & people" = "Smileys u nies";
 "Source" = "Kodiċi";
 "Source code" = "Kodiċi tas-sors";
 "Speech model" = "Mudell tad-diskors";
@@ -262,6 +273,7 @@
 "Stop reading" = "Waqqaf il-qari";
 "Stop translating" = "Waqqaf it-traduzzjoni";
 "Stops reading" = "Twaqqaf il-qari";
+"Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
 "Talk" = "Tkellem";
 "Talk in your language" = "Tkellem bil-lingwa tiegħek";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Qed jittraduċi. Dan jista’ jieħu ftit minuti.";
 "Translating. This can take a minute." = "Qed jittraduċi. Dan jista’ jieħu minuta.";
 "Translation" = "Traduzzjoni";
+"Travel & places" = "Vjaġġi u postijiet";
 "Try Again" = "Erġa’ pprova";
 "Try it" = "Ipprovaha";
 "Turn Off" = "Itfi";

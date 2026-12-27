@@ -9,11 +9,13 @@
 "About" = "情報";
 "Access to all apps" = "すべてのアプリへのアクセス";
 "Accessibility" = "アクセシビリティ";
+"Activity" = "活動";
 "Add" = "追加";
 "Add Shortcut" = "定型文を追加";
 "Add a name or word" = "名前や単語を追加";
 "Add paragraphs for me" = "自動で段落に分ける";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "SayPillがよく間違える言葉を、使いたい表記で追加してください。似た発音が聞こえると、SayPillがその表記で入力します。画面を読み上げるときにも、登録した単語を使います。";
+"All emojis" = "すべての絵文字";
 "Allow Screen Recording in Settings, under Read Screen" = "「設定」の「読み上げ」で画面収録を許可してください";
 "Allow System & App Protection Override" = "システムとアプリの保護の上書きを許可";
 "Allow the microphone in Settings" = "「設定」でマイクを許可してください";
@@ -21,6 +23,7 @@
 "Allow…" = "許可…";
 "Always Show" = "常に表示";
 "Always show the pill" = "カプセルを常に表示";
+"Animals & nature" = "動物と自然";
 "Answer in any language" = "どんな言語でも返信";
 "App" = "アプリ";
 "App language" = "アプリの言語";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "CohereとCohere Labsによる音声モデル。選んだ場合にのみ、SayPillがダウンロードします。FluidInferenceがMac用に変換（Core ML）。";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Cohere（Apache 2.0）。Core ML版：FluidInference。";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "FluidInference製。音声モデルと声を動かします。変更を加えずに収録。";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "ダウンロードすると、[使用ルール](voices:rules)に同意したことになります。";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "hexgrad作、Apache 2.0。Core ML版はFluidInference作。";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "hexgrad作。一部の言語のための、より自然な声です。選んだときにだけSayPillがダウンロードします。FluidInferenceがMac用（Core ML）に変換しました。";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Moondream（NVIDIA Parakeetベース、CC BY 4.0）。Core ML版：FluidInference。";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "より速く、25言語に対応。ダウンロードサイズは大きめ。";
 "Female" = "女性";
 "First turn on “%@” below" = "先に下の「%@」をオンにしてください";
+"Flags" = "旗";
+"Food & drink" = "食べ物と飲み物";
 "Free up memory after" = "未使用時にメモリを解放";
 "Free, and without an account" = "無料、アカウント不要";
 "General" = "一般";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "「より自然な翻訳」を選ぶと、代わりにSayPill内のモデルが翻訳します。これもこのMacの中で行われます。モデルはhuggingface.coからダウンロードします。このモデルで翻訳できないときは、Appleの翻訳機能が代わりに翻訳します。";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "ドイツ語で音声入力すると、大文字を正しく書くために、MacがAppleから単語データをダウンロードすることがあります。テキストが送信されることはありません。";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "オンにすると、SayPillは音声入力した内容や読み上げる内容を翻訳します。翻訳はAppleの翻訳機能を使って、このMacの中で行われます。そのためにMacがAppleから言語をダウンロードすることがあります。SayPillが翻訳していることと、どの言語間の翻訳かはAppleに伝わることがありますが、テキストが伝わることはありません。";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "英語では「200,000」が「200K」に、「2,300,000」が「2.3 million」になります。ドイツ語で短くなるのは百万以上だけです。細かい数はそのままです。";
 "In System Settings, switch on SayPill under **%@**." = "システム設定の**%@**で、SayPillをオンにします。";
 "In use" = "使用中";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "より少ないアクセスでも動作しますが、macOS 27.0の不具合のため、今はできません。macOSをアップデートしたら、SayPillの設定で切り替えられます。";
@@ -165,6 +172,7 @@
 "Normal" = "標準";
 "Not done yet" = "まだ完了していません";
 "Not translated" = "翻訳なし";
+"Objects" = "物";
 "OK" = "OK";
 "Off" = "オフ";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26以降では、長い入力の段落分けをAppleのAIが手伝うことがあります。これもこのMacの中で行われます。";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "その文から読み上げます";
 "Ready" = "準備完了";
 "Recently Requested" = "最近の要求";
+"Recently used" = "最近使った絵文字";
 "Recognize the language of the chat" = "チャットの言語を認識";
 "Records until you let go" = "離すまで録音します";
 "Records until you tap it again" = "もう一度押すまで録音します";
@@ -244,12 +253,14 @@
 "Settings…" = "設定…";
 "Short messages" = "短いメッセージ";
 "Shortcuts" = "定型文";
+"Shorten round numbers" = "きりのよい数を短く書く";
 "Should SayPill also read your screen?" = "SayPillに画面も読み上げてもらいますか？";
 "Should SayPill also translate for you?" = "SayPillに翻訳もしてもらいますか？";
 "Show Setup Again…" = "初期設定をもう一度表示…";
 "Shows how it works" = "使い方を表示します";
 "Skip" = "スキップ";
 "Slower" = "ゆっくり";
+"Smileys & people" = "スマイリーと人々";
 "Source" = "ソース";
 "Source code" = "ソースコード";
 "Speech model" = "音声モデル";
@@ -262,6 +273,7 @@
 "Stop reading" = "読み上げを停止";
 "Stop translating" = "翻訳をやめる";
 "Stops reading" = "読み上げを停止します";
+"Symbols" = "記号";
 "System & App Protection Override" = "システムとアプリの保護の上書き";
 "Talk" = "話す";
 "Talk in your language" = "自分の言語で話す";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "翻訳中です。数分かかることがあります。";
 "Translating. This can take a minute." = "翻訳中です。1分ほどかかることがあります。";
 "Translation" = "翻訳";
+"Travel & places" = "旅行と場所";
 "Try Again" = "再試行";
 "Try it" = "試してみましょう";
 "Turn Off" = "オフにする";
