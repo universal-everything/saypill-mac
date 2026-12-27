@@ -72,11 +72,7 @@ struct WindowText: FollowedSource {
     }
 
     static func lines(in picture: CGImage, size: CGSize, words: [String] = []) async throws -> [ScreenLine] {
-        do { return try await recognize(picture, size: size, words: words) } catch {
-            // While macOS still prepares its text recognition, it can fail.
-            try await Task.sleep(for: .seconds(1))
-            return try await recognize(picture, size: size, words: words)
-        }
+        try await TextRecognition.withRepair { try await recognize(picture, size: size, words: words) }
     }
     private static func recognize(_ picture: CGImage, size: CGSize, words: [String]) async throws -> [ScreenLine] {
         try await Task.detached(priority: .userInitiated) {
@@ -108,15 +104,19 @@ struct WindowText: FollowedSource {
     }
     /// The first time in every new version of SayPill, macOS prepares its text recognition for up to half a minute. Better before the first text.
     /// Every writing system has its own part, and macOS prepares it only when there is such text in the picture.
-    static func prepare() async {
+    /// Whether it works. `repairs` is off in the process that is itself the repair.
+    @discardableResult static func prepare(repairs: Bool = true) async -> Bool {
+        var works = true
         for text in ["Good morning, how are you today?", "おはようございます、お元気ですか", "안녕하세요, 잘 지내세요?", "Доброе утро, как у вас дела?", "صباح الخير، كيف حالك اليوم؟"] {
             let size = CGSize(width: 480, height: 60)
-            guard let context = CGContext(data: nil, width: 480, height: 60, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+            guard let context = CGContext(data: nil, width: 480, height: 60, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
             context.setFillColor(CGColor(gray: 1, alpha: 1)); context.fill(CGRect(origin: .zero, size: size))
             context.textPosition = CGPoint(x: 16, y: 22)
             CTLineDraw(CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 24), .foregroundColor: NSColor.black])), context)
-            if let picture = context.makeImage() { _ = try? await lines(in: picture, size: size) }
+            guard let picture = context.makeImage() else { return false }
+            do { _ = repairs ? try await lines(in: picture, size: size) : try await recognize(picture, size: size, words: []) } catch { works = false }
         }
+        return works
     }
 }
 

@@ -736,6 +736,19 @@ public enum DevTools {
         }
     }
 
+    /// Only in this tool's own cache, never in SayPill's.
+    @MainActor public static func repair() async throws {
+        let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("saypill-dev/com.apple.e5rt.e5bundlecache")
+        func timed(_ name: String, _ work: () async -> Bool) async { let start = Date(), works = await work(); print(name, works ? "works" : "FAILS", String(format: "%.1f s", Date().timeIntervalSince(start))) }
+        await timed("at first") { await WindowText.prepare(repairs: false) }
+        let files = FileManager.default.enumerator(at: cache, includingPropertiesForKeys: [.isRegularFileKey])?.compactMap { $0 as? URL }.filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true } ?? []
+        for file in files { try FileManager.default.removeItem(at: file) }
+        print("removed", files.count, "files")
+        await timed("without the repair") { await WindowText.prepare(repairs: false) }
+        await timed("with the repair") { await WindowText.prepare() }
+        await timed("afterwards") { await WindowText.prepare(repairs: false) }
+    }
+
     /// Which language the open windows are in. Prints the app, the language and the time, never what is there.
     @MainActor public static func chats() async throws {
         await WindowText.prepare()
