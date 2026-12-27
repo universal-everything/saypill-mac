@@ -5,6 +5,7 @@
 - The dictionary knows web addresses, and SayPill.com is in it from the start.
 - If you turn translation off for a language, it stays off, for dictations and for reading.
 - **A clearer pill:** the X on the left stops, the white button on the right does what you want most: insert your text, or pause the reading.
+- **Emojis while you talk:** below the pill are the emojis you used last, and all others behind the three dots. Click one while you talk, and it comes right where you were in the sentence. If you say nothing, it goes straight to your cursor.
 - Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. All of them with their names are under Emojis, in the menu at the top of the screen and in the settings. “5 plus 3” becomes 5 + 3.
 - Times in English get a colon: “at 6:15” instead of “at 6.15”.
 - Music on your AirPods plays on while you dictate or listen.

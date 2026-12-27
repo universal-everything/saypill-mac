@@ -9,11 +9,13 @@
 "About" = "O SayPill";
 "Access to all apps" = "Přístup ke všem aplikacím";
 "Accessibility" = "Zpřístupnění";
+"Activity" = "Aktivity";
 "Add" = "Přidat";
 "Add Shortcut" = "Přidat zkratku";
 "Add a name or word" = "Přidejte jméno nebo slovo";
 "Add paragraphs for me" = "Automatické odstavce";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Přidejte slova, která SayPill často plete, tak, jak se mají psát. Když SayPill uslyší něco podobného, napíše vaše slovo. Vaše slova používá i při předčítání z obrazovky.";
+"All emojis" = "Všechny emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "V Nastavení v sekci „Předčítání“ povolte záznam obrazovky";
 "Allow System & App Protection Override" = "Povolit obcházení ochrany systému a aplikací";
 "Allow the microphone in Settings" = "V Nastavení povolte mikrofon";
@@ -21,6 +23,7 @@
 "Allow…" = "Povolit…";
 "Always Show" = "Vždy zobrazit";
 "Always show the pill" = "Vždy zobrazit pilulku";
+"Animals & nature" = "Zvířata a příroda";
 "Answer in any language" = "Odpovídejte v jakémkoli jazyce";
 "App" = "Aplikace";
 "App language" = "Jazyk aplikace";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Rychlejší a rozumí 25 jazykům. Větší soubor ke stažení.";
 "Female" = "Ženské";
 "First turn on “%@” below" = "Nejdřív níže zapněte „%@“";
+"Flags" = "Vlajky";
+"Food & drink" = "Jídlo a pití";
 "Free up memory after" = "Uvolnit paměť";
 "Free, and without an account" = "Zdarma a bez účtu";
 "General" = "Obecné";
@@ -165,6 +170,7 @@
 "Normal" = "Normálně";
 "Not done yet" = "Ještě není hotovo";
 "Not translated" = "Nepřeloženo";
+"Objects" = "Předměty";
 "OK" = "OK";
 "Off" = "Vypnuto";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "V systému macOS 26 nebo novějším může s dělením dlouhých diktátů na odstavce pomáhat AI od Applu. I to probíhá na tomto Macu.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Čte od této věty dál";
 "Ready" = "Připraveno";
 "Recently Requested" = "Naposledy vyžádané";
+"Recently used" = "Naposledy použité";
 "Recognize the language of the chat" = "Rozpoznat jazyk chatu";
 "Records until you let go" = "Nahrává, dokud nepustíte";
 "Records until you tap it again" = "Nahrává do dalšího stisknutí";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Ukáže, jak to funguje";
 "Skip" = "Přeskočit";
 "Slower" = "Pomaleji";
+"Smileys & people" = "Smajlíci a lidé";
 "Source" = "Zdroj";
 "Source code" = "Zdrojový kód";
 "Speech model" = "Řečový model";
@@ -262,6 +270,7 @@
 "Stop reading" = "Ukončit předčítání";
 "Stop translating" = "Přestat překládat";
 "Stops reading" = "Ukončí předčítání";
+"Symbols" = "Symboly";
 "System & App Protection Override" = "Obcházení ochrany systému a aplikací";
 "Talk" = "Mluvte";
 "Talk in your language" = "Mluvte svým jazykem";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Překládá se. Může to trvat několik minut.";
 "Translating. This can take a minute." = "Překládá se. Může to trvat minutu.";
 "Translation" = "Překlad";
+"Travel & places" = "Cestování a místa";
 "Try Again" = "Zkusit znovu";
 "Try it" = "Vyzkoušejte to";
 "Turn Off" = "Vypnout";

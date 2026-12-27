@@ -43,7 +43,7 @@ final class AudioRecorder: @unchecked Sendable {
 
     private let queue = DispatchQueue(label: "audio", qos: .userInteractive)
     private let lock = NSLock()
-    private var samples: [Float] = []
+    private var samples: [Float] = [], taken = 0
     private let microphones: Microphones
     private var chosen: Line?, backup: Line?
     private var handover = MicrophoneSwitch(), running = false, attempt = 0
@@ -74,10 +74,14 @@ final class AudioRecorder: @unchecked Sendable {
         lock.withLock {
             guard let n = cut(samples) else { return nil }
             let head = Array(samples.prefix(n))
-            samples.removeFirst(head.count)
+            samples.removeFirst(head.count); taken += head.count
             return head
         }
     }
+    /// How many samples were recorded until now, with those that were taken.
+    var position: Int { lock.withLock { taken + samples.count } }
+    /// What wasn't taken yet, and where it begins.
+    var rest: (samples: [Float], from: Int) { lock.withLock { (samples, taken) } }
 
     // MARK: Opening the microphones
 

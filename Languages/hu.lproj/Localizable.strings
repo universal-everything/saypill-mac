@@ -9,11 +9,13 @@
 "About" = "Névjegy";
 "Access to all apps" = "Hozzáférés minden apphoz";
 "Accessibility" = "Kisegítő lehetőségek";
+"Activity" = "Tevékenységek";
 "Add" = "Hozzáadás";
 "Add Shortcut" = "Új rövidítés";
 "Add a name or word" = "Név vagy szó";
 "Add paragraphs for me" = "Tagolás bekezdésekre";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Vegyen fel olyan szavakat, amelyeket a SayPill gyakran eltéveszt, úgy, ahogyan látni szeretné őket. Ha a SayPill hasonló hangzásút hall, az Ön szavát írja le. A képernyő felolvasásakor is használja a szavait.";
+"All emojis" = "Összes emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Engedélyezze a képernyőfelvételt a beállítások „Felolvasás” lapján";
 "Allow System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálásának engedélyezése";
 "Allow the microphone in Settings" = "Engedélyezze a mikrofont a beállításokban";
@@ -21,6 +23,7 @@
 "Allow…" = "Engedélyezés…";
 "Always Show" = "Mindig látható";
 "Always show the pill" = "A kapszula mindig látható";
+"Animals & nature" = "Állatok és természet";
 "Answer in any language" = "Válaszoljon bármilyen nyelven";
 "App" = "App";
 "App language" = "Az app nyelve";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Gyorsabb, és 25 nyelvet ért. Nagyobb letöltés.";
 "Female" = "Női";
 "First turn on “%@” below" = "Előbb kapcsolja be lent: „%@”";
+"Flags" = "Zászlók";
+"Food & drink" = "Étel és ital";
 "Free up memory after" = "Memória felszabadítása";
 "Free, and without an account" = "Ingyenes, fiók nélkül";
 "General" = "Általános";
@@ -165,6 +170,7 @@
 "Normal" = "Normál";
 "Not done yet" = "Még nincs kész";
 "Not translated" = "Nincs lefordítva";
+"Objects" = "Tárgyak";
 "OK" = "OK";
 "Off" = "Ki";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26 vagy újabb rendszeren az Apple MI-je segíthet bekezdésekre osztani a hosszú diktálásokat. Ez is ezen a Macen történik.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Felolvasás attól a mondattól kezdve";
 "Ready" = "Kész";
 "Recently Requested" = "Nemrég kért";
+"Recently used" = "Legutóbbiak";
 "Recognize the language of the chat" = "A csevegés nyelvének felismerése";
 "Records until you let go" = "Felvétel, amíg el nem engedi";
 "Records until you tap it again" = "Felvétel az újabb megnyomásig";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Megmutatja, hogyan működik";
 "Skip" = "Kihagyás";
 "Slower" = "Lassabb";
+"Smileys & people" = "Hangulatjelek és emberek";
 "Source" = "Forrás";
 "Source code" = "Forráskód";
 "Speech model" = "Beszédmodell";
@@ -262,6 +270,7 @@
 "Stop reading" = "Felolvasás leállítása";
 "Stop translating" = "Fordítás leállítása";
 "Stops reading" = "A felolvasás leállítása";
+"Symbols" = "Szimbólumok";
 "System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálása";
 "Talk" = "Beszéljen";
 "Talk in your language" = "Beszéljen a saját nyelvén";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Fordítás folyamatban. Ez néhány percig is eltarthat.";
 "Translating. This can take a minute." = "Fordítás folyamatban. Ez egy percig is eltarthat.";
 "Translation" = "Fordítás";
+"Travel & places" = "Utazás és helyek";
 "Try Again" = "Újra";
 "Try it" = "Próbálja ki";
 "Turn Off" = "Kikapcsolás";

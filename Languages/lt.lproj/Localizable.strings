@@ -9,11 +9,13 @@
 "About" = "Apie";
 "Access to all apps" = "Prieiga prie visų programų";
 "Accessibility" = "Accessibility";
+"Activity" = "Veikla";
 "Add" = "Pridėti";
 "Add Shortcut" = "Pridėti trumpinį";
 "Add a name or word" = "Vardas ar žodis";
 "Add paragraphs for me" = "Skirstyti tekstą pastraipomis";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Pridėkite žodžių, kuriuos SayPill dažnai parašo neteisingai, taip, kaip norite juos rašyti. Išgirdusi ką nors panašaus, SayPill parašo jūsų žodį. Jūsų žodžius ji naudoja ir tada, kai jums skaito ekraną.";
+"All emojis" = "Visi jaustukai";
 "Allow Screen Recording in Settings, under Read Screen" = "Leiskite „Screen Recording“ nustatymų skiltyje „Skaitymas“";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Leiskite mikrofoną nustatymuose";
@@ -21,6 +23,7 @@
 "Allow…" = "Leisti…";
 "Always Show" = "Visada rodyti";
 "Always show the pill" = "Visada rodyti kapsulę";
+"Animals & nature" = "Gyvūnai ir gamta";
 "Answer in any language" = "Atsakykite bet kuria kalba";
 "App" = "Programa";
 "App language" = "Programos kalba";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Greitesnis ir supranta 25 kalbas. Didesnis atsisiuntimas.";
 "Female" = "Moteriški";
 "First turn on “%@” below" = "Pirmiausia žemiau įjunkite „%@“";
+"Flags" = "Vėliavos";
+"Food & drink" = "Maistas ir gėrimai";
 "Free up memory after" = "Atlaisvinti atmintį";
 "Free, and without an account" = "Nemokamai ir be paskyros";
 "General" = "Bendra";
@@ -165,6 +170,7 @@
 "Normal" = "Įprastai";
 "Not done yet" = "Dar nebaigta";
 "Not translated" = "Neišversta";
+"Objects" = "Daiktai";
 "OK" = "OK";
 "Off" = "Išjungta";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "„macOS 26“ ar naujesnėje versijoje ilgus diktavimus skirstyti pastraipomis gali padėti „Apple“ DI. Tai irgi vyksta šiame „Mac“.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Skaito nuo to sakinio";
 "Ready" = "Paruošta";
 "Recently Requested" = "Recently Requested";
+"Recently used" = "Neseniai naudoti";
 "Recognize the language of the chat" = "Atpažinti pokalbio kalbą";
 "Records until you let go" = "Įrašo, kol atleisite";
 "Records until you tap it again" = "Įrašo, kol paspausite dar kartą";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Parodo, kaip tai veikia";
 "Skip" = "Praleisti";
 "Slower" = "Lėčiau";
+"Smileys & people" = "Šypsenėlės ir žmonės";
 "Source" = "Šaltinis";
 "Source code" = "Pirminis kodas";
 "Speech model" = "Kalbos modelis";
@@ -262,6 +270,7 @@
 "Stop reading" = "Baigti skaitymą";
 "Stop translating" = "Nebeversti";
 "Stops reading" = "Baigia skaityti";
+"Symbols" = "Simboliai";
 "System & App Protection Override" = "System & App Protection Override";
 "Talk" = "Kalbėkite";
 "Talk in your language" = "Kalbėkite savo kalba";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Verčiama. Tai gali užtrukti kelias minutes.";
 "Translating. This can take a minute." = "Verčiama. Tai gali užtrukti minutę.";
 "Translation" = "Vertimas";
+"Travel & places" = "Kelionės ir vietos";
 "Try Again" = "Bandyti vėl";
 "Try it" = "Išbandykite";
 "Turn Off" = "Išjungti";

@@ -9,11 +9,13 @@
 "About" = "Σχετικά";
 "Access to all apps" = "Πρόσβαση σε όλες τις εφαρμογές";
 "Accessibility" = "Προσβασιμότητα";
+"Activity" = "Δραστηριότητες";
 "Add" = "Προσθήκη";
 "Add Shortcut" = "Προσθήκη συντομογραφίας";
 "Add a name or word" = "Όνομα ή λέξη";
 "Add paragraphs for me" = "Χωρισμός σε παραγράφους";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Προσθέστε λέξεις που το SayPill γράφει συχνά λάθος, όπως θέλετε να γράφονται. Όταν ακούει κάτι παρόμοιο, γράφει τη δική σας λέξη. Το SayPill χρησιμοποιεί τις λέξεις σας και όταν σας διαβάζει την οθόνη.";
+"All emojis" = "Όλα τα emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Επιτρέψτε την «Εγγραφή οθόνης» στις Ρυθμίσεις, στην «Ανάγνωση»";
 "Allow System & App Protection Override" = "Να επιτρέπεται η Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Allow the microphone in Settings" = "Επιτρέψτε το μικρόφωνο στις Ρυθμίσεις";
@@ -21,6 +23,7 @@
 "Allow…" = "Επιτρέψτε…";
 "Always Show" = "Να εμφανίζεται πάντα";
 "Always show the pill" = "Να εμφανίζεται πάντα η κάψουλα";
+"Animals & nature" = "Ζώα και φύση";
 "Answer in any language" = "Απαντήστε σε κάθε γλώσσα";
 "App" = "Εφαρμογή";
 "App language" = "Γλώσσα εφαρμογής";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Πιο γρήγορο, καταλαβαίνει 25 γλώσσες. Μεγαλύτερη λήψη.";
 "Female" = "Γυναικεία";
 "First turn on “%@” below" = "Πρώτα ενεργοποιήστε παρακάτω «%@»";
+"Flags" = "Σημαίες";
+"Food & drink" = "Φαγητό και ποτό";
 "Free up memory after" = "Αποδέσμευση μνήμης μετά από";
 "Free, and without an account" = "Δωρεάν και χωρίς λογαριασμό";
 "General" = "Γενικά";
@@ -165,6 +170,7 @@
 "Normal" = "Κανονικά";
 "Not done yet" = "Δεν έγινε ακόμη";
 "Not translated" = "Δεν μεταφράστηκε";
+"Objects" = "Αντικείμενα";
 "OK" = "OK";
 "Off" = "Ανενεργό";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Σε macOS 26 ή νεότερο, η τεχνητή νοημοσύνη της Apple μπορεί να βοηθά στον χωρισμό μεγάλων υπαγορεύσεων σε παραγράφους. Κι αυτό γίνεται στο Mac σας.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Ξεκινά από την πρόταση που δείχνετε";
 "Ready" = "Έτοιμο";
 "Recently Requested" = "Πρόσφατα αιτήματα";
+"Recently used" = "Πρόσφατα";
 "Recognize the language of the chat" = "Αναγνώριση της γλώσσας της συνομιλίας";
 "Records until you let go" = "Εγγραφή μέχρι να το αφήσετε";
 "Records until you tap it again" = "Εγγραφή μέχρι να το ξαναπατήσετε";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Δείχνει πώς λειτουργεί";
 "Skip" = "Παράλειψη";
 "Slower" = "Πιο αργά";
+"Smileys & people" = "Φατσούλες και άτομα";
 "Source" = "Κώδικας";
 "Source code" = "Πηγαίος κώδικας";
 "Speech model" = "Μοντέλο ομιλίας";
@@ -262,6 +270,7 @@
 "Stop reading" = "Διακοπή ανάγνωσης";
 "Stop translating" = "Διακοπή μετάφρασης";
 "Stops reading" = "Σταματά την ανάγνωση";
+"Symbols" = "Σύμβολα";
 "System & App Protection Override" = "Παράκαμψη της προστασίας συστήματος και εφαρμογών";
 "Talk" = "Μιλήστε";
 "Talk in your language" = "Μιλήστε στη γλώσσα σας";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Γίνεται μετάφραση. Μπορεί να πάρει λίγα λεπτά.";
 "Translating. This can take a minute." = "Γίνεται μετάφραση. Μπορεί να πάρει ένα λεπτό.";
 "Translation" = "Μετάφραση";
+"Travel & places" = "Ταξίδια και μέρη";
 "Try Again" = "Νέα προσπάθεια";
 "Try it" = "Δοκιμάστε το";
 "Turn Off" = "Απενεργοποίηση";

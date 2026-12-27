@@ -78,6 +78,10 @@ public final class DictationController: ObservableObject {
         var isLooking = false
         /// How often the beginning was listened to, and the language the user said there.
         var looks = 0, said: String?
+        /// Tenths of a second in which something was as loud as a voice.
+        var loud = 0
+        /// Emojis were placed at the cursor, because nobody talked.
+        var hasPlaced = false
         /// Its language, once the user has stopped talking. Until then it is in the controller, where the pill sees it.
         var output = Output()
         init(_ recorder: AudioRecorder, _ words: Transcript, _ language: SpokenLanguage) { self.recorder = recorder; self.words = words; self.language = language }
@@ -125,7 +129,7 @@ public final class DictationController: ObservableObject {
             .receive(on: DispatchQueue.main).sink { [weak settings] in MainActor.assumeIsolated { settings?.catchUp() } }.store(in: &bag)
         let monitor = HotkeyMonitor(trigger: settings.trigger)
         monitor.onAction = { [weak self] in self?.handle($0) }
-        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation() } }
+        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation(); case .closeEmojis: self?.picksEmojis = false } }
         hotkey = monitor
         followReader()
         settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice() } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
@@ -141,7 +145,8 @@ public final class DictationController: ObservableObject {
         // The better translator loads while the user is still talking.
         $output.map { $0.chosen != nil }.removeDuplicates().sink { [weak self] in if $0, let self, let session = self.session { self.translatorUse.hold(self.languages.translator, for: session.id.uuidString) } }.store(in: &bag)
         settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
-        $output.map(\.isOpen).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0) }.store(in: &bag)
+        $output.map(\.isOpen).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
+        $picksEmojis.removeDuplicates().sink { [weak self] in self?.hotkey?.setPicking($0) }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host] m in Task { await host.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } }.store(in: &bag)
         settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
@@ -557,10 +562,11 @@ public final class DictationController: ObservableObject {
         session = new
         startOutput(of: new)
         meter.clear()
+        if !picksEmojis { settings.emojis.settle() }
         phase = .recording(handsFree: false)
         if settings.sounds { NSSound(named: "Tink")?.play() }
         new.recorder.onLevel = { [weak self, weak new] v in
-            DispatchQueue.main.async { MainActor.assumeIsolated { if let self, self.session === new { self.meter.push(v) } } }
+            DispatchQueue.main.async { MainActor.assumeIsolated { if let self, let new, self.session === new { self.meter.push(v); if v > 0.2 { new.loud += 1 } } } }
         }
         new.recorder.onDeaf = { [weak self, weak new] deaf in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, self.session === new { self.output.isDeaf = deaf } } }
@@ -602,6 +608,7 @@ public final class DictationController: ObservableObject {
     private func write(_ done: Session) async {
         defer { translatorUse.release(languages.translator, for: done.id.uuidString) }
         await done.words.finish()
+        await placing.value  // emojis that were clicked before come first
         guard !done.words.isLost else {
             unwritten.append(done)
             if isWorking { phase = .idle }  // now the pill offers to try again
@@ -612,24 +619,24 @@ public final class DictationController: ObservableObject {
         let said = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
         let (text, other) = await worded(said, for: done)
         if isWorking { phase = .idle }
-        if !text.isEmpty { practiced.insert(done.style) }
-        await deliver(text, other, done.language)
+        if !raw.isEmpty { practiced.insert(done.style) }
+        if !text.isEmpty || !done.hasPlaced { await deliver(text, other, done.language) }
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()
     }
     /// The user's own words, and what they become in another language.
     func worded(_ said: String, for done: Session) async -> (text: String, other: Translated) {
-        if let command = command(in: said, for: done), let result = await translated(laidOut(command.rest, done.language), as: command, for: done) {
+        if let command = command(in: said, for: done), let result = await translated(withClicked(laidOut(command.rest, done.language), of: done), as: command, for: done) {
             log.info("said the language: \(command.target, privacy: .public)")
             // Without a translation, the user gets every word they said.
             if case .no = result.other { return result }
-            return (await laidOut(said, done.language), result.other)
+            return (withClicked(await laidOut(said, done.language), of: done), keepClicked(result.other, of: done))
         }
         // Said, as far as the first seconds told, but it was a sentence: as if nothing had happened.
         if done.output.isSpoken { done.output.unsay() }
-        let text = await laidOut(said, done.language)
-        return (text, await translated(text, for: done))
+        let text = withClicked(await laidOut(said, done.language), of: done)
+        return (text, keepClicked(await translated(text, for: done), of: done))
     }
     func tryAgain() {
         guard session == nil, !unwritten.isEmpty else { return }
@@ -638,6 +645,68 @@ public final class DictationController: ObservableObject {
         Task { for one in all { if session == nil { phase = .working }; await write(one) } }
     }
     func giveUpUnwritten() { unwritten.forEach { $0.words.cancel(); settings.forgetUnfinished($0.id) }; unwritten = []; phase = .idle }
+
+    // MARK: Clicked emojis
+
+    /// The window with all emojis is open.
+    @Published var picksEmojis = false { didSet { if picksEmojis, !oldValue { settings.emojis.settle(); output.close() } } }
+    /// Emojis that were clicked while someone talked, to show that they go into what is being said.
+    let risen = PassthroughSubject<Rising, Never>()
+    /// Emojis on their way to the cursor, one after the other.
+    private(set) var placing = Task<Void, Never> {}
+
+    /// Someone clicked an emoji. While they talk, it waits for the text and comes where they were in the sentence. Otherwise it goes to the cursor right away.
+    /// `from`: the middle of the clicked emoji on the screen.
+    func pick(_ emoji: String, from: CGPoint? = nil) {
+        settings.emojis.use(emoji)
+        guard let one = session else { place(emoji, for: nil); return }
+        guard one.loud >= 2 || !one.words.text.isEmpty || !one.words.marks.isEmpty else { place(emoji, for: one); return }
+        let id = one.words.mark(emoji, at: one.recorder.position)
+        output.waiting.append(emoji)
+        if let from { risen.send(Rising(emoji: emoji, from: from)) }
+        Task {
+            // The sound of this moment is still on its way.
+            try? await Task.sleep(for: .milliseconds(250))
+            guard one === session, let click = one.words.marks.first(where: { $0.id == id })?.at else { return }
+            let (samples, from) = one.recorder.rest
+            guard click >= from else { return }  // its piece was taken meanwhile
+            await one.words.listen(for: id, to: Array(samples.prefix(EmojiPlaces.cut(samples, near: click - from))), from: from)
+            // It was only a noise, such as the click itself.
+            guard one === session, one.words.text.isEmpty, let mark = one.words.marks.first(where: { $0.id == id }), mark.heard?.text.isEmpty == true, one.words.marks.first?.id == id else { return }
+            one.words.remove(id); output.waiting = one.words.marks.map(\.emoji)
+            place(emoji, for: one)
+        }
+    }
+    func takeEmojiBack() {
+        guard let one = session, let last = one.words.marks.last else { return }
+        one.words.remove(last.id); output.waiting = one.words.marks.map(\.emoji)
+    }
+    private func place(_ emoji: String, for one: Session?) {
+        one?.hasPlaced = true
+        swap = nil
+        if case .translated = phase { phase = .idle }
+        placing = Task { [before = placing] in
+            await before.value
+            let outcome = await insert(emoji, .init())
+            log.info("emoji: \(String(describing: outcome), privacy: .public)")
+            if outcome == .inserted { return }
+            // Nothing covers the pill while it listens. So the emoji waits, and the note comes at the end.
+            if let one, one === session, outcome != .unsure { one.hasPlaced = false; _ = one.words.mark(emoji, at: one.recorder.position); output.waiting = one.words.marks.map(\.emoji); return }
+            tell(outcome, emoji)
+        }
+    }
+    /// The emojis that were clicked while the user talked, each where it belongs.
+    private func withClicked(_ text: String, of done: Session) -> String {
+        let marks = done.words.places
+        guard !marks.isEmpty else { return text }
+        let old = EmojiPlaces.words(done.words.text).map(\.text), new = EmojiPlaces.words(text).map(\.text)
+        return EmojiPlaces.put(marks.map { ($0.emoji, EmojiPlaces.moved($0.place, from: old, to: new)) }, into: text)
+    }
+
+    private func keepClicked(_ translated: Translated, of done: Session) -> Translated {
+        guard case .yes(let words, let language) = translated else { return translated }
+        return .yes(EmojiPlaces.keep(done.words.marks.map(\.emoji), in: words), language: language)
+    }
 
     /// The languages the user speaks. A few words aren't enough to be sure of one.
     private func withEmojis(_ text: String, _ language: SpokenLanguage) -> String {
@@ -679,6 +748,14 @@ public final class DictationController: ObservableObject {
             case .missing(let pair): show(String(localized: "Missing language: \(Translation.name(pair.unknown())). Download it in Settings."), seconds: 8)
             case .failed: show(String(localized: "Couldn’t translate this. Here are your own words."), seconds: 5)
             }
+        default: tell(outcome, text)
+        }
+    }
+    /// Why the text couldn't be written. It can be pasted for a while.
+    private func tell(_ outcome: Inserter.Outcome, _ text: String) {
+        switch outcome {
+        case .inserted: break
+        case .unsure: ClipboardLoan.keep(text)
         case .passwordField:
             ClipboardLoan.keep(text)  // some apps say they are a password field all the time
             show(String(localized: "SayPill doesn’t type into password fields"))

@@ -9,11 +9,13 @@
 "About" = "정보";
 "Access to all apps" = "모든 앱에 대한 접근";
 "Accessibility" = "손쉬운 사용";
+"Activity" = "활동";
 "Add" = "추가";
 "Add Shortcut" = "상용구 추가";
 "Add a name or word" = "이름이나 단어 추가";
 "Add paragraphs for me" = "자동으로 문단 나누기";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "SayPill이 자주 틀리는 단어를 원하는 표기로 추가하세요. 비슷한 발음이 들리면 SayPill이 그 단어로 적습니다. 화면을 읽어 줄 때도 내 단어를 사용합니다.";
+"All emojis" = "모든 이모티콘";
 "Allow Screen Recording in Settings, under Read Screen" = "설정의 ‘읽어주기’에서 화면 기록을 허용하세요";
 "Allow System & App Protection Override" = "‘시스템 및 앱 보호 기능 오버라이드’ 허용";
 "Allow the microphone in Settings" = "설정에서 마이크를 허용하세요";
@@ -21,6 +23,7 @@
 "Allow…" = "허용…";
 "Always Show" = "항상 표시";
 "Always show the pill" = "캡슐 항상 표시";
+"Animals & nature" = "동물 및 자연";
 "Answer in any language" = "어떤 언어로든 답장";
 "App" = "앱";
 "App language" = "앱 언어";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "더 빠르고 25개 언어를 지원합니다. 다운로드 용량은 더 큽니다.";
 "Female" = "여성";
 "First turn on “%@” below" = "먼저 아래에서 ‘%@’을(를) 켜세요";
+"Flags" = "깃발";
+"Food & drink" = "음식 및 음료";
 "Free up memory after" = "미사용 시 메모리 비우기";
 "Free, and without an account" = "무료, 계정 불필요";
 "General" = "일반";
@@ -165,6 +170,7 @@
 "Normal" = "보통";
 "Not done yet" = "아직 완료되지 않음";
 "Not translated" = "번역 안 됨";
+"Objects" = "사물";
 "OK" = "확인";
 "Off" = "끔";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26 이상에서는 Apple의 AI가 긴 받아쓰기의 문단 나누기를 도울 수 있습니다. 이 작업도 이 Mac에서 이루어집니다.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "그 문장부터 읽습니다";
 "Ready" = "준비됨";
 "Recently Requested" = "최근 요청";
+"Recently used" = "최근 사용";
 "Recognize the language of the chat" = "대화의 언어 인식";
 "Records until you let go" = "손을 뗄 때까지 녹음합니다";
 "Records until you tap it again" = "다시 누를 때까지 녹음합니다";
@@ -250,6 +257,7 @@
 "Shows how it works" = "사용 방법을 보여 줍니다";
 "Skip" = "건너뛰기";
 "Slower" = "느리게";
+"Smileys & people" = "스마일리 및 사람";
 "Source" = "소스";
 "Source code" = "소스 코드";
 "Speech model" = "음성 모델";
@@ -262,6 +270,7 @@
 "Stop reading" = "읽기 중단";
 "Stop translating" = "번역 중지";
 "Stops reading" = "읽기를 중단합니다";
+"Symbols" = "기호";
 "System & App Protection Override" = "시스템 및 앱 보호 기능 오버라이드";
 "Talk" = "말하기";
 "Talk in your language" = "내 언어로 말하기";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "번역 중입니다. 몇 분 정도 걸릴 수 있습니다.";
 "Translating. This can take a minute." = "번역 중입니다. 1분 정도 걸릴 수 있습니다.";
 "Translation" = "번역";
+"Travel & places" = "여행 및 장소";
 "Try Again" = "다시 시도";
 "Try it" = "사용해 보세요";
 "Turn Off" = "끄기";

@@ -9,11 +9,13 @@
 "About" = "Teave";
 "Access to all apps" = "Juurdepääs kõigile äppidele";
 "Accessibility" = "Accessibility";
+"Activity" = "Tegevused";
 "Add" = "Lisa";
 "Add Shortcut" = "Lisa lühend";
 "Add a name or word" = "Nimi või sõna";
 "Add paragraphs for me" = "Jaga tekst lõikudeks";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lisa sõnu, mille SayPill sageli valesti kirjutab, just nii, nagu soovid neid kirjutada. Kui SayPill kuuleb midagi sarnast, kirjutab see sinu sõna. SayPill kasutab su sõnu ka siis, kui loeb sulle ekraani ette.";
+"All emojis" = "Kõik emojid";
 "Allow Screen Recording in Settings, under Read Screen" = "Luba „Screen Recording“ seadete jaotises „Ettelugemine“";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Luba seadetes mikrofon";
@@ -21,6 +23,7 @@
 "Allow…" = "Luba…";
 "Always Show" = "Näita alati";
 "Always show the pill" = "Näita kapslit alati";
+"Animals & nature" = "Loomad ja loodus";
 "Answer in any language" = "Vasta mis tahes keeles";
 "App" = "Äpp";
 "App language" = "Äpi keel";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Kiirem ja mõistab 25 keelt. Suurem allalaadimine.";
 "Female" = "Naishääled";
 "First turn on “%@” below" = "Lülita esmalt all sisse „%@“";
+"Flags" = "Lipud";
+"Food & drink" = "Toit ja jook";
 "Free up memory after" = "Vabasta mälu";
 "Free, and without an account" = "Tasuta ja ilma kontota";
 "General" = "Üldine";
@@ -165,6 +170,7 @@
 "Normal" = "Tavaline";
 "Not done yet" = "Pole veel valmis";
 "Not translated" = "Tõlkimata";
+"Objects" = "Esemed";
 "OK" = "OK";
 "Off" = "Väljas";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26 või uuema puhul saab Apple’i tehisaru aidata pikki dikteeringuid lõikudeks jagada. Ka see toimub selles Macis.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Loeb ette alates sellest lausest";
 "Ready" = "Valmis";
 "Recently Requested" = "Recently Requested";
+"Recently used" = "Viimati kasutatud";
 "Recognize the language of the chat" = "Tuvasta vestluse keel";
 "Records until you let go" = "Salvestab, kuni lahti lased";
 "Records until you tap it again" = "Salvestab, kuni uuesti vajutad";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Näitab, kuidas see töötab";
 "Skip" = "Jäta vahele";
 "Slower" = "Aeglasem";
+"Smileys & people" = "Naerunäod ja inimesed";
 "Source" = "Allikas";
 "Source code" = "Lähtekood";
 "Speech model" = "Kõnemudel";
@@ -262,6 +270,7 @@
 "Stop reading" = "Lõpeta lugemine";
 "Stop translating" = "Lõpeta tõlkimine";
 "Stops reading" = "Lõpetab lugemise";
+"Symbols" = "Sümbolid";
 "System & App Protection Override" = "System & App Protection Override";
 "Talk" = "Räägi";
 "Talk in your language" = "Räägi oma keeles";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Tõlgin. See võib võtta paar minutit.";
 "Translating. This can take a minute." = "Tõlgin. See võib võtta minuti.";
 "Translation" = "Tõlge";
+"Travel & places" = "Reisimine ja kohad";
 "Try Again" = "Proovi uuesti";
 "Try it" = "Proovi";
 "Turn Off" = "Lülita välja";

@@ -25,17 +25,17 @@ public struct BarView: View {
         self.stage = stage; self.controller = controller; settings = controller.settings; self.openSettings = openSettings
     }
 
-    /// The pill, and above it the row of languages if it is open.
+    /// The pill, below it the emojis, and above it the row of languages if it is open.
     static func size(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
         let pill = pillSize(for: phase, output: output, tag: tag)
-        guard case .recording = phase, output.isOpen else { return pill }
-        return CGSize(width: max(pill.width, LanguageRow.width(output) + 6), height: pill.height + LanguageRow.height + 4)
+        guard case .recording = phase else { return pill }
+        return CGSize(width: max(pill.width, EmojiRow.width + 6, output.isOpen ? LanguageRow.width(output) + 6 : 0), height: pill.height + EmojiRow.height + (output.isOpen ? LanguageRow.height + 4 : 0))
     }
     static func pillSize(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
         switch phase {
         case .idle: return CGSize(width: 72, height: 32)
-        case .recording(let free) where output.isDeaf: return CGSize(width: fit(Self.noSound, (free ? 92 : 32) + LanguageTag.width(output), atLeast: 190), height: 44)
-        case .recording(let free): return CGSize(width: (free ? 190 : 130 + (output.isOn ? Self.edge : 0)) + LanguageTag.width(output), height: 44)
+        case .recording(let free) where output.isDeaf: return CGSize(width: fit(Self.noSound, (free ? 92 : 32) + LanguageTag.width(output) + WaitingEmojis.width(output.waiting), atLeast: 190), height: 44)
+        case .recording(let free): return CGSize(width: (free ? 190 : 130 + (output.isOn ? Self.edge : 0)) + LanguageTag.width(output) + WaitingEmojis.width(output.waiting), height: 44)
         case .working: return CGSize(width: 130, height: 44)
         case .patience(let text): return CGSize(width: fit(text, 74, atLeast: 200), height: 44)
         case .translated(_, _, open: false): return CGSize(width: 72, height: 32)
@@ -65,8 +65,8 @@ public struct BarView: View {
     public var body: some View {
         let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output, tag: stage.tag), whole = Self.size(for: stage.phase, output: stage.output, tag: stage.tag)
         let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
-        VStack(spacing: 4) {
-        if whole.height > size.height { LanguageRow(controller: controller, output: stage.output).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
+        VStack(spacing: 0) {
+        if whole.height > size.height, stage.output.isOpen { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too
@@ -85,6 +85,8 @@ public struct BarView: View {
             if small { Button(action: controller.openPill) { Color.clear.frame(width: size.width, height: size.height).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel("Use my words") }
         }
         .contentShape(Rectangle()).onContinuousHover { if case .active = $0 { controller.pointer(over: true) } else { controller.pointer(over: false) } }
+        // The pill has 3 points of air around it, so the gap is as small as the one above.
+        if whole.height > size.height { EmojiRow(controller: controller).transition(.scale(scale: 0.6, anchor: .top).combined(with: .opacity)) }
         }
         .onChange(of: idle) { _, idle in if !idle { hovering = false } }
         .contextMenu {
@@ -108,6 +110,7 @@ public struct BarView: View {
                 if free { round("xmark", .white.opacity(0.18), String(localized: "Discard"), controller.cancelClicked) }
                 if stage.output.isOn { LanguageTag(output: stage.output, action: controller.toggleLanguages).onHover { controller.pointer(overKey: $0) }.padding(.leading, free ? 0 : Self.edge) }
                 if stage.output.isDeaf { label(Self.noSound).frame(maxWidth: .infinity) } else { Waveform(meter: controller.meter).frame(maxWidth: .infinity) }
+                if !stage.output.waiting.isEmpty { WaitingEmojis(emojis: stage.output.waiting, action: controller.takeEmojiBack) }
                 if free { round("checkmark", .white, String(localized: "Stop and insert"), controller.barClicked) }
             }
         case .working:
@@ -241,7 +244,7 @@ private struct Dots: View {
     }
 }
 
-private final class FirstClickView<V: View>: NSHostingView<V> {
+final class FirstClickView<V: View>: NSHostingView<V> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
@@ -253,6 +256,7 @@ final class BarPanel {
     private var bag = Set<AnyCancellable>()
     private var screen: NSScreen?
     private let stage: BarStage
+    private(set) var emojis: EmojiPanel!, rising: RisingPanel!
     private var room = CGSize.zero
     private var changes = 0
     private static let duration = 0.22
@@ -270,6 +274,8 @@ final class BarPanel {
         let view = FirstClickView(rootView: BarView(controller: controller, stage: stage, openSettings: openSettings))
         view.sizingOptions = []
         panel.contentView = view
+        emojis = EmojiPanel(controller: controller, above: panel)
+        rising = RisingPanel(controller: controller) { [weak self] in self?.reduceMotion() ?? true }
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
         controller.$phase.combineLatest(controller.$output, controller.$readingTag).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         controller.settings.$showBar.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)

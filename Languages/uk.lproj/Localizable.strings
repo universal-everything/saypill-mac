@@ -9,11 +9,13 @@
 "About" = "Інфо";
 "Access to all apps" = "Доступ до всіх програм";
 "Accessibility" = "Доступність";
+"Activity" = "Активність";
 "Add" = "Додати";
 "Add Shortcut" = "Додати скорочення";
 "Add a name or word" = "Ім’я або слово";
 "Add paragraphs for me" = "Ділити на абзаци";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Додайте слова, у яких SayPill часто помиляється, — так, як їх треба писати. Почувши щось схоже, SayPill напише ваше слово. Ваші слова стануть у пригоді й тоді, коли SayPill читає вам з екрана.";
+"All emojis" = "Усі емодзі";
 "Allow Screen Recording in Settings, under Read Screen" = "Дозвольте запис екрана в параметрах, розділ «Читати вголос»";
 "Allow System & App Protection Override" = "Дозволити обхід захисту системи та програм";
 "Allow the microphone in Settings" = "Дозвольте доступ до мікрофона в параметрах";
@@ -21,6 +23,7 @@
 "Allow…" = "Дозволити…";
 "Always Show" = "Показувати завжди";
 "Always show the pill" = "Завжди показувати капсулу";
+"Animals & nature" = "Тварини та природа";
 "Answer in any language" = "Відповідайте будь-якою мовою";
 "App" = "Програма";
 "App language" = "Мова програми";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Швидша й розуміє 25 мов. Більше завантаження.";
 "Female" = "Жіночі";
 "First turn on “%@” below" = "Спершу ввімкніть нижче «%@»";
+"Flags" = "Прапори";
+"Food & drink" = "Їжа та напої";
 "Free up memory after" = "Звільняти пам’ять";
 "Free, and without an account" = "Безкоштовно й без облікового запису";
 "General" = "Загальні";
@@ -165,6 +170,7 @@
 "Normal" = "Звичайна";
 "Not done yet" = "Ще не готово";
 "Not translated" = "Без перекладу";
+"Objects" = "Предмети";
 "OK" = "OK";
 "Off" = "Вимкнено";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "У macOS 26 і новіших версіях ШІ від Apple може допомагати ділити довгі диктування на абзаци. Це теж відбувається на цьому Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Читає від цього речення";
 "Ready" = "Готово";
 "Recently Requested" = "Недавні запити";
+"Recently used" = "Нещодавні";
 "Recognize the language of the chat" = "Визначати мову чату";
 "Records until you let go" = "Запис триває, доки не відпустите";
 "Records until you tap it again" = "Запис триває до наступного натискання";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Показує, як це працює";
 "Skip" = "Пропустити";
 "Slower" = "Повільніше";
+"Smileys & people" = "Смайлики та люди";
 "Source" = "Вихідний код";
 "Source code" = "Вихідний код";
 "Speech model" = "Модель мовлення";
@@ -262,6 +270,7 @@
 "Stop reading" = "Зупинити читання";
 "Stop translating" = "Зупинити переклад";
 "Stops reading" = "Зупиняє читання";
+"Symbols" = "Символи";
 "System & App Protection Override" = "Обхід захисту системи та програм";
 "Talk" = "Говоріть";
 "Talk in your language" = "Говоріть своєю мовою";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Триває переклад. Це може зайняти кілька хвилин.";
 "Translating. This can take a minute." = "Триває переклад. Це може зайняти хвилину.";
 "Translation" = "Переклад";
+"Travel & places" = "Подорожі та місця";
 "Try Again" = "Ще раз";
 "Try it" = "Спробуйте";
 "Turn Off" = "Вимкнути";

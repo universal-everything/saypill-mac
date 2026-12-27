@@ -9,11 +9,13 @@
 "About" = "Tietoja";
 "Access to all apps" = "Pääsy kaikkiin appeihin";
 "Accessibility" = "Käyttöapu";
+"Activity" = "Aktiviteetit";
 "Add" = "Lisää";
 "Add Shortcut" = "Lisää lyhenne";
 "Add a name or word" = "Nimi tai sana";
 "Add paragraphs for me" = "Jaa teksti kappaleisiin";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lisää sanoja, jotka SayPill kirjoittaa usein väärin, juuri siinä muodossa kuin haluat. Kun SayPill kuulee jotain samalta kuulostavaa, se kirjoittaa sinun sanasi. SayPill käyttää sanojasi myös, kun se lukee näyttöäsi sinulle.";
+"All emojis" = "Kaikki emojit";
 "Allow Screen Recording in Settings, under Read Screen" = "Salli näyttötallennus asetusten kohdassa ”Ääneenluku”";
 "Allow System & App Protection Override" = "Salli järjestelmä- ja appisuojauksen ohitus";
 "Allow the microphone in Settings" = "Salli mikrofoni asetuksissa";
@@ -21,6 +23,7 @@
 "Allow…" = "Salli…";
 "Always Show" = "Näytä aina";
 "Always show the pill" = "Näytä pilleri aina";
+"Animals & nature" = "Eläimet ja luonto";
 "Answer in any language" = "Vastaa millä kielellä tahansa";
 "App" = "Appi";
 "App language" = "Apin kieli";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Nopeampi ja ymmärtää 25 kieltä. Suurempi lataus.";
 "Female" = "Naisäänet";
 "First turn on “%@” below" = "Ota ensin alla käyttöön ”%@”";
+"Flags" = "Liput";
+"Food & drink" = "Ruoka ja juoma";
 "Free up memory after" = "Vapauta muisti";
 "Free, and without an account" = "Ilmainen, ei vaadi tiliä";
 "General" = "Yleiset";
@@ -165,6 +170,7 @@
 "Normal" = "Normaali";
 "Not done yet" = "Ei vielä valmis";
 "Not translated" = "Ei käännetty";
+"Objects" = "Esineet";
 "OK" = "OK";
 "Off" = "Pois";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "macOS 26:ssa ja uudemmissa Applen tekoäly voi auttaa jakamaan pitkät sanelut kappaleisiin. Sekin tapahtuu tässä Macissa.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Lukee siitä virkkeestä eteenpäin";
 "Ready" = "Valmis";
 "Recently Requested" = "Äskettäin pyydetty";
+"Recently used" = "Viimeksi käytetyt";
 "Recognize the language of the chat" = "Tunnista keskustelun kieli";
 "Records until you let go" = "Äänittää, kunnes päästät irti";
 "Records until you tap it again" = "Äänittää, kunnes painat uudelleen";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Näyttää, miten se toimii";
 "Skip" = "Ohita";
 "Slower" = "Hitaampi";
+"Smileys & people" = "Hymiöt ja ihmiset";
 "Source" = "Lähde";
 "Source code" = "Lähdekoodi";
 "Speech model" = "Puhemalli";
@@ -262,6 +270,7 @@
 "Stop reading" = "Lopeta lukeminen";
 "Stop translating" = "Lopeta kääntäminen";
 "Stops reading" = "Lopettaa lukemisen";
+"Symbols" = "Symbolit";
 "System & App Protection Override" = "Järjestelmä- ja appisuojauksen ohitus";
 "Talk" = "Puhu";
 "Talk in your language" = "Puhu omalla kielelläsi";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Käännetään. Tämä voi kestää muutaman minuutin.";
 "Translating. This can take a minute." = "Käännetään. Tämä voi kestää minuutin.";
 "Translation" = "Käännös";
+"Travel & places" = "Matkailu ja paikat";
 "Try Again" = "Yritä uudelleen";
 "Try it" = "Kokeile";
 "Turn Off" = "Laita pois";

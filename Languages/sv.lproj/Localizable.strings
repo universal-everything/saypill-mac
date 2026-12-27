@@ -9,11 +9,13 @@
 "About" = "Om";
 "Access to all apps" = "Åtkomst till alla appar";
 "Accessibility" = "Hjälpmedel";
+"Activity" = "Aktiviteter";
 "Add" = "Lägg till";
 "Add Shortcut" = "Lägg till textgenväg";
 "Add a name or word" = "Lägg till ett namn eller ord";
 "Add paragraphs for me" = "Lägg till stycken åt mig";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Lägg till ord som SayPill ofta får fel, stavade som du vill ha dem. När SayPill hör något som låter liknande skrivs ditt ord. SayPill använder också dina ord när din skärm läses upp för dig.";
+"All emojis" = "Alla emojier";
 "Allow Screen Recording in Settings, under Read Screen" = "Tillåt ”Skärminspelning” i Inställningar, under ”Uppläsning”";
 "Allow System & App Protection Override" = "Tillåt förbigång av skydd för system och appar";
 "Allow the microphone in Settings" = "Tillåt mikrofonen i Inställningar";
@@ -21,6 +23,7 @@
 "Allow…" = "Tillåt…";
 "Always Show" = "Visa alltid";
 "Always show the pill" = "Visa alltid kapseln";
+"Animals & nature" = "Djur och natur";
 "Answer in any language" = "Svara på alla språk";
 "App" = "App";
 "App language" = "Appens språk";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Snabbare och förstår 25 språk. Större att hämta.";
 "Female" = "Kvinna";
 "First turn on “%@” below" = "Slå först på ”%@” nedan";
+"Flags" = "Flaggor";
+"Food & drink" = "Mat och dryck";
 "Free up memory after" = "Frigör minne efter";
 "Free, and without an account" = "Gratis och utan konto";
 "General" = "Allmänt";
@@ -165,6 +170,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Inte klart än";
 "Not translated" = "Inte översatt";
+"Objects" = "Föremål";
 "OK" = "OK";
 "Off" = "Av";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "I macOS 26 eller senare kan Apples AI hjälpa till att dela upp långa dikteringar i stycken. Det sker också på denna Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Läser upp från den meningen";
 "Ready" = "Klar";
 "Recently Requested" = "Senast begärda";
+"Recently used" = "Senast använda";
 "Recognize the language of the chat" = "Känn igen chattens språk";
 "Records until you let go" = "Spelar in tills du släpper";
 "Records until you tap it again" = "Spelar in tills du trycker igen";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Visar hur det fungerar";
 "Skip" = "Hoppa över";
 "Slower" = "Långsammare";
+"Smileys & people" = "Smileyer och personer";
 "Source" = "Källkod";
 "Source code" = "Källkod";
 "Speech model" = "Talmodell";
@@ -262,6 +270,7 @@
 "Stop reading" = "Stoppa uppläsningen";
 "Stop translating" = "Sluta översätta";
 "Stops reading" = "Stoppar uppläsningen";
+"Symbols" = "Symboler";
 "System & App Protection Override" = "Förbigå skydd för system och appar";
 "Talk" = "Prata";
 "Talk in your language" = "Prata på ditt eget språk";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Översätter. Det kan ta några minuter.";
 "Translating. This can take a minute." = "Översätter. Det kan ta en minut.";
 "Translation" = "Översättning";
+"Travel & places" = "Resor och platser";
 "Try Again" = "Försök igen";
 "Try it" = "Prova";
 "Turn Off" = "Stäng av";

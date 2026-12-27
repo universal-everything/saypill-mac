@@ -9,11 +9,13 @@
 "About" = "Info";
 "Access to all apps" = "Pristup svim aplikacijama";
 "Accessibility" = "Pristupačnost";
+"Activity" = "Aktivnosti";
 "Add" = "Dodaj";
 "Add Shortcut" = "Dodaj kraticu";
 "Add a name or word" = "Ime ili riječ";
 "Add paragraphs for me" = "Automatski odlomci";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Dodajte riječi u kojima SayPill često griješi, onako kako ih želite pisati. Kad SayPill čuje nešto slično, napisat će vašu riječ. SayPill koristi vaše riječi i kad vam čita zaslon.";
+"All emojis" = "Svi emotikoni";
 "Allow Screen Recording in Settings, under Read Screen" = "Dozvolite snimanje zaslona u Postavkama, pod „Čitaj naglas”";
 "Allow System & App Protection Override" = "Dozvoli nadjačavanje zaštite sustava i aplikacija";
 "Allow the microphone in Settings" = "Dozvolite mikrofon u Postavkama";
@@ -21,6 +23,7 @@
 "Allow…" = "Dozvoli…";
 "Always Show" = "Uvijek prikaži";
 "Always show the pill" = "Uvijek prikaži kapsulu";
+"Animals & nature" = "Životinje i priroda";
 "Answer in any language" = "Odgovorite na bilo kojem jeziku";
 "App" = "Aplikacija";
 "App language" = "Jezik aplikacije";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Brži je i razumije 25 jezika. Preuzimanje je veće.";
 "Female" = "Ženski";
 "First turn on “%@” below" = "Najprije ispod uključite „%@”";
+"Flags" = "Zastave";
+"Food & drink" = "Hrana i piće";
 "Free up memory after" = "Oslobodi memoriju";
 "Free, and without an account" = "Besplatno i bez računa";
 "General" = "Općenito";
@@ -165,6 +170,7 @@
 "Normal" = "Normalno";
 "Not done yet" = "Još nije gotovo";
 "Not translated" = "Nije prevedeno";
+"Objects" = "Predmeti";
 "OK" = "U redu";
 "Off" = "Isključeno";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Na sustavu macOS 26 ili novijem duge diktate na odlomke može pomoći podijeliti Appleov AI. I to se odvija na ovom Macu.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Čita od te rečenice nadalje";
 "Ready" = "Spremno";
 "Recently Requested" = "Nedavno zatraženo";
+"Recently used" = "Nedavno korišteno";
 "Recognize the language of the chat" = "Prepoznaj jezik razgovora";
 "Records until you let go" = "Snima dok ne pustite";
 "Records until you tap it again" = "Snima dok je ponovno ne pritisnete";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Pokazuje kako radi";
 "Skip" = "Preskoči";
 "Slower" = "Sporije";
+"Smileys & people" = "Smajlići i ljudi";
 "Source" = "Izvorni kod";
 "Source code" = "Izvorni kod";
 "Speech model" = "Govorni model";
@@ -262,6 +270,7 @@
 "Stop reading" = "Prekini čitanje";
 "Stop translating" = "Prestani prevoditi";
 "Stops reading" = "Prekida čitanje";
+"Symbols" = "Simboli";
 "System & App Protection Override" = "Nadjačavanje zaštite sustava i aplikacija";
 "Talk" = "Govorite";
 "Talk in your language" = "Govorite na svojem jeziku";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Prevođenje. To može potrajati nekoliko minuta.";
 "Translating. This can take a minute." = "Prevođenje. To može potrajati minutu.";
 "Translation" = "Prijevod";
+"Travel & places" = "Putovanja i mjesta";
 "Try Again" = "Pokušaj ponovno";
 "Try it" = "Isprobajte";
 "Turn Off" = "Isključi";

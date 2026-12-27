@@ -29,6 +29,8 @@ public final class Settings: ObservableObject {
     /// Paragraphs, greeting and sign-off on their own lines.
     /// "Heart emoji" becomes an emoji.
     @Published public var writesEmojis: Bool { didSet { store.set(writesEmojis, forKey: "writesEmojis") } }
+    /// The emojis used last.
+    let emojis: Emojis
     @Published public var formatting: Bool { didSet { store.set(formatting, forKey: "formatting") } }
     @Published public var sounds: Bool { didSet { store.set(sounds, forKey: "sounds") } }
     /// Minutes without dictation before the model leaves memory. 0 keeps it loaded.
@@ -82,6 +84,7 @@ public final class Settings: ObservableObject {
     public init(store: UserDefaults = .standard, folder: URL = AppFolder.url, memory: UInt64 = ProcessInfo.processInfo.physicalMemory, read: @escaping (URL) throws -> Data = { try Data(contentsOf: $0) }) {
         self.read = read
         self.store = store
+        emojis = Emojis(store: store)
         historyFile = folder.appendingPathComponent("history.json")
         store.register(defaults: ["showBar": true, "sounds": false, "idleMinutes": memory <= 8 << 30 ? 1 : 5, "keepHistory": true, "formatting": true, "voiceSpeed": 1.05])
         let saved = store.string(forKey: "setup") ?? ""

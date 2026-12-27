@@ -9,11 +9,13 @@
 "About" = "Info";
 "Access to all apps" = "Toegang tot alle apps";
 "Accessibility" = "Toegankelijkheid";
+"Activity" = "Activiteiten";
 "Add" = "Voeg toe";
 "Add Shortcut" = "Voeg afkorting toe";
 "Add a name or word" = "Voeg een naam of woord toe";
 "Add paragraphs for me" = "Maak alinea’s voor me";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Voeg woorden toe die SayPill vaak verkeerd schrijft, gespeld zoals jij wilt. Hoort SayPill iets wat erop lijkt, dan schrijft het jouw woord. SayPill gebruikt je woorden ook als het je scherm voorleest.";
+"All emojis" = "Alle emoji’s";
 "Allow Screen Recording in Settings, under Read Screen" = "Sta ‘Schermopname’ toe in Instellingen, onder ‘Voorlezen’";
 "Allow System & App Protection Override" = "Sta 'Opheffing systeem- en appbeveiliging' toe";
 "Allow the microphone in Settings" = "Sta de microfoon toe in Instellingen";
@@ -21,6 +23,7 @@
 "Allow…" = "Sta toe…";
 "Always Show" = "Toon altijd";
 "Always show the pill" = "Toon de capsule altijd";
+"Animals & nature" = "Dieren en natuur";
 "Answer in any language" = "Antwoord in elke taal";
 "App" = "App";
 "App language" = "Taal van de app";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Sneller en verstaat 25 talen. Grotere download.";
 "Female" = "Vrouw";
 "First turn on “%@” below" = "Zet eerst hieronder ‘%@’ aan";
+"Flags" = "Vlaggen";
+"Food & drink" = "Eten en drinken";
 "Free up memory after" = "Maak geheugen vrij na";
 "Free, and without an account" = "Gratis en zonder account";
 "General" = "Algemeen";
@@ -165,6 +170,7 @@
 "Normal" = "Normaal";
 "Not done yet" = "Nog te doen";
 "Not translated" = "Niet vertaald";
+"Objects" = "Voorwerpen";
 "OK" = "OK";
 "Off" = "Uit";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Vanaf macOS 26 kan de AI van Apple helpen om lange dictaten in alinea’s te verdelen. Ook dat gebeurt op deze Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Leest voor vanaf die zin";
 "Ready" = "Klaar";
 "Recently Requested" = "Recent aangevraagd";
+"Recently used" = "Onlangs gebruikt";
 "Recognize the language of the chat" = "Herken de taal van de chat";
 "Records until you let go" = "Neemt op tot je loslaat";
 "Records until you tap it again" = "Neemt op tot je er weer op tikt";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Laat zien hoe het werkt";
 "Skip" = "Sla over";
 "Slower" = "Langzamer";
+"Smileys & people" = "Smileys en mensen";
 "Source" = "Broncode";
 "Source code" = "Broncode";
 "Speech model" = "Spraakmodel";
@@ -262,6 +270,7 @@
 "Stop reading" = "Stop met voorlezen";
 "Stop translating" = "Stoppen met vertalen";
 "Stops reading" = "Stopt met voorlezen";
+"Symbols" = "Symbolen";
 "System & App Protection Override" = "Opheffing systeem- en appbeveiliging";
 "Talk" = "Praat";
 "Talk in your language" = "Praat in je eigen taal";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Aan het vertalen. Dit kan een paar minuten duren.";
 "Translating. This can take a minute." = "Aan het vertalen. Dit kan een minuut duren.";
 "Translation" = "Vertaling";
+"Travel & places" = "Reizen en plaatsen";
 "Try Again" = "Probeer opnieuw";
 "Try it" = "Probeer het";
 "Turn Off" = "Zet uit";

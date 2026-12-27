@@ -9,11 +9,13 @@
 "About" = "Acerca de";
 "Access to all apps" = "Acceso a todas las apps";
 "Accessibility" = "Accesibilidad";
+"Activity" = "Actividades";
 "Add" = "Añadir";
 "Add Shortcut" = "Añadir abreviatura";
 "Add a name or word" = "Añadir un nombre o una palabra";
 "Add paragraphs for me" = "Párrafos automáticos";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Añade palabras que SayPill suele escribir mal, escritas como tú quieras. Cuando SayPill oye algo que suena parecido, escribe tu palabra. SayPill también usa tus palabras cuando te lee la pantalla.";
+"All emojis" = "Todos los emojis";
 "Allow Screen Recording in Settings, under Read Screen" = "Permite la grabación de pantalla en Ajustes, en “Leer pantalla”";
 "Allow System & App Protection Override" = "Permitir anular las protecciones del sistema y las apps";
 "Allow the microphone in Settings" = "Permite el micrófono en Ajustes";
@@ -21,6 +23,7 @@
 "Allow…" = "Permitir…";
 "Always Show" = "Mostrar siempre";
 "Always show the pill" = "Mostrar siempre la pastilla";
+"Animals & nature" = "Animales y naturaleza";
 "Answer in any language" = "Responde en cualquier idioma";
 "App" = "App";
 "App language" = "Idioma de la app";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Más rápido y entiende 25 idiomas. La descarga es mayor.";
 "Female" = "Femeninas";
 "First turn on “%@” below" = "Primero activa «%@» abajo";
+"Flags" = "Banderas";
+"Food & drink" = "Comida y bebida";
 "Free up memory after" = "Liberar la memoria después de";
 "Free, and without an account" = "Gratis y sin cuenta";
 "General" = "General";
@@ -165,6 +170,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Aún sin hacer";
 "Not translated" = "Sin traducir";
+"Objects" = "Objetos";
 "OK" = "Aceptar";
 "Off" = "Desactivado";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "En macOS 26 o posterior, la IA de Apple puede ayudar a dividir los dictados largos en párrafos. Eso también ocurre en este Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Lee a partir de esa frase";
 "Ready" = "Listo";
 "Recently Requested" = "Solicitudes recientes";
+"Recently used" = "Usados hace poco";
 "Recognize the language of the chat" = "Reconocer el idioma del chat";
 "Records until you let go" = "Graba hasta que la sueltes";
 "Records until you tap it again" = "Graba hasta que la pulses otra vez";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Muestra cómo funciona";
 "Skip" = "Omitir";
 "Slower" = "Más lenta";
+"Smileys & people" = "Emoticonos y personas";
 "Source" = "Código";
 "Source code" = "Código fuente";
 "Speech model" = "Modelo de voz";
@@ -262,6 +270,7 @@
 "Stop reading" = "Detener la lectura";
 "Stop translating" = "Dejar de traducir";
 "Stops reading" = "Detiene la lectura";
+"Symbols" = "Símbolos";
 "System & App Protection Override" = "Anulación de las protecciones del sistema y las apps";
 "Talk" = "Habla";
 "Talk in your language" = "Habla en tu idioma";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Traduciendo. Puede tardar unos minutos.";
 "Translating. This can take a minute." = "Traduciendo. Puede tardar un minuto.";
 "Translation" = "Traducción";
+"Travel & places" = "Viajes y lugares";
 "Try Again" = "Reintentar";
 "Try it" = "Pruébalo";
 "Turn Off" = "Desactivar";

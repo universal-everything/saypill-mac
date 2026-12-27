@@ -9,11 +9,13 @@
 "About" = "About";
 "Access to all apps" = "Access to all apps";
 "Accessibility" = "Accessibility";
+"Activity" = "Activity";
 "Add" = "Add";
 "Add Shortcut" = "Add Shortcut";
 "Add a name or word" = "Add a name or word";
 "Add paragraphs for me" = "Add paragraphs for me";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you.";
+"All emojis" = "All emojis";
 "Allow Screen Recording in Settings, under Read Screen" = "Allow Screen Recording in Settings, under Read Screen";
 "Allow System & App Protection Override" = "Allow System & App Protection Override";
 "Allow the microphone in Settings" = "Allow the microphone in Settings";
@@ -21,6 +23,7 @@
 "Allow…" = "Allow…";
 "Always Show" = "Always Show";
 "Always show the pill" = "Always show the pill";
+"Animals & nature" = "Animals & nature";
 "Answer in any language" = "Answer in any language";
 "App" = "App";
 "App language" = "App language";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Faster, and understands 25 languages. A bigger download.";
 "Female" = "Female";
 "First turn on “%@” below" = "First turn on “%@” below";
+"Flags" = "Flags";
+"Food & drink" = "Food & drink";
 "Free up memory after" = "Free up memory after";
 "Free, and without an account" = "Free, and without an account";
 "General" = "General";
@@ -165,6 +170,7 @@
 "Normal" = "Normal";
 "Not done yet" = "Not done yet";
 "Not translated" = "Not translated";
+"Objects" = "Objects";
 "OK" = "OK";
 "Off" = "Off";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Reads from that sentence on";
 "Ready" = "Ready";
 "Recently Requested" = "Recently Requested";
+"Recently used" = "Recently used";
 "Recognize the language of the chat" = "Recognize the language of the chat";
 "Records until you let go" = "Records until you let go";
 "Records until you tap it again" = "Records until you tap it again";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Shows how it works";
 "Skip" = "Skip";
 "Slower" = "Slower";
+"Smileys & people" = "Smileys & people";
 "Source" = "Source";
 "Source code" = "Source code";
 "Speech model" = "Speech model";
@@ -262,6 +270,7 @@
 "Stop reading" = "Stop reading";
 "Stop translating" = "Stop translating";
 "Stops reading" = "Stops reading";
+"Symbols" = "Symbols";
 "System & App Protection Override" = "System & App Protection Override";
 "Talk" = "Talk";
 "Talk in your language" = "Talk in your language";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Translating. This can take a few minutes.";
 "Translating. This can take a minute." = "Translating. This can take a minute.";
 "Translation" = "Translation";
+"Travel & places" = "Travel & places";
 "Try Again" = "Try Again";
 "Try it" = "Try it";
 "Turn Off" = "Turn Off";

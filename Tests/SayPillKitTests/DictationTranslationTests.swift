@@ -298,9 +298,9 @@ import Testing
         let hold = DictationController.Phase.recording(handsFree: false)
         var o = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"])
         let off = BarView.size(for: hold), hint = BarView.size(for: hold, output: o)
-        #expect(off == CGSize(width: 130, height: 44) && hint.width > off.width && hint.height == 44)
+        #expect(BarView.pillSize(for: hold) == CGSize(width: 130, height: 44) && off.height == 44 + EmojiRow.height && BarView.pillSize(for: hold, output: o).width > 130 && hint.height == off.height)
         o.toggle(); let row = BarView.size(for: hold, output: o)
-        #expect(row.height > 80 && row.width > BarView.pillSize(for: hold, output: o).width)
+        #expect(row.height == off.height + LanguageRow.height + 4 && row.width > BarView.pillSize(for: hold, output: o).width)
         #expect(BarView.size(for: .working, output: o).height == 44)
     }
     @Test func onFromTheStartButLooksOnlyAfterAYes() {

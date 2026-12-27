@@ -9,11 +9,13 @@
 "About" = "О SayPill";
 "Access to all apps" = "Доступ ко всем приложениям";
 "Accessibility" = "Универсальный доступ";
+"Activity" = "Активность";
 "Add" = "Добавить";
 "Add Shortcut" = "Добавить сокращение";
 "Add a name or word" = "Имя или слово";
 "Add paragraphs for me" = "Делить на абзацы";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Добавьте слова, в которых SayPill часто ошибается, — так, как они должны писаться. Услышав что-то похожее, SayPill напишет ваше слово. Ваши слова пригодятся и тогда, когда SayPill читает вам с экрана.";
+"All emojis" = "Все эмодзи";
 "Allow Screen Recording in Settings, under Read Screen" = "Разрешите запись экрана в настройках, раздел «Чтение вслух»";
 "Allow System & App Protection Override" = "Разрешить обход защиты системы и приложений";
 "Allow the microphone in Settings" = "Разрешите доступ к микрофону в настройках";
@@ -21,6 +23,7 @@
 "Allow…" = "Разрешить…";
 "Always Show" = "Показывать всегда";
 "Always show the pill" = "Всегда показывать капсулу";
+"Animals & nature" = "Животные и природа";
 "Answer in any language" = "Отвечайте на любом языке";
 "App" = "Приложение";
 "App language" = "Язык приложения";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Быстрее и понимает 25 языков. Загрузка больше.";
 "Female" = "Женские";
 "First turn on “%@” below" = "Сначала включите ниже «%@»";
+"Flags" = "Флаги";
+"Food & drink" = "Еда и напитки";
 "Free up memory after" = "Освобождать память";
 "Free, and without an account" = "Бесплатно и без аккаунта";
 "General" = "Основные";
@@ -165,6 +170,7 @@
 "Normal" = "Обычная";
 "Not done yet" = "Ещё не готово";
 "Not translated" = "Без перевода";
+"Objects" = "Предметы";
 "OK" = "OK";
 "Off" = "Выключено";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "В macOS 26 и новее ИИ от Apple может помогать делить длинные диктовки на абзацы. Это тоже происходит на этом Mac.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Читает с этого предложения";
 "Ready" = "Готово";
 "Recently Requested" = "Недавно запрошено";
+"Recently used" = "Недавние";
 "Recognize the language of the chat" = "Определять язык чата";
 "Records until you let go" = "Запись идёт, пока не отпустите";
 "Records until you tap it again" = "Запись идёт до следующего нажатия";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Показывает, как это работает";
 "Skip" = "Пропустить";
 "Slower" = "Медленнее";
+"Smileys & people" = "Смайлики и люди";
 "Source" = "Исходный код";
 "Source code" = "Исходный код";
 "Speech model" = "Речевая модель";
@@ -262,6 +270,7 @@
 "Stop reading" = "Остановить чтение";
 "Stop translating" = "Остановить перевод";
 "Stops reading" = "Останавливает чтение";
+"Symbols" = "Символы";
 "System & App Protection Override" = "Обход защиты системы и приложений";
 "Talk" = "Говорите";
 "Talk in your language" = "Говорите на своём языке";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Идёт перевод. Это может занять несколько минут.";
 "Translating. This can take a minute." = "Идёт перевод. Это может занять минуту.";
 "Translation" = "Перевод";
+"Travel & places" = "Путешествия и места";
 "Try Again" = "Повторить";
 "Try it" = "Попробуйте";
 "Turn Off" = "Выключить";

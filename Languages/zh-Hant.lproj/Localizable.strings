@@ -9,11 +9,13 @@
 "About" = "關於";
 "Access to all apps" = "取用所有 App";
 "Accessibility" = "輔助使用";
+"Activity" = "活動";
 "Add" = "加入";
 "Add Shortcut" = "加入快捷用語";
 "Add a name or word" = "加入名字或詞彙";
 "Add paragraphs for me" = "自動分段";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "加入 SayPill 常寫錯的詞彙，寫法由你決定。SayPill 聽到發音相近的內容時，就會寫成你的詞彙。為你朗讀螢幕時，SayPill 也會用到這些詞彙。";
+"All emojis" = "所有表情符號";
 "Allow Screen Recording in Settings, under Read Screen" = "請在「設定」的「朗讀」中允許螢幕錄影";
 "Allow System & App Protection Override" = "允許覆蓋系統與App防護";
 "Allow the microphone in Settings" = "請在「設定」中允許使用麥克風";
@@ -21,6 +23,7 @@
 "Allow…" = "允許…";
 "Always Show" = "永遠顯示";
 "Always show the pill" = "永遠顯示膠囊";
+"Animals & nature" = "動物與自然";
 "Answer in any language" = "用任何語言回覆";
 "App" = "App";
 "App language" = "App 語言";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "速度更快，支援 25 種語言。下載檔案較大。";
 "Female" = "女聲";
 "First turn on “%@” below" = "請先在下方開啟「%@」";
+"Flags" = "旗幟";
+"Food & drink" = "食物與飲料";
 "Free up memory after" = "閒置多久後釋放記憶體";
 "Free, and without an account" = "免費，無需帳號";
 "General" = "一般";
@@ -165,6 +170,7 @@
 "Normal" = "正常";
 "Not done yet" = "尚未完成";
 "Not translated" = "未翻譯";
+"Objects" = "物品";
 "OK" = "好";
 "Off" = "關閉";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "在 macOS 26 或以上版本，Apple 的 AI 可以協助將較長的聽寫分段。這也在這台 Mac 上進行。";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "從那一句開始朗讀";
 "Ready" = "已就緒";
 "Recently Requested" = "最近要求";
+"Recently used" = "最近使用";
 "Recognize the language of the chat" = "辨識聊天的語言";
 "Records until you let go" = "持續錄音，直到你放開";
 "Records until you tap it again" = "持續錄音，直到你再按一下";
@@ -250,6 +257,7 @@
 "Shows how it works" = "示範使用方法";
 "Skip" = "略過";
 "Slower" = "較慢";
+"Smileys & people" = "表情與人物";
 "Source" = "來源";
 "Source code" = "原始碼";
 "Speech model" = "語音模型";
@@ -262,6 +270,7 @@
 "Stop reading" = "停止朗讀";
 "Stop translating" = "停止翻譯";
 "Stops reading" = "停止朗讀";
+"Symbols" = "符號";
 "System & App Protection Override" = "覆蓋系統與App防護";
 "Talk" = "說話";
 "Talk in your language" = "用你的語言說話";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "正在翻譯，可能需要幾分鐘。";
 "Translating. This can take a minute." = "正在翻譯，可能需要一分鐘。";
 "Translation" = "翻譯";
+"Travel & places" = "旅行與地點";
 "Try Again" = "再試一次";
 "Try it" = "試試看";
 "Turn Off" = "關閉";

@@ -29,6 +29,8 @@ struct Output: Equatable {
     private(set) var isNamed = false
     /// No microphone gives any sound, so the pill says so.
     var isDeaf = false
+    /// Emojis that were clicked while the user talked. They wait in the pill until the text is written.
+    var waiting: [String] = []
     /// The mouse is on the Shift key in the pill, so it says which language is used.
     var isOver = false
     var showsName: Bool { (isNamed || isOver) && isOn && !isOpen }

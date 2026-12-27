@@ -9,11 +9,13 @@
 "About" = "O SayPill";
 "Access to all apps" = "Dostęp do wszystkich aplikacji";
 "Accessibility" = "Dostępność";
+"Activity" = "Aktywność";
 "Add" = "Dodaj";
 "Add Shortcut" = "Dodaj skrót";
 "Add a name or word" = "Dodaj nazwę lub słowo";
 "Add paragraphs for me" = "Automatyczne akapity";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Dodaj słowa, które SayPill często myli, w takiej pisowni, jakiej chcesz. Gdy SayPill usłyszy coś podobnego, wpisze Twoje słowo. Korzysta z Twoich słów także wtedy, gdy czyta Ci tekst z ekranu.";
+"All emojis" = "Wszystkie emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Zezwól na nagrywanie ekranu w Ustawieniach, w sekcji „Lektor”";
 "Allow System & App Protection Override" = "Pozwól na obchodzenie ochrony systemowej i aplikacji";
 "Allow the microphone in Settings" = "Zezwól na mikrofon w Ustawieniach";
@@ -21,6 +23,7 @@
 "Allow…" = "Zezwól…";
 "Always Show" = "Zawsze pokazuj";
 "Always show the pill" = "Zawsze pokazuj pigułkę";
+"Animals & nature" = "Zwierzęta i przyroda";
 "Answer in any language" = "Odpowiadaj w każdym języku";
 "App" = "Aplikacja";
 "App language" = "Język aplikacji";
@@ -105,6 +108,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Szybszy, rozumie 25 języków. Większy plik do pobrania.";
 "Female" = "Kobiece";
 "First turn on “%@” below" = "Najpierw włącz poniżej „%@”";
+"Flags" = "Flagi";
+"Food & drink" = "Jedzenie i picie";
 "Free up memory after" = "Zwalniaj pamięć";
 "Free, and without an account" = "Za darmo i bez konta";
 "General" = "Ogólne";
@@ -165,6 +170,7 @@
 "Normal" = "Normalnie";
 "Not done yet" = "Jeszcze nie gotowe";
 "Not translated" = "Bez tłumaczenia";
+"Objects" = "Przedmioty";
 "OK" = "OK";
 "Off" = "Wyłączone";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "W systemie macOS 26 lub nowszym w dzieleniu długich tekstów na akapity może pomagać AI od Apple. To też dzieje się na tym Macu.";
@@ -197,6 +203,7 @@
 "Reads from that sentence on" = "Czyta od tego zdania";
 "Ready" = "Gotowe";
 "Recently Requested" = "Ostatnie prośby";
+"Recently used" = "Ostatnio używane";
 "Recognize the language of the chat" = "Rozpoznawaj język czatu";
 "Records until you let go" = "Nagrywa, dopóki nie puścisz";
 "Records until you tap it again" = "Nagrywa, aż naciśniesz ponownie";
@@ -250,6 +257,7 @@
 "Shows how it works" = "Pokazuje, jak to działa";
 "Skip" = "Pomiń";
 "Slower" = "Wolniej";
+"Smileys & people" = "Buźki i ludzie";
 "Source" = "Źródło";
 "Source code" = "Kod źródłowy";
 "Speech model" = "Model mowy";
@@ -262,6 +270,7 @@
 "Stop reading" = "Zakończ czytanie";
 "Stop translating" = "Zakończ tłumaczenie";
 "Stops reading" = "Kończy czytanie";
+"Symbols" = "Symbole";
 "System & App Protection Override" = "Obejście ochrony systemowej i aplikacji";
 "Talk" = "Mów";
 "Talk in your language" = "Mów w swoim języku";
@@ -315,6 +324,7 @@
 "Translating. This can take a few minutes." = "Tłumaczenie. To może potrwać kilka minut.";
 "Translating. This can take a minute." = "Tłumaczenie. To może potrwać minutę.";
 "Translation" = "Tłumaczenie";
+"Travel & places" = "Podróże i miejsca";
 "Try Again" = "Spróbuj ponownie";
 "Try it" = "Wypróbuj";
 "Turn Off" = "Wyłącz";
