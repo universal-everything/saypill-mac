@@ -8,7 +8,8 @@ enum SpokenEmoji {
     /// The iPhone app has the same rules and names: changes belong in both.
     static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
     /// The word itself. "Emojis" stays: "these are cool emojis" isn't about one of them.
-    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|إيموجي|ايموجي|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
+    /// Speech models write the Arabic one in many ways: "إي موجي", "أي موج", "إيموجينار". "يموج" is a verb.
+    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|[إأا]ي ?موجي|[إأا]ي ?موج(?!\\p{L})|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
     private static let links = "(?:mit|von|with|of|a|de|du|del|de la|la|el|le|un|una|une|con|di|do|da|com|met|van|z|ze|s|se|sa|с|со|з|із|på|med|av|af|cu|cu o|hình|ir|su|με|της|του|مع)"
     /// Laughing is written in many ways.
     private static let laughing: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
@@ -89,7 +90,9 @@ enum SpokenEmoji {
             let asian = ["ja", "zh", "ko"].contains(code), list = SpokenEmoji.entries(code).sorted { $0.name.count > $1.name.count }
             let before = asian ? "" : "(?<![\\p{L}\\p{N}])" + (code == "ar" ? "(?:ال)?" : ""), after = asian ? "" : "(?![\\p{L}\\p{N}])"
             func pattern(_ name: String) -> String {
-                NSRegularExpression.escapedPattern(for: name).replacingOccurrences(of: " ", with: asian ? "\\s*" : "[\\s-]+").replacingOccurrences(of: "’", with: "[’'ʼ]").replacingOccurrences(of: "œ", with: "(?:œ|oe)").replacingOccurrences(of: "ё", with: "[её]")
+                let name = NSRegularExpression.escapedPattern(for: name).replacingOccurrences(of: " ", with: asian ? "\\s*" : "[\\s-]+").replacingOccurrences(of: "’", with: "[’'ʼ]").replacingOccurrences(of: "œ", with: "(?:œ|oe)").replacingOccurrences(of: "ё", with: "[её]")
+                // Speech models leave out or swap the small marks on an alef, and mix up "لأعلى" and "الأعلى".
+                return code != "ar" ? name : name.replacingOccurrences(of: "[اأإآ]", with: "[اأإآ]", options: .regularExpression).replacingOccurrences(of: "ل[اأإآ]على", with: "(?:ل|ال|لل)[اأإآ]على")
             }
             // Next to the word "emoji", names have the endings of the language: "trauriger Smiley", "emoji serca".
             let (cut, tail) = switch code { case "de", "da", "sv": (0, 2); case "nl": (0, 1); case "fr", "es", "it", "pt": (1, 1); case "en", "vi", "ar", "ja", "zh", "ko": (0, 0); default: (1, 3) }
@@ -99,7 +102,7 @@ enum SpokenEmoji {
             }
             let any = "(?<name>" + list.map { bent($0.name) }.joined(separator: "|") + ")"
             let link = asian ? "\\s*(?:の|的|한|하는|-)?\\s*" : "[\\s-]+"
-            named = SpokenEmoji.regex("\(before)(?:\(any)\(link)(?:\(SpokenEmoji.word))|(?:\(SpokenEmoji.word))\(asian ? "\\s*" : "[\\s-]+(?:\(SpokenEmoji.links)\\s+){0,2}(?:d’|d')?")\(any.replacingOccurrences(of: "?<name>", with: "?<second>"))\(after))")!
+            named = SpokenEmoji.regex("\(before)(?:\(any)\(link)(?:\(SpokenEmoji.word))|(?:\(SpokenEmoji.word))\(asian ? "\\s*" : "[\\s-]\(code == "ar" ? "*" : "+")(?:\(SpokenEmoji.links)\\s+){0,2}(?:d’|d')?")\(any.replacingOccurrences(of: "?<name>", with: "?<second>"))\(after))")!
             clear = SpokenEmoji.regex("\(before)(?<name>\(list.filter(\.isClear).map { pattern($0.name) }.joined(separator: "|")))\(after)")!
             single = "\(before)(?:" + list.filter { $0.isClear || $0.isAlone || !SpokenEmoji.needsWord.contains($0.emoji) }.map { pattern($0.name) }.joined(separator: "|") + ")\(after)"
             exact = Dictionary(list.map { (Self.plain($0.name), SpokenEmoji.all.firstIndex(of: $0.emoji)!) }, uniquingKeysWith: { a, _ in a })
