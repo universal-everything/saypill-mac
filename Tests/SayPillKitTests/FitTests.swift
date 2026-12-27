@@ -32,13 +32,24 @@ import Testing
     @Test(arguments: [
         ("fr", "Demain.", "On se voit [lundi] à midi.", "On se voit demain à midi."), ("fr", "Paris.", "On va à [Lyon] demain.", "On va à Paris demain."), ("fr", "Italie.", "On va en [voiture] demain.", "On va en Italie demain."), ("sv", "I.", "Vi ses [på] parken.", "Vi ses i parken."), ("fr", "Lundi.", "On se voit [demain] à midi.", "On se voit lundi à midi."), ("es", "Mañana.", "Nos vemos [hoy] a las ocho.", "Nos vemos mañana a las ocho."),
         ("es", "Madrid.", "Vamos a [Sevilla] en coche.", "Vamos a Madrid en coche."), ("it", "Domani.", "Ci vediamo [oggi] alle otto.", "Ci vediamo domani alle otto."), ("nl", "Morgen.", "Ik zie je [vandaag] om acht uur.", "Ik zie je morgen om acht uur."),
-        ("ru", "Завтра.", "Увидимся [сегодня] вечером.", "Увидимся завтра вечером."), ("pl", "Jutro.", "Widzimy się [dzisiaj] wieczorem.", "Widzimy się jutro wieczorem."), ("ja", "明日。", "[今日]会いましょう。", "明日。会いましょう。")])
+        ("ru", "Завтра.", "Увидимся [сегодня] вечером.", "Увидимся завтра вечером."), ("pl", "Jutro.", "Widzimy się [dzisiaj] wieczorem.", "Widzimy się jutro wieczorem."), ("ja", "明日。", "[今日]会いましょう。", "明日会いましょう。")])
     func others(_ language: String, _ said: String, _ field: String, _ result: String) { #expect(write(said, into: field, language: language) == result) }
 
     /// Nothing changes where a sentence begins.
-    @Test(arguments: [("Tomorrow at five.", "|"), ("Tomorrow at five.", "See you. |"), ("Tomorrow at five.", "Hi Anna,\n|"), ("Tomorrow at five.", "Really? |"), ("Milk.", "- |"), ("Milk.", "1. |"), ("Tomorrow at five.", "Note: |"), ("Tomorrow at five.", "[See you today.]"), ("Yes. Tomorrow.", "See you [then]")])
+    @Test(arguments: [("Tomorrow at five.", "|"), ("Tomorrow at five.", "See you. |"), ("Tomorrow at five.", "Hi Anna,\n|"), ("Tomorrow at five.", "Really? |"), ("Milk", "- |"), ("Milk", "1. |"), ("Fresh milk.", "- |"), ("Tomorrow at five.", "Note: |"), ("Tomorrow at five.", "[See you today.]"), ("Yes. Tomorrow.", "See you [then]")])
     func sentences(_ said: String, _ field: String) { #expect(write(said, into: field, language: "en").contains(said == "Yes. Tomorrow." ? "yes. Tomorrow." : said)) }
 
+    /// Single words get no full stop, wherever they go.
+    @Test(arguments: ["OK.": "OK", "Okay.": "Okay", "Ja.": "Ja", "Danke.": "Danke", "I'm.": "I'm", "E-Mail.": "E-Mail", "SayPill.com.": "SayPill.com", "5.": "5", "27.12.": "27.12.", "Спасибо.": "Спасибо", "はい。": "はい", "谢谢。": "谢谢", "네.": "네", "धन्यवाद।": "धन्यवाद",
+                      "Really?": "Really?", "Stop!": "Stop!", "Well...": "Well...", "Well…": "Well…", "etc.": "etc.", "p.m.": "p.m.", "z.B.": "z.B.", "Dr.": "Dr.", "Inc.": "Inc.", "OK": "OK", "": "", ".": ".", "❤️": "❤️",
+                      "Thank you.": "Thank you.", "OK. Tomorrow.": "OK. Tomorrow.", "Alles klar.": "Alles klar.", "明日は行きます。": "明日は行きます。", "OK.\nBye.": "OK.\nBye."])
+    func singleWords(_ said: String, _ result: String) {
+        #expect(Fit.withoutStop(said) == result); #expect(Fit.apply(said, before: "", after: "") == result); #expect(Fit.apply(said, before: "See you soon. ", after: "") == result)
+    }
+    @Test func singleWordsInText() {
+        #expect(write("Tomorrow.", into: "See you |", language: "en") == "See you tomorrow" && write("Tomorrow.", into: "See you [today.]", language: "en") == "See you tomorrow.")
+        #expect(write("Foo.", into: "|", names: ["Foo."]) == "Foo." && write("Well...", into: "It was [good] then.", language: "en") == "It was well... then.")
+    }
     @Test func ownWordsStay() {
         #expect(write("Luma.", into: "Ask [him] about it.", names: ["Luma"], language: "en") == "Ask Luma about it.")
         #expect(write("Will.", into: "Ask [him] about it.", names: ["Will Smith"], language: "en") == "Ask Will about it.")

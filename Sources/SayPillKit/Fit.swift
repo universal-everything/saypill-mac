@@ -15,13 +15,28 @@ enum Fit {
     /// `selected`: what is replaced. `names`: the user's own words, always written as they are.
     static func apply(_ text: String, before: String?, after: String?, selected: String? = nil, names: [String] = [], language: String? = nil, words: Words = .system) -> String {
         let before = before ?? "", after = after ?? "", selected = selected ?? "", goesOn = isInsideSentence(before)
-        var text = text
+        var text = withoutStop(text, names: names)
+        // A single word gets its full stop only if it replaces one: "[today.]"
+        if selected.last == ".", after.first != ".", !needsStop(selected), isOneWord(text), text.last!.isLetter || text.last!.isNumber { text += "." }
         if hasSuperfluousStop(text, goesOn: goesOn, after: after, selected: selected) { text = String(text.dropLast()) }
         guard goesOn, let word = firstWord(of: text), !names.contains(where: { $0 == word || $0.hasPrefix(word + " ") }) else { return text }
         let small = lowered(word)
         let line = String(before.suffix(160).split(whereSeparator: { ".!?…\n".contains($0) }).last ?? ""), rest = String(text.dropFirst(word.count) + (text.last?.isWhitespace == false && after.first?.isLetter == true ? " " : "") + after.prefix(80).prefix { !".!?…\n".contains($0) })
         let language = Translation.base(language ?? ChatLanguage.spoken(line + " " + word + rest, chosen: .auto) ?? "en")
         return keepsCapital(word, small: small, line: line, rest: rest, selected: selected, language: language, words: words) ? text : small + text.dropFirst(word.count)
+    }
+
+    /// "OK", not "OK.". Speech models end everything they hear like a sentence. "Really?" and "Stop!" say something else without their mark, so they keep it.
+    static func withoutStop(_ text: String, names: [String] = []) -> String {
+        guard let stop = text.last, ".。．।".contains(stop), isOneWord(text), !needsStop(text), !names.contains(text) else { return text }
+        return String(text.dropLast())
+    }
+    private static func isOneWord(_ text: String) -> Bool {
+        guard text.contains(where: { $0.isLetter || $0.isNumber }), !text.contains(where: \.isWhitespace) else { return false }
+        // No spaces between words: 明日行きます。
+        guard text.unicodeScalars.contains(where: { 0x2E80...0x9FFF ~= $0.value || 0x0E00...0x0E7F ~= $0.value }) else { return !text.dropLast().contains { "!?…。！？".contains($0) } }
+        var words = 0; text.enumerateSubstrings(in: text.startIndex..., options: [.byWords, .substringNotRequired]) { _, _, _, _ in words += 1 }
+        return words == 1
     }
 
     /// The text before the cursor stops in the middle of a sentence. At the start of a line, after a full stop or a colon, a capital letter is right.

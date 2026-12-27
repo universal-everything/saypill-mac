@@ -86,6 +86,8 @@ struct SpokenCommandTests {
         #expect(await c.worded("Auf Deutsch, ich komme morgen etwas später.", for: session()) == ("Auf Deutsch, ich komme morgen etwas später.", .no))
         #expect(await c.worded("Übersetze in Deutsch, ich komme morgen etwas später.", for: session()) == ("Ich komme morgen etwas später.", .no), "an order is never part of the text")
         #expect(await c.worded(own, for: session { $0.toggle(); $0.toggle() }) == (own, .no), "switched off by hand")
+        for (said, written) in [("OK.", "OK"), ("Really?", "Really?"), ("Alles klar.", "Alles klar.")] { #expect(await c.worded(said, for: session()) == (written, .no), "one word is no sentence") }
+        #expect(await c.worded("Auf Englisch, danke.", for: session()).other == .yes("de>en: Danke", language: "en"), "and not in another language either")
         // The pill had shown it already, and then the user switched it off.
         let off = session { $0.say("en") }; off.said = "en"; #expect(off.output.chosen == "en" && off.output.isSpoken); off.output.toggle(); #expect(await c.worded(own, for: off) == (own, .no))
         // It sounded like it, but it was a sentence.

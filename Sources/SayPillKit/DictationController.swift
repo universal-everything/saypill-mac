@@ -596,7 +596,9 @@ public final class DictationController: ObservableObject {
         let spoken = [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } + Translation.ownLanguages
         return SpokenEmoji.apply(to: text, languages: spoken, keep: settings.dictionary)
     }
-    private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String {
+    private var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
+    private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String { Fit.withoutStop(await withLines(text, language), names: ownWords) }
+    private func withLines(_ text: String, _ language: SpokenLanguage) async -> String {
         let text = withEmojis(text, language)
         guard settings.formatting, !text.isEmpty else { return text }
         let place = Inserter.place(), started = Date()
@@ -607,9 +609,9 @@ public final class DictationController: ObservableObject {
 
     private func deliver(_ own: String, _ other: Translated, _ language: SpokenLanguage) async {
         var text = own, translation: String?
-        let names = settings.dictionary + settings.corrections.map(\.write), ownRule = Fit.Rule(names: names, language: language == .auto ? nil : language.rawValue)
+        let ownRule = Fit.Rule(names: ownWords, language: language == .auto ? nil : language.rawValue)
         var rule = ownRule
-        if case .yes(let words, let target) = other { text = words; translation = words; rule.language = target }
+        if case .yes(let words, let target) = other { text = Fit.withoutStop(words, names: ownWords); translation = text; rule.language = target }
         guard !text.isEmpty else { if phase == .idle { show(String(localized: "Didn’t hear anything"), seconds: 1.5) }; return }
         settings.remember(text, original: translation == nil ? nil : own)
         swap = nil
