@@ -9,6 +9,7 @@ final class BarStage: ObservableObject {
     @Published var output: Output
     /// The pill is where the emojis were.
     @Published var isCovered = false
+    @Published var jump: Jump?
     init(_ phase: DictationController.Phase, _ output: Output = Output()) { self.phase = phase; self.output = output }
 }
 
@@ -27,9 +28,12 @@ public struct BarView: View {
     }
 
     /// The pill, below it the emojis, and above it the row of languages if it is open.
-    static func size(for phase: DictationController.Phase, output: Output = Output(), isCovered: Bool = false) -> CGSize {
+    static func size(for phase: DictationController.Phase, output: Output = Output(), isCovered: Bool = false, jumps: Bool = false) -> CGSize {
         let pill = pillSize(for: phase, output: output)
-        if case .reading = phase { return isOpen(phase, output) ? CGSize(width: max(pill.width, LanguageRow.width(output) + 6), height: pill.height + LanguageRow.height + 4) : pill }
+        if case .reading = phase {
+            let width = pill.width + (jumps ? JumpBubble.room : 0)
+            return isOpen(phase, output) ? CGSize(width: max(width, LanguageRow.width(output) + 6), height: pill.height + LanguageRow.height + 4) : CGSize(width: width, height: pill.height)
+        }
         guard case .recording = phase else { return pill }
         return CGSize(width: max(pill.width, isCovered ? 0 : EmojiRow.width + 6, output.isOpen ? LanguageRow.width(output) + 6 : 0), height: pill.height + (isCovered ? 0 : EmojiRow.height) + (output.isOpen ? LanguageRow.height + 4 : 0))
     }
@@ -79,7 +83,7 @@ public struct BarView: View {
 
     /// One pill for everything, so it can grow and shrink between states.
     public var body: some View {
-        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output), whole = Self.size(for: stage.phase, output: stage.output, isCovered: stage.isCovered)
+        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output), whole = Self.size(for: stage.phase, output: stage.output, isCovered: stage.isCovered, jumps: stage.jump != nil)
         let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
         VStack(spacing: 0) {
         if Self.isOpen(stage.phase, stage.output) { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
@@ -91,6 +95,10 @@ public struct BarView: View {
             .frame(width: pill.width, height: pill.height)
             .clipShape(Capsule())
             .overlay(Capsule().strokeBorder(.white.opacity(idle && !hovering ? 0.14 : 0.22), lineWidth: 1))
+            .overlay { ZStack { if let jump = stage.jump, isReading {
+                JumpBubble(jump: jump).id(jump.isBack).transition(.scale(scale: 0.6, anchor: jump.isBack ? .trailing : .leading).combined(with: .opacity))
+                    .offset(x: (jump.isBack ? -1 : 1) * (pill.width / 2 + JumpBubble.gap + JumpBubble.size.width / 2))
+            } }.environment(\.layoutDirection, .leftToRight) }  // the right arrow key is on the right in Arabic too
             .padding(.bottom, (size.height - pill.height) / 2)
             if idle {
                 Button(action: controller.barClicked) { Color.clear.frame(width: size.width, height: size.height).contentShape(Rectangle()) }
@@ -117,6 +125,7 @@ public struct BarView: View {
     }
 
     private var isRecording: Bool { if case .recording = stage.phase { true } else { false } }
+    private var isReading: Bool { if case .reading = stage.phase { true } else { false } }
     private var isSmall: Bool { if case .translated(_, _, open: false) = stage.phase { true } else { false } }
 
     @ViewBuilder private var content: some View {
@@ -303,7 +312,7 @@ final class BarPanel {
         emojis = EmojiPanel(controller: controller, above: panel)
         rising = RisingPanel(controller: controller) { [weak self] in self?.reduceMotion() ?? true }
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
-        controller.$phase.combineLatest(controller.$output).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
+        controller.$phase.combineLatest(controller.$output, controller.$jump).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         controller.settings.$showBar.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .sink { [weak self] _ in self?.screen = nil; self?.refresh() }.store(in: &bag)
@@ -343,12 +352,12 @@ final class BarPanel {
             screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         }
         let isCovered = cover?.isCovered ?? false, slides = isCovered != stage.isCovered && stage.phase == phase, duration = slides ? Self.slide : Self.duration
-        let size = BarView.size(for: phase, output: output, isCovered: isCovered)
+        let size = BarView.size(for: phase, output: output, isCovered: isCovered, jumps: controller.jump != nil)
         changes += 1
-        let mine = changes, animated = (phase != stage.phase || output != stage.output || isCovered != stage.isCovered) && !reduceMotion()
+        let mine = changes, jump = controller.jump, animated = (phase != stage.phase || output != stage.output || isCovered != stage.isCovered || jump != stage.jump) && !reduceMotion()
         place(CGSize(width: max(size.width, room.width), height: max(size.height, room.height)))
         if !hide { panel.orderFrontRegardless() }
-        withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.isCovered = isCovered }
+        withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.isCovered = isCovered; stage.jump = jump }
         Task {
             if animated { try? await Task.sleep(for: .seconds(duration + 0.05)) }
             guard mine == changes else { return }

@@ -38,6 +38,7 @@ struct ReadAloudSections: View {
             if controller.languages.translator != nil {
                 KeyRow(keys: "Tap `⇧ Shift` while it reads", does: "Turns translation on or off")
                 KeyRow(keys: "Then press `⇥ Tab`, `←` or `→`", does: "Changes the language")
+                KeyRow(keys: "Press `↩ Return`", does: "Takes this language")
             }
         }
         TranslationSection(settings: settings, languages: controller.languages)

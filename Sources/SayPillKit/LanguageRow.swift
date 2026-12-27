@@ -43,7 +43,8 @@ struct LanguageRow: View {
     let output: Output
     static let height: CGFloat = 40
     static func name(_ language: String?) -> String { language.map(Translation.name) ?? String(localized: "Don’t translate") }
-    static func width(_ output: Output) -> CGFloat { output.choices.reduce(8 + 36) { $0 + width($1) } }
+    static func width(_ output: Output) -> CGFloat { output.choices.reduce(8 + 36 + keyWidth) { $0 + width($1) } }
+    private static let keyWidth: CGFloat = 34
     /// Not translating isn't a language, so it is gray.
     static func fill(_ language: String?) -> Color { language == nil ? Color(white: 0.42) : LanguageTag.color }
     private static func width(_ language: String?) -> CGFloat { ((name(language) as NSString).size(withAttributes: [.font: LanguageTag.font]).width + 24).rounded(.up) }
@@ -57,6 +58,9 @@ struct LanguageRow: View {
                         .background(Capsule().fill(on ? Self.fill(language) : .clear)).contentShape(Capsule())
                 }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
             }
+            Button(action: controller.takeLanguage) {
+                Image(systemName: "return").font(.system(size: 11, weight: .bold)).frame(width: 24, height: 20).background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(.white.opacity(0.26))).frame(width: Self.keyWidth, height: 32).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityLabel("Done").help("Done")
             Menu { ForEach(controller.offered, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } } } label: {
                 Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 36, height: 32).contentShape(Rectangle())
             }.menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).frame(width: 36).accessibilityLabel("More languages").help("More languages")

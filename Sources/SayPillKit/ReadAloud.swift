@@ -9,6 +9,8 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     var onProblem: (String) -> Void = { _ in }
     /// Screen Recording was turned off.
     var onNotAllowed: () -> Void = {}
+    /// Someone jumps that many seconds.
+    var onSkip: (Double) -> Void = { _ in }
     /// This language has to be downloaded before SayPill can translate it.
     var onMissing: (String) -> Void = { _ in }
     /// Whether the passage that can be heard now is translated. Nil at the end, and if this Mac can't translate.
@@ -66,6 +68,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         // Everything counts from the end of the passage that is being said.
         let place = jump ?? (isSaying ? line.time() - current.seconds : arriving), to = place + seconds
         log.info("jumps by \(Int(seconds)) s")
+        onSkip(seconds)
         if jump == nil, isSaying, let sound = current.sound {
             let new = to + current.seconds
             if new < current.seconds - current.pause - 0.4, new >= 0 || heard.count == 1 {
@@ -78,9 +81,9 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         sounding?.cancel(); following?.cancel()
     }
     private func place(of piece: ReadingPath.Piece) -> CGFloat? { path.map { line.place(of: piece.spots) ?? piece.top - $0.scrolled } }
-    /// Above the window: the page goes back up. It may have been at its end already, and has to go on from here once more.
+    /// Above the window, or behind the bars at its top: the page goes back up. It may have been at its end already, and has to go on from here once more.
     private func lookUp(_ piece: ReadingPath.Piece) {
-        guard let source, let place = place(of: piece), place < 0 else { return }
+        guard let source, let place = place(of: piece), ReadingPath.scrollBack(height: line.height, word: place) != nil else { return }
         landing = piece; ended = false
         if !waits { lookAhead(source) }
     }
@@ -330,7 +333,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         guard ahead == nil, !ended else { return }
         ahead = Task {
             defer { if !Task.isCancelled { ahead = nil } }
-            do { repeat { try await more(source) } while !ended && !waits && !Task.isCancelled } catch { if !Task.isCancelled { trouble = error } }
+            do { repeat { try await more(source) } while (!ended || landing != nil) && !waits && !Task.isCancelled } catch { if !Task.isCancelled { trouble = error } }
         }
     }
 
@@ -398,7 +401,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             if stopped { person = hand.last }
             hand.gliding = false
             if !isGuess, moved > step! * 1.3 { person = Date() }  // helped along
-            ended = moved < 2 && !stopped
+            ended = moved < 2 && !stopped && landing == nil  // someone may have jumped back meanwhile
             log.info("scrolled \(Int(moved)) of \(Int(step!)) in \(Int(height)), stopped by hand: \(stopped)")
             let new = take(height: height, final: ended)
             waiting += new
@@ -420,10 +423,16 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         }
         if paused { return .wait }
         if let last = hand.last, last > person ?? .distantPast, last > handSeen { person = last; handSeen = last }
+        if let place = line.place, let piece = saying, let reading {
+            // For a moment, the line can be wrong about where the page is. The recognized text knows better, and nothing may scroll the wrong way.
+            if ReadingPath.fits(place, top: reading - path.scrolled, spots: piece.spots) { doubt = nil } else if Date().timeIntervalSince(doubt ?? Date()) < 1.5 { doubt = doubt ?? Date(); return .wait }
+        }
         let word = line.place ?? reading.map { $0 - path.scrolled } ?? path.lowest
         return ReadingPath.scroll(height: height, word: word, speaking: reading != nil, needsMore: needsMore, left: line.left, person: person.map { Date().timeIntervalSince($0) })
     }
     private var handSeen = Date.distantPast
+    /// Since when the line and the recognized text disagree.
+    private var doubt: Date?
     /// For checks.
     func personScrolled() { hand.scroll() }
 

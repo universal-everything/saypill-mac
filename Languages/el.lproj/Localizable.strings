@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Πατήστε `%@` και `%@`";
 "Press `Esc`" = "Πατήστε `Esc`";
 "Press `←` or `→` while it reads" = "Πατήστε `←` ή `→` κατά την ανάγνωση";
+"Press `↩ Return`" = "Πατήστε `↩ Return`";
 "Press them again, or `Esc`" = "Πατήστε τα ξανά, ή `Esc`";
 "Privacy" = "Απόρρητο";
 "Privacy…" = "Απόρρητο…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Σταματά την ανάγνωση";
 "Symbols" = "Σύμβολα";
 "System & App Protection Override" = "Παράκαμψη της προστασίας συστήματος και εφαρμογών";
+"Takes this language" = "Επιλέγει αυτή τη γλώσσα";
 "Talk" = "Μιλήστε";
 "Talk in your language" = "Μιλήστε στη γλώσσα σας";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Μιλήστε, και το SayPill γράφει στην εφαρμογή που χρησιμοποιείτε. Όλα γίνονται σε αυτό το Mac. Η φωνή και το κείμενό σας δεν φεύγουν ποτέ από αυτό.";

@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Druk op `%@` en `%@`";
 "Press `Esc`" = "Druk op `Esc`";
 "Press `←` or `→` while it reads" = "Druk op `←` of `→` tijdens het voorlezen";
+"Press `↩ Return`" = "Druk op `↩ Return`";
 "Press them again, or `Esc`" = "Druk er weer op, of op `Esc`";
 "Privacy" = "Privacy";
 "Privacy…" = "Privacy…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Stopt met voorlezen";
 "Symbols" = "Symbolen";
 "System & App Protection Override" = "Opheffing systeem- en appbeveiliging";
+"Takes this language" = "Kiest deze taal";
 "Talk" = "Praat";
 "Talk in your language" = "Praat in je eigen taal";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Praat, en SayPill typt het in de app die je gebruikt. Alles gebeurt op deze Mac. Je stem en je tekst verlaten hem nooit.";

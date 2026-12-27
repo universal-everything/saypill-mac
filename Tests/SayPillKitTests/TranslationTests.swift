@@ -250,6 +250,10 @@ private actor FakeTranslator: Translator {
         c.handle(.nextLanguage); c.handle(.nextLanguage); #expect(c.output.chosen == "fr" && settings.translateTo == "de")
         try await wait("French") { spoken.last == "en→fr: " + english }
         #expect(settings.translateTo == "fr" && Settings(store: store, folder: folder).translateTo == "fr" && !spoken.contains { $0.hasPrefix("en→ko") } && c.output.chosen == "fr" && c.output.isOpen)
+        // Return takes the language at once, and the arrow keys are free again.
+        c.handle(.previousLanguage); #expect(c.output.chosen == "ko"); c.handle(.takeLanguage)
+        #expect(!c.output.isOpen && c.output.chosen == "ko" && settings.translateTo == "ko" && c.output.showsName); try await wait("Korean at once") { spoken.last == "en→ko: " + english }
+        c.handle(.takeLanguage); #expect(!c.output.isOpen && c.output.chosen == "ko", "without the row, Return does nothing")
         // A click, then "Don't translate": back to how it was.
         c.choose("ko"); #expect(settings.translateTo == "ko" && !c.output.isOpen); try await wait("Korean") { spoken.last == "en→ko: " + english }
         c.choose(nil); #expect(settings.translateTo == nil); try await wait("original") { spoken.last == english }

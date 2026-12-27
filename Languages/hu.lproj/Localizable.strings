@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Nyomja meg: `%@` és `%@`";
 "Press `Esc`" = "`Esc` megnyomása";
 "Press `←` or `→` while it reads" = "`←` vagy `→` felolvasás közben";
+"Press `↩ Return`" = "Nyomja meg: `↩ Return`";
 "Press them again, or `Esc`" = "Ismételt megnyomás vagy `Esc`";
 "Privacy" = "Adatvédelem";
 "Privacy…" = "Adatvédelem…";
@@ -275,6 +276,7 @@
 "Stops reading" = "A felolvasás leállítása";
 "Symbols" = "Szimbólumok";
 "System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálása";
+"Takes this language" = "Ezt a nyelvet választja";
 "Talk" = "Beszéljen";
 "Talk in your language" = "Beszéljen a saját nyelvén";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Beszéljen, és a SayPill beírja az éppen használt appba. Minden ezen a Macen történik. A hangja és a szövege soha nem hagyja el a gépet.";

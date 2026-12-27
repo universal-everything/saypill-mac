@@ -194,6 +194,7 @@
 "Press `%@` and `%@`" = "Paina `%@` ja `%@`";
 "Press `Esc`" = "Paina `Esc`";
 "Press `←` or `→` while it reads" = "Paina `←` tai `→` lukemisen aikana";
+"Press `↩ Return`" = "Paina `↩ Rivinvaihto`";
 "Press them again, or `Esc`" = "Paina niitä uudelleen tai `Esc`";
 "Privacy" = "Tietosuoja";
 "Privacy…" = "Tietosuoja…";
@@ -275,6 +276,7 @@
 "Stops reading" = "Lopettaa lukemisen";
 "Symbols" = "Symbolit";
 "System & App Protection Override" = "Järjestelmä- ja appisuojauksen ohitus";
+"Takes this language" = "Valitsee tämän kielen";
 "Talk" = "Puhu";
 "Talk in your language" = "Puhu omalla kielelläsi";
 "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it." = "Puhu, niin SayPill kirjoittaa sen appiin, jota käytät. Kaikki tapahtuu tässä Macissa. Äänesi ja tekstisi eivät koskaan poistu siitä.";

@@ -79,8 +79,7 @@ import Testing
     }
     /// Real sentences: each word is replaced by itself, spoken alone. FIT=1 prints what goes wrong.
     @Test(arguments: ["de", "fr", "es", "it", "nl", "pl", "ru", "sv", "pt-BR"]) func realTexts(_ language: String) async throws {
-        // GitHub's Mac doesn't have Apple's German word types. If they can't be loaded, SayPill only has a short list of small words.
-        if language == "de" { _ = try? await NLTagger.requestAssets(for: .german, tagScheme: .lexicalClass) }
+        // GitHub's Mac doesn't have Apple's German word types, and tests download nothing. Without them, SayPill only has a short list of small words.
         let limit = language != "de" || Fit.Words.system.kind("Das Haus ist groß.", 4, "de") == .noun ? 0.06 : 0.4
         if language == "de" { print("German word types on this Mac: \(GermanWords().areHere()), allowed \(limit)") }
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Languages/\(language).lproj/Localizable.strings").standardizedFileURL

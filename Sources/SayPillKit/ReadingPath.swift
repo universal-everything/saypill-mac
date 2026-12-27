@@ -175,8 +175,16 @@ struct ReadingPath {
     }
 
     enum Scroll: Equatable { case wait, by(CGFloat), askThePerson }
+    /// Can the word that is heard be there, if its passage begins at `top`? Infinite means that it's out of sight, and then nobody knows.
+    static func fits(_ word: CGFloat, top: CGFloat, spots: [Spot]) -> Bool {
+        guard word.isFinite, let first = spots.map(\.top).min(), let last = spots.map(\.bottom).max() else { return true }
+        return (top - 80...top + max(last - first, 0) + 80).contains(word)
+    }
+    /// The address bar of a browser and the menu of a page cover this part of the window at the top. Nobody can see a word there.
+    static let covered: CGFloat = 0.2
     /// After a jump, the page follows, wherever it was: up to a place above the window. Nil if the word is in sight or further down, where the page goes anyway.
-    static func scrollBack(height: CGFloat, word: CGFloat) -> CGFloat? { word.isFinite && word < height * 0.08 ? max(word - height * 0.3, -height * 0.5) : nil }
+    /// The word comes near the middle, so that the next jump back is in sight as well.
+    static func scrollBack(height: CGFloat, word: CGFloat) -> CGFloat? { word.isFinite && word < height * covered ? max(word - height * 0.42, -height * 0.5) : nil }
     /// Whether to scroll now, and how far. All places are in the window right now; at least half of the text from before always stays.
     /// - word: where the word is that is being said, or was said last. Infinite if it's out of sight.
     /// - speaking: false in the pause after a passage.
