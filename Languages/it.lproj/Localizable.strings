@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Passo %lld di %lld";
 "Stop and insert" = "Ferma e inserisci";
 "Stop reading" = "Ferma la lettura";
-"Stop translating" = "Interrompi la traduzione";
 "Stops reading" = "Interrompe la lettura";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "Ignora protezioni di sistema e app";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Non è stato possibile tradurre questo testo";
 "Time left: %@" = "Tempo rimasto: %@";
 "Translate" = "Traduci";
-"Translate again" = "Traduci di nuovo";
 "Translate to" = "Traduci in";
 "Translate while I dictate" = "Traduci mentre detto";
 "Translates what you say after it" = "Traduce quello che dici dopo";

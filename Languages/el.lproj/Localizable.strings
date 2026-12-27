@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Βήμα %lld από %lld";
 "Stop and insert" = "Διακοπή και εισαγωγή";
 "Stop reading" = "Διακοπή ανάγνωσης";
-"Stop translating" = "Διακοπή μετάφρασης";
 "Stops reading" = "Σταματά την ανάγνωση";
 "Symbols" = "Σύμβολα";
 "System & App Protection Override" = "Παράκαμψη της προστασίας συστήματος και εφαρμογών";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Δεν ήταν δυνατή η μετάφραση αυτού του κειμένου";
 "Time left: %@" = "Απομένουν: %@";
 "Translate" = "Μετάφραση";
-"Translate again" = "Μετάφραση ξανά";
 "Translate to" = "Μετάφραση σε";
 "Translate while I dictate" = "Μετάφραση ενώ υπαγορεύω";
 "Translates what you say after it" = "Μεταφράζει ό,τι πείτε μετά";

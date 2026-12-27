@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Bước %lld/%lld";
 "Stop and insert" = "Dừng và chèn";
 "Stop reading" = "Dừng đọc";
-"Stop translating" = "Ngừng dịch";
 "Stops reading" = "Dừng đọc";
 "Symbols" = "Biểu tượng";
 "System & App Protection Override" = "Ghi đè biện pháp bảo vệ hệ thống & ứng dụng";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Không thể dịch văn bản này";
 "Time left: %@" = "Thời gian còn lại: %@";
 "Translate" = "Dịch";
-"Translate again" = "Dịch lại";
 "Translate to" = "Dịch sang";
 "Translate while I dictate" = "Dịch khi tôi đọc chính tả";
 "Translates what you say after it" = "Dịch những gì bạn nói sau đó";

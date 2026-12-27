@@ -100,7 +100,7 @@ final class HotkeyMonitor {
     var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading }
     func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key) }; updateOthers() }
     func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key) }; updateOthers() }
-    func setReading(active: Bool) { lock.withLock { isReading = active }; updateOthers() }
+    func setReading(active: Bool) { lock.withLock { isReading = active; machine.isReading = active }; updateOthers() }
 
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
@@ -116,7 +116,7 @@ final class HotkeyMonitor {
         lock.withLock { machine.isChoosing = on }
     }
     @MainActor private lazy var arrows = ArrowKeys()
-    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine() }; updateOthers() }
+    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }
     func click() { send(lock.withLock { machine.click() }) }
     func reset() { lock.withLock { machine.reset() }; updateOthers() }
 
@@ -191,7 +191,7 @@ final class HotkeyMonitor {
             }
             if type == .keyDown {
                 chord.otherKey(); shiftDown = nil
-                if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
+                if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
             }
             let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : [])
             let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)

@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Samm %lld/%lld";
 "Stop and insert" = "Lõpeta ja lisa tekst";
 "Stop reading" = "Lõpeta lugemine";
-"Stop translating" = "Lõpeta tõlkimine";
 "Stops reading" = "Lõpetab lugemise";
 "Symbols" = "Sümbolid";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Seda teksti ei õnnestunud tõlkida";
 "Time left: %@" = "Aega jäänud: %@";
 "Translate" = "Tõlgi";
-"Translate again" = "Tõlgi uuesti";
 "Translate to" = "Tõlgi keelde";
 "Translate while I dictate" = "Tõlgi, kui ma dikteerin";
 "Translates what you say after it" = "Tõlgib selle, mida pärast ütled";

@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Vaihe %lld/%lld";
 "Stop and insert" = "Lopeta ja lisää teksti";
 "Stop reading" = "Lopeta lukeminen";
-"Stop translating" = "Lopeta kääntäminen";
 "Stops reading" = "Lopettaa lukemisen";
 "Symbols" = "Symbolit";
 "System & App Protection Override" = "Järjestelmä- ja appisuojauksen ohitus";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Tätä tekstiä ei voitu kääntää";
 "Time left: %@" = "Aikaa jäljellä: %@";
 "Translate" = "Käännä";
-"Translate again" = "Käännä taas";
 "Translate to" = "Käännä kielelle";
 "Translate while I dictate" = "Käännä, kun sanelen";
 "Translates what you say after it" = "Kääntää sen, mitä sanot sen jälkeen";

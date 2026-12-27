@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Stap %lld van %lld";
 "Stop and insert" = "Stop en voeg in";
 "Stop reading" = "Stop met voorlezen";
-"Stop translating" = "Stoppen met vertalen";
 "Stops reading" = "Stopt met voorlezen";
 "Symbols" = "Symbolen";
 "System & App Protection Override" = "Opheffing systeem- en appbeveiliging";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Deze tekst kon niet worden vertaald";
 "Time left: %@" = "Nog %@";
 "Translate" = "Vertalen";
-"Translate again" = "Weer vertalen";
 "Translate to" = "Vertalen naar";
 "Translate while I dictate" = "Vertaal terwijl ik dicteer";
 "Translates what you say after it" = "Vertaalt wat je daarna zegt";

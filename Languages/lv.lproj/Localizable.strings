@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "%lld. solis no %lld";
 "Stop and insert" = "Beigt un ievietot";
 "Stop reading" = "Beigt lasīšanu";
-"Stop translating" = "Pārtraukt tulkošanu";
 "Stops reading" = "Beidz lasīt";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Šo tekstu neizdevās iztulkot";
 "Time left: %@" = "Atlikušais laiks: %@";
 "Translate" = "Tulkot";
-"Translate again" = "Tulkot vēlreiz";
 "Translate to" = "Tulkot uz";
 "Translate while I dictate" = "Tulkot, kamēr diktēju";
 "Translates what you say after it" = "Tulko to, ko sakāt pēc tam";

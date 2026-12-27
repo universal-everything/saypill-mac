@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "%lld. lépés, összesen %lld";
 "Stop and insert" = "Leállítás és beszúrás";
 "Stop reading" = "Felolvasás leállítása";
-"Stop translating" = "Fordítás leállítása";
 "Stops reading" = "A felolvasás leállítása";
 "Symbols" = "Szimbólumok";
 "System & App Protection Override" = "Rendszer- és appbiztonsági funkciók felülbírálása";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Ezt a szöveget nem sikerült lefordítani";
 "Time left: %@" = "Hátralévő idő: %@";
 "Translate" = "Fordítás";
-"Translate again" = "Fordítás újra";
 "Translate to" = "Fordítás erre a nyelvre";
 "Translate while I dictate" = "Fordítás diktálás közben";
 "Translates what you say after it" = "Lefordítja, amit utána mond";

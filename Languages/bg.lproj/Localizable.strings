@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Стъпка %lld от %lld";
 "Stop and insert" = "Спри и вмъкни";
 "Stop reading" = "Спри четенето";
-"Stop translating" = "Спиране на превода";
 "Stops reading" = "Спира четенето";
 "Symbols" = "Символи";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Този текст не можа да бъде преведен";
 "Time left: %@" = "Оставащо време: %@";
 "Translate" = "Превод";
-"Translate again" = "Превеждане отново";
 "Translate to" = "Превод на";
 "Translate while I dictate" = "Превеждай, докато диктувам";
 "Translates what you say after it" = "Превежда това, което кажете след това";

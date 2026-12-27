@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Pass %lld minn %lld";
 "Stop and insert" = "Waqqaf u daħħal";
 "Stop reading" = "Waqqaf il-qari";
-"Stop translating" = "Waqqaf it-traduzzjoni";
 "Stops reading" = "Twaqqaf il-qari";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Dan it-test ma setax jiġi tradott";
 "Time left: %@" = "Ħin li fadal: %@";
 "Translate" = "Ittraduċi";
-"Translate again" = "Erġa’ ttraduċi";
 "Translate to" = "Ittraduċi għal";
 "Translate while I dictate" = "Ittraduċi waqt li niddetta";
 "Translates what you say after it" = "Jittraduċi dak li tgħid wara";

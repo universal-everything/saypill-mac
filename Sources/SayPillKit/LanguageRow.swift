@@ -57,7 +57,7 @@ struct LanguageRow: View {
                         .background(Capsule().fill(on ? Self.fill(language) : .clear)).contentShape(Capsule())
                 }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
             }
-            Menu { ForEach(controller.languages.writable, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } } } label: {
+            Menu { ForEach(controller.offered, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } } } label: {
                 Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 36, height: 32).contentShape(Rectangle())
             }.menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).frame(width: 36).accessibilityLabel("More languages").help("More languages")
         }

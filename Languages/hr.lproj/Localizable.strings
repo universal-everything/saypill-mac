@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Korak %lld od %lld";
 "Stop and insert" = "Završi i umetni";
 "Stop reading" = "Prekini čitanje";
-"Stop translating" = "Prestani prevoditi";
 "Stops reading" = "Prekida čitanje";
 "Symbols" = "Simboli";
 "System & App Protection Override" = "Nadjačavanje zaštite sustava i aplikacija";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Ovaj tekst nije bilo moguće prevesti";
 "Time left: %@" = "Preostalo vrijeme: %@";
 "Translate" = "Prevedi";
-"Translate again" = "Ponovno prevodi";
 "Translate to" = "Prevedi na";
 "Translate while I dictate" = "Prevodi dok diktiram";
 "Translates what you say after it" = "Prevodi ono što kažete nakon toga";

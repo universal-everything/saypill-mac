@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Шаг %lld из %lld";
 "Stop and insert" = "Остановить и вставить";
 "Stop reading" = "Остановить чтение";
-"Stop translating" = "Остановить перевод";
 "Stops reading" = "Останавливает чтение";
 "Symbols" = "Символы";
 "System & App Protection Override" = "Обход защиты системы и приложений";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Не удалось перевести этот текст";
 "Time left: %@" = "Осталось: %@";
 "Translate" = "Перевести";
-"Translate again" = "Переводить снова";
 "Translate to" = "Переводить на";
 "Translate while I dictate" = "Переводить, когда я диктую";
 "Translates what you say after it" = "Переводит то, что вы скажете дальше";

@@ -22,6 +22,8 @@ public struct HotkeyMachine {
     private var shiftAlone = false
     /// The row of languages is open. `arrowsElsewhere`: macOS already gives the arrow keys to SayPill in another way.
     var isChoosing = false, arrowsElsewhere = false
+    /// Something is being read, and the row belongs to that.
+    var isReading = false
     static let arrows: [UInt16: Action] = [123: .previousLanguage, 115: .previousLanguage, 124: .nextLanguage, 119: .nextLanguage, tab: .nextLanguage]  // with Fn they are Home and End
 
     public init() {}
@@ -66,7 +68,7 @@ public struct HotkeyMachine {
     public mutating func key(_ code: UInt16, down: Bool, at time: TimeInterval = 0, isShortcut: Bool = false) -> (actions: [Action], swallow: Bool) {
         shiftAlone = false
         guard down else { return ([], swallowed.remove(code) != nil) }
-        if isChoosing, state != .idle, let step = Self.arrows[code], code != Self.tab || !isShortcut {
+        if isChoosing, state != .idle || isReading, let step = Self.arrows[code], code != Self.tab || !isShortcut {
             guard !arrowsElsewhere else { return ([], false) }
             swallowed.insert(code)
             return ([step], true)

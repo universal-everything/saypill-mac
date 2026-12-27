@@ -781,12 +781,12 @@ public enum DevTools {
         try save(VStack(spacing: 14) {
             ForEach(trouble.indices, id: \.self) { n in BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = trouble[n].0; c.output = trouble[n].1; return c }()) }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("trouble.png"))
-        // Reading in a translation: at first, later, under the mouse, stopped, and paused.
-        let on = ReadingTranslation(from: "es", to: "de", canStop: true); var off = on; off.isOn = false
-        let tags: [(ReadingState, ReadingTag)] = [(.reading, ReadingTag(translation: on)), (.reading, ReadingTag(translation: on, isNamed: false)), (.reading, ReadingTag(translation: on, isNamed: false, isOver: true)), (.reading, ReadingTag(translation: off)), (.reading, ReadingTag(translation: off, isNamed: false)), (.reading, ReadingTag(translation: off, isNamed: false, isOver: true)), (.paused, ReadingTag(translation: on, isNamed: false))]
+        // Reading: translated at first, later, under the mouse, with the row, switched off, in the right language already, and paused.
+        let reads = { (to: String?, isOn: Bool, change: (inout Output) -> Void) -> Output in var o = Output(reading: ReadingTranslation(from: "es", to: to, isOn: isOn, canStop: true), recent: [], usual: ["en", "de", "fr"], available: ["en", "de", "fr", "es"]); change(&o); return o }
+        let tags: [(ReadingState, Output)] = [(.reading, reads("de", true) { $0.name(true) }), (.reading, reads("de", true) { _ in }), (.reading, reads("de", true) { $0.isOver = true }), (.reading, reads("de", true) { $0.toggleRow() }), (.reading, reads("de", true) { $0.toggle() }), (.reading, reads(nil, false) { $0.name(true) }), (.paused, reads("de", true) { _ in })]
         try save(VStack(spacing: 14) {
             ForEach(tags.indices, id: \.self) { n in
-                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); return c }(), stage: BarStage(.reading(tags[n].0), Output(), tags[n].1), openSettings: {})
+                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); return c }(), stage: BarStage(.reading(tags[n].0), tags[n].1), openSettings: {})
             }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("reading-tag.png"))
         let idle = HStack(spacing: 0) {

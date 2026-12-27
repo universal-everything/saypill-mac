@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "ステップ%lld/%lld";
 "Stop and insert" = "停止して挿入";
 "Stop reading" = "読み上げを停止";
-"Stop translating" = "翻訳をやめる";
 "Stops reading" = "読み上げを停止します";
 "Symbols" = "記号";
 "System & App Protection Override" = "システムとアプリの保護の上書き";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "このテキストを翻訳できませんでした";
 "Time left: %@" = "残り時間：%@";
 "Translate" = "翻訳";
-"Translate again" = "もう一度翻訳する";
 "Translate to" = "翻訳先の言語";
 "Translate while I dictate" = "音声入力しながら翻訳";
 "Translates what you say after it" = "そのあとに話した内容を翻訳";

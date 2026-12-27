@@ -75,7 +75,9 @@ struct Translation: Sendable {
     }
     /// The user's own language: the one they chose for SayPill, or else the first one of the Mac.
     static func home(app: AppLanguage = AppLanguage(), own: [String] = ownLanguages) -> String? { (app.chosen ?? own.first).map(base) }
-    let target: String, translator: any Translator
+    /// Nil: read everything in the original, but the person can choose a language while they listen.
+    var target: String?
+    let translator: any Translator
     /// Languages whose download was offered already. They are read in the original.
     var declined: Set<String> = []
 

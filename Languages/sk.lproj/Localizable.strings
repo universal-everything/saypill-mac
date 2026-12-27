@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Krok %lld z %lld";
 "Stop and insert" = "Ukončiť a vložiť";
 "Stop reading" = "Ukončiť predčítanie";
-"Stop translating" = "Prestať prekladať";
 "Stops reading" = "Ukončí predčítanie";
 "Symbols" = "Symboly";
 "System & App Protection Override" = "Obchádzanie ochrany systému a apiek";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Tento text sa nepodarilo preložiť";
 "Time left: %@" = "Zostáva: %@";
 "Translate" = "Preložiť";
-"Translate again" = "Znova prekladať";
 "Translate to" = "Prekladať do";
 "Translate while I dictate" = "Prekladať, keď diktujem";
 "Translates what you say after it" = "Preloží, čo poviete potom";

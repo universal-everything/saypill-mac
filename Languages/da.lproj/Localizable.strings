@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Trin %lld af %lld";
 "Stop and insert" = "Stop og indsæt";
 "Stop reading" = "Stop oplæsning";
-"Stop translating" = "Stop oversættelsen";
 "Stops reading" = "Stopper oplæsningen";
 "Symbols" = "Symboler";
 "System & App Protection Override" = "Tilsidesættelse af system- og appbeskyttelse";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Teksten kunne ikke oversættes";
 "Time left: %@" = "%@ tilbage";
 "Translate" = "Oversæt";
-"Translate again" = "Oversæt igen";
 "Translate to" = "Oversæt til";
 "Translate while I dictate" = "Oversæt, mens jeg dikterer";
 "Translates what you say after it" = "Oversætter det, du siger bagefter";

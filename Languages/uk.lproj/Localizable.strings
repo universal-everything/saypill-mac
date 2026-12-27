@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "Крок %lld із %lld";
 "Stop and insert" = "Зупинити й вставити";
 "Stop reading" = "Зупинити читання";
-"Stop translating" = "Зупинити переклад";
 "Stops reading" = "Зупиняє читання";
 "Symbols" = "Символи";
 "System & App Protection Override" = "Обхід захисту системи та програм";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Не вдалося перекласти цей текст";
 "Time left: %@" = "Залишилося: %@";
 "Translate" = "Перекласти";
-"Translate again" = "Перекладати знову";
 "Translate to" = "Перекладати на";
 "Translate while I dictate" = "Перекладати, коли я диктую";
 "Translates what you say after it" = "Перекладає те, що ви скажете далі";

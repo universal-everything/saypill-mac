@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "第 %lld 步，共 %lld 步";
 "Stop and insert" = "停止並插入";
 "Stop reading" = "停止朗讀";
-"Stop translating" = "停止翻譯";
 "Stops reading" = "停止朗讀";
 "Symbols" = "符號";
 "System & App Protection Override" = "覆蓋系統與App防護";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "無法翻譯這段文字";
 "Time left: %@" = "剩餘時間：%@";
 "Translate" = "翻譯";
-"Translate again" = "重新翻譯";
 "Translate to" = "翻譯成";
 "Translate while I dictate" = "聽寫時翻譯";
 "Translates what you say after it" = "翻譯你接下來說的話";

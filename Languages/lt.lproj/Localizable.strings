@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "%lld žingsnis iš %lld";
 "Stop and insert" = "Baigti ir įterpti";
 "Stop reading" = "Baigti skaitymą";
-"Stop translating" = "Nebeversti";
 "Stops reading" = "Baigia skaityti";
 "Symbols" = "Simboliai";
 "System & App Protection Override" = "System & App Protection Override";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "Šio teksto išversti nepavyko";
 "Time left: %@" = "Liko laiko: %@";
 "Translate" = "Versti";
-"Translate again" = "Versti vėl";
 "Translate to" = "Versti į";
 "Translate while I dictate" = "Versti, kai diktuoju";
 "Translates what you say after it" = "Verčia tai, ką pasakote po to";

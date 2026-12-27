@@ -11,10 +11,8 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     var onNotAllowed: () -> Void = {}
     /// This language has to be downloaded before SayPill can translate it.
     var onMissing: (String) -> Void = { _ in }
-    /// The passage that can be heard now is translated, or would be if the person hadn't stopped it. Nil if it is in the right language anyway.
+    /// Whether the passage that can be heard now is translated. Nil at the end, and if this Mac can't translate.
     var onTranslation: (ReadingTranslation?) -> Void = { _ in }
-    /// The person switched the translation of this language off or on.
-    var onSwitch: (_ language: String, _ isOn: Bool) -> Void = { _, _ in }
     private(set) var shown: ReadingTranslation? { didSet { if shown != oldValue { onTranslation(shown) } } }
     /// For tests. `onPiece` gets the original text, `onSpoken` what the voice says.
     var onSpoken: (String, String) -> Void = { _, _ in }
@@ -48,14 +46,14 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         if state == .reading { paused = true; player.pause(); state = .paused } else if state == .paused { paused = false; player.resume(); state = .reading }
     }
 
-    /// Goes on in the original, or in the translation again, from the beginning of the passage that is being read. From then on for every text in this language.
-    func toggleTranslation() {
-        guard var now = shown, now.canStop, state == .reading || state == .paused else { return }
-        now.isOn.toggle(); shown = now; switched = true
-        let language = Translation.base(now.from)
-        if now.isOn { originals.remove(language) } else { originals.insert(language) }
-        onSwitch(language, now.isOn)
-        log.info("translation on: \(now.isOn)")
+    /// Goes on in another language, or in the original, from the beginning of the passage that is being read.
+    func change(target: String?, originals: Set<String>) {
+        guard let now = shown, state == .reading || state == .paused, target != translation?.target || originals != self.originals else { return }
+        let from = Translation.base(now.from), to = target.flatMap { Translation.base($0) == from ? nil : $0 }
+        if target != translation?.target { translation?.target = target; states = [:] }
+        self.originals = originals
+        shown = ReadingTranslation(from: now.from, to: to, isOn: to != nil && !(now.canStop && originals.contains(from)), canStop: now.canStop); switched = true
+        log.info("reading in \(to ?? "the original", privacy: .public), on: \(self.shown?.isOn == true)")
         sounding?.cancel()
     }
     /// Languages that the person wants to hear as they are.
@@ -180,12 +178,13 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     private func said(_ text: String) async throws -> (text: String, language: String) {
         nextTranslation = nil
         let cannotSpeak = ModelDownloader.Failure(errorDescription: String(localized: "The voices don’t speak this language"))
-        guard let translation else {
+        guard let translation, let target = translation.target else {
             guard let known = Voice.language(of: text, after: language) else { throw cannotSpeak }
             language = known
+            if translation != nil { nextTranslation = ReadingTranslation(from: known, to: nil, isOn: false, canStop: true) }
             return (text, known)
         }
-        let found = Translation.language(of: text, after: language, before: waiting.map(\.text).joined(separator: " ")), target = translation.target
+        let found = Translation.language(of: text, after: language, before: waiting.map(\.text).joined(separator: " "))
         language = found
         var state = LanguageState.impossible
         if Translation.base(found) != target {
@@ -193,13 +192,14 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             try Task.checkCancellation()
         }
         let canStop = Voice.speaks(Translation.base(found))
+        let original = ReadingTranslation(from: found, to: Translation.base(found) == target ? nil : target, isOn: false, canStop: canStop)
         if canStop, originals.contains(Translation.base(found)) {
-            if state == .ready { nextTranslation = ReadingTranslation(from: found, to: target, isOn: false, canStop: true) }
+            nextTranslation = original
             return (text, Translation.base(found))
         }
         let plan = ReadingPlan.make(found: found, target: target, state: state, declined: translation.declined.contains(found))
         switch plan {
-        case .original(let code): return (text, code)
+        case .original(let code): nextTranslation = original; return (text, code)
         case .cannotSpeak: throw cannotSpeak
         case .missing(let language): throw Translation.Missing(language: language)
         case .translate(let from):
@@ -213,6 +213,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
                 log.error("translation failed: \((error as NSError).domain, privacy: .public) \((error as NSError).code)")  // the original is better than silence
             }
             guard case .original(let code) = ReadingPlan.make(found: found, target: target, state: .impossible) else { throw ModelDownloader.Failure(errorDescription: String(localized: "This text couldn’t be translated")) }
+            nextTranslation = original
             return (text, code)
         }
     }

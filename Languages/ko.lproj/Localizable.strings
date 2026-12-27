@@ -271,7 +271,6 @@
 "Step %lld of %lld" = "%2$lld단계 중 %1$lld단계";
 "Stop and insert" = "중단하고 삽입";
 "Stop reading" = "읽기 중단";
-"Stop translating" = "번역 중지";
 "Stops reading" = "읽기를 중단합니다";
 "Symbols" = "기호";
 "System & App Protection Override" = "시스템 및 앱 보호 기능 오버라이드";
@@ -320,7 +319,6 @@
 "This text couldn’t be translated" = "이 텍스트를 번역할 수 없습니다";
 "Time left: %@" = "남은 시간: %@";
 "Translate" = "번역";
-"Translate again" = "다시 번역";
 "Translate to" = "번역할 언어";
 "Translate while I dictate" = "받아쓰면서 번역";
 "Translates what you say after it" = "그다음에 하는 말을 번역";
