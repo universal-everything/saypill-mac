@@ -27,6 +27,8 @@ if args[1] == "render" {
     try await DevTools.hours(folder, model: args.count > 3 ? args[3] : "nano", translate: args.count > 4 ? args[4] : nil)
 } else if args[1] == "spoken" {  // spoken <folder with .wav> [model]
     try await DevTools.spoken(folder, model: args.count > 3 ? args[3] : "nano")
+} else if args[1] == "places" {  // places <folder with .wav and .json> [model]: where clicked emojis land
+    try await DevTools.places(folder, model: args.count > 3 ? args[3] : "nano")
 } else if args[1] == "sound" {  // would a dictation interrupt the music right now? Opens nothing
     print(DevTools.sound())
 } else if args[1] == "words" {

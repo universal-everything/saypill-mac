@@ -148,6 +148,15 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         for (said, written) in ["The shop is open until 9.30.": "The shop is open until 9:30.", "See you at 6.15.": "See you at 6:15.", "It starts at 6.15 pm and I am ready.": "It starts at 6:15 pm and I am ready."] { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
     }
 
+    /// All steps together: what the speech models wrote, and what arrives in the text field.
+    @Test(arguments: [
+        ("en_US", "We raised three and a half million and have 200,000 users.", "We raised 3.5 million and have 200K users."), ("en_US", "It was two million three hundred thousand.", "It was 2.3 million."), ("en_US", "Exactly 200,345 people voted.", "Exactly 200,345 people voted."), ("en_US", "The invoice is €12,350.", "The invoice is €12,350."),
+        ("en_US@rg=dezzzz", "She has 200,000 followers and made $2,300,000.", "She has 200K followers and made $2,3 million."), ("en_US", "The deadline is March twenty first twenty twenty seven.", "The deadline is March 21, 2027."), ("en_US@rg=dezzzz", "The deadline is March 21, 2027.", "The deadline is 21 March 2027."),
+        ("en_US", "From the third to the fifth of June we are away.", "From the 3rd to the 5th of June we are away."), ("de_DE", "Das kostet ungefähr 200.000 Euro, am dritten Januar.", "Das kostet ungefähr 200.000 Euro, am 3. Januar."), ("de_DE", "Es waren zwei Millionen dreihunderttausend Leute da.", "Es waren 2,3 Millionen Leute da."),
+        ("en_US", "My email is Daniel at heavy example.io.", "My email is daniel@heavyexample.io."), ("en_US", "Daniel at heavyexample.io.", "daniel@heavyexample.io"), ("en_US", "He works at Apple.com.", "He works at Apple.com."),
+    ]) func wholeDictations(_ region: String, _ heard: String, _ right: String) { #expect(Fit.withoutStop(SpokenEmail.apply(to: Numbers.written(heard, locale: Locale(identifier: region))), names: []) == right) }
+    @Test func shortNumbersCanBeOff() { #expect(Numbers.written("We have 200,000 users and need more.", locale: Locale(identifier: "en_US"), short: false) == "We have 200,000 users and need more.") }
+
     @Test func numbersInTheDictionaryStay() {
         #expect(Numbers.apply(to: "We met at Studio Fifty Four with twenty people.", keep: ["Studio Fifty Four"]) == "We met at Studio Fifty Four with 20 people.")
     }
@@ -562,5 +571,14 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         #expect(own.hasPrefix("# PolyForm Shield License 1.0.0") && own.contains(Links.license.absoluteString))
         #expect(notice.hasPrefix("Required Notice: Copyright 2026 Universal Everything GmbH"))
         for credit in Credit.all { #expect(notice.contains(credit.name) && notice.contains(credit.source.absoluteString), "\(credit.name)") }
+        for file in Credit.all.compactMap(\.file) { #expect(FileManager.default.fileExists(atPath: root.appendingPathComponent("Licenses/\(file).txt").path), "\(file)") }
+    }
+    /// Whoever downloads the default voices agrees to these rules, so they must be the first thing in the window.
+    @Test func voiceRulesComeFirst() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let license = try String(contentsOf: root.appendingPathComponent("Licenses/OpenRAIL-M.txt"), encoding: .utf8), shown = Credit.rulesFirst(license)
+        #expect(shown.hasPrefix("Use Restrictions") && shown.hasSuffix(license) && shown.contains("\n\n(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any way;\n"))
+        let voices = try String(contentsOf: root.appendingPathComponent("Licenses/Kokoro.txt"), encoding: .utf8)
+        for name in ["hexgrad", "laishere", "mattmireles", "UniDic Consortium", "ipa-dict", "CharsiuG2P", "jieba", "mozillazg", "g2pW", "Apache License"] { #expect(voices.contains(name), "\(name)") }
     }
 }

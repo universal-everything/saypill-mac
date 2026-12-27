@@ -56,7 +56,7 @@ public enum DevTools {
             let audio = try AudioConverter().resampleAudioFile(file)
             var early: [String] = []
             for seconds in [2, 4] where audio.count > seconds * 16_000 { early.append(SpokenCommand.find(in: try await host.transcribe(Array(audio.prefix(seconds * 16_000)), with: model, language: .auto), available: all, isBeginning: true)?.target ?? "-") }
-            let heard = Signs.apply(to: Numbers.apply(to: try await host.transcribe(audio, with: model, language: .auto)))
+            let heard = SpokenEmail.apply(to: Numbers.written(try await host.transcribe(audio, with: model, language: .auto)))
             func emojis(_ text: String) -> String { SpokenEmoji.apply(to: text, languages: [ChatLanguage.spoken(text, chosen: .auto) ?? "en", String(file.lastPathComponent.prefix(2))]) }
             var out = emojis(heard)
             if let command = SpokenCommand.find(in: heard, available: all), let source = SpokenCommand.source(of: command.rest, command, chosen: .auto), let translator {
@@ -64,6 +64,41 @@ public enum DevTools {
             }
             print(file.deletingPathExtension().lastPathComponent, early.joined(separator: " "), "|", heard, "=>", out == heard ? "same" : out)
         }
+    }
+
+    /// Clicks an emoji every 0.4 seconds in each recording, through everything a dictation goes through, and compares where it lands with the times of the words.
+    /// They come from name.json with {"words": [["See", 0.4, 0.6], …]} next to name.wav, or else from Parakeet.
+    public static func places(_ folder: URL, model id: String) async throws {
+        struct Truth: Decodable { let words: [Word]; struct Word: Decodable { let text: String, start: Double, end: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); start = try c.decode(Double.self); end = try c.decode(Double.self) } } }
+        let host = EngineHost(), model = SpeechModel.with(id: id), files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "wav" }.sorted { $0.path < $1.path }
+        let sounds = try files.map { try AudioConverter().resampleAudioFile($0) }
+        var truths: [[(text: String, start: Double, end: Double)]] = []
+        if files.allSatisfy({ FileManager.default.fileExists(atPath: $0.deletingPathExtension().appendingPathExtension("json").path) }) == false {
+            let manager = AsrManager(config: .default, models: try AsrModels.loadLocal(from: SpeechModel.with(id: "parakeet-ultra-coreml").folder, version: .ultra)), layers = await manager.decoderLayerCount
+            for (file, sound) in zip(files, sounds) {
+                if let data = try? Data(contentsOf: file.deletingPathExtension().appendingPathExtension("json")) { truths.append(try JSONDecoder().decode(Truth.self, from: data).words.map { ($0.text, $0.start, $0.end) }); continue }
+                var state = TdtDecoderState.make(decoderLayers: layers), words: [(text: String, start: Double, end: Double)] = []
+                for token in try await manager.transcribe(sound, decoderState: &state).tokenTimings ?? [] {
+                    let isNew = token.token.first == " " || token.token.first == "▁", part = token.token.filter { $0 != " " && $0 != "▁" }
+                    if isNew || words.isEmpty { words.append((part, token.startTime, token.endTime)) } else { words[words.count - 1].text += part; words[words.count - 1].end = token.endTime }
+                }
+                truths.append(words.filter { $0.text.contains { $0.isLetter || $0.isNumber } })
+            }
+        } else { truths = try files.map { try JSONDecoder().decode(Truth.self, from: Data(contentsOf: $0.deletingPathExtension().appendingPathExtension("json"))).words.map { ($0.text, $0.start, $0.end) } } }
+        try await host.prepare(model)
+        var all: [Int: Int] = [:], began = Date(), clicks = 0
+        for ((file, sound), truth) in zip(zip(files, sounds), truths) {
+            let words = await Transcript { audio, _ in try await host.transcribe(audio, with: model, language: .auto) }, times = Array(stride(from: 0.6, to: Double(sound.count) / 16_000, by: 0.4))
+            for time in times { _ = await words.mark("🎉", at: Int(time * 16_000)) }
+            await words.add(sound); await words.finish()
+            let text = await words.text, heard = EmojiPlaces.words(text).map(\.text), spoken = truth.flatMap { word in EmojiPlaces.words(word.text).map { ($0.text, (word.start + word.end) / 2) } }
+            let off = zip(await words.places, times).map { place, time in place.place - EmojiPlaces.moved(spoken.filter { $0.1 <= time - 0.05 }.count, from: spoken.map(\.0), to: heard) }
+            off.forEach { all[$0, default: 0] += 1 }; clicks += off.count
+            let middle = await words.places[times.count / 2]
+            print("  \(file.deletingPathExtension().lastPathComponent): off by \(off.map(String.init).joined(separator: " "))\n     clicked after \(String(format: "%.1f", times[times.count / 2])) s: \(EmojiPlaces.put([middle], into: text))")
+        }
+        let near = all.filter { abs($0.key) <= 1 }.values.reduce(0, +)
+        print("\(id): exact \(100 * all[0, default: 0] / clicks)%, exact or next to it \(100 * near / clicks)%, \(all.sorted { $0.key < $1.key }.map { "\($0.key): \($0.value)" }.joined(separator: ", ")), \(Int(Date().timeIntervalSince(began) * 1000) / clicks) ms for each click")
     }
 
     public static func sound() -> String { "microphones: \(MicrophoneInput.all.map { $0.name + " = " + $0.id }), used: \(MicrophoneInput.chosen ?? 0), of the Mac: \(MicrophoneInput.current ?? 0), own: \(MicrophoneInput.builtIn ?? 0), would interrupt: \(MicrophoneInput.current.map(MicrophoneInput.wouldInterrupt) ?? false), headphones: \(MicrophoneInput.current.map(MicrophoneInput.isSlow) ?? false), lid closed: \(MicrophoneInput.isLidClosed)" }
@@ -721,6 +756,25 @@ public enum DevTools {
                 BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = outputs[n].0; c.output = outputs[n].1; controller.meter.levels.forEach(c.meter.push); return c }())
             }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("translate.png"))
+        // Emojis below the pill, waiting in it, and all of them.
+        let withEmojis: [(DictationController.Phase, Output)] = [(hold, Output()), (hold, { var o = Output(); o.waiting = ["🎉"]; return o }()), (free, { var o = Output(); o.waiting = ["🎉", "❤️"]; return o }()), (free, { var o = Output(); o.waiting = ["🎉", "❤️", "👍🏽", "🔥", "😂"]; return o }()),
+            (free, output { $0.find("de"); $0.name(false); $0.waiting = ["❤️"] }), (hold, output { $0.find("de"); $0.toggle(); $0.waiting = ["❤️"] })]
+        try save(VStack(spacing: 14) {
+            ForEach(withEmojis.indices, id: \.self) { n in BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = withEmojis[n].0; c.output = withEmojis[n].1; controller.meter.levels.forEach(c.meter.push); return c }()) }
+        }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("emojis.png"))
+        // A clicked emoji on its way up.
+        try save(HStack(spacing: 10) {
+            ForEach([0.0, 0.08, 0.2, 0.4, 0.6, 0.8], id: \.self) { t in
+                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = hold; controller.meter.levels.forEach(c.meter.push); if t > 0 { c.output.waiting = ["❤️"] }; return c }()).fixedSize().overlay(alignment: .bottomLeading) {
+                    let look = RisingEmoji.look(t)
+                    Text(verbatim: "❤️").font(.system(size: 18 * 1.6)).fixedSize().scaleEffect(look.scale / 1.6).opacity(look.opacity).position(x: (BarView.size(for: hold).width - EmojiRow.width) / 2 + 4 + EmojiRow.place * 1.5, y: 44 + EmojiRow.height / 2 - look.up)
+                }
+            }
+        }.padding(24).padding(.top, 40).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("rising.png"))
+        // A list only draws itself in a window. This one is never shown.
+        let picker = NSHostingView(rootView: EmojiPicker(controller: controller).padding(24).background(.white)), hidden = NSWindow(contentRect: NSRect(x: 0, y: 0, width: EmojiPicker.size.width + 48, height: EmojiPicker.size.height + 48), styleMask: .borderless, backing: .buffered, defer: false)
+        hidden.contentView = picker; picker.layoutSubtreeIfNeeded(); RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+        if let image = picker.bitmapImageRepForCachingDisplay(in: picker.bounds) { picker.cacheDisplay(in: picker.bounds, to: image); try image.representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("picker.png")) }
         // Nothing is heard, and a dictation that couldn't be written.
         let deaf = { () -> Output in var o = Output(); o.isDeaf = true; return o }(), both = output { $0.isDeaf = true; $0.find("de"); $0.name(false) }
         let trouble: [(DictationController.Phase, Output)] = [(hold, deaf), (free, deaf), (hold, both), (free, both), (.unwritten, Output()), (.patience(String(localized: "Translating. This can take a minute.")), Output()), (.patience(String(localized: "Translating. This can take a few minutes.")), Output()), (.message(String(localized: "A part couldn’t be written: \(Transcript.gap)")), Output())]
@@ -767,6 +821,9 @@ public enum DevTools {
         controller.keysAllowed = true; controller.inputAdded = true
         try save(SettingsView(controller: controller, updates: updates, page: .general).onAppear { controller.keysAllowed = true; controller.inputAdded = true; controller.micAllowed = true }, folder.appendingPathComponent("settings-ready.png"))
         try save(SettingsView(controller: controller, updates: updates, page: .reading), folder.appendingPathComponent("reading-on.png"))
+        // The whole page, with what is below the edge of the window, and the rules for the voices.
+        try save(Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).frame(width: 640, height: 1250), folder.appendingPathComponent("reading-all.png"))
+        try save(LicenceText(text: Credit.voiceRules) {}, folder.appendingPathComponent("voice-rules.png"))
         try save(Form { Section("App") { AppLanguagePicker(controller: controller) } }.formStyle(.grouped).frame(width: 560, height: 160), folder.appendingPathComponent("language.png"))
         try save(Form { Section { ExtendedAccess(controller: controller, open: true); MissingInList() } }.formStyle(.grouped).frame(width: 560, height: 900), folder.appendingPathComponent("access.png"))
         settings.voice = .m3

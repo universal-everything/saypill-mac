@@ -9,11 +9,13 @@
 "About" = "Info";
 "Access to all apps" = "Pristup svim aplikacijama";
 "Accessibility" = "Pristupačnost";
+"Activity" = "Aktivnosti";
 "Add" = "Dodaj";
 "Add Shortcut" = "Dodaj kraticu";
 "Add a name or word" = "Ime ili riječ";
 "Add paragraphs for me" = "Automatski odlomci";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Dodajte riječi u kojima SayPill često griješi, onako kako ih želite pisati. Kad SayPill čuje nešto slično, napisat će vašu riječ. SayPill koristi vaše riječi i kad vam čita zaslon.";
+"All emojis" = "Svi emotikoni";
 "Allow Screen Recording in Settings, under Read Screen" = "Dozvolite snimanje zaslona u Postavkama, pod „Čitaj naglas”";
 "Allow System & App Protection Override" = "Dozvoli nadjačavanje zaštite sustava i aplikacija";
 "Allow the microphone in Settings" = "Dozvolite mikrofon u Postavkama";
@@ -21,6 +23,7 @@
 "Allow…" = "Dozvoli…";
 "Always Show" = "Uvijek prikaži";
 "Always show the pill" = "Uvijek prikaži kapsulu";
+"Animals & nature" = "Životinje i priroda";
 "Answer in any language" = "Odgovorite na bilo kojem jeziku";
 "App" = "Aplikacija";
 "App language" = "Jezik aplikacije";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autori: Cohere i Cohere Labs. Govorni model. SayPill ga preuzima samo ako ga odaberete. Pretvorba za Mac (Core ML): FluidInference.";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Autor: Cohere, Apache 2.0. Verzija za Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Autor: FluidInference. Pokreće govorne modele i glasove. Uključeno bez izmjena.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Preuzimanjem prihvaćate [pravila njihove upotrebe](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Autor: hexgrad, Apache 2.0. Verzija Core ML: FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Autor: hexgrad. Prirodniji glasovi za neke jezike. SayPill ih preuzima samo ako ih odaberete. FluidInference je to pretvorio za Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Autor: Moondream, na temelju modela NVIDIA Parakeet, CC BY 4.0. Verzija za Core ML: FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Brži je i razumije 25 jezika. Preuzimanje je veće.";
 "Female" = "Ženski";
 "First turn on “%@” below" = "Najprije ispod uključite „%@”";
+"Flags" = "Zastave";
+"Food & drink" = "Hrana i piće";
 "Free up memory after" = "Oslobodi memoriju";
 "Free, and without an account" = "Besplatno i bez računa";
 "General" = "Općenito";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Ako odaberete „Bolji prijevod”, umjesto toga prevodi model u SayPillu, također na ovom Macu. SayPill ga preuzima s huggingface.co. Appleov prijevod uskače kada taj model nešto ne može prevesti.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Ako diktirate na njemačkom, vaš Mac može preuzeti podatke o riječima od Applea, da velika slova budu ispravna. Vaš tekst nikad se ne šalje.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Ako ga uključite, SayPill prevodi ono što diktirate ili ono što vam čita. To se odvija na ovom Macu, uz Appleov prijevod. Vaš Mac za to može preuzeti jezike od Applea. Apple može saznati da SayPill prevodi i između kojih jezika, ali nikada sam tekst.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Na engleskom „200,000” postaje „200K”, a „2,300,000” postaje „2.3 million”. Na njemačkom se skraćuju samo milijuni. Točni brojevi ostaju kakvi jesu.";
 "In System Settings, switch on SayPill under **%@**." = "U Postavkama sustava uključite SayPill pod **%@**.";
 "In use" = "U upotrebi";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill može raditi i s manjim pristupom, ali to sprječava greška u sustavu macOS 27.0. Kad ažurirate macOS, pristup možete promijeniti u postavkama aplikacije SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Normalno";
 "Not done yet" = "Još nije gotovo";
 "Not translated" = "Nije prevedeno";
+"Objects" = "Predmeti";
 "OK" = "U redu";
 "Off" = "Isključeno";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Na sustavu macOS 26 ili novijem duge diktate na odlomke može pomoći podijeliti Appleov AI. I to se odvija na ovom Macu.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Čita od te rečenice nadalje";
 "Ready" = "Spremno";
 "Recently Requested" = "Nedavno zatraženo";
+"Recently used" = "Nedavno korišteno";
 "Recognize the language of the chat" = "Prepoznaj jezik razgovora";
 "Records until you let go" = "Snima dok ne pustite";
 "Records until you tap it again" = "Snima dok je ponovno ne pritisnete";
@@ -244,12 +253,14 @@
 "Settings…" = "Postavke…";
 "Short messages" = "Kratke poruke";
 "Shortcuts" = "Kratice";
+"Shorten round numbers" = "Skrati okrugle brojeve";
 "Should SayPill also read your screen?" = "Želite li da vam SayPill čita i zaslon?";
 "Should SayPill also translate for you?" = "Želite li da SayPill i prevodi za vas?";
 "Show Setup Again…" = "Ponovno prikaži postavljanje…";
 "Shows how it works" = "Pokazuje kako radi";
 "Skip" = "Preskoči";
 "Slower" = "Sporije";
+"Smileys & people" = "Smajlići i ljudi";
 "Source" = "Izvorni kod";
 "Source code" = "Izvorni kod";
 "Speech model" = "Govorni model";
@@ -262,6 +273,7 @@
 "Stop reading" = "Prekini čitanje";
 "Stop translating" = "Prestani prevoditi";
 "Stops reading" = "Prekida čitanje";
+"Symbols" = "Simboli";
 "System & App Protection Override" = "Nadjačavanje zaštite sustava i aplikacija";
 "Talk" = "Govorite";
 "Talk in your language" = "Govorite na svojem jeziku";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Prevođenje. To može potrajati nekoliko minuta.";
 "Translating. This can take a minute." = "Prevođenje. To može potrajati minutu.";
 "Translation" = "Prijevod";
+"Travel & places" = "Putovanja i mjesta";
 "Try Again" = "Pokušaj ponovno";
 "Try it" = "Isprobajte";
 "Turn Off" = "Isključi";

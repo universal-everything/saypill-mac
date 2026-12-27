@@ -1,3 +1,4 @@
+import Combine
 import AVFoundation
 import CoreAudio
 import Testing
@@ -172,7 +173,7 @@ private final class Room: @unchecked Sendable {
     @Test func laysOutHoursOfTextQuickly() async {
         let one = ["My older sister opened the window on a cold morning, and then everybody went home and talked about it for a while.", "It cost twenty five euros.", "By the way, Anna called.", "The young doctor repaired the roof with great pleasure."]
         let text = (0..<3600).map { one[$0 % 4] }.joined(separator: " "), start = Date()
-        let numbers = Numbers.apply(to: text, keep: ["SayPill"], locale: Locale(identifier: "en_US"))
+        let numbers = SpokenEmail.apply(to: Numbers.written(text, keep: ["SayPill"], locale: Locale(identifier: "en_US")), keep: ["SayPill"])
         let a = Date(); let words = WordList.apply(["SayPill", "Universal Everything"], to: numbers, judge: { _ in .unknown })
         let b = Date(); let out = await TextLayout.format(words, for: .text) { _ in nil }
         let end = Date(), whole = [a.timeIntervalSince(start), b.timeIntervalSince(a), end.timeIntervalSince(b)]
@@ -301,12 +302,57 @@ private actor Broken {
         #expect(typed.count == 1 && (typed[0] as! String).hasPrefix("W"))
         await until { c.phase == .idle }; #expect(c.phase == .idle)
     }
+    /// Hears one word every half second, from how loud the made-up sound is.
+    nonisolated private static let sentence = "We can meet there soon after lunch or later but then we go".split(separator: " ").map(String.init)
+    nonisolated private static func hear(_ audio: [Float]) -> String {
+        var out: [String] = []
+        for sample in stride(from: 0, to: audio.count, by: 320) {
+            let time = (Double(abs(audio[sample])) - 0.1) * 1000, n = Int(time / 0.5)
+            if time >= 0, time.truncatingRemainder(dividingBy: 0.5) > 0.2, sentence.indices.contains(n), out.last != sentence[n] { out.append(sentence[n]) }
+        }
+        return out.isEmpty ? "" : out.joined(separator: " ") + "."
+    }
+    @Test func clickedEmojisComeWhereYouWere() async throws {
+        let room = Room(); room.current = Room.desk
+        guard let (c, typed) = app(room, { audio, _ in Self.hear(audio) }) else { return }
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        var risen: [String] = []; let watch = c.risen.sink { risen.append($0.emoji) }; defer { watch.cancel() }
+        await room.talk(1.0); c.pick("🎉", from: .zero); #expect(risen == ["🎉"])
+        #expect(c.output.waiting == ["🎉"] && typed.count == 0)
+        await room.talk(1.0); c.pick("🔥"); c.takeEmojiBack(); #expect(c.output.waiting == ["🎉"], "a click in the pill takes it back")
+        await room.talk(0.6); c.pick("❤️"); c.pick("❤️"); await room.talk(2.0, real: true); c.finish()
+        await until { typed.count == 1 }
+        #expect(typed as? [String] == ["We can 🎉 meet there ❤️❤️ soon after lunch or later."], "\(typed)")
+        #expect(c.settings.history.first?.text == typed[0] as? String)
+    }
+    @Test func emojisWithoutTalkingComeAtOnce() async throws {
+        let room = Room(); room.current = Room.desk; room.states = [Room.desk: .silence, Room.own: .silence]
+        guard let (c, typed) = app(room, { audio, _ in Self.hear(audio) }) else { return }
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(0.5); c.pick("❤️"); c.pick("🎉"); await until { typed.count == 2 }
+        #expect(typed as? [String] == ["❤️", "🎉"] && c.output.waiting.isEmpty && c.phase == .recording(handsFree: false), "\(typed), \(c.output.waiting), \(c.phase)")
+        c.finish(); await until { c.phase == .idle }; try await Task.sleep(for: .milliseconds(300))
+        #expect(typed.count == 2 && c.phase == .idle && c.settings.history.isEmpty, "nothing more is written, and no note comes")
+        // Only a noise, and no words: it doesn't wait for the end either.
+        room.states = [:]; guard let (d, noise) = app(room, { _, _ in "" }) else { return }
+        d.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(0.5); d.pick("👍"); await until { noise.count == 1 }
+        #expect(noise as? [String] == ["👍"] && d.output.waiting.isEmpty); d.cancelClicked()
+        // Without any dictation, from the window with all emojis.
+        d.pick("🚀"); await until { noise.count == 2 }; #expect(noise[1] as? String == "🚀" && d.phase == .idle)
+        // Nowhere to write: it waits, and the note comes at the end.
+        d.insert = { _, _ in .nowhereToPaste }; room.states = [Room.desk: .silence, Room.own: .silence]
+        d.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        d.pick("👍"); await until { d.output.waiting == ["👍"] }; #expect(d.output.waiting == ["👍"])
+        d.finish(); await until { if case .pasteYourself = d.phase { true } else { false } }
+        #expect({ if case .pasteYourself = d.phase { true } else { false } }()); d.dismissNotice()
+    }
     @Test func thePillSaysThatThereIsNoSound() async throws {
         let room = Room(); room.states = [Room.own: .silence, Room.headphones: .silence]
         guard let (c, _) = app(room, { _, _ in "" }) else { return }
         c.begin(); for _ in 0..<100 where !c.output.isDeaf { await room.talk(0.1, real: true) }
         #expect(c.output.isDeaf)
-        let deaf = BarView.size(for: c.phase, output: c.output); #expect(deaf.width >= 190 && deaf.height == 44)
+        let deaf = BarView.pillSize(for: c.phase, output: c.output); #expect(deaf.width >= 190 && deaf.height == 44)
         room.states = [:]; for _ in 0..<100 where c.output.isDeaf { await room.talk(0.1, real: true) }
         #expect(!c.output.isDeaf); c.cancelClicked()
     }

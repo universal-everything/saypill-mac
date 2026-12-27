@@ -94,6 +94,10 @@ public struct SettingsView: View {
                     Text("Add paragraphs for me")
                     Text("Splits longer dictations into short paragraphs. Your words stay the same. In English and German, greetings and sign-offs also get their own lines, and you can say “new paragraph” or “new line”.")
                 }
+                Toggle(isOn: $settings.shortNumbers) {
+                    Text("Shorten round numbers")
+                    Text("In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are.")
+                }
             }
             DictationTranslation(controller: controller)
             if controller.allAllowed { permissions }

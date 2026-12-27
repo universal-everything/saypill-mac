@@ -9,11 +9,13 @@
 "About" = "Thông tin";
 "Access to all apps" = "Quyền truy cập mọi ứng dụng";
 "Accessibility" = "Trợ năng";
+"Activity" = "Hoạt động";
 "Add" = "Thêm";
 "Add Shortcut" = "Thêm cụm từ tắt";
 "Add a name or word" = "Thêm tên hoặc từ";
 "Add paragraphs for me" = "Tự động chia đoạn";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Thêm những từ SayPill hay viết sai, viết đúng theo ý bạn. Khi nghe thấy từ có âm gần giống, SayPill sẽ viết từ của bạn. SayPill cũng dùng các từ này khi đọc màn hình cho bạn.";
+"All emojis" = "Tất cả emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "Hãy cho phép Ghi Màn hình trong Cài đặt, mục “Đọc màn hình”";
 "Allow System & App Protection Override" = "Cho phép Ghi đè biện pháp bảo vệ hệ thống & ứng dụng";
 "Allow the microphone in Settings" = "Hãy cho phép dùng micrô trong Cài đặt";
@@ -21,6 +23,7 @@
 "Allow…" = "Cho phép…";
 "Always Show" = "Luôn hiển thị";
 "Always show the pill" = "Luôn hiển thị thanh nổi";
+"Animals & nature" = "Động vật & thiên nhiên";
 "Answer in any language" = "Trả lời bằng mọi ngôn ngữ";
 "App" = "Ứng dụng";
 "App language" = "Ngôn ngữ ứng dụng";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Của Cohere và Cohere Labs. Một mô hình giọng nói. SayPill chỉ tải về nếu bạn chọn. FluidInference đã chuyển đổi cho máy Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Của Cohere, Apache 2.0. Phiên bản Core ML của FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Của FluidInference. Chạy các mô hình giọng nói và giọng đọc. Được đưa vào nguyên bản.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Khi tải về, bạn chấp nhận [quy tắc sử dụng](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Của hexgrad, Apache 2.0. Phiên bản Core ML của FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Của hexgrad. Giọng đọc tự nhiên hơn cho một số ngôn ngữ. SayPill chỉ tải về nếu bạn chọn. FluidInference đã chuyển đổi cho máy Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Của Moondream, dựa trên NVIDIA Parakeet, CC BY 4.0. Phiên bản Core ML của FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Nhanh hơn và hiểu 25 ngôn ngữ. Dung lượng tải về lớn hơn.";
 "Female" = "Nữ";
 "First turn on “%@” below" = "Trước tiên hãy bật “%@” bên dưới";
+"Flags" = "Cờ";
+"Food & drink" = "Đồ ăn & đồ uống";
 "Free up memory after" = "Giải phóng bộ nhớ sau";
 "Free, and without an account" = "Miễn phí, không cần tài khoản";
 "General" = "Chung";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Nếu bạn chọn “Bản dịch tốt hơn”, một mô hình trong SayPill sẽ dịch thay, cũng trên máy Mac này. SayPill tải mô hình từ huggingface.co. Tính năng dịch của Apple sẽ hỗ trợ khi mô hình đó không dịch được nội dung nào đó.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Nếu bạn đọc chính tả bằng tiếng Đức, máy Mac của bạn có thể tải dữ liệu từ ngữ từ Apple để viết hoa cho đúng. Văn bản của bạn không bao giờ được gửi đi.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Nếu bạn bật, SayPill sẽ dịch những gì bạn đọc chính tả hoặc những gì nó đọc cho bạn. Việc này diễn ra trên máy Mac này, bằng tính năng dịch của Apple. Máy Mac của bạn có thể tải ngôn ngữ từ Apple để làm việc đó. Apple có thể biết rằng SayPill đang dịch và giữa những ngôn ngữ nào, nhưng không bao giờ biết nội dung văn bản.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "Trong tiếng Anh, “200,000” thành “200K” và “2,300,000” thành “2.3 million”. Trong tiếng Đức, chỉ hàng triệu được rút gọn. Số chính xác giữ nguyên.";
 "In System Settings, switch on SayPill under **%@**." = "Trong Cài đặt hệ thống, hãy bật SayPill trong mục **%@**.";
 "In use" = "Đang dùng";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "SayPill có thể hoạt động với ít quyền hơn, nhưng một lỗi trong macOS 27.0 ngăn việc đó. Sau khi cập nhật macOS, bạn có thể chuyển đổi trong cài đặt của SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Bình thường";
 "Not done yet" = "Chưa xong";
 "Not translated" = "Chưa dịch";
+"Objects" = "Đồ vật";
 "OK" = "OK";
 "Off" = "Tắt";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "Trên macOS 26 trở lên, AI của Apple có thể giúp chia văn bản dài thành đoạn. Việc này cũng diễn ra trên máy Mac này.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Đọc từ câu đó trở đi";
 "Ready" = "Sẵn sàng";
 "Recently Requested" = "Đã yêu cầu gần đây";
+"Recently used" = "Dùng gần đây";
 "Recognize the language of the chat" = "Nhận biết ngôn ngữ của cuộc trò chuyện";
 "Records until you let go" = "Ghi âm cho đến khi bạn thả ra";
 "Records until you tap it again" = "Ghi âm cho đến khi bạn nhấn lại";
@@ -244,12 +253,14 @@
 "Settings…" = "Cài đặt…";
 "Short messages" = "Tin nhắn ngắn";
 "Shortcuts" = "Cụm từ tắt";
+"Shorten round numbers" = "Rút gọn số tròn";
 "Should SayPill also read your screen?" = "Bạn có muốn SayPill đọc cả màn hình không?";
 "Should SayPill also translate for you?" = "Bạn có muốn SayPill dịch cho bạn không?";
 "Show Setup Again…" = "Hiển thị lại phần thiết lập…";
 "Shows how it works" = "Cho xem cách hoạt động";
 "Skip" = "Bỏ qua";
 "Slower" = "Chậm hơn";
+"Smileys & people" = "Mặt cười & mọi người";
 "Source" = "Nguồn";
 "Source code" = "Mã nguồn";
 "Speech model" = "Mô hình giọng nói";
@@ -262,6 +273,7 @@
 "Stop reading" = "Dừng đọc";
 "Stop translating" = "Ngừng dịch";
 "Stops reading" = "Dừng đọc";
+"Symbols" = "Biểu tượng";
 "System & App Protection Override" = "Ghi đè biện pháp bảo vệ hệ thống & ứng dụng";
 "Talk" = "Nói";
 "Talk in your language" = "Nói bằng ngôn ngữ của bạn";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Đang dịch. Có thể mất vài phút.";
 "Translating. This can take a minute." = "Đang dịch. Có thể mất một phút.";
 "Translation" = "Dịch";
+"Travel & places" = "Du lịch & địa điểm";
 "Try Again" = "Thử lại";
 "Try it" = "Hãy thử xem";
 "Turn Off" = "Tắt";

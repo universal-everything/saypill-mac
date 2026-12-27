@@ -58,7 +58,7 @@ enum Fit {
         return next != nil || goesOn
     }
     /// "Well...", "p.m." and "etc." keep theirs, but not "SayPill.com."
-    private static func needsStop(_ text: String) -> Bool {
+    static func needsStop(_ text: String) -> Bool {
         let word = text.split(whereSeparator: \.isWhitespace).last.map { $0.dropLast() } ?? ""
         return word.isEmpty || word.hasSuffix(".") || word.contains(".") && word.split(separator: ".").allSatisfy { $0.count <= 2 } || ["etc", "usw", "bzw", "ca", "inkl", "evtl", "dr", "mr", "mrs", "inc", "nr"].contains(word.lowercased())
     }

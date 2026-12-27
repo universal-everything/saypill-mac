@@ -9,11 +9,13 @@
 "About" = "O SayPill";
 "Access to all apps" = "Přístup ke všem aplikacím";
 "Accessibility" = "Zpřístupnění";
+"Activity" = "Aktivity";
 "Add" = "Přidat";
 "Add Shortcut" = "Přidat zkratku";
 "Add a name or word" = "Přidejte jméno nebo slovo";
 "Add paragraphs for me" = "Automatické odstavce";
 "Add words that SayPill often gets wrong, spelled the way you want them. When SayPill hears something that sounds similar, it writes your word. SayPill also uses your words when it reads your screen to you." = "Přidejte slova, která SayPill často plete, tak, jak se mají psát. Když SayPill uslyší něco podobného, napíše vaše slovo. Vaše slova používá i při předčítání z obrazovky.";
+"All emojis" = "Všechny emoji";
 "Allow Screen Recording in Settings, under Read Screen" = "V Nastavení v sekci „Předčítání“ povolte záznam obrazovky";
 "Allow System & App Protection Override" = "Povolit obcházení ochrany systému a aplikací";
 "Allow the microphone in Settings" = "V Nastavení povolte mikrofon";
@@ -21,6 +23,7 @@
 "Allow…" = "Povolit…";
 "Always Show" = "Vždy zobrazit";
 "Always show the pill" = "Vždy zobrazit pilulku";
+"Animals & nature" = "Zvířata a příroda";
 "Answer in any language" = "Odpovídejte v jakémkoli jazyce";
 "App" = "Aplikace";
 "App language" = "Jazyk aplikace";
@@ -36,6 +39,7 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autoři: Cohere a Cohere Labs. Řečový model. SayPill ho stáhne, jen když si ho vyberete. Převod pro Mac (Core ML): FluidInference.";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Autor: Cohere, Apache 2.0. Verze Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Autor: FluidInference. Spouští řečové modely a hlasy. Součástí beze změn.";
+"By downloading them, you accept the [rules for their use](voices:rules)." = "Stažením přijímáte [pravidla jejich používání](voices:rules).";
 "By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Od hexgrad, Apache 2.0. Verze Core ML od FluidInference.";
 "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Od hexgrad. Přirozenější hlasy pro některé jazyky. SayPill je stáhne, jen když si je vyberete. FluidInference to převedla pro Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Autor: Moondream, na základě NVIDIA Parakeet, CC BY 4.0. Verze Core ML: FluidInference.";
@@ -105,6 +109,8 @@
 "Faster, and understands 25 languages. A bigger download." = "Rychlejší a rozumí 25 jazykům. Větší soubor ke stažení.";
 "Female" = "Ženské";
 "First turn on “%@” below" = "Nejdřív níže zapněte „%@“";
+"Flags" = "Vlajky";
+"Food & drink" = "Jídlo a pití";
 "Free up memory after" = "Uvolnit paměť";
 "Free, and without an account" = "Zdarma a bez účtu";
 "General" = "Obecné";
@@ -124,6 +130,7 @@
 "If you choose “Better translation”, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Když vyberete „Lepší překlad“, překládá místo toho model v SayPillu, také na tomto Macu. SayPill ho stáhne z huggingface.co. Když tento model něco přeložit nedokáže, zastoupí ho překlad od Applu.";
 "If you dictate in German, your Mac may download word data from Apple, to get capital letters right. Your text is never sent." = "Když diktujete německy, váš Mac si může od Applu stáhnout data o slovech, aby byla správně velká písmena. Váš text se nikdy neodesílá.";
 "If you turn it on, SayPill translates what you dictate or what it reads to you. That happens on this Mac, with Apple’s translation. Your Mac may download languages from Apple for it. Apple can learn that SayPill translates and between which languages, but never the text." = "Když ho zapnete, SayPill překládá to, co diktujete nebo co vám čte. Probíhá to na tomto Macu, pomocí překladu od Applu. Váš Mac k tomu může od Applu stáhnout jazyky. Apple se může dozvědět, že SayPill překládá a mezi kterými jazyky, ale nikdy ne samotný text.";
+"In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are." = "V angličtině se z „200,000“ stane „200K“ a z „2,300,000“ „2.3 million“. V němčině se zkracují jen miliony. Přesná čísla zůstanou, jak jsou.";
 "In System Settings, switch on SayPill under **%@**." = "V Nastavení systému zapněte SayPill v sekci **%@**.";
 "In use" = "Používá se";
 "It can work with less access, but a bug in macOS 27.0 prevents that. Once you’ve updated macOS, you can switch in SayPill’s settings." = "Stačil by mu i menší přístup, ale brání tomu chyba v macOS 27.0. Po aktualizaci macOS to můžete přepnout v nastavení SayPill.";
@@ -165,6 +172,7 @@
 "Normal" = "Normálně";
 "Not done yet" = "Ještě není hotovo";
 "Not translated" = "Nepřeloženo";
+"Objects" = "Předměty";
 "OK" = "OK";
 "Off" = "Vypnuto";
 "On macOS 26 or later, Apple’s AI can help split long dictations into paragraphs. That also happens on this Mac." = "V systému macOS 26 nebo novějším může s dělením dlouhých diktátů na odstavce pomáhat AI od Applu. I to probíhá na tomto Macu.";
@@ -197,6 +205,7 @@
 "Reads from that sentence on" = "Čte od této věty dál";
 "Ready" = "Připraveno";
 "Recently Requested" = "Naposledy vyžádané";
+"Recently used" = "Naposledy použité";
 "Recognize the language of the chat" = "Rozpoznat jazyk chatu";
 "Records until you let go" = "Nahrává, dokud nepustíte";
 "Records until you tap it again" = "Nahrává do dalšího stisknutí";
@@ -244,12 +253,14 @@
 "Settings…" = "Nastavení…";
 "Short messages" = "Krátké zprávy";
 "Shortcuts" = "Textové zkratky";
+"Shorten round numbers" = "Zkracovat zaokrouhlená čísla";
 "Should SayPill also read your screen?" = "Má vám SayPill i předčítat z obrazovky?";
 "Should SayPill also translate for you?" = "Má vám SayPill i překládat?";
 "Show Setup Again…" = "Znovu ukázat úvodní nastavení…";
 "Shows how it works" = "Ukáže, jak to funguje";
 "Skip" = "Přeskočit";
 "Slower" = "Pomaleji";
+"Smileys & people" = "Smajlíci a lidé";
 "Source" = "Zdroj";
 "Source code" = "Zdrojový kód";
 "Speech model" = "Řečový model";
@@ -262,6 +273,7 @@
 "Stop reading" = "Ukončit předčítání";
 "Stop translating" = "Přestat překládat";
 "Stops reading" = "Ukončí předčítání";
+"Symbols" = "Symboly";
 "System & App Protection Override" = "Obcházení ochrany systému a aplikací";
 "Talk" = "Mluvte";
 "Talk in your language" = "Mluvte svým jazykem";
@@ -315,6 +327,7 @@
 "Translating. This can take a few minutes." = "Překládá se. Může to trvat několik minut.";
 "Translating. This can take a minute." = "Překládá se. Může to trvat minutu.";
 "Translation" = "Překlad";
+"Travel & places" = "Cestování a místa";
 "Try Again" = "Zkusit znovu";
 "Try it" = "Vyzkoušejte to";
 "Turn Off" = "Vypnout";

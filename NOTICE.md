@@ -16,5 +16,6 @@ The parts below belong to their authors and keep their own licences.
   Downloaded by the app if reading the screen is turned on, not part of this code. https://huggingface.co/Supertone/supertonic-3
 - Kokoro-82M, by hexgrad, converted to Core ML by FluidInference, with its Chinese version Kokoro-82M-v1.1-zh. Apache License 2.0.
   Downloaded by the app only if someone chooses it, not part of this code. https://huggingface.co/hexgrad/Kokoro-82M and https://huggingface.co/FluidInference/kokoro-82m-coreml
+  The download contains word lists and conversions by others (Apache License 2.0, MIT License and BSD License), all named in Licenses/Kokoro.txt.
 - Index-Translate 2B, by the Index team of Bilibili. Apache License 2.0.
   Downloaded by the app only if someone chooses it, not part of this code. https://huggingface.co/IndexTeam/Index-Translate-2B
