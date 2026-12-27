@@ -14,11 +14,15 @@ struct SpokenCommand: Equatable {
 
     /// `available`: languages this Mac can translate into. `isBeginning`: the user is still talking, so nothing has to follow yet.
     static func find(in text: String, available: Set<String>, isBeginning: Bool = false) -> SpokenCommand? {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines), start = String(text.prefix(120))
+        let whole = text.trimmingCharacters(in: .whitespacesAndNewlines), isQuoted = whole.first.map(Quotes.all.contains) ?? false
+        let text = isQuoted ? String(whole.dropFirst()).trimmingCharacters(in: .whitespaces) : whole, start = String(text.prefix(120))
         for grammar in grammars {
             guard let (target, length, isOrder, hasObject) = grammar.match(start), available.contains(target) else { continue }
-            let after = text.dropFirst(length), rest = after.drop { $0.isWhitespace || breaks.contains($0) }
-            let isApart = after.first { !$0.isWhitespace }.map(breaks.contains) ?? isBeginning
+            var after = text.dropFirst(length).drop(while: \.isWhitespace)
+            if isQuoted, let next = after.first, Quotes.all.contains(next) { after = after.dropFirst().drop(while: \.isWhitespace) }  // only the order was in quotation marks
+            // Speech models like to write what follows as a quotation: "In English: “I’m coming tomorrow.”"
+            let said = String(after.drop { $0.isWhitespace || breaks.contains($0) }), rest = Quotes.remove(around: said)
+            let isApart = after.first.map { breaks.contains($0) || Quotes.all.contains($0) && rest.first != $0 } ?? isBeginning
             if rest.isEmpty {
                 guard isBeginning, isApart else { return nil }
                 return SpokenCommand(target: target, language: grammar.code, rest: "")
@@ -43,6 +47,50 @@ struct SpokenCommand: Equatable {
         let letters = rest.filter(\.isLetter).count
         if chosen == .auto, command.language != command.target, letters < (Translation.isLatin(rest) ? 25 : 8), ChatLanguage.isAlready(rest, in: command.language) { return command.language }
         return ChatLanguage.spoken(rest, chosen: chosen, own: [command.language] + Translation.ownLanguages)
+    }
+    /// Quotation marks around everything the user said, or what is left of them. Those around a name or a word in it stay.
+    enum Quotes {
+        static let all: Set<Character> = ["\"", "„", "“", "”", "«", "»", "「", "」", "『", "』", "‹", "›", "‚"]
+        /// Also apostrophes, so these only count as a pair.
+        private static let single: Set<Character> = ["'", "‘", "’"]
+        private static let ends: Set<Character> = [".", "!", "?", "…", "。", "！", "？", "؟"]
+
+        static func remove(around text: String) -> String {
+            let letters = Array(text.trimmingCharacters(in: .whitespacesAndNewlines))
+            guard let first = letters.first else { return "" }
+            let last = letters.lastIndex { !$0.isWhitespace && !ends.contains($0) && $0 != "," } ?? 0
+            if single.contains(first) || first == "‚", last > 0, single.contains(letters[last]) { return without([0, last], letters) }
+            // Which belong together. The same mark can open in one language and close in another, so its place decides.
+            var open: [Int] = [], pairs: [Int: Int] = [:], alone: [Int] = []
+            for i in letters.indices where all.contains(letters[i]) {
+                let before = i > 0 ? letters[i - 1] : " ", next = i + 1 < letters.count ? letters[i + 1] : " "
+                let opens = if i == 0 { true } else if i >= last { false } else if "「『„‚".contains(letters[i]) { true } else if "」』".contains(letters[i]) { false }
+                    else if before.isWhitespace, next.isWhitespace { letters[i] == "«" } else { before.isWhitespace || "([".contains(before) }
+                if opens { open.append(i) } else if let start = open.popLast() { pairs[start] = i } else { alone.append(i) }
+            }
+            var gone: [Int] = []
+            if all.contains(first) {
+                if let end = pairs[0] { if end >= last || isSentence(letters, end) { gone = [0, end] } } else { gone = [0] }
+            }
+            // 27" is a size.
+            if let end = alone.last, end >= last, !(letters[end] == "\"" && letters[end - 1].isNumber) { gone.append(end) }
+            return gone.isEmpty ? String(letters) : without(gone, letters)
+        }
+        /// “Are you coming?” That is all in quotation marks, unlike “Are you coming?” in the middle of a sentence.
+        private static func isSentence(_ letters: [Character], _ end: Int) -> Bool {
+            let next = end + 1 < letters.count ? letters[end + 1] : " "
+            guard ends.contains(letters[end - 1]) || ends.contains(next) else { return false }
+            return letters[(end + 1)...].first { !$0.isWhitespace && !ends.contains($0) }.map { !$0.isLowercase && ($0.isLetter || $0.isNumber || all.contains($0)) } ?? true
+        }
+        private static func without(_ gone: [Int], _ letters: [Character]) -> String {
+            var new: [Character] = []
+            for (i, letter) in letters.enumerated() {
+                if gone.contains(i) { if i > 0 { while new.last?.isWhitespace == true { new.removeLast() } } }
+                else if gone.contains(i - 1), i > 1, letter == ".", new.last.map(ends.contains) ?? false { continue }  // “I’m coming.”.
+                else { new.append(letter) }
+            }
+            return String(new).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
     }
     private static let breaks: Set<Character> = [",", ".", ":", ";", "!", "?", "…", "-", "–", "—", "、", "。", "，", "：", "；", "！", "？", "،", "؛", "؟"]
 

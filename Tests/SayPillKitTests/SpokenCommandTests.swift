@@ -22,6 +22,24 @@ struct SpokenCommandTests {
                       "Translate this to French.", "Translate this to French. Thanks!", "Translate to French and send it to Anna.", "In English", "Deutsch, Mathe und Bio.", "In Italy, it is warm.", "In Englisch.", "Haha", ""])
     func onlyTalkingAboutIt(_ text: String) { #expect(find(text) == nil, "\(text)") }
 
+    /// Speech models often write what follows the order as a quotation, and sometimes only half of it.
+    @Test(arguments: [
+        ("In Englisch: „Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"), ("In Englisch: „Also ich komme morgen, okay?", "Also ich komme morgen, okay?"), ("In Englisch: Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"),
+        ("In Englisch, \"ich komme morgen.\"", "Ich komme morgen."), ("In Englisch: „Ich komme morgen“.", "Ich komme morgen."), ("In Englisch: „Ich komme morgen.“.", "Ich komme morgen."), ("In Englisch „Ich komme morgen.“", "Ich komme morgen."),
+        ("In Englisch „Ich komme morgen", "Ich komme morgen"), ("In Englisch: »Ich komme morgen.«", "Ich komme morgen."), ("In Englisch: ‚Ich komme morgen.‘", "Ich komme morgen."), ("In Englisch: 'Ich komme morgen.'", "Ich komme morgen."),
+        ("„In Englisch: Ich komme morgen.“", "Ich komme morgen."), ("„In Englisch“: „Ich komme morgen.“", "Ich komme morgen."), ("\"In Englisch,\" ich komme morgen.", "Ich komme morgen."),
+        ("In Englisch: „Ich komme morgen.“ Und ich bringe Brot mit.", "Ich komme morgen. Und ich bringe Brot mit."), ("In Englisch: „Ich komme morgen. Und du?“", "Ich komme morgen. Und du?"),
+        ("Übersetze ins Englische: „Ich komme morgen.“", "Ich komme morgen."), ("En anglais : « Tu viens demain ? »", "Tu viens demain ?"), ("En inglés: “¿Vienes mañana?”", "¿Vienes mañana?"), ("英語で、「明日行きます。」", "明日行きます。"), ("英語で「明日行きます」", "明日行きます"),
+        // These belong to what the user said.
+        ("In Englisch: „Hamlet“ ist ein gutes Stück.", "„Hamlet“ ist ein gutes Stück."), ("In Englisch: Ich habe „Hamlet“ gelesen.", "Ich habe „Hamlet“ gelesen."), ("In Englisch: Ich lese gerade „Hamlet“.", "Ich lese gerade „Hamlet“."),
+        ("In Englisch: „Ich habe „Hamlet“ gelesen.“", "Ich habe „Hamlet“ gelesen."), ("In Englisch: „Ich habe „Hamlet“ gelesen.", "Ich habe „Hamlet“ gelesen."), ("In Englisch: „Ich lese gerade „Hamlet““", "Ich lese gerade „Hamlet“"),
+        ("In Englisch: „Kommst du?“, hat er gefragt.", "„Kommst du?“, hat er gefragt."), ("In Englisch: Mein Bildschirm hat 27\"", "Mein Bildschirm hat 27\""), ("In Englisch: 's ist schon spät.", "'s ist schon spät."), ("In Englisch: Das sind Lukas’", "Das sind Lukas’")])
+    func withoutQuotationMarks(_ text: String, _ rest: String) { let c = find(text); #expect(c?.target == "en" && c?.rest == rest, "\(text): \(c?.rest ?? "no order")") }
+    @Test func quotationMarksDontMakeAnOrder() {
+        for text in ["In Englisch „Haus“ heißt das.", "„In Englisch“ ist kein Satz.", "„Ich komme morgen.“", "In Englisch: „“", "In Englisch: \"", "\"", "„", "''"] { #expect(find(text) == nil, "\(text)") }
+        #expect(find("In Englisch: „", isBeginning: true)?.target == "en" && find("In Englisch: „Also ich", isBeginning: true)?.target == "en" && find("„In Englisch", isBeginning: true)?.target == "en")
+    }
+
     @Test func whileStillTalking() {
         #expect(find("In Englisch.", isBeginning: true)?.target == "en" && find("In Englisch", isBeginning: true)?.target == "en" && find("Translate to French", isBeginning: true)?.target == "fr")
         #expect(find("In Englisch bin ich", isBeginning: true) == nil && find("Ich komme", isBeginning: true) == nil)
