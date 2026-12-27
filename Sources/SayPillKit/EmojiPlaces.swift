@@ -101,7 +101,7 @@ enum EmojiPlaces {
         var out = "", from = text.startIndex
         for (place, emoji) in groups.sorted(by: { $0.key < $1.key }) {
             guard place > 0 else { out = emoji + " "; continue }
-            let end = words[place - 1].range.upperBound, rest = text[end...], marks = rest.prefix { ".!?…。！？\"”“’')»」』".contains($0) }
+            let end = words[place - 1].range.upperBound, rest = text[end...], marks = rest.prefix { ".!?…。！？؟\"”“’')»」』".contains($0) }
             let gap = hasNoSpaces(text[text.index(before: end)]) ? "" : " ", after = text.index(end, offsetBy: marks.count)
             // The emoji takes the place of the full stop: "See you soon 🎉". Other marks say something.
             let isStop = (marks == "." || marks == "。") && !Fit.needsStop(String(text[..<end].suffix(30)) + marks)
@@ -118,7 +118,7 @@ enum EmojiPlaces {
         func isEnd(_ n: Int) -> Bool {
             guard n < words.count else { return true }
             let between = text[words[n - 1].range.upperBound..<words[n].range.lowerBound]
-            return between.contains { "!?…。！？\n".contains($0) } || between.contains(".") && between.contains(where: \.isWhitespace) && !Fit.needsStop(String(text[..<words[n - 1].range.upperBound].suffix(30)) + ".")
+            return between.contains { "!?…。！？؟\n".contains($0) } || between.contains(".") && between.contains(where: \.isWhitespace) && !Fit.needsStop(String(text[..<words[n - 1].range.upperBound].suffix(30)) + ".")
         }
         let reach = hasNoSpaces(text[words[place - 1].range.lowerBound]) ? 3 : 1
         // People react a little late, so the end that has just been is more likely than the next one.

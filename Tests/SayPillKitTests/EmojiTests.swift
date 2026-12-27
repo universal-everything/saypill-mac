@@ -18,6 +18,9 @@ import Testing
         #expect(EmojiPlaces.put([("🎉", 2), ("❤️", 2), ("🔥", 99)], into: "Thank you so very much") == "Thank you 🎉❤️ so very much 🔥")
         #expect(put("🎉", 2, "Hi Anna,\n\nthanks for the draft") == "Hi Anna 🎉,\n\nthanks for the draft" || put("🎉", 2, "Hi Anna,\n\nthanks for the draft") == "Hi Anna, 🎉\n\nthanks for the draft")
         #expect(put("🎉", 99, "今日は晴れです。") == "今日は晴れです🎉" && put("🎉", 99, "すごい！") == "すごい！🎉")
+        // Arabic has its own question mark and comma.
+        #expect(put("🎉", 2, "كيف حالك؟ أراك غدًا.") == "كيف حالك؟ 🎉 أراك غدًا." && put("🎉", 1, "كيف حالك؟ أراك غدًا.") == "كيف حالك؟ 🎉 أراك غدًا.")
+        #expect(put("🎉", 99, "أراك غدًا.") == "أراك غدًا 🎉" && put("🎉", 1, "شكرًا، أراك غدًا في المحطة.") == "شكرًا 🎉، أراك غدًا في المحطة.")
         #expect(put("🎉", 4, "He said “thank you very much” and left the room") == "He said “thank you 🎉 very much” and left the room")
     }
     @Test func findsThePlaceInWhatWasHeard() {
