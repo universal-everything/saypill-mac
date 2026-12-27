@@ -323,3 +323,20 @@ private actor Broken {
         var esc = HotkeyMachine(); _ = esc.trigger(down: true, at: 10); #expect(esc.key(HotkeyMachine.escape, down: true, at: 40).actions == [.cancel])
     }
 }
+
+@Suite struct MicrophoneChoiceTests {
+    let mac = MicrophoneChoice(id: "mac", name: "MacBook"), pods = MicrophoneChoice(id: "pods", name: "AirPods")
+    @MainActor @Test func theMenuShowsWhatIsChosen() {
+        let menu = AppDelegate.microphoneItems([mac, pods], current: "AirPods", chosen: nil)
+        #expect(menu.items.filter { !$0.isSeparatorItem }.map(\.title) == ["Automatic (AirPods)", "MacBook", "AirPods"] && menu.items[0].state == .on)
+        let away = AppDelegate.microphoneItems([mac], current: nil, chosen: pods)
+        #expect(away.items.filter { !$0.isSeparatorItem }.map(\.title) == ["Automatic", "MacBook", "AirPods (not connected)"] && away.items.filter { $0.state == .on }.map(\.title) == ["AirPods (not connected)"])
+    }
+    @MainActor @Test func theChoiceIsRemembered() {
+        let store = UserDefaults(suiteName: "saypill-tests-mic")!; defer { store.removePersistentDomain(forName: "saypill-tests-mic") }
+        let settings = Settings(store: store, folder: FileManager.default.temporaryDirectory); #expect(settings.microphone == nil)
+        settings.microphone = pods; #expect(MicrophoneChoice.saved(in: store) == pods)
+        settings.microphone = nil; #expect(MicrophoneChoice.saved(in: store) == nil)
+    }
+    @Test func listsNoHiddenMicrophones() { #expect(MicrophoneInput.all.allSatisfy { !$0.name.isEmpty && !$0.id.hasPrefix("CADefaultDevice") } && Set(MicrophoneInput.all.map(\.id)).count == MicrophoneInput.all.count) }
+}

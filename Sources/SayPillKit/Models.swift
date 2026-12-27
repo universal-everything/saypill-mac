@@ -32,6 +32,8 @@ public struct SpeechModel: Identifiable, Sendable {
     var languages: [SpokenLanguage] = [.en, .de]
     /// Is there a copy on GitHub, in case Hugging Face doesn’t answer?
     var hasCopy = true
+    /// The last step of a download, in the folder with the checked files.
+    var finish: @Sendable (URL) throws -> Void = { _ in }
     let load: @Sendable (URL) async throws -> SpeechEngine
 
     public static let all: [SpeechModel] = [
@@ -59,7 +61,7 @@ public struct SpeechModel: Identifiable, Sendable {
 
     public static var root: URL { AppFolder.url.appendingPathComponent("Models", isDirectory: true) }
     public var folder: URL { Self.root.appendingPathComponent(id, isDirectory: true) }
-    var files: Set<String> { Set(contents.map { String($0.path.prefix { $0 != "/" }) }) }
+    var files: Set<String> { Set(contents.filter { !$0.isTemporary }.map { String($0.path.prefix { $0 != "/" }) }) }
     public var isInstalled: Bool { files.allSatisfy { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) } }
 }
 
@@ -153,7 +155,13 @@ public actor EngineHost {
 }
 
 /// One file of a speech model. The fingerprint (SHA-256) is part of SayPill, so a file that was changed anywhere on the way is refused.
-struct ModelFile: Sendable { let path: String, size: Int64, sha256: String }
+struct ModelFile: Sendable {
+    let path: String, size: Int64, sha256: String
+    /// Version and place in the repository, if they are not the model’s own.
+    var source: String?
+    /// Only needed until the last step of the download.
+    var isTemporary: Bool { source != nil && path.hasPrefix("voices/") }
+}
 
 /// Downloads a model from Hugging Face, or from SayPill's own copy on GitHub if that doesn't work, and checks every file before using it.
 /// Hugging Face comes first because it was about six times faster (December 2026).
@@ -166,7 +174,7 @@ public enum ModelDownloader {
         URL(string: "https://github.com/universal-everything/saypill-mac/releases/download/models-1/\(assetName(model.id, file.path))")!
     }
     static let huggingFace: Source = { model, file in
-        URL(string: "https://huggingface.co/\(model.repo)/resolve/\(model.revision)/\(model.subfolder)\(file.path)")!
+        URL(string: "https://huggingface.co/\(model.repo)/resolve/\(file.source ?? "\(model.revision)/\(model.subfolder)\(file.path)")")!
     }
     /// Files in a release have no folders.
     static func assetName(_ id: String, _ path: String) -> String { "\(id)--" + path.replacingOccurrences(of: "/", with: "--") }
@@ -191,6 +199,7 @@ public enum ModelDownloader {
             }
             done += file.size
         }
+        try model.finish(temp)
         try? fm.removeItem(at: model.folder)
         try fm.moveItem(at: temp, to: model.folder)
     }

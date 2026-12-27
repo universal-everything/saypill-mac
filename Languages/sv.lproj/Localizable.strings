@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (inte ansluten)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Flytta SayPill först.** Avsluta SayPill, dra det till mappen ”Appar” och öppna det därifrån. Annars kanske datorn glömmer vad du tillåter här.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Finns inte SayPill i listan?** Klicka på `+` under listan och välj sedan **SayPill** i mappen ”Appar”.";
 "1 minute" = "1 minut";
@@ -25,6 +26,8 @@
 "App language" = "Appens språk";
 "Are you coming tonight?" = "Kommer du i kväll?";
 "Automatic" = "Automatiskt";
+"Automatic (%@)" = "Automatiskt (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "”Automatiskt” är mikrofonen som din Mac använder. SayPill använder den också om den du valt inte är ansluten.";
 "Back" = "Tillbaka";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Eftersom du har tillåtit utökad åtkomst kontrollerar appen också vilken typ av textfält du är i och fönstrets titel i webbläsaren.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Bäst för de flesta. 14 språk.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Av Cohere och Cohere Labs. En talmodell. SayPill hämtar den bara om du väljer den. FluidInference har konverterat den för Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Av Cohere, Apache 2.0. Core ML-version av FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Av FluidInference. Kör talmodellerna och rösterna. Ingår oförändrat.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Av hexgrad, Apache 2.0. Core ML-version av FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Av hexgrad. Naturligare röster för vissa språk. SayPill hämtar dem bara om du väljer dem. FluidInference har konverterat det för Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Av Moondream, baserad på NVIDIA Parakeet, CC BY 4.0. Core ML-version av FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Av Moondream, baserad på Parakeet TDT 0.6B v3 från NVIDIA. En talmodell. SayPill hämtar den bara om du väljer den. FluidInference har konverterat den för Mac (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Av Supertone, OpenRAIL-M. Core ML-version av FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Allmänt";
 "Get Started" = "Kom igång";
 "Getting ready to read" = "Förbereder uppläsningen";
+"Getting ready…" = "Förbereder…";
 "Hands-free" = "Handsfree";
 "Hide" = "Göm";
 "Hide When Not in Use" = "Göm när den inte används";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Språk som saknas: %@. Hämta det i Inställningar.";
 "Models" = "Modeller";
 "More languages" = "Fler språk";
+"More natural voices" = "Naturligare röster";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Naturligare, särskilt i vardagligt språk. Använder ungefär 2,3 GB minne medan den översätter.";
 "My own words" = "Mina egna ord";
 "Needs macOS 26 or later" = "Kräver macOS 26 eller senare";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Talmodellen saknas";
 "The speech model is missing." = "Talmodellen saknas.";
 "The speech model is still downloading" = "Talmodellen hämtas fortfarande";
+"The voices above don’t speak this language." = "Rösterna ovan talar inte det här språket.";
 "The voices are still downloading" = "Rösterna hämtas fortfarande";
 "The voices don’t speak this language" = "Rösterna talar inte det här språket";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Varningen ser oroande ut eftersom macOS räknar upp allt som en app med den här åtkomsten skulle kunna göra.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Det finns ingen text här";
 "These also stay on this Mac." = "De stannar också på denna Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Dessa delar tillhör sina upphovsmän och levereras utan garanti. Deras namn betyder inte att de rekommenderar SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "De talar bara språken som anges här. SayPill läser alla andra språk med rösten du valde ovan.";
 "This is how I sound when I read to you." = "Så här låter jag när jag läser för dig.";
 "This needs extended access. You can set it up below." = "Det här kräver utökad åtkomst. Du kan ställa in det nedan.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Den här behörigheten är mycket mer omfattande än de andra. Den låter en app styra hela din Mac, så datorn visar en kraftig varning. Det finns ingen mindre behörighet för detta. SayPill använder den bara för att klistra in din text, rulla vid uppläsning, märka dikteringstangenten och se vilken typ av fält markören är i. I webbläsare kontrolleras också fönstrets titel för att känna igen mejl. Inget av detta sparas eller skickas.";

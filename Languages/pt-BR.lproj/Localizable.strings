@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (não conectado)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Mova o SayPill primeiro.** Encerre o SayPill, arraste-o para a pasta Aplicativos e abra-o de lá. Senão, o Mac pode esquecer o que você permitir aqui.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**O SayPill não aparece na lista?** Clique em `+` abaixo da lista e escolha **SayPill** na pasta Aplicativos.";
 "1 minute" = "1 minuto";
@@ -25,6 +26,8 @@
 "App language" = "Idioma do app";
 "Are you coming tonight?" = "Você vem hoje à noite?";
 "Automatic" = "Automático";
+"Automatic (%@)" = "Automático (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Automático” é o microfone que o seu Mac usa. O SayPill também o usa se o escolhido não estiver conectado.";
 "Back" = "Voltar";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Como você permitiu o acesso ampliado, ele também verifica em que tipo de campo de texto você está e o título da janela no navegador.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "O melhor para a maioria. 14 idiomas.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Da Cohere e do Cohere Labs. Um modelo de voz. O SayPill só o baixa se você o escolher. Convertido para Mac pela FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Da Cohere, Apache 2.0. Versão Core ML da FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Da FluidInference. Executa os modelos de voz e as vozes. Incluído sem alterações.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "De hexgrad, Apache 2.0. Versão Core ML da FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "De hexgrad. Vozes mais naturais para alguns idiomas. O SayPill só as baixa se você as escolher. A FluidInference o converteu para Macs (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Da Moondream, com base no NVIDIA Parakeet, CC BY 4.0. Versão Core ML da FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Da Moondream, com base no Parakeet TDT 0.6B v3 da NVIDIA. Um modelo de voz. O SayPill só o baixa se você o escolher. Convertido para Mac pela FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Da Supertone, OpenRAIL-M. Versão Core ML da FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Geral";
 "Get Started" = "Começar";
 "Getting ready to read" = "Preparando a leitura";
+"Getting ready…" = "Preparando…";
 "Hands-free" = "Mãos livres";
 "Hide" = "Ocultar";
 "Hide When Not in Use" = "Ocultar quando não estiver em uso";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Idioma ausente: %@. Baixe-o nos Ajustes.";
 "Models" = "Modelos";
 "More languages" = "Mais idiomas";
+"More natural voices" = "Vozes mais naturais";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Mais natural, principalmente na linguagem do dia a dia. Usa cerca de 2,3 GB de memória enquanto traduz.";
 "My own words" = "Minhas palavras";
 "Needs macOS 26 or later" = "Requer macOS 26 ou posterior";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Falta o modelo de voz";
 "The speech model is missing." = "Falta o modelo de voz.";
 "The speech model is still downloading" = "O modelo de voz ainda está sendo baixado";
+"The voices above don’t speak this language." = "As vozes acima não falam este idioma.";
 "The voices are still downloading" = "As vozes ainda estão sendo baixadas";
 "The voices don’t speak this language" = "As vozes não falam este idioma";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "O aviso assusta porque o macOS lista tudo o que um app com este acesso poderia fazer.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Não há texto aqui";
 "These also stay on this Mac." = "Eles também ficam neste Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Estas partes pertencem aos seus autores e vêm sem garantia. A menção dos nomes não significa que eles endossem o SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Elas falam só os idiomas indicados aqui. O SayPill lê todos os outros idiomas com a voz que você escolheu acima.";
 "This is how I sound when I read to you." = "Esta é a minha voz quando leio para você.";
 "This needs extended access. You can set it up below." = "Isto precisa do acesso ampliado. Você pode configurá-lo abaixo.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Esta permissão vai muito além das outras. Ela permite que um app controle todo o seu Mac, por isso o Mac mostra um aviso forte. Não existe uma permissão mais limitada para isto. O SayPill a usa só para colar seu texto, rolar quando lê para você, perceber a tecla de ditado e ver em que tipo de campo está o cursor. Em navegadores, ele também verifica o título da janela para reconhecer e-mails. Nada disso é salvo nem enviado.";

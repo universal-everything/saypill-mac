@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (non connecté)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Déplacez d’abord SayPill.** Quittez SayPill, faites-le glisser dans votre dossier Applications et ouvrez-le à partir de là. Sinon, votre Mac risque d’oublier ce que vous autorisez ici.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill n’est pas dans la liste ?** Cliquez sur `+` sous la liste, puis choisissez **SayPill** dans votre dossier Applications.";
 "1 minute" = "1 minute";
@@ -25,6 +26,8 @@
 "App language" = "Langue de l’app";
 "Are you coming tonight?" = "Tu viens ce soir ?";
 "Automatic" = "Automatique";
+"Automatic (%@)" = "Automatique (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "« Automatique » est le micro utilisé par votre Mac. SayPill l’utilise aussi si celui que vous avez choisi n’est pas connecté.";
 "Back" = "Retour";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Comme vous avez autorisé l’accès étendu, il regarde aussi dans quel type de champ vous écrivez et le titre de la fenêtre de votre navigateur.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Idéal pour la plupart des gens. 14 langues.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Par Cohere et Cohere Labs. Un modèle vocal. SayPill ne le télécharge que si vous le choisissez. Converti pour Mac par FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Par Cohere, Apache 2.0. Version Core ML par FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Par FluidInference. Fait fonctionner les modèles vocaux et les voix. Inclus sans modification.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Par hexgrad, Apache 2.0. Version Core ML par FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Par hexgrad. Des voix plus naturelles pour certaines langues. SayPill ne les télécharge que si vous les choisissez. FluidInference l’a converti pour les Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Par Moondream, d’après NVIDIA Parakeet, CC BY 4.0. Version Core ML par FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Par Moondream, d’après Parakeet TDT 0.6B v3 de NVIDIA. Un modèle vocal. SayPill ne le télécharge que si vous le choisissez. Converti pour Mac par FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Par Supertone, OpenRAIL-M. Version Core ML par FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Général";
 "Get Started" = "Commencer";
 "Getting ready to read" = "Préparation de la lecture";
+"Getting ready…" = "Préparation…";
 "Hands-free" = "Mains libres";
 "Hide" = "Masquer";
 "Hide When Not in Use" = "Masquer quand elle ne sert pas";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Langue manquante : %@. Téléchargez-la dans Réglages.";
 "Models" = "Modèles";
 "More languages" = "Autres langues";
+"More natural voices" = "Voix plus naturelles";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Plus naturelle, surtout dans le langage courant. Utilise environ 2,3 Go de mémoire pendant la traduction.";
 "My own words" = "Mes propres mots";
 "Needs macOS 26 or later" = "Nécessite macOS 26 ou version ultérieure";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Il manque le modèle vocal";
 "The speech model is missing." = "Il manque le modèle vocal.";
 "The speech model is still downloading" = "Le modèle vocal est encore en téléchargement";
+"The voices above don’t speak this language." = "Les voix ci-dessus ne parlent pas cette langue.";
 "The voices are still downloading" = "Les voix sont encore en cours de téléchargement";
 "The voices don’t speak this language" = "Les voix ne parlent pas cette langue";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "L’avertissement paraît inquiétant parce que macOS énumère tout ce qu’une app pourrait faire avec cet accès.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Il n’y a pas de texte ici";
 "These also stay on this Mac." = "Ils restent aussi sur ce Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Ces éléments appartiennent à leurs auteurs et sont fournis sans garantie. Citer leurs noms ne signifie pas qu’ils soutiennent SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Elles ne parlent que les langues indiquées ici. SayPill lit toutes les autres langues avec la voix choisie plus haut.";
 "This is how I sound when I read to you." = "Voici ma voix quand je lis pour vous.";
 "This needs extended access. You can set it up below." = "Il faut pour cela l’accès étendu. Vous pouvez le configurer plus bas.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Cette autorisation va beaucoup plus loin que les autres. Elle permet à une app de contrôler tout votre Mac, qui affiche donc un avertissement sévère. Il n’existe pas d’autorisation plus limitée pour cela. SayPill ne s’en sert que pour coller votre texte, faire défiler quand il vous fait la lecture, remarquer la touche de dictée et voir dans quel type de champ se trouve votre curseur. Dans les navigateurs, il regarde aussi le titre de la fenêtre pour reconnaître les e-mails. Rien de tout cela n’est enregistré ni envoyé.";

@@ -88,6 +88,7 @@ public struct SettingsView: View {
                 KeyRow(keys: "Hold `\(settings.trigger.label)`", does: "Records until you let go")
                 KeyRow(keys: "Tap `\(settings.trigger.label)` twice", does: "Records until you tap it again")
                 KeyRow(keys: "Press `Esc`", does: "Cancels the recording")
+                MicrophonePicker(settings: settings)
                 LanguagePicker(settings: settings)
                 Toggle(isOn: $settings.formatting) {
                     Text("Add paragraphs for me")
@@ -250,4 +251,19 @@ public struct SettingsView: View {
 @MainActor func copyToClipboard(_ text: String) {
     NSPasteboard.general.prepareForNewContents()
     NSPasteboard.general.setString(text, forType: .string)
+}
+
+struct MicrophonePicker: View {
+    @ObservedObject var settings: Settings
+    @StateObject private var microphones = MicrophoneList()
+    var body: some View {
+        Picker(selection: Binding(get: { settings.microphone?.id }, set: { id in settings.microphone = microphones.all.first { $0.id == id } ?? (id == settings.microphone?.id ? settings.microphone : nil) })) {
+            Text(verbatim: MicrophoneChoice.automatic(microphones.current)).tag(String?.none)
+            Divider()
+            ForEach(MicrophoneChoice.list(microphones.all, chosen: settings.microphone), id: \.choice.id) { Text(verbatim: $0.title).tag(Optional($0.choice.id)) }
+        } label: {
+            Text("Microphone")
+            Text("Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too.")
+        }
+    }
 }

@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (nincs csatlakoztatva)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Előbb helyezze át a SayPillt.** Lépjen ki a SayPillből, húzza az Alkalmazások mappába, és onnan nyissa meg. Különben a Mac elfelejtheti, amit itt engedélyez.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Nincs a listában a SayPill?** Kattintson a lista alatt a `+` gombra, majd válassza az Alkalmazások mappában ezt: **SayPill**.";
 "1 minute" = "1 perc után";
@@ -25,6 +26,8 @@
 "App language" = "Az app nyelve";
 "Are you coming tonight?" = "Jössz ma este?";
 "Automatic" = "Automatikus";
+"Automatic (%@)" = "Automatikus (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "Az „Automatikus” a Mac által használt mikrofon. A SayPill akkor is ezt használja, ha a kiválasztott nincs csatlakoztatva.";
 "Back" = "Vissza";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Mivel engedélyezte a kiterjesztett hozzáférést, azt is megnézi, milyen szövegmezőben van, és mi a böngészőablak címe.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "A legtöbb embernek ez a legjobb. 14 nyelv.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Készítette: Cohere és Cohere Labs. Beszédmodell. A SayPill csak akkor tölti le, ha Ön ezt választja. Macre átalakította: FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Készítette: Cohere, Apache 2.0. Core ML-változat: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Készítette: FluidInference. A beszédmodelleket és a hangokat futtatja. Változatlanul átvéve.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Készítette: hexgrad, Apache 2.0. A Core ML-változat a FluidInference munkája.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Készítette: hexgrad. Természetesebb hangok néhány nyelvhez. A SayPill csak akkor tölti le őket, ha ezeket választja. A FluidInference alakította át Macre (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Készítette: Moondream, az NVIDIA Parakeet alapján, CC BY 4.0. Core ML-változat: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Készítette: Moondream, az NVIDIA Parakeet TDT 0.6B v3 modellje alapján. Beszédmodell. A SayPill csak akkor tölti le, ha Ön ezt választja. Macre átalakította: FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Készítette: Supertone, OpenRAIL-M. Core ML-változat: FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Általános";
 "Get Started" = "Kezdés";
 "Getting ready to read" = "Felkészülés a felolvasásra";
+"Getting ready…" = "Előkészítés…";
 "Hands-free" = "Szabad kézzel";
 "Hide" = "Elrejtés";
 "Hide When Not in Use" = "Elrejtés, ha nincs használatban";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Hiányzó nyelv: %@. Töltse le a beállításokban.";
 "Models" = "Modellek";
 "More languages" = "További nyelvek";
+"More natural voices" = "Természetesebb hangok";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Természetesebb, főleg hétköznapi nyelven. Fordítás közben körülbelül 2,3 GB memóriát használ.";
 "My own words" = "A saját szavaim";
 "Needs macOS 26 or later" = "macOS 26 vagy újabb szükséges";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Hiányzik a beszédmodell";
 "The speech model is missing." = "Hiányzik a beszédmodell.";
 "The speech model is still downloading" = "A beszédmodell letöltése még tart";
+"The voices above don’t speak this language." = "A fenti hangok nem beszélik ezt a nyelvet.";
 "The voices are still downloading" = "A hangok letöltése még tart";
 "The voices don’t speak this language" = "A hangok nem beszélik ezt a nyelvet";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "A figyelmeztetés ijesztőnek tűnik, mert a macOS mindent felsorol, amit egy ilyen hozzáférésű app megtehetne.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Itt nincs szöveg";
 "These also stay on this Mac." = "Ezek is ezen a Macen maradnak.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Ezek a részek a szerzőiké, és garancia nélkül használhatók. A nevük nem jelenti azt, hogy ajánlják a SayPill appot.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Csak az itt megnevezett nyelveken beszélnek. Minden más nyelvet a fent választott hanggal olvas fel a SayPill.";
 "This is how I sound when I read to you." = "Így szól a hangom, amikor felolvasok Önnek.";
 "This needs extended access. You can set it up below." = "Ehhez kiterjesztett hozzáférés kell. Lejjebb állíthatja be.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Ez az engedély sokkal nagyobb, mint a többi. Az app az egész Macet vezérelheti vele, ezért a Mac erős figyelmeztetést jelenít meg. Kisebb engedély erre nincs. A SayPill csak arra használja, hogy beillessze a szövegét, görgessen, amikor felolvas Önnek, észrevegye a diktálóbillentyűt, és lássa, milyen mezőben van a kurzor. Böngészőkben az ablak címét is megnézi, hogy felismerje az e-maileket. Ebből semmit nem mentünk és nem küldünk el.";

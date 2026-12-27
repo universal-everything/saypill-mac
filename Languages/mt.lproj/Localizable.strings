@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (mhux imqabbad)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**L-ewwel mexxi SayPill.** Oħroġ minn SayPill, kaxkarha fil-folder “Applications” u iftaħha minn hemm. Inkella l-Mac jista’ jinsa dak li tippermetti hawn.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill mhix fil-lista?** Ikklikkja `+` taħt il-lista, imbagħad agħżel **SayPill** fil-folder “Applications”.";
 "1 minute" = "Minuta";
@@ -25,6 +26,8 @@
 "App language" = "Lingwa tal-app";
 "Are you coming tonight?" = "Ġej illejla?";
 "Automatic" = "Awtomatiku";
+"Automatic (%@)" = "Awtomatiku (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Awtomatiku” huwa l-mikrofonu li juża l-Mac tiegħek. SayPill tużah ukoll jekk dak li tagħżel ma jkunx imqabbad.";
 "Back" = "Lura";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Peress li ppermettejt l-aċċess estiż, tiċċekkja wkoll f’liema tip ta’ kaxxa tat-test qiegħed il-cursor u t-titlu tat-tieqa fil-browser.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "L-aħjar għall-biċċa l-kbira. 14-il lingwa.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Minn Cohere u Cohere Labs. Mudell tad-diskors. SayPill tniżżlu biss jekk tagħżlu int. Ikkonvertit għall-Mac minn FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Minn Cohere, Apache 2.0. Verżjoni Core ML minn FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Minn FluidInference. Iħaddem il-mudelli tad-diskors u l-ilħna. Inkluż mingħajr tibdil.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Minn hexgrad, Apache 2.0. Verżjoni Core ML minn FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Minn hexgrad. Vuċijiet aktar naturali għal xi lingwi. SayPill tniżżilhom biss jekk tagħżilhom. FluidInference ikkonvertietu għall-Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Minn Moondream, ibbażat fuq NVIDIA Parakeet, CC BY 4.0. Verżjoni Core ML minn FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Minn Moondream, ibbażat fuq Parakeet TDT 0.6B v3 ta’ NVIDIA. Mudell tad-diskors. SayPill tniżżlu biss jekk tagħżlu int. Ikkonvertit għall-Mac minn FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Minn Supertone, OpenRAIL-M. Verżjoni Core ML minn FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Ġenerali";
 "Get Started" = "Ibda";
 "Getting ready to read" = "Qed inħejju biex naqra";
+"Getting ready…" = "Qed titħejja…";
 "Hands-free" = "Idejn ħielsa";
 "Hide" = "Aħbi";
 "Hide When Not in Use" = "Aħbi meta ma tkunx qed tintuża";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Lingwa nieqsa: %@. Niżżilha fil-Preferenzi.";
 "Models" = "Mudelli";
 "More languages" = "Aktar lingwi";
+"More natural voices" = "Vuċijiet aktar naturali";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Aktar naturali, l-aktar fil-lingwa ta’ kuljum. Tuża madwar 2.3 GB ta’ memorja waqt li tittraduċi.";
 "My own words" = "Kliemi stess";
 "Needs macOS 26 or later" = "Jeħtieġ macOS 26 jew aktar ġdid";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Il-mudell tad-diskors huwa nieqes";
 "The speech model is missing." = "Il-mudell tad-diskors huwa nieqes.";
 "The speech model is still downloading" = "Il-mudell tad-diskors għadu qed jitniżżel";
+"The voices above don’t speak this language." = "Il-vuċijiet ta’ hawn fuq ma jitkellmux din il-lingwa.";
 "The voices are still downloading" = "L-ilħna għadhom qed jitniżżlu";
 "The voices don’t speak this language" = "L-ilħna ma jitkellmux din il-lingwa";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "It-twissija tidher allarmanti għax macOS jelenka dak kollu li app b’dan l-aċċess tista’ tagħmel.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "M’hawnx test hawn";
 "These also stay on this Mac." = "Dawn ukoll jibqgħu fuq dan il-Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Dawn il-partijiet huma tal-awturi tagħhom u jiġu mingħajr garanzija. Isimhom ma jfissirx li japprovaw SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Jitkellmu biss il-lingwi msemmija hawn. SayPill taqra l-lingwi l-oħra kollha bil-vuċi li għażilt hawn fuq.";
 "This is how I sound when I read to you." = "Hekk ninstema’ meta naqralek.";
 "This needs extended access. You can set it up below." = "Dan jeħtieġ l-aċċess estiż. Tista’ tissettjah hawn taħt.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Dan il-permess jagħti ħafna aktar setgħa mill-oħrajn. Iħalli app tikkontrolla l-Mac kollu tiegħek, u għalhekk il-Mac juri twissija qawwija. M’hemmx permess aktar limitat għal dan. SayPill tużah biss biex twaħħal it-test tiegħek, tiskrollja meta taqralek, tinduna bit-tasto tad-dettatura, u tara f’liema tip ta’ kaxxa qiegħed il-cursor. Fil-browsers, tiċċekkja wkoll it-titlu tat-tieqa biex tagħraf l-emails. Xejn minn dan ma jiġi ssejvjat jew mibgħut.";

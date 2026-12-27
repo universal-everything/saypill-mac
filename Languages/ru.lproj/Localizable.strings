@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (не подключён)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Сначала переместите SayPill.** Завершите SayPill, перетащите его в папку «Программы» и откройте оттуда. Иначе Mac может забыть, что вы здесь разрешили.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill нет в списке?** Нажмите `+` под списком, затем выберите **SayPill** в папке «Программы».";
 "1 minute" = "Через 1 минуту";
@@ -25,6 +26,8 @@
 "App language" = "Язык приложения";
 "Are you coming tonight?" = "Придёшь сегодня вечером?";
 "Automatic" = "Автоматически";
+"Automatic (%@)" = "Автоматически (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«Автоматически» — это микрофон, который использует ваш Mac. SayPill берёт его и тогда, когда выбранный не подключён.";
 "Back" = "Назад";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Вы разрешили расширенный доступ, поэтому SayPill проверяет ещё и тип текстового поля, в котором вы находитесь, и заголовок окна в браузере.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Подходит большинству. 14 языков.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Авторы: Cohere и Cohere Labs. Речевая модель. SayPill загружает её, только если вы её выберете. Преобразована FluidInference для Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Автор: Cohere, Apache 2.0. Версия для Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Автор: FluidInference. Запускает речевые модели и голоса. Включено без изменений.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Автор: hexgrad, Apache 2.0. Версия Core ML от FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Автор: hexgrad. Более естественные голоса для некоторых языков. SayPill загружает их, только если вы их выберете. FluidInference адаптировала модель для Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Автор: Moondream, на основе NVIDIA Parakeet, CC BY 4.0. Версия для Core ML: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Автор: Moondream, на основе Parakeet TDT 0.6B v3 от NVIDIA. Речевая модель. SayPill загружает её, только если вы её выберете. Преобразована FluidInference для Mac (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Автор: Supertone, OpenRAIL-M. Версия для Core ML: FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Основные";
 "Get Started" = "Начать";
 "Getting ready to read" = "Подготовка к чтению";
+"Getting ready…" = "Подготовка…";
 "Hands-free" = "Свободные руки";
 "Hide" = "Скрыть";
 "Hide When Not in Use" = "Скрывать, когда не используется";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Не хватает языка: %@. Загрузите его в настройках.";
 "Models" = "Модели";
 "More languages" = "Другие языки";
+"More natural voices" = "Более естественные голоса";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Естественнее, особенно в разговорной речи. Во время перевода использует около 2,3 ГБ памяти.";
 "My own words" = "Мои слова";
 "Needs macOS 26 or later" = "Требуется macOS 26 или новее";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Нет речевой модели";
 "The speech model is missing." = "Нет речевой модели.";
 "The speech model is still downloading" = "Речевая модель ещё загружается";
+"The voices above don’t speak this language." = "Голоса выше не говорят на этом языке.";
 "The voices are still downloading" = "Голоса ещё загружаются";
 "The voices don’t speak this language" = "Голоса не говорят на этом языке";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Предупреждение выглядит тревожно, потому что macOS перечисляет всё, что могло бы сделать приложение с таким доступом.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Здесь нет текста";
 "These also stay on this Mac." = "Они тоже остаются на этом Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Эти компоненты принадлежат их авторам и поставляются без гарантии. Их имена не означают, что они одобряют SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Они говорят только на языках, указанных здесь. Все остальные языки SayPill читает голосом, который вы выбрали выше.";
 "This is how I sound when I read to you." = "Вот так звучит мой голос, когда я читаю вам.";
 "This needs extended access. You can set it up below." = "Для этого нужен расширенный доступ. Его можно настроить ниже.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Это разрешение намного шире остальных. Оно позволяет приложению управлять всем Mac, поэтому Mac показывает строгое предупреждение. Более узкого разрешения для этого нет. SayPill использует его, только чтобы вставлять ваш текст, прокручивать, когда читает вам, замечать клавишу диктовки и видеть, в каком поле стоит курсор. В браузерах он ещё проверяет заголовок окна, чтобы распознавать письма. Ничего из этого не сохраняется и не отправляется.";

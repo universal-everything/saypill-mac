@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (niet verbonden)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Verplaats SayPill eerst.** Stop SayPill, sleep het naar je map ‘Apps’ en open het daar. Anders vergeet je Mac misschien wat je hier toestaat.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill niet in de lijst?** Klik onder de lijst op `+` en kies dan **SayPill** in je map ‘Apps’.";
 "1 minute" = "1 minuut";
@@ -25,6 +26,8 @@
 "App language" = "Taal van de app";
 "Are you coming tonight?" = "Kom je vanavond?";
 "Automatic" = "Automatisch";
+"Automatic (%@)" = "Automatisch (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "‘Automatisch’ is de microfoon die je Mac gebruikt. SayPill gebruikt die ook als de gekozen microfoon niet verbonden is.";
 "Back" = "Terug";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Omdat je uitgebreide toegang hebt toegestaan, kijkt het ook in wat voor tekstveld je zit en naar de venstertitel in je browser.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Voor de meeste mensen het best. 14 talen.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Van Cohere en Cohere Labs. Een spraakmodel. SayPill downloadt het alleen als je het kiest. Voor de Mac omgezet door FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Van Cohere, Apache 2.0. Core ML-versie van FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Van FluidInference. Laat de spraakmodellen en stemmen werken. Ongewijzigd opgenomen.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Van hexgrad, Apache 2.0. Core ML-versie van FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Van hexgrad. Natuurlijkere stemmen voor sommige talen. SayPill downloadt ze alleen als je ervoor kiest. FluidInference heeft het omgezet voor Macs (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Van Moondream, gebaseerd op NVIDIA Parakeet, CC BY 4.0. Core ML-versie van FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Van Moondream, gebaseerd op Parakeet TDT 0.6B v3 van NVIDIA. Een spraakmodel. SayPill downloadt het alleen als je het kiest. Voor de Mac omgezet door FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Van Supertone, OpenRAIL-M. Core ML-versie van FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Algemeen";
 "Get Started" = "Aan de slag";
 "Getting ready to read" = "Voorlezen voorbereiden";
+"Getting ready…" = "Wordt voorbereid…";
 "Hands-free" = "Handsfree";
 "Hide" = "Verberg";
 "Hide When Not in Use" = "Verberg indien niet in gebruik";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Ontbrekende taal: %@. Download die in Instellingen.";
 "Models" = "Modellen";
 "More languages" = "Meer talen";
+"More natural voices" = "Natuurlijkere stemmen";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Natuurlijker, vooral bij alledaagse taal. Gebruikt ongeveer 2,3 GB geheugen tijdens het vertalen.";
 "My own words" = "Mijn eigen woorden";
 "Needs macOS 26 or later" = "Vereist macOS 26 of nieuwer";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Het spraakmodel ontbreekt";
 "The speech model is missing." = "Het spraakmodel ontbreekt.";
 "The speech model is still downloading" = "Het spraakmodel wordt nog gedownload";
+"The voices above don’t speak this language." = "De stemmen hierboven spreken deze taal niet.";
 "The voices are still downloading" = "De stemmen worden nog gedownload";
 "The voices don’t speak this language" = "De stemmen spreken deze taal niet";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "De waarschuwing klinkt alarmerend omdat macOS alles opsomt wat een app met deze toegang zou kunnen doen.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Hier staat geen tekst";
 "These also stay on this Mac." = "Ook deze blijven op deze Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Deze onderdelen zijn van hun makers en komen zonder garantie. Hun namen betekenen niet dat ze SayPill aanbevelen.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Ze spreken alleen de talen die hier staan. Alle andere talen leest SayPill met de stem die je hierboven hebt gekozen.";
 "This is how I sound when I read to you." = "Zo klink ik als ik je voorlees.";
 "This needs extended access. You can set it up below." = "Dit vereist uitgebreide toegang. Stel die hieronder in.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Deze toestemming gaat veel verder dan de andere. Een app kan er je hele Mac mee bedienen, dus toont je Mac een ernstige waarschuwing. Een kleinere toestemming bestaat hiervoor niet. SayPill gebruikt deze alleen om je tekst te plakken, te scrollen tijdens het voorlezen, de dicteertoets op te merken en te zien in wat voor veld je cursor staat. In browsers kijkt het ook naar de venstertitel om e-mails te herkennen. Niets hiervan wordt bewaard of verstuurd.";

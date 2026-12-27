@@ -57,6 +57,9 @@ public enum Screenshots {
         try save(backdrop { picture(shot) }, folder.appendingPathComponent("extended.png"))
 
         settings.readAloud = true
+        let voices = DictationController(settings: settings)
+        let choice = window("SayPill", size: CGSize(width: 560, height: 1400), before: { voices.screenAllowed = true }) { Form { ReadAloudSections(controller: voices, canStop: true) }.formStyle(.grouped) }
+        try save(backdrop { picture(choice) }, folder.appendingPathComponent("voices.png"))
         for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
             let c = DictationController(settings: settings)
             let shot = window("SayPill", size: CGSize(width: 640, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }

@@ -9,7 +9,7 @@ enum RecorderError: LocalizedError {
 
 /// A microphone that runs. Tests have their own.
 protocol Microphone: AnyObject {
-    /// Still the one macOS uses.
+    /// Still the one to use.
     var isCurrent: Bool { get }
     func stop()
 }
@@ -17,8 +17,8 @@ extension MicrophoneInput: Microphone {}
 /// Where a recording gets its microphones from.
 struct Microphones: @unchecked Sendable {
     typealias Sound = (AVAudioPCMBuffer) -> Void
-    /// The one chosen in macOS, and the Mac's own one.
-    var chosen: () -> AudioObjectID? = { MicrophoneInput.current }
+    /// The one chosen in SayPill or macOS, and the Mac's own one.
+    var chosen: () -> AudioObjectID? = { MicrophoneInput.chosen }
     var own: () -> AudioObjectID? = { MicrophoneInput.builtIn }
     var isSlow: (AudioObjectID) -> Bool = { MicrophoneInput.isSlow($0) }
     /// Opening this one would be heard as a gap in the music, and the Mac's own one can do the work.
@@ -26,7 +26,7 @@ struct Microphones: @unchecked Sendable {
     var open: (AudioObjectID, @escaping Sound, @escaping () -> Void) throws -> any Microphone = { try MicrophoneInput($0, onSound: $1, onChange: $2) }
 }
 
-/// Records the microphone chosen in macOS as 16 kHz mono, in memory only. One instance per dictation.
+/// Records the microphone chosen in SayPill or macOS as 16 kHz mono, in memory only. One instance per dictation.
 /// It talks to the microphone directly. AVAudioEngine first joins it with the speakers, which takes about a second with AirPods.
 ///
 /// The Mac's own microphone always records too, as a backup. Bluetooth headphones need up to two seconds until they are ready.

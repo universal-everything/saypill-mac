@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (ni povezan)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Najprej premaknite SayPill.** Zaprite SayPill, povlecite ga v mapo Aplikacije in ga odprite od tam. Sicer lahko Mac pozabi, kaj tu dovolite.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill ni na seznamu?** Pod seznamom kliknite `+`, nato izberite **SayPill** v mapi Aplikacije.";
 "1 minute" = "Po 1 minuti";
@@ -25,6 +26,8 @@
 "App language" = "Jezik aplikacije";
 "Are you coming tonight?" = "Prideš nocoj?";
 "Automatic" = "Samodejno";
+"Automatic (%@)" = "Samodejno (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "»Samodejno« pomeni mikrofon, ki ga uporablja vaš Mac. SayPill ga uporabi tudi, če izbrani ni povezan.";
 "Back" = "Nazaj";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Ker je razširjeni dostop dovoljen, preveri tudi, v kakšnem besedilnem polju ste, in naslov okna v brskalniku.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Najboljši za večino ljudi. 14 jezikov.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Avtorja: Cohere in Cohere Labs. Govorni model. SayPill ga prenese samo, če ga izberete. Pretvorba za Mac (Core ML): FluidInference.";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Avtor: Cohere, Apache 2.0. Različica Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Avtor: FluidInference. Poganja govorne modele in glasove. Vključeno brez sprememb.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Avtor: hexgrad, Apache 2.0. Različica Core ML: FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Avtor: hexgrad. Naravnejši glasovi za nekatere jezike. SayPill jih prenese samo, če jih izberete. FluidInference je to pretvoril za Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Avtor: Moondream, na osnovi NVIDIA Parakeet, CC BY 4.0. Različica Core ML: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Avtor: Moondream, na osnovi modela Parakeet TDT 0.6B v3 podjetja NVIDIA. Govorni model. SayPill ga prenese samo, če ga izberete. Pretvorba za Mac (Core ML): FluidInference.";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Avtor: Supertone, OpenRAIL-M. Različica Core ML: FluidInference.";
@@ -105,6 +110,7 @@
 "General" = "Splošno";
 "Get Started" = "Začnite";
 "Getting ready to read" = "Priprava na branje";
+"Getting ready…" = "Priprava …";
 "Hands-free" = "Brez držanja tipke";
 "Hide" = "Skrij";
 "Hide When Not in Use" = "Skrij, ko ni v uporabi";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Manjkajoči jezik: %@. Prenesite ga v Nastavitvah.";
 "Models" = "Modeli";
 "More languages" = "Več jezikov";
+"More natural voices" = "Naravnejši glasovi";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Naravnejši, predvsem v vsakdanjem jeziku. Med prevajanjem porabi približno 2,3 GB pomnilnika.";
 "My own words" = "Moje besede";
 "Needs macOS 26 or later" = "Zahteva macOS 26 ali novejši";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "Govorni model manjka";
 "The speech model is missing." = "Govorni model manjka.";
 "The speech model is still downloading" = "Govorni model se še prenaša";
+"The voices above don’t speak this language." = "Zgornji glasovi ne govorijo tega jezika.";
 "The voices are still downloading" = "Glasovi se še prenašajo";
 "The voices don’t speak this language" = "Glasovi ne govorijo tega jezika";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Opozorilo je videti zaskrbljujoče, ker macOS našteje vse, kar bi aplikacija s tem dostopom lahko naredila.";
@@ -290,6 +298,7 @@
 "There’s no text here" = "Tu ni besedila";
 "These also stay on this Mac." = "Tudi to ostane v tem Macu.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Ti deli pripadajo svojim avtorjem in so brez jamstva. Njihova imena ne pomenijo, da avtorji priporočajo SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Govorijo samo jezike, navedene tukaj. Vse druge jezike SayPill bere z glasom, ki ste ga izbrali zgoraj.";
 "This is how I sound when I read to you." = "Tako zvenim, ko vam berem.";
 "This needs extended access. You can set it up below." = "Za to je potreben razširjeni dostop. Nastavite ga lahko spodaj.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "To dovoljenje sega veliko dlje kot druga. Aplikaciji omogoča upravljanje celotnega Maca, zato Mac prikaže resno opozorilo. Manjšega dovoljenja za to ni. SayPill ga uporablja samo, da prilepi vaše besedilo, se pomika, ko vam bere, zazna tipko za narekovanje in vidi, v kakšnem polju je kazalec. V brskalnikih preveri tudi naslov okna, da prepozna e-pošto. Nič od tega se ne shrani in ne pošlje.";

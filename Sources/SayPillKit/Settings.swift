@@ -64,6 +64,12 @@ public final class Settings: ObservableObject {
     @Published public var recognizesChat: Bool { didSet { store.set(recognizesChat, forKey: "recognizesChat") } }
     /// Languages chosen for dictations, the newest first.
     @Published public var recentLanguages: [String] { didSet { store.set(recentLanguages, forKey: "recentLanguages") } }
+    /// Which of the more natural voices are in use, see `KokoroPack`.
+    @Published var naturalVoices: Set<String> { didSet { store.set(naturalVoices.sorted(), forKey: KokoroPack.key) } }
+    /// The natural voice for each language.
+    @Published var naturalVoice: [String: String] { didSet { store.set(naturalVoice, forKey: KokoroPack.voiceKey) } }
+    /// The microphone to dictate with. Nil is the one macOS uses.
+    @Published var microphone: MicrophoneChoice? { didSet { store.set(microphone.map { [$0.id, $0.name] }, forKey: MicrophoneChoice.key) } }
     @Published public var voiceSpeed: Double { didSet { store.set(voiceSpeed, forKey: "voiceSpeed") } }
 
     /// The user chose access to all apps for apps like Spark. Without this, it is left over from an older version.
@@ -86,6 +92,9 @@ public final class Settings: ObservableObject {
         voice = Voice(rawValue: store.string(forKey: "voice") ?? "") ?? .f1
         translateTo = store.string(forKey: "translateTo")
         voiceSpeed = store.double(forKey: "voiceSpeed")
+        naturalVoice = store.dictionary(forKey: KokoroPack.voiceKey) as? [String: String] ?? [:]
+        microphone = MicrophoneChoice.saved(in: store)
+        naturalVoices = Set(store.stringArray(forKey: KokoroPack.key) ?? [])
         betterTranslation = store.bool(forKey: BetterTranslation.key)
         translatesDictation = store.object(forKey: "translatesDictation") as? Bool ?? true
         recognizesChat = store.object(forKey: "recognizesChat") as? Bool ?? store.bool(forKey: "translatesDictation")  // in 1.0.10, one switch turned on both

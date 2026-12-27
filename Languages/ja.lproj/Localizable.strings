@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (未接続)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**先にSayPillを移動してください**。SayPillを終了し、「アプリケーション」フォルダにドラッグして、そこから開きます。そうしないと、ここで許可した内容をMacが忘れることがあります。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**リストにSayPillがない場合は**、リストの下の`+`をクリックし、「アプリケーション」フォルダの**SayPill**を選びます。";
 "1 minute" = "1分後";
@@ -25,6 +26,8 @@
 "App language" = "アプリの言語";
 "Are you coming tonight?" = "今夜来る？";
 "Automatic" = "自動";
+"Automatic (%@)" = "自動 (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "「自動」はMacが使っているマイクです。選んだマイクが接続されていないときも、SayPillはこのマイクを使います。";
 "Back" = "戻る";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "拡張アクセスが許可されているため、入力欄の種類と、ブラウザのウインドウタイトルも確認します。";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "ほとんどの方におすすめ。14言語に対応。";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "CohereとCohere Labsによる音声モデル。選んだ場合にのみ、SayPillがダウンロードします。FluidInferenceがMac用に変換（Core ML）。";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Cohere（Apache 2.0）。Core ML版：FluidInference。";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "FluidInference製。音声モデルと声を動かします。変更を加えずに収録。";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "hexgrad作、Apache 2.0。Core ML版はFluidInference作。";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "hexgrad作。一部の言語のための、より自然な声です。選んだときにだけSayPillがダウンロードします。FluidInferenceがMac用（Core ML）に変換しました。";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Moondream（NVIDIA Parakeetベース、CC BY 4.0）。Core ML版：FluidInference。";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "NVIDIAのParakeet TDT 0.6B v3をもとにMoondreamが開発した音声モデル。選んだ場合にのみ、SayPillがダウンロードします。FluidInferenceがMac用に変換（Core ML）。";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Supertone（OpenRAIL-M）。Core ML版：FluidInference。";
@@ -105,6 +110,7 @@
 "General" = "一般";
 "Get Started" = "始める";
 "Getting ready to read" = "読み上げの準備中";
+"Getting ready…" = "準備中…";
 "Hands-free" = "ハンズフリー";
 "Hide" = "隠す";
 "Hide When Not in Use" = "使わないときは隠す";
@@ -147,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "不足している言語：%@。「設定」でダウンロードしてください。";
 "Models" = "モデル";
 "More languages" = "その他の言語";
+"More natural voices" = "より自然な声";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "特に日常的な言葉づかいで、より自然に翻訳します。翻訳中は約2.3 GBのメモリを使います。";
 "My own words" = "自分の言葉";
 "Needs macOS 26 or later" = "macOS 26以降が必要です";
@@ -282,6 +289,7 @@
 "The speech model is missing" = "音声モデルがありません";
 "The speech model is missing." = "音声モデルがありません。";
 "The speech model is still downloading" = "音声モデルをまだダウンロード中です";
+"The voices above don’t speak this language." = "上の声はこの言語を話せません。";
 "The voices are still downloading" = "声をまだダウンロード中です";
 "The voices don’t speak this language" = "この言語に対応する声がありません";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "警告が物々しく見えるのは、このアクセスを持つアプリにできることを、macOSがすべて挙げるためです。";
@@ -290,6 +298,7 @@
 "There’s no text here" = "ここにはテキストがありません";
 "These also stay on this Mac." = "これらもこのMacの中に保存されます。";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "これらの権利は各作者に帰属し、無保証で提供されています。名前の記載は、作者がSayPillを推奨していることを意味しません。";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "ここに書かれた言語だけを話します。ほかの言語はすべて、上で選んだ声でSayPillが読み上げます。";
 "This is how I sound when I read to you." = "読み上げるときは、こんな声です。";
 "This needs extended access. You can set it up below." = "拡張アクセスが必要です。下で設定できます。";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "このアクセス権は、ほかのものよりはるかに強力です。アプリがMac全体を制御できるようになるため、Macに強い警告が表示されます。この用途に、これより小さいアクセス権はありません。SayPillが使うのは、テキストのペースト、読み上げ時のスクロール、音声入力キーの検知、カーソルがある欄の種類の確認のためだけです。ブラウザでは、メールを見分けるためにウインドウタイトルも確認します。どれも保存や送信はされません。";
