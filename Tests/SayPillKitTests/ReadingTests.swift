@@ -264,18 +264,26 @@ import Testing
         #expect((1.8...2.8).contains(times.last!), "two seconds instead of three: \(times)")
     }
     @MainActor @Test func pausingKeepsThePlace() async throws {
-        let player = VoicePlayer(), start = Date()
-        // Not after a fixed time: on a busy Mac the passage could be over by then, or not have begun.
-        func begins() async throws { for _ in 0..<500 where !player.isPlaying { try await Task.sleep(for: .milliseconds(10)) } }
-        let playing = Task { try await player.play(VoiceHost.silence(4), volume: 0) }
-        try await begins(); player.pause(); let place = player.time
+        let player = VoicePlayer()
+        // Not after a fixed time: on a busy Mac the passage could be over before anyone looks, or not have begun. Then it plays again.
+        func begin(_ seconds: Double) async throws -> (playing: Task<Void, any Error>, start: Date) {
+            for _ in 0..<8 {
+                let start = Date(), playing = Task { try await player.play(VoiceHost.silence(seconds), volume: 0) }
+                while !player.isPlaying, Date().timeIntervalSince(start) < seconds * 2 { try await Task.sleep(for: .milliseconds(10)) }
+                if player.isPlaying { return (playing, start) }
+                playing.cancel(); _ = await playing.result
+            }
+            throw CancellationError()
+        }
+        let (playing, start) = try await begin(4)
+        player.pause(); let place = player.time
         #expect(player.isPaused && !player.isPlaying)
         try await Task.sleep(for: .milliseconds(900)); #expect(player.isPaused && abs(player.time - place) < 0.05, "it waits as long as it takes")
         player.resume(); #expect(player.isPlaying)
         try await playing.value
         #expect(Date().timeIntervalSince(start) > 4.5 && !player.isPaused)
-        let stopped = Task { try await player.play(VoiceHost.silence(5), volume: 0) }
-        try await begins(); player.pause(); stopped.cancel()
+        let stopped = try await begin(5).playing
+        player.pause(); stopped.cancel()
         _ = await stopped.result
         #expect(!player.isPaused, "stopping also works in a pause")
     }
