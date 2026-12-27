@@ -76,12 +76,12 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             if let missing { onMissing(missing) }
         }
     }
-    /// Says one sentence in English.
-    func sample(_ text: String, language: String, voice: Voice, speed: Double) {
+    /// Says one sentence. Without `natural` it's always the default voice, also in a language that has its own.
+    func sample(_ text: String, language: String, voice: Voice, speed: Double, natural: Bool) {
         stop()
         state = .preparing
         task = Task {
-            let sound = try? await host.speak(text, language: language, voice: voice)
+            let sound = try? await host.speak(text, language: language, voice: voice, natural: natural)
             guard !Task.isCancelled else { return }
             if let sound { state = .reading; try? await play(sound, speed) }
             if !Task.isCancelled { task = nil; state = .stopped }

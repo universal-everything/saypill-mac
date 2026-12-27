@@ -289,7 +289,10 @@
 "The speech model is missing" = "Thiếu mô hình giọng nói";
 "The speech model is missing." = "Thiếu mô hình giọng nói.";
 "The speech model is still downloading" = "Mô hình giọng nói vẫn đang được tải về";
-"The voices above don’t speak this language." = "Các giọng ở trên không nói ngôn ngữ này.";
+"Default voice" = "Giọng mặc định";
+"Reads every language that has no voice of its own below." = "Đọc mọi ngôn ngữ không có giọng riêng ở bên dưới.";
+"The default voice doesn’t speak this language." = "Giọng mặc định không nói ngôn ngữ này.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Mỗi giọng được tạo cho một ngôn ngữ và nghe giống người thật hơn. Sau khi tải về, bạn chọn chúng ở trên.";
 "The voices are still downloading" = "Các giọng đọc vẫn đang được tải về";
 "The voices don’t speak this language" = "Các giọng đọc không nói ngôn ngữ này";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Cảnh báo trông đáng lo vì macOS liệt kê mọi thứ mà một ứng dụng có quyền này có thể làm.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Không có văn bản nào ở đây";
 "These also stay on this Mac." = "Những mục này cũng nằm trên máy Mac này.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Các thành phần này thuộc về tác giả của chúng và không kèm theo bảo hành. Việc nêu tên không có nghĩa là họ chứng thực SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Các giọng này chỉ nói những ngôn ngữ được nêu ở đây. SayPill đọc mọi ngôn ngữ khác bằng giọng bạn đã chọn ở trên.";
 "This is how I sound when I read to you." = "Đây là giọng của tôi khi đọc cho bạn nghe.";
 "This needs extended access. You can set it up below." = "Cần có quyền truy cập mở rộng. Bạn có thể thiết lập ở bên dưới.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Quyền này lớn hơn nhiều so với các quyền khác. Quyền này cho phép một ứng dụng điều khiển toàn bộ máy Mac, nên máy Mac hiển thị cảnh báo mạnh mẽ. Không có quyền nào nhỏ hơn cho việc này. SayPill chỉ dùng quyền này để dán văn bản của bạn, cuộn khi đọc cho bạn, nhận biết phím đọc chính tả và xem con trỏ đang ở loại ô nào. Trong trình duyệt, SayPill cũng kiểm tra tiêu đề cửa sổ để nhận ra email. Không có thông tin nào trong số này được lưu hay gửi đi.";

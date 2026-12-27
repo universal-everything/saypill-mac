@@ -289,7 +289,10 @@
 "The speech model is missing" = "Chybí řečový model";
 "The speech model is missing." = "Chybí řečový model.";
 "The speech model is still downloading" = "Řečový model se ještě stahuje";
-"The voices above don’t speak this language." = "Hlasy výše tímto jazykem nemluví.";
+"Default voice" = "Výchozí hlas";
+"Reads every language that has no voice of its own below." = "Čte všechny jazyky, které níže nemají vlastní hlas.";
+"The default voice doesn’t speak this language." = "Výchozí hlas tímto jazykem nemluví.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Každý je vytvořený pro jeden jazyk a zní lidštěji. Po stažení je vyberete výše.";
 "The voices are still downloading" = "Hlasy se ještě stahují";
 "The voices don’t speak this language" = "Hlasy tento jazyk neumí";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Varování vypadá hrozivě, protože macOS vypisuje vše, co by aplikace s tímto přístupem mohla udělat.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Tady žádný text není";
 "These also stay on this Mac." = "I to zůstává na tomto Macu.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Tyto části patří svým autorům a jsou bez záruky. Jejich názvy neznamenají, že autoři SayPill doporučují.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Mluví jen jazyky, které jsou tu uvedené. Všechny ostatní jazyky čte SayPill hlasem, který jste vybrali výše.";
 "This is how I sound when I read to you." = "Takhle zním, když vám předčítám.";
 "This needs extended access. You can set it up below." = "K tomu je potřeba rozšířený přístup. Nastavíte ho níže.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Toto oprávnění sahá mnohem dál než ostatní. Umožňuje aplikaci ovládat celý Mac, proto Mac ukazuje důrazné varování. Menší oprávnění pro tento účel není. SayPill ho používá jen k tomu, aby vložil váš text, posouval, když vám předčítá, poznal klávesu diktování a viděl, v jakém poli máte kurzor. V prohlížečích zjišťuje i název okna, aby rozpoznal e-maily. Nic z toho se neukládá ani neodesílá.";

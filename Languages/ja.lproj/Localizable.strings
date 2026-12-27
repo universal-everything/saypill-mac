@@ -289,7 +289,10 @@
 "The speech model is missing" = "音声モデルがありません";
 "The speech model is missing." = "音声モデルがありません。";
 "The speech model is still downloading" = "音声モデルをまだダウンロード中です";
-"The voices above don’t speak this language." = "上の声はこの言語を話せません。";
+"Default voice" = "標準の声";
+"Reads every language that has no voice of its own below." = "下に専用の声がない言語をすべて読み上げます。";
+"The default voice doesn’t speak this language." = "標準の声はこの言語を話せません。";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "それぞれ1つの言語専用に作られ、より人間らしく聞こえます。ダウンロードしたあと、上で選べます。";
 "The voices are still downloading" = "声をまだダウンロード中です";
 "The voices don’t speak this language" = "この言語に対応する声がありません";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "警告が物々しく見えるのは、このアクセスを持つアプリにできることを、macOSがすべて挙げるためです。";
@@ -298,7 +301,6 @@
 "There’s no text here" = "ここにはテキストがありません";
 "These also stay on this Mac." = "これらもこのMacの中に保存されます。";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "これらの権利は各作者に帰属し、無保証で提供されています。名前の記載は、作者がSayPillを推奨していることを意味しません。";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "ここに書かれた言語だけを話します。ほかの言語はすべて、上で選んだ声でSayPillが読み上げます。";
 "This is how I sound when I read to you." = "読み上げるときは、こんな声です。";
 "This needs extended access. You can set it up below." = "拡張アクセスが必要です。下で設定できます。";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "このアクセス権は、ほかのものよりはるかに強力です。アプリがMac全体を制御できるようになるため、Macに強い警告が表示されます。この用途に、これより小さいアクセス権はありません。SayPillが使うのは、テキストのペースト、読み上げ時のスクロール、音声入力キーの検知、カーソルがある欄の種類の確認のためだけです。ブラウザでは、メールを見分けるためにウインドウタイトルも確認します。どれも保存や送信はされません。";

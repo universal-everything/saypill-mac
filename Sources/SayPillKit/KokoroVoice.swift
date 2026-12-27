@@ -25,11 +25,15 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
         #endif
         return false
     }
-    var isActive: Bool { Self.isPossible && (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).contains(rawValue) && model.isInstalled }
+    /// Without its own voices, SayPill can't read Chinese at all, so those are never off.
+    var isActive: Bool { Self.isPossible && (self == .chinese || (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).contains(rawValue)) && model.isInstalled }
     /// macOS prepares the voices for every version of SayPill and of macOS again.
     static let preparedKey = "naturalVoicesPrepared"
     var preparation: String { "\(rawValue) \(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") \(ProcessInfo.processInfo.operatingSystemVersionString)" }
-    static func active(for language: String) -> KokoroPack? { with(language).flatMap { $0.isActive ? $0 : nil } }
+    static func active(for language: String) -> KokoroPack? { with(language).flatMap { $0.isActive && ($0 == .chinese || saved[language] != usual) ? $0 : nil } }
+    /// Chosen for a language that should be read with the default voice.
+    static let usual = "default"
+    private static var saved: [String: String] { UserDefaults.standard.dictionary(forKey: voiceKey) as? [String: String] ?? [:] }
 
     /// The best ones first. The second letter says whether it's a woman or a man.
     static func voices(_ language: String) -> [String] {
@@ -43,16 +47,16 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
         }
     }
     static func isMale(_ voice: String) -> Bool { voice.dropFirst().first == "m" }
-    /// The Chinese ones have only numbers.
-    static func name(_ voice: String) -> String {
-        if voice.hasPrefix("z") { return "\(isMale(voice) ? String(localized: "Male") : String(localized: "Female")) \((voices("zh").filter { isMale($0) == isMale(voice) }.firstIndex(of: voice) ?? 0) + 1)" }
-        return voice.dropFirst(3).capitalized
+    /// The same names as the default voices, instead of Puck and Gongitsune.
+    static func name(_ voice: String, _ language: String) -> String {
+        let names = isMale(voice) ? Voice.male : Voice.female, place = voices(language).filter { isMale($0) == isMale(voice) }.firstIndex(of: voice) ?? 0
+        return names[min(place, names.count - 1)].name
     }
     static let voiceKey = "naturalVoiceNames"
     /// The one chosen for this language. Before that, a woman or a man like the voice for the other languages.
-    static func voice(_ language: String, male: Bool, chosen: [String: String] = UserDefaults.standard.dictionary(forKey: voiceKey) as? [String: String] ?? [:]) -> String? {
+    static func voice(_ language: String, male: Bool, chosen: [String: String]? = nil) -> String? {
         let all = voices(language)
-        if let mine = chosen[language], all.contains(mine) { return mine }
+        if let mine = (chosen ?? saved)[language], all.contains(mine) { return mine }
         return all.first { isMale($0) == male } ?? all.first
     }
 }

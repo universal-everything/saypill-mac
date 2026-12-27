@@ -272,25 +272,39 @@ public final class DictationController: ObservableObject {
     /// A short example, so that people can choose a voice.
     func tryVoice() {
         guard session == nil, Voice.model.isInstalled else { return }
-        let here = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2)), known = Voice.speaks(here)
-        reader.sample(known ? String(localized: "This is how I sound when I read to you.") : "This is how I sound when I read to you.", language: known ? here : "en", voice: settings.voice, speed: settings.voiceSpeed)
+        let here = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2)), known = Voice.speaksByDefault(here)
+        reader.sample(known ? String(localized: "This is how I sound when I read to you.") : "This is how I sound when I read to you.", language: known ? here : "en", voice: settings.voice, speed: settings.voiceSpeed, natural: false)
     }
     /// With more voices, SayPill can read and translate into more languages.
     func use(_ pack: KokoroPack, _ on: Bool) {
         if on { settings.naturalVoices.insert(pack.id) } else { settings.naturalVoices.remove(pack.id) }
         Task { await languages.refresh(target: settings.translateTo) }
     }
-    func download(_ pack: KokoroPack) { use(pack, true); download(pack.model) }
+    func download(_ pack: KokoroPack) {
+        for language in pack.languages where settings.naturalVoice[language] == KokoroPack.usual { settings.naturalVoice[language] = nil }
+        use(pack, true); download(pack.model)
+    }
+    /// One of the voices made for this language, or `KokoroPack.usual`. Says something right away.
+    func choose(_ voice: String, for language: String) {
+        guard let pack = KokoroPack.with(language) else { return }
+        if voice != KokoroPack.usual, !pack.isActive {  // switched off in an older version: the other languages stay as they are
+            for other in pack.languages { settings.naturalVoice[other] = KokoroPack.usual }
+            use(pack, true)
+        }
+        settings.naturalVoice[language] = voice
+        tryVoice(for: language)
+    }
     func remove(_ pack: KokoroPack) {
         reader.stop()
         try? FileManager.default.removeItem(at: pack.model.folder)
         use(pack, false)
         Task { [voices = reader.host] in await voices.natural.free() }
     }
-    func tryNaturalVoice(_ language: String) {
-        guard session == nil, KokoroPack.active(for: language) != nil else { return }
+    /// The voice that reads this language, whichever it is.
+    func tryVoice(for language: String) {
+        guard session == nil, Voice.model.isInstalled else { return }
         let samples = ["en": "This is how I sound when I read to you.", "es": "Así sueno cuando te leo.", "fr": "Voici ma voix quand je te fais la lecture.", "ja": "文章を読み上げるときは、こんな声です。", "zh": "我为你朗读时，就是这样的声音。"]
-        reader.sample(samples[language] ?? "", language: language, voice: settings.voice, speed: settings.voiceSpeed)
+        reader.sample(samples[language] ?? "", language: language, voice: settings.voice, speed: settings.voiceSpeed, natural: true)
     }
     @Published private(set) var preparing: Set<String> = []
     func askForScreen() { Permissions.askForScreen(); refreshPermissions() }

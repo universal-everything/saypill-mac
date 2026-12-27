@@ -289,7 +289,10 @@
 "The speech model is missing" = "Λείπει το μοντέλο ομιλίας";
 "The speech model is missing." = "Λείπει το μοντέλο ομιλίας.";
 "The speech model is still downloading" = "Το μοντέλο ομιλίας κατεβαίνει ακόμη";
-"The voices above don’t speak this language." = "Οι παραπάνω φωνές δεν μιλούν αυτή τη γλώσσα.";
+"Default voice" = "Προεπιλεγμένη φωνή";
+"Reads every language that has no voice of its own below." = "Διαβάζει κάθε γλώσσα που δεν έχει δική της φωνή παρακάτω.";
+"The default voice doesn’t speak this language." = "Η προεπιλεγμένη φωνή δεν μιλά αυτή τη γλώσσα.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Η καθεμία είναι φτιαγμένη για μία γλώσσα και ακούγεται πιο ανθρώπινη. Μετά τη λήψη, τις επιλέγετε παραπάνω.";
 "The voices are still downloading" = "Οι φωνές κατεβαίνουν ακόμη";
 "The voices don’t speak this language" = "Οι φωνές δεν μιλούν αυτή τη γλώσσα";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Η προειδοποίηση φαίνεται ανησυχητική επειδή το macOS αναφέρει ό,τι θα μπορούσε να κάνει μια εφαρμογή με αυτή την πρόσβαση.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Δεν υπάρχει κείμενο εδώ";
 "These also stay on this Mac." = "Μένουν κι αυτά σε αυτό το Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Αυτά τα μέρη ανήκουν στους δημιουργούς τους και παρέχονται χωρίς εγγύηση. Τα ονόματά τους δεν σημαίνουν ότι υποστηρίζουν το SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Μιλούν μόνο τις γλώσσες που αναφέρονται εδώ. Όλες τις άλλες γλώσσες το SayPill τις διαβάζει με τη φωνή που επιλέξατε παραπάνω.";
 "This is how I sound when I read to you." = "Έτσι ακούγομαι όταν σας διαβάζω.";
 "This needs extended access. You can set it up below." = "Χρειάζεται εκτεταμένη πρόσβαση. Μπορείτε να τη ρυθμίσετε παρακάτω.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Αυτή η άδεια δίνει πολύ περισσότερα από τις άλλες. Επιτρέπει σε μια εφαρμογή να ελέγχει ολόκληρο το Mac σας, γι’ αυτό το Mac δείχνει μια έντονη προειδοποίηση. Δεν υπάρχει πιο περιορισμένη άδεια για αυτό. Το SayPill τη χρησιμοποιεί μόνο για να επικολλά το κείμενό σας, να κάνει κύλιση όταν σας διαβάζει, να εντοπίζει το πλήκτρο υπαγόρευσης και να βλέπει σε τι είδους πεδίο είναι ο δρομέας. Στα προγράμματα περιήγησης ελέγχει και τον τίτλο του παραθύρου, για να αναγνωρίζει τα email. Τίποτα από αυτά δεν αποθηκεύεται ή στέλνεται.";

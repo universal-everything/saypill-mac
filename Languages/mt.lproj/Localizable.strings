@@ -289,7 +289,10 @@
 "The speech model is missing" = "Il-mudell tad-diskors huwa nieqes";
 "The speech model is missing." = "Il-mudell tad-diskors huwa nieqes.";
 "The speech model is still downloading" = "Il-mudell tad-diskors għadu qed jitniżżel";
-"The voices above don’t speak this language." = "Il-vuċijiet ta’ hawn fuq ma jitkellmux din il-lingwa.";
+"Default voice" = "Vuċi awtomatika";
+"Reads every language that has no voice of its own below." = "Taqra kull lingwa li m’għandhiex vuċi tagħha hawn taħt.";
+"The default voice doesn’t speak this language." = "Il-vuċi awtomatika ma titkellimx din il-lingwa.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Kull waħda hija magħmula għal lingwa waħda u tinstema’ aktar umana. Wara li tniżżilhom, tagħżilhom hawn fuq.";
 "The voices are still downloading" = "L-ilħna għadhom qed jitniżżlu";
 "The voices don’t speak this language" = "L-ilħna ma jitkellmux din il-lingwa";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "It-twissija tidher allarmanti għax macOS jelenka dak kollu li app b’dan l-aċċess tista’ tagħmel.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "M’hawnx test hawn";
 "These also stay on this Mac." = "Dawn ukoll jibqgħu fuq dan il-Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Dawn il-partijiet huma tal-awturi tagħhom u jiġu mingħajr garanzija. Isimhom ma jfissirx li japprovaw SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Jitkellmu biss il-lingwi msemmija hawn. SayPill taqra l-lingwi l-oħra kollha bil-vuċi li għażilt hawn fuq.";
 "This is how I sound when I read to you." = "Hekk ninstema’ meta naqralek.";
 "This needs extended access. You can set it up below." = "Dan jeħtieġ l-aċċess estiż. Tista’ tissettjah hawn taħt.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Dan il-permess jagħti ħafna aktar setgħa mill-oħrajn. Iħalli app tikkontrolla l-Mac kollu tiegħek, u għalhekk il-Mac juri twissija qawwija. M’hemmx permess aktar limitat għal dan. SayPill tużah biss biex twaħħal it-test tiegħek, tiskrollja meta taqralek, tinduna bit-tasto tad-dettatura, u tara f’liema tip ta’ kaxxa qiegħed il-cursor. Fil-browsers, tiċċekkja wkoll it-titlu tat-tieqa biex tagħraf l-emails. Xejn minn dan ma jiġi ssejvjat jew mibgħut.";

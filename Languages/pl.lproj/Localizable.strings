@@ -289,7 +289,10 @@
 "The speech model is missing" = "Brak modelu mowy";
 "The speech model is missing." = "Brak modelu mowy.";
 "The speech model is still downloading" = "Model mowy jeszcze się pobiera";
-"The voices above don’t speak this language." = "Głosy powyżej nie mówią w tym języku.";
+"Default voice" = "Głos domyślny";
+"Reads every language that has no voice of its own below." = "Czyta we wszystkich językach, które nie mają poniżej własnego głosu.";
+"The default voice doesn’t speak this language." = "Głos domyślny nie mówi w tym języku.";
+"They are made for one language each and sound more like a person. After the download, you choose them above." = "Każdy powstał dla jednego języka i brzmi bardziej ludzko. Po pobraniu wybierzesz je powyżej.";
 "The voices are still downloading" = "Głosy jeszcze się pobierają";
 "The voices don’t speak this language" = "Głosy nie mówią w tym języku";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Ostrzeżenie wygląda groźnie, bo macOS wymienia wszystko, co mogłaby zrobić aplikacja z takim dostępem.";
@@ -298,7 +301,6 @@
 "There’s no text here" = "Tu nie ma tekstu";
 "These also stay on this Mac." = "One też zostają na tym Macu.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Te elementy należą do swoich autorów i nie są objęte gwarancją. Ich nazwy nie oznaczają, że autorzy polecają SayPill.";
-"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Mówią tylko w językach podanych tutaj. Wszystkie inne języki SayPill czyta głosem wybranym powyżej.";
 "This is how I sound when I read to you." = "Tak brzmię, gdy czytam Ci na głos.";
 "This needs extended access. You can set it up below." = "Wymaga to rozszerzonego dostępu. Skonfigurujesz go poniżej.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "To uprawnienie to dużo więcej niż pozostałe. Pozwala aplikacji sterować całym Makiem, dlatego Mac pokazuje poważne ostrzeżenie. Mniejszego uprawnienia do tego nie ma. SayPill używa go tylko po to, aby wkleić Twój tekst, przewijać, gdy Ci czyta, zauważyć klawisz dyktowania i sprawdzić, w jakim polu jest kursor. W przeglądarkach sprawdza też tytuł okna, aby rozpoznać maile. Nic z tego nie jest zapisywane ani wysyłane.";
