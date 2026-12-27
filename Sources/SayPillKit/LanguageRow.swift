@@ -43,7 +43,10 @@ struct LanguageRow: View {
     let output: Output
     static let height: CGFloat = 40
     static func name(_ language: String?) -> String { language.map(Translation.name) ?? String(localized: "Don’t translate") }
-    static func width(_ output: Output) -> CGFloat { output.choices.reduce(8 + 36 + keyWidth) { $0 + width($1) } }
+    static func width(_ output: Output) -> CGFloat { output.offer.map(VoiceOffer.width) ?? output.choices.reduce(8 + 36 + keyWidth + (loads(output) ? arrow : 0)) { $0 + width($1) } }
+    /// "Don't translate" needs a voice that has to be downloaded first.
+    private static func loads(_ output: Output) -> Bool { output.needsVoice.map { KokoroPack.isPossible && KokoroPack.with($0) != nil } ?? false }
+    private static let arrow: CGFloat = 17
     private static let keyWidth: CGFloat = 34
     /// Not translating isn't a language, so it is gray.
     static func fill(_ language: String?) -> Color { language == nil ? Color(white: 0.42) : LanguageTag.color }
@@ -52,9 +55,12 @@ struct LanguageRow: View {
     var body: some View {
         HStack(spacing: 0) {
             ForEach(output.choices, id: \.self) { language in
-                let on = language == output.chosen
+                let on = language == output.chosen, loads = language == nil && Self.loads(output)
                 Button { controller.choose(language) } label: {
-                    Text(Self.name(language)).font(Font(LanguageTag.font as CTFont)).lineLimit(1).fixedSize().foregroundStyle(.white.opacity(language == nil && !on ? 0.55 : 1)).frame(width: Self.width(language), height: 32)
+                    HStack(spacing: 5) {
+                        Text(Self.name(language)).font(Font(LanguageTag.font as CTFont)).lineLimit(1).fixedSize()
+                        if loads { Image(systemName: "arrow.down.circle").font(.system(size: 12, weight: .semibold)).accessibilityHidden(true) }
+                    }.foregroundStyle(.white.opacity(language == nil && !on ? 0.55 : 1)).frame(width: Self.width(language) + (loads ? Self.arrow : 0), height: 32)
                         .background(Capsule().fill(on ? Self.fill(language) : .clear)).contentShape(Capsule())
                 }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
             }

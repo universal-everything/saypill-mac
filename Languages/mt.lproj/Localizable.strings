@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (mhux imqabbad)";
+"%@ needs its own voice" = "%@: hemm bżonn vuċi għaliha";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**L-ewwel mexxi SayPill.** Oħroġ minn SayPill, kaxkarha fil-folder “Applications” u iftaħha minn hemm. Inkella l-Mac jista’ jinsa dak li tippermetti hawn.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill mhix fil-lista?** Ikklikkja `+` taħt il-lista, imbagħad agħżel **SayPill** fil-folder “Applications”.";
 "1 minute" = "Minuta";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Niżżel %lld MB";
 "Download the speech model" = "Niżżel il-mudell tad-diskors";
 "Download the voices in Settings, under Read Screen" = "Niżżel l-ilħna fil-Preferenzi, taħt “Aqra l-iskrin”";
+"Downloading the voice for %@" = "Qed titniżżel il-vuċi: %@";
 "Download…" = "Niżżel…";
 "Emojis" = "Emojis";
 "English names always work too." = "L-ismijiet bl-Ingliż jaħdmu dejjem ukoll.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill tista’ taqra biss dak li jidher fuq l-iskrin. Biex tiskrollja waħedha f’testi itwal, teħtieġ l-aċċess estiż. Mingħajru, int tiskrollja u SayPill tkompli taqra.";
 "SayPill can’t play sound right now" = "SayPill ma tistax iddoqq ħoss bħalissa";
 "SayPill can’t see this window right now" = "SayPill ma tistax tara din it-tieqa bħalissa";
+"SayPill has no voice for %@ yet" = "SayPill għad m’għandux vuċi: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill m’għandux permess jara l-iskrin";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill għadha ma tistax tikteb. Waħħal it-test int:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tiċċekkja liema app qed tuża, biex it-test ikun jaqbel: l-emails ikollhom linja ta’ tislima, u Terminal ma jirċevix qtugħ ta’ linji. Taqra wkoll il-kliem ta’ madwar il-cursor, biex l-ispazji u l-ittri kbar ikunu korretti. Qatt ma tissejvja xejn minn dan.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Ma ħadmitx. Ir-reġistrazzjoni tiegħek għadha hawn.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Il-linji għandhom jiċċaqalqu meta titkellem u jibqgħu ċatti meta tkun fis-skiet.";
 "The chat, when it translates for you" = "Iċ-chat, meta tittraduċi għalik";
+"The download didn’t work" = "It-tniżżil ma rnexxiex";
 "The download didn’t work. %@" = "It-tniżżil ma rnexxiex. %@";
 "The market opens at eight." = "Is-suq jiftaħ fit-tmienja.";
 "The name is enough" = "L-isem biżżejjed";

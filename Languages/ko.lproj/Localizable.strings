@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (연결 안 됨)";
+"%@ needs its own voice" = "%@: 별도의 음성이 필요합니다";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**먼저 SayPill을 옮겨 주세요.** SayPill을 종료하고 응용 프로그램 폴더로 드래그한 다음 거기에서 여세요. 그러지 않으면 여기에서 허용한 내용을 Mac이 잊을 수 있습니다.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**목록에 SayPill이 없나요?** 목록 아래의 `+`를 클릭한 다음 응용 프로그램 폴더에서 **SayPill**을 선택하세요.";
 "1 minute" = "1분 후";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "%lldMB 다운로드";
 "Download the speech model" = "음성 모델 다운로드";
 "Download the voices in Settings, under Read Screen" = "설정의 ‘읽어주기’에서 목소리를 다운로드하세요";
+"Downloading the voice for %@" = "%@ 음성 다운로드 중";
 "Download…" = "다운로드…";
 "Emojis" = "이모티콘";
 "English names always work too." = "영어 이름도 항상 사용할 수 있습니다.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill은 화면에 보이는 것만 읽을 수 있습니다. 긴 텍스트에서 알아서 스크롤하려면 확장 접근이 필요합니다. 없어도 직접 스크롤하면 SayPill이 이어서 읽습니다.";
 "SayPill can’t play sound right now" = "지금은 SayPill이 소리를 재생할 수 없습니다";
 "SayPill can’t see this window right now" = "지금은 SayPill이 이 윈도우를 볼 수 없습니다";
+"SayPill has no voice for %@ yet" = "SayPill에 아직 %@ 음성이 없습니다";
 "SayPill isn’t allowed to see the screen" = "SayPill에 화면을 볼 권한이 없습니다";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill이 아직 입력할 수 없습니다. 직접 붙여넣으세요:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill은 텍스트를 알맞게 넣기 위해 사용 중인 앱을 확인합니다. 이메일에는 인사말 줄을 넣고, 터미널에는 줄바꿈을 넣지 않습니다. 띄어쓰기와 대문자를 올바르게 넣기 위해 커서 주변의 단어도 읽습니다. 이 중 어떤 것도 절대 저장하지 않습니다.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "실패했습니다. 녹음은 아직 남아 있습니다.";
 "The bars should move when you talk and stay flat when you’re quiet." = "말하면 막대가 움직이고, 조용히 있으면 평평해야 합니다.";
 "The chat, when it translates for you" = "번역할 때의 대화";
+"The download didn’t work" = "다운로드하지 못했습니다";
 "The download didn’t work. %@" = "다운로드하지 못했습니다. %@";
 "The market opens at eight." = "시장은 여덟 시에 엽니다.";
 "The name is enough" = "이름만 말하면 됩니다";

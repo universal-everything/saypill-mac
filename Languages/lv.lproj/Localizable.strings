@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nav pievienots)";
+"%@ needs its own voice" = "%@: vajadzīga atsevišķa balss";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Lūdzu, vispirms pārvietojiet SayPill.** Aizveriet SayPill, ievelciet to mapē “Applications” un atveriet no turienes. Citādi Mac var aizmirst, ko šeit atļaujat.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nav sarakstā?** Zem saraksta noklikšķiniet uz `+` un tad mapē “Applications” izvēlieties **SayPill**.";
 "1 minute" = "Pēc 1 minūtes";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Lejupielādēt %lld MB";
 "Download the speech model" = "Lejupielādējiet runas modeli";
 "Download the voices in Settings, under Read Screen" = "Lejupielādējiet balsis iestatījumu sadaļā “Lasīt priekšā”";
+"Downloading the voice for %@" = "Lejupielādē balsi: %@";
 "Download…" = "Lejupielādēt…";
 "Emojis" = "Emocijzīmes";
 "English names always work too." = "Arī angļu nosaukumi vienmēr darbojas.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill var lasīt tikai to, kas redzams ekrānā. Lai garākos tekstos ritinātu pats, tam vajadzīga paplašināta piekļuve. Bez tās ritināt jūs, un SayPill turpina lasīt.";
 "SayPill can’t play sound right now" = "SayPill pašlaik nevar atskaņot skaņu";
 "SayPill can’t see this window right now" = "SayPill pašlaik neredz šo logu";
+"SayPill has no voice for %@ yet" = "SayPill vēl nav balss: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill nav atļauts redzēt ekrānu";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill vēl nevar rakstīt. Ielīmējiet tekstu:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill pārbauda, kuru lietotni izmantojat, lai teksts tai derētu: e-pasti saņem uzrunas rindu, bet Terminal nesaņem rindu pārtraukumus. Tas izlasa arī vārdus ap kursoru, lai atstarpes un lielie burti būtu pareizi. Nekas no tā nekad netiek saglabāts.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Neizdevās. Jūsu ieraksts joprojām ir šeit.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Joslām jākustas, kad runājat, un jāpaliek zemām, kad klusējat.";
 "The chat, when it translates for you" = "Saruna, kad tas jums tulko";
+"The download didn’t work" = "Lejupielāde neizdevās";
 "The download didn’t work. %@" = "Lejupielāde neizdevās. %@";
 "The market opens at eight." = "Tirgus tiek atvērts astoņos.";
 "The name is enough" = "Pietiek ar nosaukumu";

@@ -18,7 +18,7 @@ private actor FakeTranslator: Translator {
 }
 
 @Suite struct TranslationTests {
-    @Test func decidesWhatToDo() {
+    @Test(.onlyDefaultVoices) func decidesWhatToDo() {
         #expect(ReadingPlan.make(found: "de", target: "de", state: .ready) == .original("de"), "already in that language")
         #expect(ReadingPlan.make(found: "ko", target: "de", state: .ready) == .translate(from: "ko"))
         #expect(ReadingPlan.make(found: "ko", target: "de", state: .missing) == .missing("ko"))
@@ -54,7 +54,7 @@ private actor FakeTranslator: Translator {
         settings.translateTo = "de"; #expect(Settings(store: store, folder: folder).translateTo == "de")
         settings.translateTo = nil; #expect(Settings(store: store, folder: folder).translateTo == nil)
     }
-    @MainActor @Test func offersOnlyWhatWorks() async {
+    @MainActor @Test(.onlyDefaultVoices) func offersOnlyWhatWorks() async {
         let languages = Languages(translator: FakeTranslator(["ko": .missing, "th": .missing, "fr": .impossible]))
         languages.want("ko"); languages.want("fr")
         await languages.refresh(target: "de")
@@ -90,6 +90,7 @@ private actor FakeTranslator: Translator {
         return (original, spoken, languages, missing, problem)
     }
     private let english = "The library is open until eight in the evening on all weekdays.", german = "Wir haben die Unterlagen geprüft und schicken sie bis Donnerstag."
+    private let chinese = "我们已经检查了这些文件，并将在星期四之前把简短的摘要发送给您，如果您有任何问题，请随时与我们联系。"
 
     @Test func translatesOnlyWhatIsForeign() async {
         let r = await read([english, german], Translation(target: "de", translator: FakeTranslator()))
@@ -266,13 +267,57 @@ private actor FakeTranslator: Translator {
         try await start(english); c.output.choose("de"); c.handle(.nextLanguage); let last = c.output.chosen; c.reader.stop(); #expect(!c.output.isOn && c.phase == .idle)
         try await Task.sleep(for: .milliseconds(600)); #expect(last == nil ? settings.readInOriginal.contains("en") : settings.translateTo == last)
     }
+    /// "Don't translate" for a Chinese text, while no voice here speaks Chinese: SayPill offers the download, and reads the original as soon as it's there.
+    @Test func aMissingVoiceIsOffered() async throws {
+        let voices = KokoroPack.Pretended()
+        try await KokoroPack.$forTests.withValue(voices) { try await missingVoice(voices) }
+    }
+    private func missingVoice(_ voices: KokoroPack.Pretended) async throws {
+        let name = "saypill-voice-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let settings = Settings(store: store, folder: folder), c = DictationController(settings: settings), translator = FakeTranslator(); c.stepSeconds = 0.2; c.rowSeconds = 0.9
+        c.languages = Languages(translator: translator); await c.languages.refresh(target: nil); settings.translateTo = "en"; settings.recentLanguages = ["de"]
+        c.reader = ReadAloud(play: { _, _ in try await Task.sleep(for: .seconds(20)) }); c.followReader(); defer { c.reader.stop() }
+        var spoken: [String] = [], loads = 0; c.reader.onSpoken = { text, _ in spoken.append(text) }; c.getsVoice = { _, pack in #expect(pack == .chinese); loads += 1 }
+        func wait(_ what: String, _ done: () -> Bool) async throws { for _ in 0..<600 where !done() { try await Task.sleep(for: .milliseconds(20)) }; #expect(done(), "\(what): \(spoken)") }
+        func start() async throws {
+            c.reader.stop(); spoken = []
+            c.reader.start(Page([chinese]), at: CGPoint(x: 110, y: 105), voice: .f1, speed: 1, translation: Translation(target: settings.translateTo, translator: translator), originals: settings.readInOriginal)
+            try await wait("start") { c.reader.state == .reading && c.output.isOn }
+        }
+        try await start(); #expect(spoken.count == 1 && spoken[0].hasPrefix("zh") && c.output.chosen == "en" && c.output.needsVoice == "zh" && c.output.choices.first == .some(nil))
+        // Stepping there with the arrow keys, or a click: the translation goes on, and it goes away by itself.
+        c.handle(.toggleTranslation); #expect(c.output.isOpen && c.output.offer == nil); c.handle(.previousLanguage); #expect(c.output.chosen == nil)
+        try await wait("offer") { c.output.offer == .download("zh") }; #expect(c.output.chosen == "en" && c.reader.state == .reading && settings.readInOriginal.isEmpty)
+        c.handle(.takeLanguage); #expect(loads == 0, "too soon after the first Return")
+        try await wait("closes") { !c.output.isOpen }; #expect(loads == 0 && spoken.count == 1 && c.output.offer == nil)
+        c.rowSeconds = 2.5  // room for a slow Mac
+        // Return, and Return again. The arrow keys are free while it loads.
+        c.choose(nil); #expect(c.output.offer == .download("zh") && c.output.takesKeys); try await Task.sleep(for: .milliseconds(600)); c.handle(.takeLanguage)
+        #expect(loads == 1 && c.output.offer == .loading("zh") && !c.output.takesKeys)
+        try await Task.sleep(for: .milliseconds(2800)); #expect(c.output.offer == .loading("zh"), "stays in sight")
+        c.voiceFailed(.chinese); #expect(c.output.offer == .failed("zh")); c.loadVoice(); #expect(loads == 2 && c.output.offer == .loading("zh"))
+        voices.has = [.chinese]; c.voiceArrived(.chinese)
+        #expect(!c.output.isOpen && c.output.chosen == nil && settings.readInOriginal == ["zh"] && settings.translateTo == "en"); try await wait("original") { spoken.last == chinese }
+        // Another language in the meantime counts more.
+        voices.has = []; settings.readInOriginal = []; try await start(); c.choose(nil); c.loadVoice(); c.choose("de"); voices.has = [.chinese]; c.voiceArrived(.chinese)
+        #expect(settings.readInOriginal.isEmpty && settings.translateTo == "de" && c.output.chosen == "de")
+        // Without a translation there is nothing to read, so SayPill says which voice is missing.
+        voices.has = []; var needed: String?; c.reader.stop(); c.reader.onNeedsVoice = { needed = $0 }
+        c.reader.start(Page([chinese]), at: CGPoint(x: 110, y: 105), voice: .f1, speed: 1, translation: Translation(target: nil, translator: translator)); await c.reader.finished(); #expect(needed == "zh")
+    }
     @Test func theRowForReading() {
         let known: Set = ["en", "de", "fr", "es", "it"]
         func row(_ from: String, _ to: String?, isOn: Bool = true, canStop: Bool = true) -> Output { Output(reading: ReadingTranslation(from: from, to: to, isOn: isOn, canStop: canStop), recent: ["it"], usual: ["de", "en"], available: known) }
         #expect(row("en-US", "de").choices == [nil, "de", "it"] && row("en-US", "de").chosen == "de")
         #expect(row("zh-Hans", nil, isOn: false).choices == [nil, "it", "de", "en"])
-        var thai = row("th", "de", canStop: false); #expect(!thai.choices.contains(nil), "the voices can't read the original")
-        thai.toggle(); #expect(thai.isOpen && thai.chosen == "de")
+        var thai = row("th", "de", canStop: false); #expect(thai.choices.first == .some(nil) && thai.needsVoice == "th", "the voices can't read the original, and the row says so when asked")
+        thai.toggle(); #expect(thai.isOpen && thai.chosen == "de" && thai.takesKeys)
+        thai.move(-1); #expect(thai.chosen == nil); thai.close(); #expect(thai.chosen == "de", "nothing changed")
+        thai.offer(.none("th")); #expect(thai.isOpen && thai.chosen == "de" && LanguageRow.width(thai) == VoiceOffer.width(.none("th"))); thai.move(1); #expect(thai.offer == nil && thai.chosen == "de")
+        thai.offer(.loading("th")); #expect(thai.isOpen && !thai.takesKeys, "the arrow keys jump while a voice is downloaded")
+        thai.follow(row("th", "it", canStop: false)); #expect(thai.offer != nil && thai.chosen == "it"); thai.follow(row("en", "it")); #expect(thai.offer == nil && thai.needsVoice == nil)
         var open = row("en", "de"); open.move(1); open.follow(row("en", "it")); #expect(open.isOpen && open.choices == [nil, "de", "it"] && open.chosen == "it", "nothing moves under the mouse")
         open.follow(row("fr", "de")); #expect(!open.isOpen && !open.choices.contains("fr"), "another language, another row")
         let reading = DictationController.Phase.reading(.reading), on = row("en", "de")
@@ -281,7 +326,15 @@ private actor FakeTranslator: Translator {
     @Test func aFailedTranslationReadsTheOriginal() async {
         let r = await read([english], Translation(target: "de", translator: FakeTranslator(fails: true)))
         #expect(r.spoken == [english] && r.languages == ["en"] && r.problem == nil)
-        let chinese = await read(["我们已经检查了这些文件，并将在星期四之前把简短的摘要发送给您，如果您有任何问题，请随时与我们联系。"], Translation(target: "de", translator: FakeTranslator(fails: true)))
-        #expect(chinese.spoken.isEmpty && chinese.problem != nil)
+        let silent = await KokoroPack.$forTests.withValue(KokoroPack.Pretended()) { await read([chinese], Translation(target: "de", translator: FakeTranslator(fails: true))) }
+        #expect(silent.spoken.isEmpty && silent.problem != nil)
     }
 }
+
+/// As on a new Mac: only the default voices, whatever has been downloaded here.
+struct OnlyDefaultVoices: TestTrait, TestScoping {
+    func provideScope(for test: Test, testCase: Test.Case?, performing function: @Sendable () async throws -> Void) async throws {
+        try await KokoroPack.$forTests.withValue(KokoroPack.Pretended()) { try await function() }
+    }
+}
+extension Trait where Self == OnlyDefaultVoices { static var onlyDefaultVoices: Self { Self() } }

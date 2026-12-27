@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nije povezan)";
+"%@ needs its own voice" = "%@: potreban je zaseban glas";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Najprije premjestite SayPill.** Zatvorite SayPill, povucite ga u mapu Aplikacije i otvorite ga odande. Inače bi vaš Mac mogao zaboraviti što ovdje dozvolite.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nije na popisu?** Kliknite `+` ispod popisa, a zatim odaberite **SayPill** u mapi Aplikacije.";
 "1 minute" = "Nakon 1 minute";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Preuzmi %lld MB";
 "Download the speech model" = "Preuzmite govorni model";
 "Download the voices in Settings, under Read Screen" = "Preuzmite glasove u Postavkama, pod „Čitaj naglas”";
+"Downloading the voice for %@" = "Preuzimanje glasa: %@";
 "Download…" = "Preuzmi…";
 "Emojis" = "Emotikoni";
 "English names always work too." = "Engleski nazivi također uvijek rade.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill može čitati samo ono što je na zaslonu. Da bi sam listao dulje tekstove, treba prošireni pristup. Bez njega vi listate, a SayPill čita dalje.";
 "SayPill can’t play sound right now" = "SayPill trenutačno ne može reproducirati zvuk";
 "SayPill can’t see this window right now" = "SayPill trenutačno ne vidi ovaj prozor";
+"SayPill has no voice for %@ yet" = "SayPill još nema glas: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill ne smije vidjeti zaslon";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill još ne može pisati. Zalijepite sami:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill provjerava koju aplikaciju koristite, da tekst odgovara: u e-mailovima pozdrav dobiva svoj redak, a u Terminalu nema prijeloma redaka. Čita i riječi oko pokazivača, da razmaci i velika slova budu ispravni. Ništa od toga nikad ne sprema.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Nije uspjelo. Vaša snimka je još ovdje.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Crtice se trebaju micati dok govorite i mirovati kad šutite.";
 "The chat, when it translates for you" = "Razgovor, kad prevodi za vas";
+"The download didn’t work" = "Preuzimanje nije uspjelo";
 "The download didn’t work. %@" = "Preuzimanje nije uspjelo. %@";
 "The market opens at eight." = "Tržnica se otvara u osam.";
 "The name is enough" = "Dovoljan je naziv";

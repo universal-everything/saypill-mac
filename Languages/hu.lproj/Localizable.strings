@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nincs csatlakoztatva)";
+"%@ needs its own voice" = "%@: külön hang kell hozzá";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Előbb helyezze át a SayPillt.** Lépjen ki a SayPillből, húzza az Alkalmazások mappába, és onnan nyissa meg. Különben a Mac elfelejtheti, amit itt engedélyez.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Nincs a listában a SayPill?** Kattintson a lista alatt a `+` gombra, majd válassza az Alkalmazások mappában ezt: **SayPill**.";
 "1 minute" = "1 perc után";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Letöltés (%lld MB)";
 "Download the speech model" = "A beszédmodell letöltése";
 "Download the voices in Settings, under Read Screen" = "Töltse le a hangokat a beállítások „Felolvasás” lapján";
+"Downloading the voice for %@" = "Hang letöltése: %@";
 "Download…" = "Letöltés…";
 "Emojis" = "Emojik";
 "English names always work too." = "Az angol nevek is mindig működnek.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "A SayPill csak azt tudja felolvasni, ami a képernyőn látszik. Hosszabb szövegekben a magától görgetéshez kiterjesztett hozzáférés kell. Enélkül Ön görget, a SayPill pedig tovább olvas.";
 "SayPill can’t play sound right now" = "A SayPill most nem tud hangot lejátszani";
 "SayPill can’t see this window right now" = "A SayPill most nem látja ezt az ablakot";
+"SayPill has no voice for %@ yet" = "A SayPillnek még nincs hangja: %@";
 "SayPill isn’t allowed to see the screen" = "A SayPill nem láthatja a képernyőt";
 "SayPill can’t type yet. Paste it yourself:" = "A SayPill még nem tud írni. Illessze be Ön:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "A SayPill megnézi, melyik appot használja, hogy a szöveg illjen hozzá: az e-mailekbe megszólítási sor kerül, a Terminalba pedig nem kerül sortörés. A kurzor körüli szavakat is elolvassa, hogy a szóközök és a nagybetűk helyesek legyenek. Ebből soha semmit nem ment el.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Nem sikerült. A felvétele még megvan.";
 "The bars should move when you talk and stay flat when you’re quiet." = "A sávoknak mozogniuk kell, amikor beszél, és laposnak kell maradniuk, amikor csendben van.";
 "The chat, when it translates for you" = "A csevegés, amikor fordít Önnek";
+"The download didn’t work" = "A letöltés nem sikerült";
 "The download didn’t work. %@" = "A letöltés nem sikerült. %@";
 "The market opens at eight." = "A piac nyolckor nyit.";
 "The name is enough" = "Elég a neve";

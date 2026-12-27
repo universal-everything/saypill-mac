@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (未接続)";
+"%@ needs its own voice" = "%@には専用の音声が必要です";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**先にSayPillを移動してください**。SayPillを終了し、「アプリケーション」フォルダにドラッグして、そこから開きます。そうしないと、ここで許可した内容をMacが忘れることがあります。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**リストにSayPillがない場合は**、リストの下の`+`をクリックし、「アプリケーション」フォルダの**SayPill**を選びます。";
 "1 minute" = "1分後";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "%lld MBをダウンロード";
 "Download the speech model" = "音声モデルをダウンロード";
 "Download the voices in Settings, under Read Screen" = "「設定」の「読み上げ」で声をダウンロードしてください";
+"Downloading the voice for %@" = "%@の音声をダウンロード中";
 "Download…" = "ダウンロード…";
 "Emojis" = "絵文字";
 "English names always work too." = "英語の名前もいつでも使えます。";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPillが読めるのは、画面に見えているものだけです。長いテキストで自動スクロールするには、拡張アクセスが必要です。なくても、自分でスクロールすればSayPillが続きを読みます。";
 "SayPill can’t play sound right now" = "SayPillは今、音を再生できません";
 "SayPill can’t see this window right now" = "SayPillは今、このウインドウを見られません";
+"SayPill has no voice for %@ yet" = "SayPillにはまだ%@の音声がありません";
 "SayPill isn’t allowed to see the screen" = "SayPillに画面を見る許可がありません";
 "SayPill can’t type yet. Paste it yourself:" = "SayPillはまだ入力できません。手動でペースト：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPillは、テキストを適切な形にするため、使用中のアプリを確認します。メールでは挨拶を別の行にし、ターミナルでは改行を入れません。空白や大文字を正しく入れるため、カーソルの前後の言葉も読み取ります。どれも決して保存しません。";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "うまくいきませんでした。録音はまだ残っています。";
 "The bars should move when you talk and stay flat when you’re quiet." = "話すとバーが動き、黙ると平らになれば大丈夫です。";
 "The chat, when it translates for you" = "翻訳するときのチャット";
+"The download didn’t work" = "ダウンロードできませんでした";
 "The download didn’t work. %@" = "ダウンロードできませんでした。%@";
 "The market opens at eight." = "市場は8時に開きます。";
 "The name is enough" = "名前だけでOK";

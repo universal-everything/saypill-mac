@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (niet verbonden)";
+"%@ needs its own voice" = "%@ heeft een eigen stem nodig";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Verplaats SayPill eerst.** Stop SayPill, sleep het naar je map ‘Apps’ en open het daar. Anders vergeet je Mac misschien wat je hier toestaat.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill niet in de lijst?** Klik onder de lijst op `+` en kies dan **SayPill** in je map ‘Apps’.";
 "1 minute" = "1 minuut";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Download %lld MB";
 "Download the speech model" = "Download het spraakmodel";
 "Download the voices in Settings, under Read Screen" = "Download de stemmen in Instellingen, onder ‘Voorlezen’";
+"Downloading the voice for %@" = "De stem voor %@ wordt gedownload";
 "Download…" = "Download…";
 "Emojis" = "Emoji";
 "English names always work too." = "Engelse namen werken ook altijd.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan alleen lezen wat op het scherm staat. Om in langere teksten zelf te scrollen, heeft het uitgebreide toegang nodig. Zonder die toegang scrol jij en leest SayPill verder.";
 "SayPill can’t play sound right now" = "SayPill kan nu geen geluid afspelen";
 "SayPill can’t see this window right now" = "SayPill kan dit venster nu niet zien";
+"SayPill has no voice for %@ yet" = "SayPill heeft nog geen stem voor %@";
 "SayPill isn’t allowed to see the screen" = "SayPill mag het scherm niet zien";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill kan nog niet typen. Plak de tekst zelf:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kijkt welke app je gebruikt, zodat de tekst past: e-mails krijgen een regel voor de aanhef en Terminal krijgt geen regeleinden. Het leest ook de woorden rond je cursor, zodat spaties en hoofdletters kloppen. Niets hiervan wordt ooit bewaard.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Dat lukte niet. Je opname is er nog.";
 "The bars should move when you talk and stay flat when you’re quiet." = "De balkjes moeten bewegen als je praat en plat blijven als je stil bent.";
 "The chat, when it translates for you" = "De chat, als het voor je vertaalt";
+"The download didn’t work" = "Het downloaden is niet gelukt";
 "The download didn’t work. %@" = "De download is niet gelukt. %@";
 "The market opens at eight." = "De markt gaat om acht uur open.";
 "The name is enough" = "De naam is genoeg";

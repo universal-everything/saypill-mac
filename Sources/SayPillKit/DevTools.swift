@@ -830,6 +830,14 @@ public enum DevTools {
                 }
             }.environment(\.layoutDirection, direction).padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("\(name).png"))
         }
+        // No voice here speaks the language of the text: the row, what it offers, and a language without any voice.
+        var chinese = Output(reading: ReadingTranslation(from: "zh", to: "en", isOn: true, canStop: false), recent: [], usual: ["de", "pt"], available: ["en", "de", "pt"]); chinese.toggleRow()
+        let voices = [chinese] + [MissingVoice.download("zh"), .loading("zh"), .failed("zh"), .none("th")].map { var o = chinese; o.offer($0); return o }
+        try save(VStack(spacing: 18) {
+            ForEach(voices.indices, id: \.self) { n in
+                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); c.downloads[KokoroPack.chinese.id] = 0.45; return c }(), stage: BarStage(.reading(.reading), voices[n]), openSettings: {})
+            }
+        }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("voice-offer.png"))
         let idle = HStack(spacing: 0) {
             ForEach([Color.white, Color(white: 0.5), Color(white: 0.12), .black, .blue], id: \.self) { BarView(controller: DictationController(settings: settings)).padding(14).background($0) }
         }

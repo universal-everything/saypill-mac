@@ -24,6 +24,8 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
                                    megabytes: 219, credit: "By Supertone, OpenRAIL-M. Core ML version by FluidInference.", languages: [],
                                    load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
 
+    /// None on this Mac speaks this language, but it can be downloaded.
+    struct Missing: LocalizedError { let language: String; var errorDescription: String? { String(localized: "The voices don’t speak this language") } }
     static func speaks(_ language: String) -> Bool { speaksByDefault(language) || KokoroPack.active(for: language) != nil }
     static func speaksByDefault(_ language: String) -> Bool { Supertonic3Constants.availableLanguages.contains(language) }
     var isMale: Bool { rawValue.first == "M" }
