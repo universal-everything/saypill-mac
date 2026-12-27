@@ -22,7 +22,7 @@ enum WordList {
                 for entry in entries where end - start < entry.parts + 2 {
                     // "sapil.com": the ending is right, so the name in front of it may be wrong. It wins over the same word without an ending.
                     let bonus = entry.ending.isEmpty ? 0 : 0.5
-                    if !entry.ending.isEmpty, !follows(entry.ending, in: text, at: tokens[end].range.upperBound) { continue }
+                    if !entry.ending.isEmpty, isInside(text[..<tokens[start].range.lowerBound]) || !follows(entry.ending, in: text, at: tokens[end].range.upperBound) { continue }
                     if letters == entry.letters {  // only capitals or a space differ. "max" and "ben" can be ordinary words
                         if letters.count >= 5 || !entry.ending.isEmpty || kind(tokens[start].word) != .common { found.append(Match(range: start...end, entry: entry.text, score: 2 + bonus)) }
                         continue
@@ -99,6 +99,8 @@ enum WordList {
             letters = tokens.map { $0.letters }.joined()
         }
     }
+    /// "info@sapil.com" and "shop.sapil.com" are someone's real addresses. "www.sapil.com" can be misheard too.
+    private static func isInside(_ before: Substring) -> Bool { before.last.map { "@./".contains($0) } ?? false && !before.lowercased().hasSuffix("www.") }
     private static func follows(_ ending: String, in text: String, at place: String.Index) -> Bool {
         guard let range = text.range(of: ending, options: [.anchored, .caseInsensitive], range: place..<text.endIndex) else { return false }
         return text[range.upperBound...].first.map { !$0.isLetter && !$0.isNumber } ?? true

@@ -167,8 +167,8 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
             #expect(fix("Go to \(heard) and click download.").lowercased() == "go to saypill.com and click download.", "\(heard)")
             #expect(fix("Du kannst es auf \(heard) herunterladen.").contains("auf SayPill."), "\(heard)")
         }
-        #expect(fix("Saypill.com") == "SayPill.com" && fix("See sapil.com.", ["saypill", Settings.address]) == "See SayPill.com.", "wins over the user's own word without the ending")
-        for same in ["Herr Seipel kommt morgen.", "Sibyl.com, supple.com, simple.com, sample.com, paypal.com and apple.com.", "Did you say pill or bill?", "Seipel.community", "I like sapil.", "saipil.de"] { #expect(fix(same) == same) }
+        #expect(fix("Saypill.com") == "SayPill.com" && fix("www.sapil.com") == "www.SayPill.com" && fix("See sapil.com.", ["saypill", Settings.address]) == "See SayPill.com.", "wins over the user's own word without the ending")
+        for same in ["Herr Seipel kommt morgen.", "Sibyl.com, supple.com, simple.com, sample.com, paypal.com and apple.com.", "Did you say pill or bill?", "Seipel.community", "I like sapil.", "saipil.de", "Go to supply.com.", "See pillow.com for more.", "So people.com is nice.", "Look at sale.com today.", "Write to hello@saypill.com.", "Write to info@sapil.com", "https://sapil.com/x", "shop.sapil.com", "supply.com", "sale.com", "people.com"] { #expect(fix(same) == same) }
         #expect(fix("We use node.js here.", ["Node.js"]) == "We use Node.js here." && fix("Write to tom@sapil.com", ["tom@example.com"]) == "Write to tom@sapil.com")
     }
     /// Once for everyone, also for people who had SayPill before. Whoever removes it doesn't get it back.
