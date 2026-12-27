@@ -11,7 +11,7 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
     static func with(_ language: String) -> KokoroPack? { allCases.first { $0.languages.contains(language) } }
 
     var model: SpeechModel {
-        let (contents, megabytes) = switch self { case .western: (ModelFile.kokoroWestern, 234); case .japanese: (ModelFile.kokoroJapanese, 211); case .chinese: (ModelFile.kokoroChinese, 107) }
+        let (contents, megabytes) = switch self { case .western: (ModelFile.kokoroWestern, 242); case .japanese: (ModelFile.kokoroJapanese, 211); case .chinese: (ModelFile.kokoroChinese, 107) }
         return SpeechModel(id: rawValue, name: "Kokoro", note: "", repo: "FluidInference/kokoro-82m-coreml", revision: "", subfolder: "", contents: contents, megabytes: megabytes,
                            credit: "By hexgrad, Apache 2.0. Core ML version by FluidInference.", languages: [], hasCopy: false, finish: { try KokoroFiles.finish(contents, in: $0) },
                            load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
@@ -35,10 +35,10 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
     static let usual = "default"
     private static var saved: [String: String] { UserDefaults.standard.dictionary(forKey: voiceKey) as? [String: String] ?? [:] }
 
-    /// The best ones first. The second letter says whether it's a woman or a man.
+    /// The best ones first, and none that sounds much like another (measured December 2026: af_bella is close to af_heart, am_fenrir to am_puck). The second letter says whether it's a woman or a man.
     static func voices(_ language: String) -> [String] {
         switch language {
-        case "en": ["af_heart", "af_bella", "af_sarah", "am_michael", "am_fenrir", "am_puck"]
+        case "en": ["af_heart", "af_kore", "af_sarah", "af_alloy", "am_michael", "am_onyx", "am_puck", "am_eric", "bm_george"]
         case "es": ["ef_dora", "em_alex"]
         case "fr": ["ff_siwis"]
         case "ja": ["jf_alpha", "jf_gongitsune", "jf_nezumi", "jf_tebukuro", "jm_kumo"]
