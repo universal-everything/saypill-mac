@@ -63,6 +63,7 @@ extension ModelFile {
         kokoro("voices/af_alloy.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/af_alloy.json", 2668823, "f581276e925292c320b69041337c284a9990e700d8a0710f41de8588ae2a8106"),
         kokoro("voices/af_kore.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/af_kore.json", 2677872, "ba2ba219150d210bff86557d0b20a0c10aa72a625f55578e2728807c13c6a302"),
         kokoro("voices/af_sarah.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/af_sarah.json", 2672574, "3c5270deda46faf0130837100a51ccbe39f5c268886f59e31aca52687b876ecf"),
+        kokoro("voices/af_sky.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/af_sky.json", 2677239, "3c319a30d8e981bd91d9199b36371321536dd860158058fc40dfe2965fb46861"),
         kokoro("voices/am_eric.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/am_eric.json", 2661872, "e075c8b7a9f2fe63c685b7434086b5c280589b3353ba5410337fb6db152f88a6"),
         kokoro("voices/am_michael.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/am_michael.json", 2667552, "ec6e03f1fc30c11020ade45f587a64e1b8c51c08e8ab6f59bdf089f410c2b924"),
         kokoro("voices/am_onyx.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/am_onyx.json", 2668384, "efd106cf86c25b2cb0ee68f7e2d3d96e7e3ebd9901d7376e4c0e2db8a6dbffb5"),
@@ -71,6 +72,9 @@ extension ModelFile {
         kokoro("voices/ef_dora.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/ef_dora.json", 2686508, "b27881191bb0e9ed9d6c3e88be5ef1fa177c909c63180da7dafd747b0bc3df4f"),
         kokoro("voices/em_alex.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/em_alex.json", 2686460, "a6c47cdd5176efa23b93e64d7932b1947debd7203983ca9e43b8a6ed2373010c"),
         kokoro("voices/ff_siwis.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/ff_siwis.json", 2672012, "8508cd2450b6e49b5ac936dbbf326a648015cd52819cc5b8ef49b88bd844aa72"),
+        kokoro("voices/hf_beta.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/hf_beta.json", 2670179, "398f6b56420613b43e867732e1c8dee05aa38d372cdaeb7db4e7b57499717c79"),
+        kokoro("voices/if_sara.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/if_sara.json", 2668488, "323d34352af8863d2cb3f5077548ceeb941d4957dcf67b687c9e2589a6a800c5"),
+        kokoro("voices/im_nicola.json", "006395f65025af251858b1ab0a7178a6a1e73f9f/voices/im_nicola.json", 2652608, "4bd7ee0119379f4b58d314d261dee67cca2ddb28074124c1ea717ef8337f8f05"),
     ]
     static let kokoroJapanese: [ModelFile] = [
         kokoro("kokoro-82m-coreml/ANE-v3/8707eee7982d47e7d8010b20af482dff78ef3ca4/ja/base/KokoroAlbert.mlpackage/Data/com.apple.CoreML/model.mlmodel", "006395f65025af251858b1ab0a7178a6a1e73f9f/ANE/KokoroAlbert.mlpackage/Data/com.apple.CoreML/model.mlmodel", 92156, "1efeed89cf916ee5fd38a7b4aef8d79a6444eef6b5521514c5ab34e7164f36a2"),

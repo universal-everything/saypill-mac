@@ -11,7 +11,7 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
     static func with(_ language: String) -> KokoroPack? { allCases.first { $0.languages.contains(language) } }
 
     var model: SpeechModel {
-        let (contents, megabytes) = switch self { case .western: (ModelFile.kokoroWestern, 242); case .japanese: (ModelFile.kokoroJapanese, 211); case .chinese: (ModelFile.kokoroChinese, 107) }
+        let (contents, megabytes) = switch self { case .western: (ModelFile.kokoroWestern, 253); case .japanese: (ModelFile.kokoroJapanese, 211); case .chinese: (ModelFile.kokoroChinese, 107) }
         return SpeechModel(id: rawValue, name: "Kokoro", note: "", repo: "FluidInference/kokoro-82m-coreml", revision: "", subfolder: "", contents: contents, megabytes: megabytes,
                            credit: "By hexgrad, Apache 2.0. Core ML version by FluidInference.", languages: [], hasCopy: false, finish: { try KokoroFiles.finish(contents, in: $0) },
                            load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
@@ -39,8 +39,9 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
     static func voices(_ language: String) -> [String] {
         switch language {
         case "en": ["af_heart", "af_kore", "af_sarah", "af_alloy", "am_michael", "am_onyx", "am_puck", "am_eric", "bm_george"]
-        case "es": ["ef_dora", "em_alex"]
-        case "fr": ["ff_siwis"]
+        // Kokoro has three voices for Spanish and one for French. These from other languages were understood just as well, and the user picked them by ear.
+        case "es": ["ef_dora", "if_sara", "af_sky", "hf_beta", "em_alex", "im_nicola", "am_michael", "bm_george"]
+        case "fr": ["ff_siwis", "ef_dora", "if_sara", "em_alex", "im_nicola", "bm_george"]
         case "ja": ["jf_alpha", "jf_gongitsune", "jf_nezumi", "jf_tebukuro", "jm_kumo"]
         case "zh": ["zf_001", "zf_002", "zf_003", "zm_010", "zm_009", "zm_011"]
         default: []
@@ -155,7 +156,7 @@ actor KokoroHost {
     init(root: URL = SpeechModel.root, lingers: Duration = .seconds(60)) { self.root = root; self.lingers = lingers }
 
     func speak(_ text: String, language: String, voice: String) async throws -> [Float] {
-        let manager = try await ready(language)
+        let manager = try await ready(language), voice = try file(for: voice, language)
         defer { letGoSoon() }
         var sound: [Float] = []
         let parts = try await KokoroText.parts(KokoroText.prepared(text, language: language), language: language) { try await manager.phonemes(for: $0).count }
@@ -167,6 +168,15 @@ actor KokoroHost {
         }
         guard !sound.isEmpty else { throw ModelDownloader.Failure(errorDescription: "nothing to say") }
         return sound
+    }
+
+    /// The library takes only voices whose file is named after the language. One from another language gets a second name, which takes no space.
+    private func file(for voice: String, _ language: String) throws -> String {
+        guard let first = ["es": "e", "fr": "f"][language], !voice.hasPrefix(first), let pack = KokoroPack.with(language),
+              let source = pack.model.contents.first(where: { $0.path.contains("/base/") }), let end = source.path.range(of: "/base/") else { return voice }
+        let name = "\(first)f_\(voice)", folder = root.appendingPathComponent(pack.rawValue + "/" + source.path[..<end.lowerBound] + "/voices"), new = folder.appendingPathComponent(name + ".bin")
+        if !FileManager.default.fileExists(atPath: new.path) { try FileManager.default.linkItem(at: folder.appendingPathComponent(voice + ".bin"), to: new) }
+        return name
     }
 
     private func ready(_ language: String) async throws -> KokoroAneManager {

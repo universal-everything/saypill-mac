@@ -355,7 +355,7 @@ import Testing
             #expect(pack.model.contents.contains { $0.path.contains("/\(voice).") }, "\(voice)")
             #expect(KokoroPack.voice(language, male: !KokoroPack.isMale(voice), chosen: [language: voice]) == voice)
         } } }
-        #expect(KokoroPack.voice("en", male: true, chosen: ["en": "gone"]) == "am_michael" && KokoroPack.voice("fr", male: true, chosen: [:]) == "ff_siwis")
+        #expect(KokoroPack.voice("en", male: true, chosen: ["en": "gone"]) == "am_michael" && KokoroPack.voice("fr", male: true, chosen: [:]) == "em_alex")
         #expect(KokoroPack.voices("en").map { KokoroPack.name($0, "en") } == ["Emma", "Clara", "Nora", "Mia", "Leo", "Max", "Theo", "Hugo", "Finn"] && KokoroPack.name("am_puck", "en") == "Theo" && KokoroPack.name("zm_009", "zh") == "Max" && KokoroPack.name("jf_alpha", "ja") == "Emma")
         for pack in KokoroPack.allCases { for language in pack.languages { let names = KokoroPack.voices(language).map { KokoroPack.name($0, language) }; #expect(Set(names).count == names.count) } }
     }
