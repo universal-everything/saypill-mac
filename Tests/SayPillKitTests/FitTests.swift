@@ -14,6 +14,10 @@ import Testing
         Inserter.type(said, into: box, .init(names: names, language: language))
         return box.string
     }
+    /// Arabic has its own comma, semicolon and question mark.
+    @Test(arguments: [("مساء الجمعة.", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة؟", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "، ثم نأكل.", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "؛ ثم نأكل.", "", "مساء الجمعة"),
+                      ("مساء الجمعة.", "شكرًا، ", "", "غدًا", "مساء الجمعة"), ("هل أنت هنا؟", "", "", "", "هل أنت هنا؟"), ("هل نلتقي؟ مساء الجمعة.", "شكرًا، ", "", "غدًا", "هل نلتقي؟ مساء الجمعة."), ("مساء الجمعة؟", "نلتقي ", "", "غدًا؟", "مساء الجمعة؟")])
+    func inArabic(_ said: String, _ before: String, _ after: String, _ selected: String, _ written: String) { #expect(Fit.apply(said, before: before, after: after, selected: selected, language: "ar") == written, "\(before)[\(selected)]\(after)") }
     @Test(arguments: [
         ("Tomorrow.", "See you [today] at five.", "See you tomorrow at five."), ("Monday.", "See you [today] at five.", "See you Monday at five."), ("Tomorrow.", "See you [today]", "See you tomorrow"),
         ("Tomorrow.", "See you [today].", "See you tomorrow."), ("Beautiful.", "What a [nice] day!", "What a beautiful day!"), ("I'll bring cake.", "See you at five, |", "See you at five, I'll bring cake."),

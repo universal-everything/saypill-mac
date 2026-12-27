@@ -28,7 +28,7 @@ struct SpokenCommand: Equatable {
                 return SpokenCommand(target: target, language: grammar.code, rest: "")
             }
             guard rest.contains(where: \.isLetter) else { return nil }
-            let first = String(rest.prefix { !".!?。！？\n".contains($0) }), isQuestion = rest.dropFirst(first.count).first.map { "?？".contains($0) } ?? false
+            let first = String(rest.prefix { !".!?。！？؟\n".contains($0) }), isQuestion = rest.dropFirst(first.count).first.map { "?？؟".contains($0) } ?? false
             if isOrder {
                 // "Translate into Spanish and send it to Ana" is for someone else, and so is "Translate this into Spanish. Thanks!"
                 if grammar.and.matches(first) || hasObject && rest.split(whereSeparator: \.isWhitespace).count < 3 && Translation.isLatin(String(rest)) { return nil }
@@ -58,7 +58,7 @@ struct SpokenCommand: Equatable {
         static func remove(around text: String) -> String {
             let letters = Array(text.trimmingCharacters(in: .whitespacesAndNewlines))
             guard let first = letters.first else { return "" }
-            let last = letters.lastIndex { !$0.isWhitespace && !ends.contains($0) && $0 != "," } ?? 0
+            let last = letters.lastIndex { !$0.isWhitespace && !ends.contains($0) && $0 != "," && $0 != "،" } ?? 0
             if single.contains(first) || first == "‚", last > 0, single.contains(letters[last]) { return without([0, last], letters) }
             // Which belong together. The same mark can open in one language and close in another, so its place decides.
             var open: [Int] = [], pairs: [Int: Int] = [:], alone: [Int] = []

@@ -38,6 +38,10 @@ struct SpokenEmojiTests {
         #expect(SpokenEmoji.apply(to: "哈哈，太好笑了。", languages: ["zh"]) == "😂太好笑了。" && SpokenEmoji.apply(to: "ありがとう、ハート。", languages: ["ja"]) == "ありがとう❤️" && SpokenEmoji.apply(to: "ハートの絵文字を送って。", languages: ["ja"]) == "❤️を送って。")
         #expect(SpokenEmoji.apply(to: "Te quiero, emoji de corazón.", languages: ["es"]) == "Te quiero ❤️" && SpokenEmoji.apply(to: "Kocham cię, emoji serca.", languages: ["pl"]) == "Kocham cię ❤️" && SpokenEmoji.apply(to: "Un emoji triste.", languages: ["fr"]) == "Un 😢." && SpokenEmoji.apply(to: "À demain, émoji cœur.", languages: ["fr"]) == "À demain ❤️")
     }
+    /// Arabic has its own comma and question mark.
+    @Test(arguments: [("أراك غدًا، إيموجي قلب.", "أراك غدًا ❤️"), ("أراك غدًا، قلب.", "أراك غدًا ❤️"), ("أراك غدًا! إيموجي قلب.", "أراك غدًا! ❤️"), ("شكراً، قلب.", "شكراً ❤️"), ("شكراً، قلب، نار.", "شكراً ❤️🔥"), ("كيف حالك؟ قلب.", "كيف حالك؟ ❤️"), ("قلب، أراك غدًا.", "قلب، أراك غدًا."),
+                      ("نحتاج بيض، حليب، نار.", "نحتاج بيض، حليب، نار."), ("قلبي يؤلمني، قلب مكسور جدًا.", "قلبي يؤلمني، قلب مكسور جدًا."), ("هل هذا قلب؟", "هل هذا قلب؟")])
+    func inArabic(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["ar"]) == written, "\(said)") }
     /// People say "smiley face" and expect one.
     @Test(arguments: ["Smiley face.": "😊", "Smiley Face": "😊", "Smiley.": "😊", "Hello, smiley.": "Hello 😊", "See you tomorrow smiley face.": "See you tomorrow 😊", "See you tomorrow, smiley face.": "See you tomorrow 😊", "Smiley emoji.": "😊", "Smiley face emoji.": "😊", "Sad smiley face.": "😢",
                       "Happy face.": "😀", "I missed it. Sad face.": "I missed it. 😢", "Winking face.": "😉", "Laughing face.": "😂", "Party emoji.": "🥳", "Cool emoji.": "😎", "Angry face.": "😡",

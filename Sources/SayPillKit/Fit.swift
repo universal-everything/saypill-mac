@@ -42,19 +42,19 @@ enum Fit {
     /// The text before the cursor stops in the middle of a sentence. At the start of a line, after a full stop or a colon, a capital letter is right.
     static func isInsideSentence(_ before: String) -> Bool {
         guard let line = before.split(separator: "\n", omittingEmptySubsequences: false).last, let last = line.last(where: { !$0.isWhitespace }), line.contains(where: \.isLetter) || last.isNumber else { return false }
-        return last.isLetter || last.isNumber || ",;–—-&/+%€$£°)]’'".contains(last)
+        return last.isLetter || last.isNumber || ",;،؛–—-&/+%€$£°)]’'".contains(last)
     }
     /// "the Meeting. on Thursday". A question or exclamation mark at the end of a sentence was meant, unless there is one already.
     static func hasSuperfluousStop(_ text: String, goesOn: Bool, after: String, selected: String) -> Bool {
-        guard let stop = text.last, ".!?".contains(stop), text.count > 1 else { return false }
+        guard let stop = text.last, ".!?؟".contains(stop), text.count > 1 else { return false }
         let next = after.prefix { !$0.isNewline }.first { !$0.isWhitespace }
-        if let next, ".!?…".contains(next) { return !needsStop(text) }
+        if let next, ".!?…؟".contains(next) { return !needsStop(text) }
         guard !needsStop(text) else { return false }
-        if let next, next.isLowercase || ",;:".contains(next) { return true }
+        if let next, next.isLowercase || ",;:،؛".contains(next) { return true }
         guard stop == "." else { return false }
         // What is replaced had no full stop, so the new text gets none either.
-        let isOne = !text.dropLast().contains { ".!?\n".contains($0) }
-        guard let old = selected.last(where: { !$0.isWhitespace }), !".!?…".contains(old), isOne else { return false }
+        let isOne = !text.dropLast().contains { ".!?؟\n".contains($0) }
+        guard let old = selected.last(where: { !$0.isWhitespace }), !".!?…؟".contains(old), isOne else { return false }
         return next != nil || goesOn
     }
     /// "Well...", "p.m." and "etc." keep theirs, but not "SayPill.com."

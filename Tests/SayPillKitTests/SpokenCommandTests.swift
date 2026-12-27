@@ -35,6 +35,9 @@ struct SpokenCommandTests {
         ("In Englisch: „Ich habe „Hamlet“ gelesen.“", "Ich habe „Hamlet“ gelesen."), ("In Englisch: „Ich habe „Hamlet“ gelesen.", "Ich habe „Hamlet“ gelesen."), ("In Englisch: „Ich lese gerade „Hamlet““", "Ich lese gerade „Hamlet“"),
         ("In Englisch: „Kommst du?“, hat er gefragt.", "„Kommst du?“, hat er gefragt."), ("In Englisch: Mein Bildschirm hat 27\"", "Mein Bildschirm hat 27\""), ("In Englisch: 's ist schon spät.", "'s ist schon spät."), ("In Englisch: Das sind Lukas’", "Das sind Lukas’")])
     func withoutQuotationMarks(_ text: String, _ rest: String) { let c = find(text); #expect(c?.target == "en" && c?.rest == rest, "\(text): \(c?.rest ?? "no order")") }
+    /// Arabic has its own comma and question mark.
+    @Test(arguments: [("بالإنجليزية: «أراك غدًا»،", "أراك غدًا،"), ("بالإنجليزية، كيف حالك؟", "كيف حالك؟"), ("بالإنجليزية، كيف حالك؟ كلمة جميلة.", "كيف حالك؟ كلمة جميلة.")])
+    func inArabic(_ text: String, _ rest: String) { let c = find(text); #expect(c?.target == "en" && c?.rest == rest, "\(text): \(c?.rest ?? "no order")") }
     @Test func quotationMarksDontMakeAnOrder() {
         for text in ["In Englisch „Haus“ heißt das.", "„In Englisch“ ist kein Satz.", "„Ich komme morgen.“", "In Englisch: „“", "In Englisch: \"", "\"", "„", "''"] { #expect(find(text) == nil, "\(text)") }
         #expect(find("In Englisch: „", isBeginning: true)?.target == "en" && find("In Englisch: „Also ich", isBeginning: true)?.target == "en" && find("„In Englisch", isBeginning: true)?.target == "en")
