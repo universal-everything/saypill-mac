@@ -22,7 +22,7 @@ struct SpokenEmojiTests {
         let word = ["ja": "の絵文字", "ko": " 이모지", "zh": "表情", "ru": "-эмодзи", "uk": "-емодзі", "bg": " емоджи", "el": " emoji", "ar": " إيموجي"]
         for code in SpokenEmoji.names.keys.sorted() {
             #expect(Set(SpokenEmoji.entries(code).map(\.emoji)).isSubset(of: Set(SpokenEmoji.all)), "\(code)")
-            for (emoji, name, isClear) in SpokenEmoji.entries(code) {
+            for (emoji, name, isClear, _) in SpokenEmoji.entries(code) {
                 #expect(SpokenEmoji.apply(to: name + (word[code] ?? " emoji"), languages: [code]) == emoji, "\(code): \(name) with the word")
                 if isClear { let text = SpokenEmoji.apply(to: "Xyz \(name) xyz", languages: [code]); #expect(text.contains(emoji), "\(code): \(name) is clear") }
             }
@@ -38,6 +38,13 @@ struct SpokenEmojiTests {
         #expect(SpokenEmoji.apply(to: "哈哈，太好笑了。", languages: ["zh"]) == "😂太好笑了。" && SpokenEmoji.apply(to: "ありがとう、ハート。", languages: ["ja"]) == "ありがとう❤️" && SpokenEmoji.apply(to: "ハートの絵文字を送って。", languages: ["ja"]) == "❤️を送って。")
         #expect(SpokenEmoji.apply(to: "Te quiero, emoji de corazón.", languages: ["es"]) == "Te quiero ❤️" && SpokenEmoji.apply(to: "Kocham cię, emoji serca.", languages: ["pl"]) == "Kocham cię ❤️" && SpokenEmoji.apply(to: "Un emoji triste.", languages: ["fr"]) == "Un 😢." && SpokenEmoji.apply(to: "À demain, émoji cœur.", languages: ["fr"]) == "À demain ❤️")
     }
+    /// People say "smiley face" and expect one.
+    @Test(arguments: ["Smiley face.": "😊", "Smiley Face": "😊", "Smiley.": "😊", "Hello, smiley.": "Hello 😊", "See you tomorrow smiley face.": "See you tomorrow 😊", "See you tomorrow, smiley face.": "See you tomorrow 😊", "Smiley emoji.": "😊", "Smiley face emoji.": "😊", "Sad smiley face.": "😢",
+                      "Happy face.": "😀", "I missed it. Sad face.": "I missed it. 😢", "Winking face.": "😉", "Laughing face.": "😂", "Party emoji.": "🥳", "Cool emoji.": "😎", "Angry face.": "😡",
+                      "Bis morgen, Smiley.": "Bis morgen 😊", "Trauriges Gesicht.": "😢", "Lachendes Gesicht.": "😂", "Bis morgen, zwinkerndes Gesicht.": "Bis morgen 😉", "Lachender Smiley.": "😂", "Party-Emoji.": "🥳"])
+    func faces(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == written) }
+    @Test(arguments: ["She had a sad face.", "I like smileys.", "Ich mag den Smiley auf dem Bild.", "What a party.", "That's cool.", "Cool.", "Party.", "Er macht ein trauriges Gesicht.", "The party is at eight, and it's cool."])
+    func facesInSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said) }
     @Test func theirOwnWordsWin() { #expect(SpokenEmoji.apply(to: "Bis morgen, Stern.", languages: ["de"], keep: ["Stern"]) == "Bis morgen, Stern.") }
     @Test func isFast() {
         let long = String(repeating: "Ich komme morgen etwas später, weil mein Zug ausfällt. ", count: 200); _ = SpokenEmoji.apply(to: long, languages: ["de", "fr"])
