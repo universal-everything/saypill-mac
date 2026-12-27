@@ -97,6 +97,21 @@ import Testing
         try await Task.sleep(for: .milliseconds(700))
         #expect(bar.panel.frame.height == low - EmojiRow.height && abs(pill(bar).width - 124) < 3, "the emojis are only there while someone talks")
     }
+    /// The arrow keys while something is read: a small bubble on the side they go to. The pill itself doesn't move.
+    @Test func aJumpShowsWhereItGoes() async throws {
+        let name = "saypill-jump-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil) }
+        controller.followReader(); controller.phase = .reading(.reading); try await Task.sleep(for: .milliseconds(600))
+        let before = bar.panel.frame; #expect(before.width == 170)
+        controller.reader.onSkip(10); #expect(controller.jump?.isBack == false); try await Task.sleep(for: .milliseconds(500))
+        let there = bar.panel.frame; #expect(there.width == 170 + JumpBubble.room && abs(there.midX - before.midX) < 1 && there.minY == before.minY && there.height == before.height)
+        controller.reader.onSkip(-10); try await Task.sleep(for: .milliseconds(500)); #expect(controller.jump?.isBack == true, "every key starts the time anew")
+        try await Task.sleep(for: .milliseconds(900)); #expect(controller.jump == nil && bar.panel.frame == before, "and it goes by itself")
+        controller.reader.onSkip(10); controller.reader.onChange(.stopped); #expect(controller.jump == nil && controller.phase == .idle)
+    }
     /// After a translation, only the small pill is there. It grows under the mouse and shrinks when the mouse leaves.
     @Test func theWayBackIsSmall() async throws {
         let name = "saypill-back-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)

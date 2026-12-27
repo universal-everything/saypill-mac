@@ -246,6 +246,7 @@ public final class DictationController: ObservableObject {
             self.hotkey?.setReading(active: state != .stopped); self.hotkey?.setReading(skips: state == .reading || state == .waitingForScroll)
             if state == .waitingForScroll { self.output.close() }  // the arrow keys may be needed for that
             if state == .preparing, self.session == nil { self.output = Output(); self.beforeReading = nil }  // nothing is left from the last dictation
+            if state == .stopped { self.jumpTimer?.cancel(); self.jump = nil }
             if state != .stopped { self.phase = .reading(state) } else if case .reading = self.phase { self.phase = .idle }
             self.readTicker?.invalidate(); self.readTicker = nil
             self.meter.clear()
@@ -258,6 +259,12 @@ public final class DictationController: ObservableObject {
             guard self.session == nil else { return }
             if new == nil { self.output = Output() } else { self.showReadingLanguage() }
         }
+        reader.onSkip = { [weak self] seconds in
+            guard let self else { return }
+            jump = Jump(isBack: seconds < 0)
+            jumpTimer?.cancel()
+            jumpTimer = Task { try? await Task.sleep(for: .seconds(JumpBubble.seconds)); if !Task.isCancelled { self.jump = nil } }
+        }
         reader.onProblem = { [weak self] in self?.show($0) }
         reader.onNotAllowed = { [weak self] in self?.show(.screenNotAllowed, seconds: Self.pasteNoteSeconds) }
         reader.onMissing = { [weak self] language in
@@ -267,7 +274,9 @@ public final class DictationController: ObservableObject {
             self.showReading()
         }
     }
-    private var readTicker: Timer?
+    private var readTicker: Timer?, jumpTimer: Task<Void, Never>?
+    /// The pill shows where the last jump went.
+    @Published private(set) var jump: Jump?
     private var isReading: Bool { session == nil && reader.shown != nil }
     /// The languages in the menu at the end of the row. Reading needs a voice for them too.
     var offered: [String] { isReading ? languages.targets : languages.writable }

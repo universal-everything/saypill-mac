@@ -809,6 +809,14 @@ public enum DevTools {
                 BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); return c }(), stage: BarStage(.reading(tags[n].0), tags[n].1), openSettings: {})
             }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("reading-tag.png"))
+        let jumps: [(ReadingState, Output, Bool)] = [(.reading, reads("de", true) { _ in }, false), (.reading, reads("de", true) { _ in }, true), (.reading, Output(), false), (.waitingForScroll, Output(), true), (.reading, reads("de", true) { $0.toggleRow() }, false)]
+        for (name, direction) in [("jumps", LayoutDirection.leftToRight), ("jumps-rtl", .rightToLeft)] {
+            try save(VStack(spacing: 14) {
+                ForEach(jumps.indices, id: \.self) { n in
+                    BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); return c }(), stage: { () -> BarStage in let s = BarStage(.reading(jumps[n].0), jumps[n].1); s.jump = Jump(isBack: jumps[n].2, at: .distantPast); return s }(), openSettings: {})
+                }
+            }.environment(\.layoutDirection, direction).padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("\(name).png"))
+        }
         let idle = HStack(spacing: 0) {
             ForEach([Color.white, Color(white: 0.5), Color(white: 0.12), .black, .blue], id: \.self) { BarView(controller: DictationController(settings: settings)).padding(14).background($0) }
         }

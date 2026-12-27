@@ -9,6 +9,8 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     var onProblem: (String) -> Void = { _ in }
     /// Screen Recording was turned off.
     var onNotAllowed: () -> Void = {}
+    /// Someone jumps that many seconds.
+    var onSkip: (Double) -> Void = { _ in }
     /// This language has to be downloaded before SayPill can translate it.
     var onMissing: (String) -> Void = { _ in }
     /// Whether the passage that can be heard now is translated. Nil at the end, and if this Mac can't translate.
@@ -66,6 +68,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         // Everything counts from the end of the passage that is being said.
         let place = jump ?? (isSaying ? line.time() - current.seconds : arriving), to = place + seconds
         log.info("jumps by \(Int(seconds)) s")
+        onSkip(seconds)
         if jump == nil, isSaying, let sound = current.sound {
             let new = to + current.seconds
             if new < current.seconds - current.pause - 0.4, new >= 0 || heard.count == 1 {
