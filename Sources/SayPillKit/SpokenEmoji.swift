@@ -30,7 +30,7 @@ enum SpokenEmoji {
         out = replace(laugh, in: out) { m, part in part(m, "lol") != nil ? mark(all.firstIndex(of: "🤣")!, alone) : mark(all.firstIndex(of: "😂")!, alone) }
         // By themselves, up to the end of the sentence.
         let item = "(?:[\u{E000}-\u{E1FF}]|" + books.map(\.single).joined(separator: "|") + ")"
-        if let run = regex("(?<=^|[.!?…:;。！？\\n]\\s{0,3}|(?<comma>[,，、])\\s{0,3})\(item)(?:(?:\\s*[,，、.。]\\s*|\\s+)\(item))*(?=\\s*(?:[.!…。！\\n]|$))", cached: true) {
+        if let run = regex("(?<=^|[.!?…:;。！？؟؛\\n]\\s{0,3}|(?<comma>[,，、،])\\s{0,3})\(item)(?:(?:\\s*[,，、،.。]\\s*|\\s+)\(item))*(?=\\s*(?:[.!…。！\\n]|$))", cached: true) {
             out = replace(run, in: out) { m, part in
                 guard let range = Range(m.range, in: out), !isList(out[..<range.lowerBound]) else { return nil }
                 var failed = false
@@ -55,15 +55,15 @@ enum SpokenEmoji {
     }
     /// "Eggs, milk, fire." is a shopping list.
     private static func isList(_ before: Substring) -> Bool {
-        guard let last = before.last(where: { !$0.isWhitespace }), ",，、".contains(last) else { return false }
-        let parts = before.split(whereSeparator: { ".!?…。！？\n".contains($0) }).last?.split(whereSeparator: { ",，、".contains($0) }).filter { $0.contains { !$0.isWhitespace } } ?? []
+        guard let last = before.last(where: { !$0.isWhitespace }), ",，、،".contains(last) else { return false }
+        let parts = before.split(whereSeparator: { ".!?…。！？؟\n".contains($0) }).last?.split(whereSeparator: { ",，、،".contains($0) }).filter { $0.contains { !$0.isWhitespace } } ?? []
         return parts.count > 1 && parts.last!.split(separator: " ").count < 2 && !parts.last!.unicodeScalars.contains { 0xE000...0xE1FF ~= $0.value }
     }
     /// Nobody writes a comma before an emoji or a full stop after it.
     private static func tidy(_ text: String) -> String {
         let M = "[\u{E000}-\u{E0FF}]", A = "[\u{E100}-\u{E1FF}]"
-        var out = replace(regex("(?<=^|[.!?…。！？,，、]\\s{0,3})\(A)(?=\\s*(?:[.,，、。!！]|$))", cached: true)!, in: text) { m, part in part(m, nil).map { String(UnicodeScalar($0.unicodeScalars.first!.value - 0x100)!) } }
-        for (pattern, new) in [("(\(M))(?:\\s*[,，、.。]\\s*|\\s+)(?=\(M))", "$1"), ("(?<=[\\p{L}\\p{N}])\\s*[,，、]\\s*(\(M))", " $1"), ("[,，、]\\s*(\(M))", "$1"), ("(^|[.!?…。！？]\\s*)(\(M)+)[!！]", "$1$2"), ("(\(M))\\s*[,，、.。]+", "$1")] {
+        var out = replace(regex("(?<=^|[.!?…。！？؟,，、،]\\s{0,3})\(A)(?=\\s*(?:[.,，、،。!！]|$))", cached: true)!, in: text) { m, part in part(m, nil).map { String(UnicodeScalar($0.unicodeScalars.first!.value - 0x100)!) } }
+        for (pattern, new) in [("(\(M))(?:\\s*[,，、،.。]\\s*|\\s+)(?=\(M))", "$1"), ("(?<=[\\p{L}\\p{N}]\\p{M}{0,3})\\s*[,，、،]\\s*(\(M))", " $1"), ("[,，、،]\\s*(\(M))", "$1"), ("(^|[.!?…。！？؟]\\s*)(\(M)+)[!！]", "$1$2"), ("(\(M))\\s*[,，、،.。]+", "$1")] {
             let r = regex(pattern, cached: true)!
             out = r.stringByReplacingMatches(in: out, range: NSRange(out.startIndex..., in: out), withTemplate: new)
         }
