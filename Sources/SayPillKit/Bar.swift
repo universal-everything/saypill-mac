@@ -8,6 +8,8 @@ final class BarStage: ObservableObject {
     @Published var phase: DictationController.Phase
     @Published var output: Output
     @Published var tag: ReadingTag?
+    /// The pill is where the emojis were.
+    @Published var isCovered = false
     init(_ phase: DictationController.Phase, _ output: Output = Output(), _ tag: ReadingTag? = nil) { self.phase = phase; self.output = output; self.tag = tag }
 }
 
@@ -26,10 +28,17 @@ public struct BarView: View {
     }
 
     /// The pill, below it the emojis, and above it the row of languages if it is open.
-    static func size(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
+    static func size(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil, isCovered: Bool = false) -> CGSize {
         let pill = pillSize(for: phase, output: output, tag: tag)
         guard case .recording = phase else { return pill }
-        return CGSize(width: max(pill.width, EmojiRow.width + 6, output.isOpen ? LanguageRow.width(output) + 6 : 0), height: pill.height + EmojiRow.height + (output.isOpen ? LanguageRow.height + 4 : 0))
+        return CGSize(width: max(pill.width, isCovered ? 0 : EmojiRow.width + 6, output.isOpen ? LanguageRow.width(output) + 6 : 0), height: pill.height + (isCovered ? 0 : EmojiRow.height) + (output.isOpen ? LanguageRow.height + 4 : 0))
+    }
+    /// The part of the pill without buttons, from its bottom left corner.
+    static func wave(for phase: DictationController.Phase, output: Output) -> CGRect {
+        guard case .recording(let free) = phase else { return .zero }
+        let size = pillSize(for: phase, output: output), button: CGFloat = free ? 44 : 3
+        let left = button + (output.isOn ? LanguageTag.width(output) + (free ? 0 : edge) : 0), right = button + WaitingEmojis.width(output.waiting)
+        return CGRect(x: left, y: 3, width: max(size.width - left - right, 0), height: size.height - 6)
     }
     static func pillSize(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
         switch phase {
@@ -63,10 +72,10 @@ public struct BarView: View {
 
     /// One pill for everything, so it can grow and shrink between states.
     public var body: some View {
-        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output, tag: stage.tag), whole = Self.size(for: stage.phase, output: stage.output, tag: stage.tag)
+        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output, tag: stage.tag), whole = Self.size(for: stage.phase, output: stage.output, tag: stage.tag, isCovered: stage.isCovered)
         let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
         VStack(spacing: 0) {
-        if whole.height > size.height, stage.output.isOpen { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
+        if isRecording, stage.output.isOpen { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too
@@ -85,8 +94,9 @@ public struct BarView: View {
             if small { Button(action: controller.openPill) { Color.clear.frame(width: size.width, height: size.height).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel("Use my words") }
         }
         .contentShape(Rectangle()).onContinuousHover { if case .active = $0 { controller.pointer(over: true) } else { controller.pointer(over: false) } }
+        .zIndex(1)
         // The pill has 3 points of air around it, so the gap is as small as the one above.
-        if whole.height > size.height { EmojiRow(controller: controller).transition(.scale(scale: 0.6, anchor: .top).combined(with: .opacity)) }
+        if isRecording, !stage.isCovered { EmojiRow(controller: controller).modifier(EmojiRow.Bubble()).transition(EmojiRow.slide(under: size.width - 6)) }
         }
         .onChange(of: idle) { _, idle in if !idle { hovering = false } }
         .contextMenu {
@@ -99,6 +109,7 @@ public struct BarView: View {
         .frame(minWidth: whole.width, maxWidth: .infinity, minHeight: whole.height, maxHeight: .infinity, alignment: .bottom)
     }
 
+    private var isRecording: Bool { if case .recording = stage.phase { true } else { false } }
     private var isSmall: Bool { if case .translated(_, _, open: false) = stage.phase { true } else { false } }
 
     @ViewBuilder private var content: some View {
@@ -259,7 +270,11 @@ final class BarPanel {
     private(set) var emojis: EmojiPanel!, rising: RisingPanel!
     private var room = CGSize.zero
     private var changes = 0
-    private static let duration = 0.22
+    private static let duration = 0.22, slide = 0.36
+    /// Whether the pill is over the emojis. Only while someone dictates.
+    private(set) var cover: EmojiCover?
+    private var watch: Task<Void, Never>?
+    var coverAfter = EmojiCover.atFirst
     /// People who turned on "Reduce motion" see the new size at once.
     var reduceMotion = { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
@@ -283,7 +298,26 @@ final class BarPanel {
             .sink { [weak self] _ in self?.screen = nil; self?.refresh() }.store(in: &bag)
     }
 
-    private func refresh() { update(controller.phase, controller.output, controller.readingTag) }
+    /// Looks where the mouse is instead of waiting for macOS to tell, because the pill also moves under a mouse that lies still.
+    private func watchMouse(_ phase: DictationController.Phase) {
+        guard case .recording = phase else { watch?.cancel(); watch = nil; cover = nil; return }
+        guard watch == nil else { return }
+        cover = EmojiCover(at: ProcessInfo.processInfo.systemUptime, mouse: controller.mouse(), atFirst: coverAfter)
+        watch = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(40))
+                guard !Task.isCancelled, let self, var next = cover else { return }
+                let mouse = controller.mouse(), pill = BarView.pillSize(for: controller.phase, output: controller.output), corner = CGPoint(x: panel.frame.midX - pill.width / 2, y: panel.frame.minY)
+                let all = CGRect(x: panel.frame.midX - max(pill.width, EmojiRow.width) / 2, y: corner.y, width: max(pill.width, EmojiRow.width), height: pill.height + EmojiRow.height)
+                next.update(at: ProcessInfo.processInfo.systemUptime, mouse: mouse, isOver: all.contains(mouse), isOnWave: BarView.wave(for: controller.phase, output: controller.output).offsetBy(dx: corner.x, dy: corner.y).contains(mouse), picksEmojis: controller.picksEmojis)
+                let changed = next.isCovered != cover?.isCovered
+                cover = next
+                if changed { refresh() }
+            }
+        }
+    }
+
+    private func refresh() { watchMouse(controller.phase); update(controller.phase, controller.output, controller.readingTag) }
 
     /// The window first grows to fit both sizes, then the pill animates inside it, then the window shrinks to fit.
     private func update(_ phase: DictationController.Phase, _ output: Output, _ tag: ReadingTag?) {
@@ -292,14 +326,15 @@ final class BarPanel {
         if screen == nil || phase == .recording(handsFree: false) && stage.phase != phase {
             screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         }
-        let size = BarView.size(for: phase, output: output, tag: tag)
+        let isCovered = cover?.isCovered ?? false, slides = isCovered != stage.isCovered && stage.phase == phase, duration = slides ? Self.slide : Self.duration
+        let size = BarView.size(for: phase, output: output, tag: tag, isCovered: isCovered)
         changes += 1
-        let mine = changes, animated = (phase != stage.phase || output != stage.output || tag != stage.tag) && !reduceMotion()
+        let mine = changes, animated = (phase != stage.phase || output != stage.output || tag != stage.tag || isCovered != stage.isCovered) && !reduceMotion()
         place(CGSize(width: max(size.width, room.width), height: max(size.height, room.height)))
         if !hide { panel.orderFrontRegardless() }
-        withAnimation(animated ? .smooth(duration: Self.duration) : nil) { stage.phase = phase; stage.output = output; stage.tag = tag }
+        withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.tag = tag; stage.isCovered = isCovered }
         Task {
-            if animated { try? await Task.sleep(for: .seconds(Self.duration + 0.05)) }
+            if animated { try? await Task.sleep(for: .seconds(duration + 0.05)) }
             guard mine == changes else { return }
             place(size)
             if hide { panel.orderOut(nil) }

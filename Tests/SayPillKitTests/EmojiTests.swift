@@ -84,3 +84,35 @@ import Testing
         e.settle(); #expect(Array(e.shown.prefix(3)) == ["🚀", "🦄", "😂"] && Emojis(store: s).shown == e.shown)
     }
 }
+
+/// When the pill slides over the emojis.
+@Suite struct EmojiCoverTests {
+    private let away = CGPoint.zero, there = CGPoint(x: 50, y: 50)
+
+    @Test func hidesEightSecondsAfterTheStart() {
+        var cover = EmojiCover(at: 100, mouse: away)
+        cover.update(at: 107.9, mouse: away, isOver: false, isOnWave: false, picksEmojis: false); #expect(!cover.isCovered)
+        cover.update(at: 108, mouse: away, isOver: false, isOnWave: false, picksEmojis: false); #expect(cover.isCovered)
+    }
+    @Test func comesBackWithTheMouseAndHidesWhenItLeft() {
+        var cover = EmojiCover(at: 0, mouse: away); cover.update(at: 8, mouse: away, isOver: false, isOnWave: false, picksEmojis: false)
+        cover.update(at: 9, mouse: there, isOver: true, isOnWave: false, picksEmojis: false); cover.update(at: 10, mouse: there, isOver: true, isOnWave: false, picksEmojis: false)
+        #expect(cover.isCovered, "X and the check mark don't move away under the mouse")
+        cover.update(at: 11, mouse: there, isOver: true, isOnWave: true, picksEmojis: false); #expect(cover.isCovered, "a mouse that only passes")
+        cover.update(at: 11.13, mouse: there, isOver: true, isOnWave: true, picksEmojis: false); #expect(!cover.isCovered)
+        cover.update(at: 20, mouse: there, isOver: true, isOnWave: false, picksEmojis: false); #expect(!cover.isCovered)
+        cover.update(at: 20.5, mouse: away, isOver: false, isOnWave: false, picksEmojis: false); #expect(!cover.isCovered)
+        cover.update(at: 20.61, mouse: away, isOver: false, isOnWave: false, picksEmojis: false); #expect(cover.isCovered)
+    }
+    @Test func aMouseThatOnlyLiesThereDoesNotCount() {
+        var cover = EmojiCover(at: 0, mouse: there), changes = 0
+        for n in 1...300 { let was = cover.isCovered; cover.update(at: Double(n) / 10, mouse: there, isOver: true, isOnWave: true, picksEmojis: false); if was != cover.isCovered { changes += 1 } }
+        #expect(cover.isCovered && changes == 1, "it hides once and stays")
+    }
+    @Test func staysWhileAllEmojisAreOpen() {
+        var cover = EmojiCover(at: 0, mouse: away)
+        for n in 1...30 { cover.update(at: Double(n), mouse: away, isOver: false, isOnWave: false, picksEmojis: true) }
+        #expect(!cover.isCovered)
+        cover.update(at: 30.7, mouse: away, isOver: false, isOnWave: false, picksEmojis: false); #expect(cover.isCovered)
+    }
+}

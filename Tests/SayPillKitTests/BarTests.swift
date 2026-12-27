@@ -44,7 +44,10 @@ import Testing
         // It slides over the emojis while they fade out, so its middle is measured near its upper edge, and only what belongs together counts.
         let y = top + Int(3 * scale), middle = image.pixelsWide / 2
         guard y < image.pixelsHigh, isDark(middle, y) else { return (0, 0, view.bounds.width) }
-        let left = (0...middle).reversed().first { !isDark($0, y) }.map { $0 + 1 } ?? 0, right = (middle..<image.pixelsWide).first { !isDark($0, y) }.map { $0 - 1 } ?? image.pixelsWide - 1
+        // Emojis that fade out right beside it are fainter than the pill and don't count.
+        let edge = (image.colorAt(x: middle, y: y)?.alphaComponent ?? 0) * 0.7
+        func isPill(_ x: Int) -> Bool { (image.colorAt(x: x, y: y)?.alphaComponent ?? 0) > edge }
+        let left = (0...middle).reversed().first { !isPill($0) }.map { $0 + 1 } ?? 0, right = (middle..<image.pixelsWide).first { !isPill($0) }.map { $0 - 1 } ?? image.pixelsWide - 1
         guard let first = dark.first, let last = dark.last else { return (0, 0, view.bounds.width) }
         return (Double(last - first + 1) / scale, (Double(left + right + 1) / 2 / scale) - view.bounds.width / 2, view.bounds.width)
     }
@@ -191,6 +194,7 @@ import Testing
         let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
         defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
         var typed: [String] = []; controller.insert = { text, _ in typed.append(text); return .inserted }
+        controller.mouse = { .zero }; bar.coverAfter = 60
         controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600))
         let window = bar.panel.frame.size, left = (window.width - EmojiRow.width) / 2 + 4
         #expect(window == CGSize(width: EmojiRow.width + 6, height: 44 + EmojiRow.height))
@@ -228,6 +232,37 @@ import Testing
         let free = DictationController.Phase.recording(handsFree: true); var output = Output(), widths: [CGFloat] = []
         for _ in 0..<6 { widths.append(BarView.pillSize(for: free, output: output).width); output.waiting.append("🎉") }
         #expect(widths[0] == 190 && widths[1] > 190 && widths[4] > widths[3] && widths[5] == widths[4], "never wider than three and a number: \(widths)")
+    }
+    /// The pill slides over the emojis and back, with the mouse where someone would have it.
+    @Test func pillSlidesOverTheEmojis() async throws {
+        let name = "saypill-cover-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
+        defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
+        var mouse = CGPoint(x: -500, y: -500); controller.mouse = { mouse }; bar.coverAfter = 0.8
+        func film(_ name: String) async throws {
+            guard let place = ProcessInfo.processInfo.environment["SAYPILL_FILM"], let view = bar.panel.contentView else { return }
+            for n in 0..<12 {
+                if let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) { view.cacheDisplay(in: view.bounds, to: image); try image.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: place).appendingPathComponent("\(name)-\(10 + n).png")) }
+                try await Task.sleep(for: .milliseconds(35))
+            }
+        }
+        func until(_ covered: Bool) async throws { for _ in 0..<150 where bar.cover?.isCovered != covered { try await Task.sleep(for: .milliseconds(20)) } }
+        let narrow = CGSize(width: BarView.pillSize(for: .recording(handsFree: false), output: controller.output).width, height: 44)
+        controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(500))
+        let open = bar.panel.frame; #expect(bar.cover?.isCovered == false && open.height == 44 + EmojiRow.height)
+        try await until(true); try await film("down"); for _ in 0..<60 where bar.panel.frame.size != narrow { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(bar.panel.frame.size == narrow && bar.panel.frame.minY == open.minY && bar.panel.frame.midX == open.midX, "the pill is where the emojis were: \(bar.panel.frame), \(open)")
+        // With the mouse on it, the emojis come back right under the mouse.
+        mouse = CGPoint(x: open.midX, y: open.minY + 17); try await until(false); try await film("up"); try await Task.sleep(for: .milliseconds(500))
+        #expect(bar.panel.frame == open && bar.cover?.isCovered == false, "they stay while the mouse is there")
+        try await Task.sleep(for: .milliseconds(900)); #expect(bar.cover?.isCovered == false)
+        mouse = CGPoint(x: -500, y: -500); let left = Date(); try await until(true)
+        #expect(bar.cover?.isCovered == true && Date().timeIntervalSince(left) > 0.5, "a moment after the mouse left")
+        // Each recording begins with the emojis.
+        controller.phase = .working; try await Task.sleep(for: .milliseconds(100)); #expect(bar.cover == nil)
+        controller.phase = .recording(handsFree: false); try await until(false); #expect(bar.cover?.isCovered == false)
     }
     /// Runs in real time.
     @Test func pasteNoteDisappearsAfterTenSeconds() async throws {

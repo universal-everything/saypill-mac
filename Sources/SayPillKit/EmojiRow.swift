@@ -19,7 +19,37 @@ struct EmojiRow: View {
             }.buttonStyle(.plain).accessibilityLabel("All emojis").help("All emojis")
         }
         .foregroundStyle(.white).padding(.horizontal, 4).frame(width: Self.width, height: Self.height)
-        .background(Capsule().fill(.black.opacity(0.92))).overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 1))
+    }
+    /// It gets as narrow as the pill while the pill slides over it.
+    static func slide(under pill: CGFloat) -> AnyTransition { .modifier(active: Bubble(width: min(pill, width), opacity: 0), identity: Bubble()) }
+    struct Bubble: ViewModifier {
+        var width = EmojiRow.width, opacity = 1.0
+        func body(content: Content) -> some View {
+            content.mask(Capsule().frame(width: width))
+                .background(Capsule().fill(.black.opacity(0.92)).frame(width: width)).overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 1).frame(width: width).allowsHitTesting(false)).opacity(opacity)
+        }
+    }
+}
+
+/// When the pill slides over the emojis: a few seconds after someone starts to talk, unless the mouse comes. With the mouse on the pill it goes up again, and the emojis are right under the mouse.
+struct EmojiCover: Equatable {
+    static let atFirst = 8.0, afterMouse = 0.6, mouseRests = 0.12
+    private(set) var isCovered = false
+    private var end: TimeInterval, mouseCame: TimeInterval?
+    /// Where the mouse was when the pill last moved. One that only lies there doesn't count, or the pill would go up and down under it.
+    private var still: CGPoint?
+    init(at now: TimeInterval, mouse: CGPoint, atFirst: Double = Self.atFirst) { end = now + atFirst; still = mouse }
+
+    /// `isOver`: the mouse is on the pill or the emojis. `isOnWave`: on the part of the pill that isn't a button. Those must not move away under the mouse.
+    mutating func update(at now: TimeInterval, mouse: CGPoint, isOver: Bool, isOnWave: Bool, picksEmojis: Bool) {
+        if mouse != still { still = nil }
+        if isCovered {
+            guard !picksEmojis else { isCovered = false; end = now + Self.afterMouse; return }
+            guard isOnWave, still == nil else { mouseCame = nil; return }
+            if mouseCame == nil { mouseCame = now }
+            if now - mouseCame! >= Self.mouseRests { isCovered = false; mouseCame = nil; end = now + Self.afterMouse }
+        } else if isOver && still == nil || picksEmojis { end = now + Self.afterMouse }
+        else if now >= end { isCovered = true; still = mouse }
     }
 }
 
