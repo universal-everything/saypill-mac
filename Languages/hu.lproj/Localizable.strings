@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "A SayPill most nem tud hangot lejátszani";
 "SayPill can’t see this window right now" = "A SayPill most nem látja ezt az ablakot";
 "SayPill can’t type yet. Paste it yourself:" = "A SayPill még nem tud írni. Illessze be Ön:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "A SayPill megnézi, melyik appot használja, hogy a szöveg illjen hozzá: az e-mailekbe megszólítási sor kerül, a Terminalba pedig nem kerül sortörés. A kurzor előtti karaktert is megnézi, hogy tudja, hiányzik-e szóköz. Ebből soha semmit nem ment el.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "A SayPill megnézi, melyik appot használja, hogy a szöveg illjen hozzá: az e-mailekbe megszólítási sor kerül, a Terminalba pedig nem kerül sortörés. A kurzor körüli szavakat is elolvassa, hogy a szóközök és a nagybetűk helyesek legyenek. Ebből soha semmit nem ment el.";
 "SayPill doesn’t type into password fields" = "A SayPill nem ír jelszómezőkbe";
 "SayPill hears you" = "A SayPill hallja Önt";
 "SayPill keeps running when you close this window." = "A SayPill tovább fut, ha bezárja ezt az ablakot.";

@@ -282,7 +282,7 @@ private actor Broken {
         guard settings.model.isInstalled else { return nil }  // not on every Mac
         settings.translatesDictation = false
         let c = DictationController(settings: settings), typed = NSMutableArray()
-        c.micAllowed = true; c.insert = { typed.add($0); return .inserted }; c.recognizer = { _, _ in recognizer }; c.microphones = room.microphones
+        c.micAllowed = true; c.insert = { text, _ in typed.add(text); return .inserted }; c.recognizer = { _, _ in recognizer }; c.microphones = room.microphones
         return (c, typed)
     }
     private func until(_ done: () -> Bool) async { for _ in 0..<400 where !done() { try? await Task.sleep(for: .milliseconds(10)) } }

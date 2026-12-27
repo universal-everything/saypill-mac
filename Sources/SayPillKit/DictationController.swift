@@ -92,7 +92,7 @@ public final class DictationController: ObservableObject {
 
     /// Tests have their own.
     var home: () -> String? = { Translation.home() }
-    var microphones = Microphones(), insert: (String) async -> Inserter.Outcome = { await Inserter.insert($0) }
+    var microphones = Microphones(), insert: (String, Fit.Rule) async -> Inserter.Outcome = { await Inserter.insert($0, $1) }
     var recognizer: (SpeechModel, SpokenLanguage) -> Transcript.Recognizer = { _, _ in { _, _ in "" } }
     /// Dictations that couldn't be written.
     private var unwritten: [Session] = []
@@ -564,7 +564,7 @@ public final class DictationController: ObservableObject {
         let (text, other) = await worded(said, for: done)
         if isWorking { phase = .idle }
         if !text.isEmpty { practiced.insert(done.style) }
-        await deliver(text, other)
+        await deliver(text, other, done.language)
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()
@@ -605,13 +605,15 @@ public final class DictationController: ObservableObject {
         return Inserter.place() == place ? formatted : text  // moved elsewhere meanwhile, maybe to a terminal
     }
 
-    private func deliver(_ own: String, _ other: Translated) async {
+    private func deliver(_ own: String, _ other: Translated, _ language: SpokenLanguage) async {
         var text = own, translation: String?
-        if case .yes(let words, _) = other { text = words; translation = words }
+        let names = settings.dictionary + settings.corrections.map(\.write), ownRule = Fit.Rule(names: names, language: language == .auto ? nil : language.rawValue)
+        var rule = ownRule
+        if case .yes(let words, let target) = other { text = words; translation = words; rule.language = target }
         guard !text.isEmpty else { if phase == .idle { show(String(localized: "Didn’t hear anything"), seconds: 1.5) }; return }
         settings.remember(text, original: translation == nil ? nil : own)
         swap = nil
-        let outcome = await insert(text)
+        let outcome = await insert(text, rule)
         log.info("insert: \(String(describing: outcome), privacy: .public)")
         switch outcome {
         case .inserted, .unsure:
@@ -620,7 +622,7 @@ public final class DictationController: ObservableObject {
             switch other {
             case .no: break
             case .yes(_, let language):
-                swap = (own, text, InputSource.last)
+                swap = (Fit.apply(own, ownRule, into: Inserter.around), Fit.apply(text, rule, into: Inserter.around), InputSource.last)
                 showTranslated(language, own: false)
             case .missing(let pair): show(String(localized: "Missing language: \(Translation.name(pair.unknown())). Download it in Settings."), seconds: 8)
             case .failed: show(String(localized: "Couldn’t translate this. Here are your own words."), seconds: 5)

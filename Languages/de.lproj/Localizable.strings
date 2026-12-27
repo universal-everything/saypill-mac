@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill kann gerade keinen Ton abspielen";
 "SayPill can’t see this window right now" = "SayPill kann dieses Fenster gerade nicht sehen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill darf noch nicht schreiben. Setz den Text selbst ein:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill schaut, welche App du gerade benutzt, damit der Text passt: E-Mails bekommen eine Zeile für die Anrede, das Terminal bekommt keine Zeilenumbrüche. Es schaut auch auf das Zeichen vor deinem Cursor, um zu wissen, ob ein Leerzeichen fehlt. Nichts davon wird je gesichert.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill schaut, welche App du gerade benutzt, damit der Text passt: E-Mails bekommen eine Zeile für die Anrede, das Terminal bekommt keine Zeilenumbrüche. Es liest auch die Wörter um deinen Cursor, damit Leerzeichen und Großbuchstaben stimmen. Nichts davon wird je gesichert.";
 "SayPill doesn’t type into password fields" = "SayPill schreibt nicht in Passwortfelder";
 "SayPill hears you" = "SayPill hört dich";
 "SayPill keeps running when you close this window." = "SayPill läuft weiter, wenn du dieses Fenster schließt.";

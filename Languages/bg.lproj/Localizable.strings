@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill не може да възпроизведе звук в момента";
 "SayPill can’t see this window right now" = "SayPill не вижда този прозорец в момента";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill още не може да пише. Поставете текста сами:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Проверява и знака преди курсора, за да знае дали липсва интервал. Никога не запазва нищо от това.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Прочита и думите около курсора, за да са правилни интервалите и главните букви. Никога не запазва нищо от това.";
 "SayPill doesn’t type into password fields" = "SayPill не пише в полета за парола";
 "SayPill hears you" = "SayPill ви чува";
 "SayPill keeps running when you close this window." = "SayPill продължава да работи, когато затворите този прозорец.";

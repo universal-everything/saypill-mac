@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill ei voi juuri nyt toistaa ääntä";
 "SayPill can’t see this window right now" = "SayPill ei näe tätä ikkunaa juuri nyt";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ei voi vielä kirjoittaa. Liitä teksti itse:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill tarkistaa, mitä appia käytät, jotta teksti sopii siihen: sähköposteihin tulee tervehdysrivi, eikä Päätteeseen tule rivinvaihtoja. Se tarkistaa myös kohdistinta edeltävän merkin nähdäkseen, puuttuuko väli. Se ei koskaan tallenna mitään tästä.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tarkistaa, mitä appia käytät, jotta teksti sopii siihen: sähköposteihin tulee tervehdysrivi, eikä Päätteeseen tule rivinvaihtoja. Se lukee myös kohdistimen ympärillä olevat sanat, jotta välit ja isot kirjaimet menevät oikein. Se ei koskaan tallenna mitään tästä.";
 "SayPill doesn’t type into password fields" = "SayPill ei kirjoita salasanakenttiin";
 "SayPill hears you" = "SayPill kuulee sinut";
 "SayPill keeps running when you close this window." = "SayPill pysyy käynnissä, kun suljet tämän ikkunan.";

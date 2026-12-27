@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPillは今、音を再生できません";
 "SayPill can’t see this window right now" = "SayPillは今、このウインドウを見られません";
 "SayPill can’t type yet. Paste it yourself:" = "SayPillはまだ入力できません。手動でペースト：";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPillは、テキストを適切な形にするため、使用中のアプリを確認します。メールでは挨拶を別の行にし、ターミナルでは改行を入れません。空白が足りないかどうかを知るため、カーソルの直前の文字も確認します。どれも決して保存しません。";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPillは、テキストを適切な形にするため、使用中のアプリを確認します。メールでは挨拶を別の行にし、ターミナルでは改行を入れません。空白や大文字を正しく入れるため、カーソルの前後の言葉も読み取ります。どれも決して保存しません。";
 "SayPill doesn’t type into password fields" = "SayPillはパスワード欄には入力しません";
 "SayPill hears you" = "SayPillに声が届いています";
 "SayPill keeps running when you close this window." = "このウインドウを閉じても、SayPillは動き続けます。";

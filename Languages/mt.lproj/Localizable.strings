@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill ma tistax iddoqq ħoss bħalissa";
 "SayPill can’t see this window right now" = "SayPill ma tistax tara din it-tieqa bħalissa";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill għadha ma tistax tikteb. Waħħal it-test int:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill tiċċekkja liema app qed tuża, biex it-test ikun jaqbel: l-emails ikollhom linja ta’ tislima, u Terminal ma jirċevix qtugħ ta’ linji. Tiċċekkja wkoll il-karattru ta’ qabel il-cursor, biex tkun taf jekk hemmx spazju nieqes. Qatt ma tissejvja xejn minn dan.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tiċċekkja liema app qed tuża, biex it-test ikun jaqbel: l-emails ikollhom linja ta’ tislima, u Terminal ma jirċevix qtugħ ta’ linji. Taqra wkoll il-kliem ta’ madwar il-cursor, biex l-ispazji u l-ittri kbar ikunu korretti. Qatt ma tissejvja xejn minn dan.";
 "SayPill doesn’t type into password fields" = "SayPill ma tiktibx f’kaxxi tal-password";
 "SayPill hears you" = "SayPill qed tismgħek";
 "SayPill keeps running when you close this window." = "SayPill tibqa’ taħdem meta tagħlaq din it-tieqa.";

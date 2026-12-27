@@ -4,6 +4,11 @@ public enum Spacing {
         guard let last, let next, !last.isWhitespace else { return false }
         return !"([{\"'“„‘‚/@#".contains(last) && !isUnspaced(last) && !isUnspaced(next)
     }
+    /// Behind a dictation that goes in front of another word. Not before a comma or a full stop.
+    public static func needsSpace(after last: Character?, beforeRest next: Character?) -> Bool {
+        guard let next, next.isLetter || next.isNumber || "„(".contains(next) else { return false }
+        return needsSpace(after: last, before: next)
+    }
     /// Many text fields change straight quotes, dashes and spaces by themselves.
     public static func isSame(_ a: String, _ b: String) -> Bool { plain(a) == plain(b) }
     private static func plain(_ text: String) -> String {

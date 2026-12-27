@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "Το SayPill δεν μπορεί να αναπαράγει ήχο τώρα";
 "SayPill can’t see this window right now" = "Το SayPill δεν μπορεί να δει αυτό το παράθυρο τώρα";
 "SayPill can’t type yet. Paste it yourself:" = "Το SayPill δεν μπορεί να γράψει ακόμη. Επικολλήστε το:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "Το SayPill ελέγχει ποια εφαρμογή χρησιμοποιείτε, ώστε να ταιριάζει το κείμενο: τα email παίρνουν γραμμή χαιρετισμού και το Τερματικό δεν παίρνει αλλαγές γραμμής. Ελέγχει και τον χαρακτήρα πριν από τον δρομέα, για να ξέρει αν λείπει κενό. Δεν αποθηκεύει ποτέ τίποτα από αυτά.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "Το SayPill ελέγχει ποια εφαρμογή χρησιμοποιείτε, ώστε να ταιριάζει το κείμενο: τα email παίρνουν γραμμή χαιρετισμού και το Τερματικό δεν παίρνει αλλαγές γραμμής. Διαβάζει και τις λέξεις γύρω από τον δρομέα, ώστε τα κενά και τα κεφαλαία να είναι σωστά. Δεν αποθηκεύει ποτέ τίποτα από αυτά.";
 "SayPill doesn’t type into password fields" = "Το SayPill δεν γράφει σε πεδία συνθηματικών";
 "SayPill hears you" = "Το SayPill σας ακούει";
 "SayPill keeps running when you close this window." = "Το SayPill συνεχίζει να λειτουργεί όταν κλείνετε το παράθυρο.";

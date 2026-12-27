@@ -104,7 +104,7 @@ public enum DevTools {
         let settings = Settings(store: UserDefaults(suiteName: "saypill-hours-\(UUID())")!, folder: home)
         settings.modelID = id; settings.translatesDictation = translate != nil
         let c = DictationController(settings: settings); var typed: String?
-        c.micAllowed = true; c.insert = { typed = $0; return .inserted }
+        c.micAllowed = true; c.insert = { text, _ in typed = text; return .inserted }
         c.microphones = Microphones(chosen: { 2 }, own: { 1 }, isSlow: { $0 == 2 }, open: { id, sound, _ in lock.withLock { open[id] = sound }; return Fake(id) })
         try await c.host.prepare(settings.model)
         if translate != nil { await c.languages.refresh(target: translate) }

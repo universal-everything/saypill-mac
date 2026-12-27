@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "لا يستطيع SayPill تشغيل الصوت الآن";
 "SayPill can’t see this window right now" = "لا يستطيع SayPill رؤية هذه النافذة الآن";
 "SayPill can’t type yet. Paste it yourself:" = "لا يمكن لتطبيق SayPill الكتابة بعد. الصق النص بنفسك:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "يتحقق SayPill من التطبيق الذي تستخدمه ليكون النص مناسبًا: تحصل رسائل البريد الإلكتروني على سطر للتحية، ولا تُضاف فواصل أسطر في الوحدة الطرفية. ويتحقق أيضًا من الحرف الذي يسبق المؤشر ليعرف إن كانت هناك مسافة ناقصة. ولا يحفظ أيًا من ذلك أبدًا.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "يتحقق SayPill من التطبيق الذي تستخدمه ليكون النص مناسبًا: تحصل رسائل البريد الإلكتروني على سطر للتحية، ولا تُضاف فواصل أسطر في الوحدة الطرفية. ويقرأ أيضًا الكلمات المحيطة بالمؤشر ليضبط المسافات والأحرف الكبيرة. ولا يحفظ أيًا من ذلك أبدًا.";
 "SayPill doesn’t type into password fields" = "لا يكتب SayPill في حقول كلمات السر";
 "SayPill hears you" = "يسمعك SayPill";
 "SayPill keeps running when you close this window." = "يستمر SayPill في العمل عند إغلاق هذه النافذة.";

@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill 现在无法播放声音";
 "SayPill can’t see this window right now" = "SayPill 现在看不到此窗口";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill 还不能输入。请自行粘贴：";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill 会查看你正在使用哪个 App，让文字更合适：邮件的问候语单独成行，“终端”中不换行。它还会查看光标前的一个字符，以便知道是否缺少空格。这些内容绝不会存储。";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill 会查看你正在使用哪个 App，让文字更合适：邮件的问候语单独成行，“终端”中不换行。它还会读取光标前后的文字，以便正确处理空格和大写字母。这些内容绝不会存储。";
 "SayPill doesn’t type into password fields" = "SayPill 不会在密码栏中输入";
 "SayPill hears you" = "SayPill 听到你了";
 "SayPill keeps running when you close this window." = "关闭此窗口后，SayPill 会继续运行。";

@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill can’t play sound right now";
 "SayPill can’t see this window right now" = "SayPill can’t see this window right now";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill can’t type yet. Paste it yourself:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this.";
 "SayPill doesn’t type into password fields" = "SayPill doesn’t type into password fields";
 "SayPill hears you" = "SayPill hears you";
 "SayPill keeps running when you close this window." = "SayPill keeps running when you close this window.";

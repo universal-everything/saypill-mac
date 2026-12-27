@@ -9,7 +9,9 @@ public enum InputLink {
         public var text: String
         /// Take the place of this text, which SayPill has just put there, starting at `at`.
         public var instead: String?, at: Int?
-        public init(text: String, instead: String? = nil, at: Int? = nil) { self.text = text; self.instead = instead; self.at = at }
+        /// Only tell what is around the cursor.
+        public var look: Bool?
+        public init(text: String, instead: String? = nil, at: Int? = nil, look: Bool? = nil) { self.text = text; self.instead = instead; self.at = at; self.look = look }
     }
     public struct Reply: Codable, Equatable, Sendable {
         public enum Result: String, Codable, Sendable { case inserted, noField }
@@ -22,6 +24,8 @@ public enum InputLink {
         public var why: String?
         /// Where the cursor is on the screen, from the bottom left as macOS counts, if the app tells.
         public var caretX: Double?, caretY: Double?
+        /// Only if SayPill asked for it.
+        public var around: Around?
         public init(_ result: Result, app: String? = nil, before: Int? = nil, after: Int? = nil) { self.result = result; self.app = app; self.before = before; self.after = after }
     }
     public enum Problem: Error { case unreachable, stranger, broken }

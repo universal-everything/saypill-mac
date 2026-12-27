@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "지금은 SayPill이 소리를 재생할 수 없습니다";
 "SayPill can’t see this window right now" = "지금은 SayPill이 이 윈도우를 볼 수 없습니다";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill이 아직 입력할 수 없습니다. 직접 붙여넣으세요:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill은 텍스트를 알맞게 넣기 위해 사용 중인 앱을 확인합니다. 이메일에는 인사말 줄을 넣고, 터미널에는 줄바꿈을 넣지 않습니다. 띄어쓰기가 빠졌는지 알기 위해 커서 앞의 글자도 확인합니다. 이 중 어떤 것도 절대 저장하지 않습니다.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill은 텍스트를 알맞게 넣기 위해 사용 중인 앱을 확인합니다. 이메일에는 인사말 줄을 넣고, 터미널에는 줄바꿈을 넣지 않습니다. 띄어쓰기와 대문자를 올바르게 넣기 위해 커서 주변의 단어도 읽습니다. 이 중 어떤 것도 절대 저장하지 않습니다.";
 "SayPill doesn’t type into password fields" = "SayPill은 암호 필드에 입력하지 않습니다";
 "SayPill hears you" = "SayPill에 잘 들립니다";
 "SayPill keeps running when you close this window." = "이 윈도우를 닫아도 SayPill은 계속 실행됩니다.";

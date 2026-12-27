@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill dabar negali paleisti garso";
 "SayPill can’t see this window right now" = "SayPill dabar nemato šio lango";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill dar negali rašyti. Įklijuokite tekstą patys:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill patikrina, kurią programą naudojate, kad tekstas tiktų: laiškuose atsiranda pasisveikinimo eilutė, o „Terminal“ negauna eilučių lūžių. Ji patikrina ir ženklą prieš žymeklį, kad žinotų, ar trūksta tarpo. Nieko iš to ji niekada neišsaugo.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill patikrina, kurią programą naudojate, kad tekstas tiktų: laiškuose atsiranda pasisveikinimo eilutė, o „Terminal“ negauna eilučių lūžių. Ji perskaito ir žodžius aplink žymeklį, kad tarpai ir didžiosios raidės būtų teisingi. Nieko iš to ji niekada neišsaugo.";
 "SayPill doesn’t type into password fields" = "SayPill nerašo slaptažodžių laukuose";
 "SayPill hears you" = "SayPill jus girdi";
 "SayPill keeps running when you close this window." = "SayPill veikia toliau, kai uždarote šį langą.";

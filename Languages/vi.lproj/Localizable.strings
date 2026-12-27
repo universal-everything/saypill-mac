@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill hiện không phát được âm thanh";
 "SayPill can’t see this window right now" = "SayPill hiện không thấy được cửa sổ này";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill chưa nhập được. Bạn hãy tự dán:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng kiểm tra ký tự trước con trỏ để biết có thiếu dấu cách không. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng đọc các từ quanh con trỏ để đặt dấu cách và chữ hoa cho đúng. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
 "SayPill doesn’t type into password fields" = "SayPill không nhập vào ô mật khẩu";
 "SayPill hears you" = "SayPill nghe thấy bạn";
 "SayPill keeps running when you close this window." = "SayPill vẫn chạy khi bạn đóng cửa sổ này.";

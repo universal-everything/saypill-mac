@@ -10,10 +10,12 @@ enum Place: Equatable {
     /// Terminals, code editors and one-line fields: a line break there could run a command or send a form.
     case plain
 
+    static func isTerminal(_ bundleID: String) -> Bool { ["terminal", "iterm", "warp", "ghostty", "kitty", "alacritty", "wezterm", "co.zeit.hyper"].contains(where: bundleID.lowercased().contains) }
+
     static func classify(bundleID: String, role: String?, windowTitle: @autoclosure () -> String?) -> Place {
         let id = bundleID.lowercased()
         if ["AXTextField", "AXComboBox", "AXSearchField"].contains(role) { return .plain }
-        if ["terminal", "iterm", "warp", "ghostty", "kitty", "alacritty", "wezterm", "co.zeit.hyper", "vscode", "todesktop", "xcode", "jetbrains", "dev.zed", "sublime", "emacs", "vim"]
+        if isTerminal(id) || ["vscode", "todesktop", "xcode", "jetbrains", "dev.zed", "sublime", "emacs", "vim"]
             .contains(where: id.contains) { return .plain }
         if ["mail", "outlook", "superhuman", "mimestream", "thunderbird", "sparkdesktop"].contains(where: id.contains) { return .email }
         let browsers = ["com.apple.safari", "com.google.chrome", "company.thebrowser", "org.mozilla", "com.microsoft.edgemac", "com.brave", "com.operasoftware", "com.vivaldi", "org.chromium"]

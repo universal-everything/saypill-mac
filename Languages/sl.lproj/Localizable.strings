@@ -204,7 +204,7 @@
 "SayPill can’t play sound right now" = "SayPill zdaj ne more predvajati zvoka";
 "SayPill can’t see this window right now" = "SayPill zdaj ne vidi tega okna";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill še ne more pisati. Prilepite ročno:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill preveri, katero aplikacijo uporabljate, da se besedilo prilega: e-poštna sporočila dobijo vrstico s pozdravom, Terminal pa nobenih prelomov vrstic. Preveri tudi znak pred kazalcem, da ve, ali manjka presledek. Ničesar od tega nikoli ne shrani.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill preveri, katero aplikacijo uporabljate, da se besedilo prilega: e-poštna sporočila dobijo vrstico s pozdravom, Terminal pa nobenih prelomov vrstic. Prebere tudi besede okoli kazalca, da so presledki in velike začetnice pravilni. Ničesar od tega nikoli ne shrani.";
 "SayPill doesn’t type into password fields" = "SayPill ne piše v polja za geslo";
 "SayPill hears you" = "SayPill vas sliši";
 "SayPill keeps running when you close this window." = "SayPill deluje naprej, tudi ko zaprete to okno.";
