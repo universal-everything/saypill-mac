@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (未連接)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**請先移動 SayPill**。結束 SayPill，將它拖到「應用程式」檔案夾，然後從那裡打開。否則，Mac 可能會忘記你在這裡允許的內容。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**列表裡沒有 SayPill**？按一下列表下方的 `+`，然後在「應用程式」檔案夾中選擇 **SayPill**。";
 "1 minute" = "1 分鐘";
@@ -25,6 +26,8 @@
 "App language" = "App 語言";
 "Are you coming tonight?" = "你今晚來嗎？";
 "Automatic" = "自動";
+"Automatic (%@)" = "自動 (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "「自動」是你的 Mac 正在使用的麥克風。如果你選擇的麥克風未連接，SayPill 也會使用它。";
 "Back" = "返回";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "由於你允許了擴充權限，它也會查看你所在文字欄位的類型，以及瀏覽器的視窗標題。";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "適合大多數人。支援 14 種語言。";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "由 Cohere 和 Cohere Labs 開發的語音模型。只有在你選擇它時，SayPill 才會下載。由 FluidInference 轉換為 Mac 版本（Core ML）。";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Cohere，Apache 2.0。Core ML 版：FluidInference。";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "由 FluidInference 開發。用來執行語音模型和朗讀聲音。原樣收錄，未經修改。";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "由 hexgrad 開發，Apache 2.0。Core ML 版本由 FluidInference 製作。";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "由 hexgrad 開發。為部分語言提供更自然的聲音。只有在你選擇後，SayPill 才會下載。FluidInference 將其轉換為 Mac 版本（Core ML）。";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Moondream，基於 NVIDIA Parakeet，CC BY 4.0。Core ML 版：FluidInference。";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "由 Moondream 以 NVIDIA 的 Parakeet TDT 0.6B v3 為基礎開發的語音模型。只有在你選擇它時，SayPill 才會下載。由 FluidInference 轉換為 Mac 版本（Core ML）。";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Supertone，OpenRAIL-M。Core ML 版：FluidInference。";
@@ -88,6 +93,8 @@
 "Download the speech model" = "下載語音模型";
 "Download the voices in Settings, under Read Screen" = "請在「設定」的「朗讀」中下載聲音";
 "Download…" = "下載…";
+"Emojis" = "表情符號";
+"English names always work too." = "英文名稱也一律可用。";
 "Everything runs on this Mac" = "一切都在這台 Mac 上執行";
 "Extended access" = "擴充權限";
 "Extended access (optional)" = "擴充權限（選用）";
@@ -103,6 +110,7 @@
 "General" = "一般";
 "Get Started" = "開始";
 "Getting ready to read" = "正在準備朗讀";
+"Getting ready…" = "正在準備…";
 "Hands-free" = "免按住";
 "Hide" = "隱藏";
 "Hide When Not in Use" = "不使用時隱藏";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "缺少語言：%@。請在「設定」中下載。";
 "Models" = "模型";
 "More languages" = "更多語言";
+"More natural voices" = "更自然的聲音";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "更自然，尤其是日常用語。翻譯時約佔用 2.3 GB 記憶體。";
 "My own words" = "我的原話";
 "Needs macOS 26 or later" = "需要 macOS 26 或以上版本";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "完全在這台 Mac 上執行";
 "Same as this Mac" = "與這台 Mac 相同";
 "Say something" = "說點什麼";
+"Say “emoji” as well" = "還要說「表情」";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "說「愛心表情」，或在句尾只說「愛心」。";
 "Say “in Spanish” first" = "先說「用西班牙語」";
 "Say “my email”, for example, and SayPill writes your email address." = "例如，說「我的信箱」，SayPill 就會寫出你的電子郵件地址。";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill 現在無法播放聲音";
 "SayPill can’t see this window right now" = "SayPill 現在看不到此視窗";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill 還不能輸入。請自行貼上：";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill 會查看你正在使用哪個 App，讓文字更合適：郵件的問候語自成一行，「終端機」中不換行。它也會查看游標前的一個字元，以便知道是否少了空格。這些內容絕不會儲存。";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill 會查看你正在使用哪個 App，讓文字更合適：郵件的問候語自成一行，「終端機」中不換行。它也會讀取游標前後的文字，以便正確處理空格和大寫字母。這些內容絕不會儲存。";
 "SayPill doesn’t type into password fields" = "SayPill 不會在密碼欄位中輸入";
 "SayPill hears you" = "SayPill 聽到你了";
 "SayPill keeps running when you close this window." = "關閉此視窗後，SayPill 會繼續執行。";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "翻譯時的聊天內容";
 "The download didn’t work. %@" = "下載沒有成功。%@";
 "The market opens at eight." = "市場八點開門。";
+"The name is enough" = "只說名稱即可";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "膠囊是螢幕底部的小圖形。關閉此選項後，只有在 SayPill 運作中或有訊息要告訴你時，它才會出現。";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "膠囊會顯示你的話將以哪種語言輸入。翻譯在這台 Mac 上進行。";
 "The server answered with code %@." = "伺服器回傳了代碼 %@。";
 "The speech model is missing" = "缺少語音模型";
 "The speech model is missing." = "缺少語音模型。";
 "The speech model is still downloading" = "語音模型仍在下載";
+"The voices above don’t speak this language." = "上面的聲音不會說這種語言。";
 "The voices are still downloading" = "朗讀聲音仍在下載";
 "The voices don’t speak this language" = "這些聲音不支援此語言";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "警告看起來嚇人，是因為 macOS 列出了擁有此權限的 App 可能做到的所有事情。";
@@ -286,6 +298,7 @@
 "There’s no text here" = "這裡沒有文字";
 "These also stay on this Mac." = "這些內容也保留在這台 Mac 上。";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "這些部分屬於各自的作者，不提供任何擔保。出現作者的名稱並不代表他們為 SayPill 背書。";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "它們只會說這裡列出的語言。其他所有語言，SayPill 都用你在上面選擇的聲音朗讀。";
 "This is how I sound when I read to you." = "我為你朗讀時，就是這個聲音。";
 "This needs extended access. You can set it up below." = "這需要擴充權限。你可以在下方設定。";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "此權限比其他權限大得多。它允許 App 控制你的整台 Mac，因此 Mac 會顯示強烈警告。沒有更小的權限可以替代。SayPill 只用它來貼上文字、在為你朗讀時捲動、留意聽寫鍵，以及查看游標所在欄位的類型。在瀏覽器中，它也會查看視窗標題，以便辨識郵件。這些內容都不會儲存或傳送。";

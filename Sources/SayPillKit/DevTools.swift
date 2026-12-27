@@ -66,7 +66,7 @@ public enum DevTools {
         }
     }
 
-    public static func sound() -> String { "would interrupt: \(MicrophoneInput.current.map(MicrophoneInput.wouldInterrupt) ?? false), headphones: \(MicrophoneInput.current.map(MicrophoneInput.isSlow) ?? false), lid closed: \(MicrophoneInput.isLidClosed)" }
+    public static func sound() -> String { "microphones: \(MicrophoneInput.all.map { $0.name + " = " + $0.id }), used: \(MicrophoneInput.chosen ?? 0), of the Mac: \(MicrophoneInput.current ?? 0), own: \(MicrophoneInput.builtIn ?? 0), would interrupt: \(MicrophoneInput.current.map(MicrophoneInput.wouldInterrupt) ?? false), headphones: \(MicrophoneInput.current.map(MicrophoneInput.isSlow) ?? false), lid closed: \(MicrophoneInput.isLidClosed)" }
 
     /// One very long dictation, cut into pieces like in the app, compared with the text that was read out (name.wav and name.txt).
     public static func long(_ file: URL, model id: String) async throws {
@@ -104,7 +104,7 @@ public enum DevTools {
         let settings = Settings(store: UserDefaults(suiteName: "saypill-hours-\(UUID())")!, folder: home)
         settings.modelID = id; settings.translatesDictation = translate != nil
         let c = DictationController(settings: settings); var typed: String?
-        c.micAllowed = true; c.insert = { typed = $0; return .inserted }
+        c.micAllowed = true; c.insert = { text, _ in typed = text; return .inserted }
         c.microphones = Microphones(chosen: { 2 }, own: { 1 }, isSlow: { $0 == 2 }, open: { id, sound, _ in lock.withLock { open[id] = sound }; return Fake(id) })
         try await c.host.prepare(settings.model)
         if translate != nil { await c.languages.refresh(target: translate) }
@@ -228,6 +228,22 @@ public enum DevTools {
             print(String(format: "%@ %.2f s for %.1f s of sound\n   %@\n   %@", language, took, Double(sound.count) / VoiceHost.sampleRate, line, heard))
         }
         print("in use: \(memory()) MB")
+    }
+
+    /// Downloads one of the more natural voices if it isn't there, prepares it, and says each line of a file.
+    public static func natural(to folder: URL, pack id: String, language: String, voice: String, _ file: URL) async throws {
+        guard let pack = KokoroPack(rawValue: id) else { return }
+        var t = Date(); func took() -> String { defer { t = Date() }; return String(format: "%.1f s", Date().timeIntervalSince(t)) }
+        let host = VoiceHost()
+        if !pack.model.isInstalled { try await ModelDownloader.download(pack.model) { _ in }; print("downloaded in \(took())"); await host.natural.prepare(pack); print("prepared in \(took()), \(memory()) MB") }
+        print("active: \(pack.isActive)")
+        for (n, line) in try String(contentsOf: file, encoding: .utf8).split(separator: "\n").map(String.init).enumerated() {
+            t = Date(); let sound = try await host.speak(line, language: language, voice: Voice(rawValue: voice) ?? .f1), time = took()
+            let loud = sound.filter { abs($0) > 0.01 }, level = 20 * log10((loud.reduce(0) { $0 + $1 * $1 } / Float(max(1, loud.count))).squareRoot())
+            print(String(format: "%d: %@ for %.1f s, %d MB, %.1f dB", n + 1, time, Double(sound.count) / VoiceHost.sampleRate, memory(), level), KokoroText.prepared(Voice.spoken(line, language: language), language: language))
+            try VoicePlayer.wav(sound, rate: Int(VoiceHost.sampleRate)).write(to: folder.appendingPathComponent("\(language)-\(voice)-\(String(format: "%02d", n + 1)).wav"))
+        }
+        await host.unload(); try await Task.sleep(for: .seconds(1)); print("freed: \(memory()) MB")
     }
 
     /// How the sound of each sentence ends: how loud the last moments are compared to its loudest one, and how much silence there is around it.

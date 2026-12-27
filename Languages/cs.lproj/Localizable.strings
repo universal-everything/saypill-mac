@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (nepřipojeno)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Nejdřív prosím SayPill přesuňte.** Ukončete SayPill, přetáhněte ho do složky Aplikace a otevřete ho odtud. Jinak může Mac zapomenout, co tu povolíte.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill v seznamu není?** Klikněte pod seznamem na `+` a pak vyberte **SayPill** ve složce Aplikace.";
 "1 minute" = "Po 1 minutě";
@@ -25,6 +26,8 @@
 "App language" = "Jazyk aplikace";
 "Are you coming tonight?" = "Přijdeš dnes večer?";
 "Automatic" = "Automaticky";
+"Automatic (%@)" = "Automaticky (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automaticky“ znamená mikrofon, který používá váš Mac. SayPill ho použije také, když vybraný není připojený.";
 "Back" = "Zpět";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Protože je povolený rozšířený přístup, zjišťuje také, v jakém druhu textového pole jste, a název okna v prohlížeči.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Nejlepší pro většinu lidí. 14 jazyků.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autoři: Cohere a Cohere Labs. Řečový model. SayPill ho stáhne, jen když si ho vyberete. Převod pro Mac (Core ML): FluidInference.";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Autor: Cohere, Apache 2.0. Verze Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Autor: FluidInference. Spouští řečové modely a hlasy. Součástí beze změn.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Od hexgrad, Apache 2.0. Verze Core ML od FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Od hexgrad. Přirozenější hlasy pro některé jazyky. SayPill je stáhne, jen když si je vyberete. FluidInference to převedla pro Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Autor: Moondream, na základě NVIDIA Parakeet, CC BY 4.0. Verze Core ML: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autor: Moondream, na základě Parakeet TDT 0.6B v3 od společnosti NVIDIA. Řečový model. SayPill ho stáhne, jen když si ho vyberete. Převod pro Mac (Core ML): FluidInference.";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Autor: Supertone, OpenRAIL-M. Verze Core ML: FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Stáhněte řečový model";
 "Download the voices in Settings, under Read Screen" = "V Nastavení v sekci „Předčítání“ stáhněte hlasy";
 "Download…" = "Stáhnout…";
+"Emojis" = "Emoji";
+"English names always work too." = "Anglické názvy fungují vždy také.";
 "Everything runs on this Mac" = "Vše běží na tomto Macu";
 "Extended access" = "Rozšířený přístup";
 "Extended access (optional)" = "Rozšířený přístup (nepovinný)";
@@ -103,6 +110,7 @@
 "General" = "Obecné";
 "Get Started" = "Začít";
 "Getting ready to read" = "Příprava na předčítání";
+"Getting ready…" = "Připravuje se…";
 "Hands-free" = "Bez držení klávesy";
 "Hide" = "Skrýt";
 "Hide When Not in Use" = "Skrýt, když se nepoužívá";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Chybějící jazyk: %@. Stáhněte ho v Nastavení.";
 "Models" = "Modely";
 "More languages" = "Další jazyky";
+"More natural voices" = "Přirozenější hlasy";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Přirozenější, hlavně v běžné řeči. Při překladu využívá asi 2,3 GB paměti.";
 "My own words" = "Moje vlastní slova";
 "Needs macOS 26 or later" = "Vyžaduje macOS 26 nebo novější";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Běží jen na tomto Macu";
 "Same as this Mac" = "Stejný jako na tomto Macu";
 "Say something" = "Řekněte něco";
+"Say “emoji” as well" = "Řekněte i „emoji“";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Řekněte „emoji srdce“, nebo na konci věty jen „srdce“.";
 "Say “in Spanish” first" = "Nejdřív řekněte „španělsky“";
 "Say “my email”, for example, and SayPill writes your email address." = "Řekněte třeba „můj e-mail“ a SayPill napíše vaši adresu.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill teď nemůže přehrávat zvuk";
 "SayPill can’t see this window right now" = "SayPill teď toto okno nevidí";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill zatím nemůže psát. Vložte text ručně:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill zjišťuje, kterou aplikaci používáte, aby se do ní text hodil: e-maily dostanou řádek s oslovením a Terminál žádné zalomení řádků. Zjišťuje také znak před kurzorem, aby věděl, jestli chybí mezera. Nic z toho nikdy neukládá.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill zjišťuje, kterou aplikaci používáte, aby se do ní text hodil: e-maily dostanou řádek s oslovením a Terminál žádné zalomení řádků. Čte také slova kolem kurzoru, aby byly správně mezery a velká písmena. Nic z toho nikdy neukládá.";
 "SayPill doesn’t type into password fields" = "SayPill nepíše do polí pro heslo";
 "SayPill hears you" = "SayPill vás slyší";
 "SayPill keeps running when you close this window." = "SayPill běží dál, i když toto okno zavřete.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Chat, když vám překládá";
 "The download didn’t work. %@" = "Stahování se nepovedlo. %@";
 "The market opens at eight." = "Trh se otevírá v osm.";
+"The name is enough" = "Stačí název";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pilulka je ten malý tvar dole na obrazovce. Když to vypnete, objeví se, jen když SayPill pracuje nebo pro vás má zprávu.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pilulka ukazuje, v jakém jazyce se vaše slova objeví. Překlad probíhá na tomto Macu.";
 "The server answered with code %@." = "Server odpověděl kódem %@.";
 "The speech model is missing" = "Chybí řečový model";
 "The speech model is missing." = "Chybí řečový model.";
 "The speech model is still downloading" = "Řečový model se ještě stahuje";
+"The voices above don’t speak this language." = "Hlasy výše tímto jazykem nemluví.";
 "The voices are still downloading" = "Hlasy se ještě stahují";
 "The voices don’t speak this language" = "Hlasy tento jazyk neumí";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Varování vypadá hrozivě, protože macOS vypisuje vše, co by aplikace s tímto přístupem mohla udělat.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Tady žádný text není";
 "These also stay on this Mac." = "I to zůstává na tomto Macu.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Tyto části patří svým autorům a jsou bez záruky. Jejich názvy neznamenají, že autoři SayPill doporučují.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Mluví jen jazyky, které jsou tu uvedené. Všechny ostatní jazyky čte SayPill hlasem, který jste vybrali výše.";
 "This is how I sound when I read to you." = "Takhle zním, když vám předčítám.";
 "This needs extended access. You can set it up below." = "K tomu je potřeba rozšířený přístup. Nastavíte ho níže.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Toto oprávnění sahá mnohem dál než ostatní. Umožňuje aplikaci ovládat celý Mac, proto Mac ukazuje důrazné varování. Menší oprávnění pro tento účel není. SayPill ho používá jen k tomu, aby vložil váš text, posouval, když vám předčítá, poznal klávesu diktování a viděl, v jakém poli máte kurzor. V prohlížečích zjišťuje i název okna, aby rozpoznal e-maily. Nic z toho se neukládá ani neodesílá.";

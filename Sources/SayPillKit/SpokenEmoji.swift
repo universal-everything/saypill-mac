@@ -4,13 +4,14 @@ import Foundation
 /// "heart emoji" always counts. "Haha", "LOL" and "double heart" can't mean anything else, so they count too.
 /// All others only count by themselves: "See you tomorrow. Heart." or "…, heart, sparkles". "My heart hurts" stays as it is.
 enum SpokenEmoji {
-    /// Everyday things that people also say as a whole answer ("Coffee."), and words that only describe a face. They need the word "emoji".
-    private static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
+    /// Everyday things that people also say as a whole answer ("Coffee."), and words that only describe a face. They need the word "emoji", except names with an equals sign.
+    /// The iPhone app has the same rules and names: changes belong in both.
+    static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
     /// The word itself. "Emojis" stays: "these are cool emojis" isn't about one of them.
-    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4})(?![\\p{L}\\p{N}])|إيموجي|ايموجي|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
+    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|إيموجي|ايموجي|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
     private static let links = "(?:mit|von|with|of|a|de|du|del|de la|la|el|le|un|una|une|con|di|do|da|com|met|van|z|ze|s|se|sa|с|со|з|із|på|med|av|af|cu|cu o|hình|ir|su|με|της|του|مع)"
     /// Laughing is written in many ways.
-    private static let laughs: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
+    private static let laughing: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
     private static let laughsInAsia = "ハハハ+|ははは+|하하+|ㅋㅋ+|哈哈+"
 
     /// `languages`: in which names are looked for. English is always one of them, because everybody says "sparkles". `keep`: words of the user's own dictionary.
@@ -74,10 +75,10 @@ enum SpokenEmoji {
 
     /// Every emoji once. A mark is its number in here.
     static let all: [String] = names["en"]!.components(separatedBy: ";").map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix { $0 != " " }) }
-    static func entries(_ code: String) -> [(emoji: String, name: String, isClear: Bool)] {
-        names[code]!.components(separatedBy: ";").flatMap { entry -> [(String, String, Bool)] in
+    static func entries(_ code: String) -> [(emoji: String, name: String, isClear: Bool, isAlone: Bool)] {
+        names[code]!.components(separatedBy: ";").flatMap { entry -> [(String, String, Bool, Bool)] in
             let entry = entry.trimmingCharacters(in: .whitespacesAndNewlines), emoji = String(entry.prefix { $0 != " " })
-            return entry.dropFirst(emoji.count).split(separator: ",").map { let name = $0.trimmingCharacters(in: .whitespaces); return (emoji, name.hasPrefix("+") ? String(name.dropFirst()) : name, name.hasPrefix("+")) }
+            return entry.dropFirst(emoji.count).split(separator: ",").map { let name = $0.trimmingCharacters(in: .whitespaces); return (emoji, "+=".contains(name.prefix(1)) ? String(name.dropFirst()) : name, name.hasPrefix("+"), name.hasPrefix("=")) }
         }
     }
     private final class Book: @unchecked Sendable {
@@ -100,7 +101,7 @@ enum SpokenEmoji {
             let link = asian ? "\\s*(?:の|的|한|하는|-)?\\s*" : "[\\s-]+"
             named = SpokenEmoji.regex("\(before)(?:\(any)\(link)(?:\(SpokenEmoji.word))|(?:\(SpokenEmoji.word))\(asian ? "\\s*" : "[\\s-]+(?:\(SpokenEmoji.links)\\s+){0,2}(?:d’|d')?")\(any.replacingOccurrences(of: "?<name>", with: "?<second>"))\(after))")!
             clear = SpokenEmoji.regex("\(before)(?<name>\(list.filter(\.isClear).map { pattern($0.name) }.joined(separator: "|")))\(after)")!
-            single = "\(before)(?:" + list.filter { $0.isClear || !SpokenEmoji.needsWord.contains($0.emoji) }.map { pattern($0.name) }.joined(separator: "|") + ")\(after)"
+            single = "\(before)(?:" + list.filter { $0.isClear || $0.isAlone || !SpokenEmoji.needsWord.contains($0.emoji) }.map { pattern($0.name) }.joined(separator: "|") + ")\(after)"
             exact = Dictionary(list.map { (Self.plain($0.name), SpokenEmoji.all.firstIndex(of: $0.emoji)!) }, uniquingKeysWith: { a, _ in a })
             stems = list.map { (SpokenEmoji.regex("^\(bent($0.name))$")!, SpokenEmoji.all.firstIndex(of: $0.emoji)!) }
         }
@@ -113,7 +114,7 @@ enum SpokenEmoji {
             return stems.first { $0.0.firstMatch(in: found, range: all) != nil }?.1
         }
     }
-    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughs[0].1))|(?<lol>\(laughs[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
+    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughing[0].1))|(?<lol>\(laughing[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
     private static let lock = NSLock()
     nonisolated(unsafe) private static var books: [String: Book] = [:], patterns: [String: NSRegularExpression] = [:]
     private static func book(_ code: String) -> Book { lock.withLock { if let known = books[code] { return known }; let new = Book(code); books[code] = new; return new } }

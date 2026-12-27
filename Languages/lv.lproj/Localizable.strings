@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (nav pievienots)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Lūdzu, vispirms pārvietojiet SayPill.** Aizveriet SayPill, ievelciet to mapē “Applications” un atveriet no turienes. Citādi Mac var aizmirst, ko šeit atļaujat.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nav sarakstā?** Zem saraksta noklikšķiniet uz `+` un tad mapē “Applications” izvēlieties **SayPill**.";
 "1 minute" = "Pēc 1 minūtes";
@@ -25,6 +26,8 @@
 "App language" = "Lietotnes valoda";
 "Are you coming tonight?" = "Vai šovakar nāksi?";
 "Automatic" = "Automātiski";
+"Automatic (%@)" = "Automātiski (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Automātiski” ir mikrofons, ko izmanto jūsu Mac. SayPill to izmanto arī tad, ja izvēlētais nav pievienots.";
 "Back" = "Atpakaļ";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Tā kā atļāvāt paplašinātu piekļuvi, tas pārbauda arī to, kāda veida teksta laukā esat, un loga nosaukumu pārlūkā.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Vislabākais vairumam cilvēku. 14 valodas.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autori: Cohere un Cohere Labs. Runas modelis. SayPill to lejupielādē tikai tad, ja to izvēlaties. Mac datoriem pārveidoja FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Autors: Cohere, Apache 2.0. Core ML versija: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Autors: FluidInference. Darbina runas modeļus un balsis. Iekļauts bez izmaiņām.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Autors: hexgrad, Apache 2.0. Core ML versija: FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Autors: hexgrad. Dabiskākas balsis dažām valodām. SayPill tās lejupielādē tikai tad, ja tās izvēlaties. FluidInference to pārveidoja Mac datoriem (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Autors: Moondream, pamatā NVIDIA Parakeet, CC BY 4.0. Core ML versija: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Autors: Moondream, pamatā NVIDIA Parakeet TDT 0.6B v3. Runas modelis. SayPill to lejupielādē tikai tad, ja to izvēlaties. Mac datoriem pārveidoja FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Autors: Supertone, OpenRAIL-M. Core ML versija: FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Lejupielādējiet runas modeli";
 "Download the voices in Settings, under Read Screen" = "Lejupielādējiet balsis iestatījumu sadaļā “Lasīt priekšā”";
 "Download…" = "Lejupielādēt…";
+"Emojis" = "Emocijzīmes";
+"English names always work too." = "Arī angļu nosaukumi vienmēr darbojas.";
 "Everything runs on this Mac" = "Viss notiek šajā Mac";
 "Extended access" = "Paplašināta piekļuve";
 "Extended access (optional)" = "Paplašināta piekļuve (pēc izvēles)";
@@ -103,6 +110,7 @@
 "General" = "Vispārīgi";
 "Get Started" = "Sākt";
 "Getting ready to read" = "Gatavojas lasīt";
+"Getting ready…" = "Notiek sagatavošana…";
 "Hands-free" = "Brīvas rokas";
 "Hide" = "Paslēpt";
 "Hide When Not in Use" = "Paslēpt, kad netiek lietota";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Trūkstošā valoda: %@. Lejupielādējiet to iestatījumos.";
 "Models" = "Modeļi";
 "More languages" = "Citas valodas";
+"More natural voices" = "Dabiskākas balsis";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Dabiskāks, īpaši ikdienas valodā. Tulkojot izmanto aptuveni 2,3 GB atmiņas.";
 "My own words" = "Mani vārdi";
 "Needs macOS 26 or later" = "Nepieciešama macOS 26 vai jaunāka versija";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Pilnībā darbojas šajā Mac";
 "Same as this Mac" = "Tāda pati kā šajā Mac";
 "Say something" = "Pasakiet kaut ko";
+"Say “emoji” as well" = "Sakiet arī “emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Sakiet “sirds emoji” vai teikuma beigās vienkārši “sirds”.";
 "Say “in Spanish” first" = "Vispirms sakiet “spāņu valodā”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sakiet, piemēram, “mans e-pasts”, un SayPill uzrakstīs jūsu e-pasta adresi.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill pašlaik nevar atskaņot skaņu";
 "SayPill can’t see this window right now" = "SayPill pašlaik neredz šo logu";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill vēl nevar rakstīt. Ielīmējiet tekstu:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill pārbauda, kuru lietotni izmantojat, lai teksts tai derētu: e-pasti saņem uzrunas rindu, bet Terminal nesaņem rindu pārtraukumus. Tas pārbauda arī rakstzīmi pirms kursora, lai zinātu, vai trūkst atstarpes. Nekas no tā nekad netiek saglabāts.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill pārbauda, kuru lietotni izmantojat, lai teksts tai derētu: e-pasti saņem uzrunas rindu, bet Terminal nesaņem rindu pārtraukumus. Tas izlasa arī vārdus ap kursoru, lai atstarpes un lielie burti būtu pareizi. Nekas no tā nekad netiek saglabāts.";
 "SayPill doesn’t type into password fields" = "SayPill neraksta paroļu laukos";
 "SayPill hears you" = "SayPill jūs dzird";
 "SayPill keeps running when you close this window." = "SayPill turpina darboties arī tad, ja aizverat šo logu.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Saruna, kad tas jums tulko";
 "The download didn’t work. %@" = "Lejupielāde neizdevās. %@";
 "The market opens at eight." = "Tirgus tiek atvērts astoņos.";
+"The name is enough" = "Pietiek ar nosaukumu";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Kapsula ir mazā forma ekrāna apakšā. Ja to izslēdzat, tā parādās tikai tad, kad SayPill strādā vai vēlas jums ko paziņot.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Kapsula rāda, kādā valodā parādīsies jūsu vārdi. Tulkošana notiek šajā Mac.";
 "The server answered with code %@." = "Serveris atbildēja ar kodu %@.";
 "The speech model is missing" = "Trūkst runas modeļa";
 "The speech model is missing." = "Trūkst runas modeļa.";
 "The speech model is still downloading" = "Runas modelis vēl tiek lejupielādēts";
+"The voices above don’t speak this language." = "Iepriekš norādītās balsis nerunā šajā valodā.";
 "The voices are still downloading" = "Balsis vēl tiek lejupielādētas";
 "The voices don’t speak this language" = "Balsis nerunā šajā valodā";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Brīdinājums izskatās biedējošs, jo macOS uzskaita visu, ko lietotne ar šādu piekļuvi varētu darīt.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Šeit nav teksta";
 "These also stay on this Mac." = "Arī tie paliek šajā Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Šīs daļas pieder to autoriem un tiek nodrošinātas bez garantijas. Autoru vārdi nenozīmē, ka viņi iesaka SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Tās runā tikai šeit norādītajās valodās. Visas pārējās valodas SayPill lasa ar iepriekš izvēlēto balsi.";
 "This is how I sound when I read to you." = "Šādi es skanu, kad lasu jums priekšā.";
 "This needs extended access. You can set it up below." = "Tam vajadzīga paplašināta piekļuve. To varat iestatīt zemāk.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Šī atļauja ir daudz lielāka nekā citas. Tā ļauj lietotnei vadīt visu jūsu Mac, tāpēc Mac rāda stingru brīdinājumu. Mazākas atļaujas šim nolūkam nav. SayPill to izmanto tikai, lai ielīmētu jūsu tekstu, ritinātu, kad lasa jums priekšā, pamanītu diktēšanas taustiņu un redzētu, kāda veida laukā ir kursors. Pārlūkos tas pārbauda arī loga nosaukumu, lai atpazītu e-pastus. Nekas no tā netiek ne saglabāts, ne nosūtīts.";

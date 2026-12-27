@@ -106,10 +106,13 @@ enum InputSource {
         return true
     }
 
-    /// Nil if SayPill Input doesn't answer.
-    static func insert(_ text: String) async -> Inserter.Outcome? {
+    /// Nil if the app doesn't tell.
+    static func look() async -> Around? { await send(.init(text: "", look: true))?.around }
+
+    /// Nil if SayPill Input doesn't answer. `space`: another word follows directly.
+    static func insert(_ text: String, space: Bool = false) async -> Inserter.Outcome? {
         last = nil
-        guard let reply = await send(.init(text: text)) else { return nil }
+        guard let reply = await send(.init(text: space ? text + " " : text)) else { return nil }
         // Only positions, never what was said.
         log.info("into \(reply.app ?? "?", privacy: .public), cursor \(reply.before ?? -1) -> \(reply.after ?? -1)")
         guard reply.result == .inserted else { return .nowhereToPaste }

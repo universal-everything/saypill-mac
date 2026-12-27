@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (neconectat)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Mai întâi mutați SayPill.** Închideți SayPill, trageți-l în dosarul Aplicații și deschideți-l de acolo. Altfel, Mac-ul ar putea uita ce permiteți aici.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nu este în listă?** Faceți clic pe `+` sub listă, apoi alegeți **SayPill** din dosarul Aplicații.";
 "1 minute" = "1 minut";
@@ -25,6 +26,8 @@
 "App language" = "Limba aplicației";
 "Are you coming tonight?" = "Vii diseară?";
 "Automatic" = "Automat";
+"Automatic (%@)" = "Automat (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automat” este microfonul folosit de Mac. SayPill îl folosește și dacă cel ales nu este conectat.";
 "Back" = "Înapoi";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Pentru că ați permis accesul extins, verifică și în ce fel de câmp de text sunteți și titlul ferestrei din browser.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Cel mai bun pentru majoritatea. 14 limbi.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "De la Cohere și Cohere Labs. Un model vocal. SayPill îl descarcă doar dacă îl alegeți. Convertit pentru Mac de FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "De la Cohere, Apache 2.0. Versiune Core ML de la FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "De la FluidInference. Rulează modelele vocale și vocile. Inclus fără modificări.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "De hexgrad, Apache 2.0. Versiunea Core ML de la FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "De hexgrad. Voci mai naturale pentru unele limbi. SayPill le descarcă numai dacă le alegeți. FluidInference l-a convertit pentru Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "De la Moondream, bazat pe NVIDIA Parakeet, CC BY 4.0. Versiune Core ML de la FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "De la Moondream, bazat pe Parakeet TDT 0.6B v3 de la NVIDIA. Un model vocal. SayPill îl descarcă doar dacă îl alegeți. Convertit pentru Mac de FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "De la Supertone, OpenRAIL-M. Versiune Core ML de la FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Descărcați modelul vocal";
 "Download the voices in Settings, under Read Screen" = "Descărcați vocile în Configurări, la „Citire ecran”";
 "Download…" = "Descărcați…";
+"Emojis" = "Emoji";
+"English names always work too." = "Numele în engleză funcționează și ele întotdeauna.";
 "Everything runs on this Mac" = "Totul rulează pe acest Mac";
 "Extended access" = "Acces extins";
 "Extended access (optional)" = "Acces extins (opțional)";
@@ -103,6 +110,7 @@
 "General" = "General";
 "Get Started" = "Începeți";
 "Getting ready to read" = "Se pregătește citirea";
+"Getting ready…" = "Se pregătește…";
 "Hands-free" = "Mâini libere";
 "Hide" = "Ascundeți";
 "Hide When Not in Use" = "Ascundeți când nu e folosită";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Limbă lipsă: %@. Descărcați-o în Configurări.";
 "Models" = "Modele";
 "More languages" = "Mai multe limbi";
+"More natural voices" = "Voci mai naturale";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Mai naturală, mai ales în limbajul de zi cu zi. Folosește aproximativ 2,3 GB de memorie în timp ce traduce.";
 "My own words" = "Cuvintele mele";
 "Needs macOS 26 or later" = "Necesită macOS 26 sau ulterior";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Rulează în întregime pe acest Mac";
 "Same as this Mac" = "La fel ca pe acest Mac";
 "Say something" = "Spuneți ceva";
+"Say “emoji” as well" = "Spuneți și „emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Spuneți „emoji inimă” sau doar „inimă” la sfârșitul unei propoziții.";
 "Say “in Spanish” first" = "Spuneți mai întâi „în spaniolă”";
 "Say “my email”, for example, and SayPill writes your email address." = "Spuneți, de exemplu, „e-mailul meu”, iar SayPill scrie adresa de e-mail.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill nu poate reda sunet acum";
 "SayPill can’t see this window right now" = "SayPill nu poate vedea această fereastră acum";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill nu poate scrie încă. Lipiți manual textul:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill verifică ce aplicație folosiți, ca textul să se potrivească: e-mailurile primesc un rând de salut, iar Terminal nu primește rânduri noi. Verifică și caracterul dinaintea cursorului, ca să știe dacă lipsește un spațiu. Nu salvează niciodată nimic din toate acestea.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill verifică ce aplicație folosiți, ca textul să se potrivească: e-mailurile primesc un rând de salut, iar Terminal nu primește rânduri noi. Citește și cuvintele din jurul cursorului, ca spațiile și majusculele să fie corecte. Nu salvează niciodată nimic din toate acestea.";
 "SayPill doesn’t type into password fields" = "SayPill nu scrie în câmpurile pentru parole";
 "SayPill hears you" = "SayPill vă aude";
 "SayPill keeps running when you close this window." = "SayPill rămâne activ când închideți această fereastră.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Conversația, când traduce pentru dumneavoastră";
 "The download didn’t work. %@" = "Descărcarea nu a mers. %@";
 "The market opens at eight." = "Piața se deschide la opt.";
+"The name is enough" = "Numele este suficient";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pastila este forma mică din partea de jos a ecranului. Dacă dezactivați opțiunea, apare doar când SayPill lucrează sau are un mesaj pentru dumneavoastră.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pastila arată în ce limbă vor apărea cuvintele dumneavoastră. Traducerea se face pe acest Mac.";
 "The server answered with code %@." = "Serverul a răspuns cu codul %@.";
 "The speech model is missing" = "Lipsește modelul vocal";
 "The speech model is missing." = "Lipsește modelul vocal.";
 "The speech model is still downloading" = "Modelul vocal încă se descarcă";
+"The voices above don’t speak this language." = "Vocile de mai sus nu vorbesc această limbă.";
 "The voices are still downloading" = "Vocile încă se descarcă";
 "The voices don’t speak this language" = "Vocile nu vorbesc această limbă";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Avertismentul pare alarmant pentru că macOS enumeră tot ce ar putea face o aplicație cu acest acces.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Aici nu există text";
 "These also stay on this Mac." = "Și acestea rămân pe acest Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Aceste părți aparțin autorilor lor și sunt oferite fără garanție. Numele lor nu înseamnă că susțin SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Vorbesc numai limbile menționate aici. SayPill citește toate celelalte limbi cu vocea pe care ați ales-o mai sus.";
 "This is how I sound when I read to you." = "Așa sună vocea mea când vă citesc.";
 "This needs extended access. You can set it up below." = "Pentru asta e nevoie de acces extins. Îl puteți configura mai jos.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Această permisiune este mult mai mare decât celelalte. Îi permite unei aplicații să controleze întregul Mac, așa că Mac-ul afișează un avertisment serios. Nu există o permisiune mai restrânsă pentru asta. SayPill o folosește doar ca să lipească textul, să deruleze când vă citește, să observe tasta de dictare și să vadă în ce fel de câmp este cursorul. În browsere, verifică și titlul ferestrei, ca să recunoască e-mailurile. Nimic din toate acestea nu este salvat sau trimis.";

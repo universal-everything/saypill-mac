@@ -24,6 +24,8 @@ struct Credit: Identifiable {
                source: URL(string: "https://huggingface.co/moondream/parakeet-ultra")!, licenseURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!),
         Credit(name: "Supertonic 3", use: "By Supertone. The voices that read your screen to you. SayPill downloads them only if you turn that on. The licence forbids some uses, such as deceiving or harming people. FluidInference converted it for Macs (Core ML).", license: "OpenRAIL-M", file: "OpenRAIL-M",
                source: URL(string: "https://huggingface.co/Supertone/supertonic-3")!, licenseURL: URL(string: "https://huggingface.co/FluidInference/supertonic-3-coreml/blob/main/LICENSE")!),
+        Credit(name: "Kokoro", use: "By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0", file: "Apache-2.0",
+               source: URL(string: "https://huggingface.co/hexgrad/Kokoro-82M")!, licenseURL: apache),
         Credit(name: "Index-Translate 2B", use: "By the Index team of Bilibili. The model for better translation. SayPill downloads it only if you choose it.", license: "Apache 2.0", file: "Apache-2.0",
                source: URL(string: "https://huggingface.co/IndexTeam/Index-Translate-2B")!, licenseURL: apache),
     ]

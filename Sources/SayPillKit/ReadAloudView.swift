@@ -47,7 +47,55 @@ struct ReadAloudSections: View {
                     }
                 }
             }
+            if canStop, KokoroPack.isPossible { natural }
         }
+    }
+
+    /// Only in the settings: the setup stays short.
+    private var natural: some View {
+        Section {
+            ForEach(KokoroPack.allCases) { pack in
+                let model = pack.model, installed = model.isInstalled
+                LabeledContent {
+                    if let progress = controller.downloads[pack.id] { ProgressView(value: progress).frame(width: 110) }
+                    else if controller.preparing.contains(pack.id) { ProgressView().controlSize(.small); Text("Getting ready…") }
+                    else if !installed { Button("Download \(model.megabytes) MB") { controller.download(pack) } }
+                    else {
+                        HStack(spacing: 10) {
+                            Button { controller.remove(pack) } label: { Image(systemName: "trash") }.help("Remove").accessibilityLabel("Remove")
+                            Toggle(isOn: Binding(get: { settings.naturalVoices.contains(pack.id) }, set: { controller.use(pack, $0) })) { Text(verbatim: Self.names(pack)) }.labelsHidden().toggleStyle(.switch)
+                        }
+                    }
+                } label: {
+                    Text(verbatim: Self.names(pack))
+                    if pack == .chinese { Text("The voices above don’t speak this language.") }
+                }
+                if installed, settings.naturalVoices.contains(pack.id), controller.downloads[pack.id] == nil, !controller.preparing.contains(pack.id) { ForEach(pack.languages, id: \.self, content: choice) }
+            }
+        } header: { Text("More natural voices") } footer: {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("They speak only the languages named here. SayPill reads all other languages with the voice you chose above.")
+                Text(KokoroPack.western.model.credit).font(.caption)
+            }.font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+    private func choice(_ language: String) -> some View {
+        let all = KokoroPack.voices(language), title = Translation.name(language)
+        return LabeledContent {
+            HStack(spacing: 10) {
+                Picker(selection: Binding(get: { KokoroPack.voice(language, male: settings.voice.isMale, chosen: settings.naturalVoice) ?? "" }, set: { settings.naturalVoice[language] = $0; controller.tryNaturalVoice(language) })) {
+                    ForEach([false, true], id: \.self) { male in
+                        let some = all.filter { KokoroPack.isMale($0) == male }
+                        if !some.isEmpty { Section(male ? "Male" : "Female") { ForEach(some, id: \.self) { Text(verbatim: KokoroPack.name($0)).tag($0) } } }
+                    }
+                } label: { Text(verbatim: title) }.labelsHidden().fixedSize()
+                Button("Listen") { controller.tryNaturalVoice(language) }
+            }
+        } label: { Text(verbatim: title).padding(.leading, 14).foregroundStyle(.secondary) }
+    }
+    private static func names(_ pack: KokoroPack) -> String {
+        let list = ListFormatter(); list.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        return list.string(from: pack.languages.map(Translation.name)) ?? ""
     }
 
     private var needs: some View {

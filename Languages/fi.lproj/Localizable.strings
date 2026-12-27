@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (ei yhdistetty)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Siirrä SayPill ensin.** Lopeta SayPill, vedä se Apit-kansioon ja avaa se sieltä. Muuten Macisi voi unohtaa, mitä sallit tässä.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Eikö SayPill ole luettelossa?** Klikkaa luettelon alla `+` ja valitse sitten **SayPill** Apit-kansiosta.";
 "1 minute" = "1 minuutin kuluttua";
@@ -25,6 +26,8 @@
 "App language" = "Apin kieli";
 "Are you coming tonight?" = "Tuletko tänä iltana?";
 "Automatic" = "Automaattinen";
+"Automatic (%@)" = "Automaattinen (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "”Automaattinen” on mikrofoni, jota Macisi käyttää. SayPill käyttää sitä myös, jos valitsemasi ei ole yhdistetty.";
 "Back" = "Takaisin";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Koska sallit laajan käyttöoikeuden, se tarkistaa myös, millaisessa tekstikentässä olet ja mikä on selaimesi ikkunan otsikko.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Paras useimmille. 14 kieltä.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Tekijät: Cohere ja Cohere Labs. Puhemalli. SayPill lataa sen vain, jos valitset sen. FluidInference on muuntanut sen Maceille (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Tekijä: Cohere, Apache 2.0. Core ML -versio: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Tekijä: FluidInference. Pyörittää puhemalleja ja ääniä. Mukana muuttamattomana.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Tekijä: hexgrad, Apache 2.0. Core ML -version teki FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Tekijä: hexgrad. Luonnollisempia ääniä joillekin kielille. SayPill lataa ne vain, jos valitset ne. FluidInference muunsi sen Maceille (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Tekijä: Moondream, pohjana NVIDIA Parakeet, CC BY 4.0. Core ML -versio: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Tekijä: Moondream, pohjana NVIDIAn Parakeet TDT 0.6B v3. Puhemalli. SayPill lataa sen vain, jos valitset sen. FluidInference on muuntanut sen Maceille (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Tekijä: Supertone, OpenRAIL-M. Core ML -versio: FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Lataa puhemalli";
 "Download the voices in Settings, under Read Screen" = "Lataa äänet asetusten kohdassa ”Ääneenluku”";
 "Download…" = "Lataa…";
+"Emojis" = "Emojit";
+"English names always work too." = "Myös englanninkieliset nimet toimivat aina.";
 "Everything runs on this Mac" = "Kaikki toimii tässä Macissa";
 "Extended access" = "Laaja käyttöoikeus";
 "Extended access (optional)" = "Laaja käyttöoikeus (valinnainen)";
@@ -103,6 +110,7 @@
 "General" = "Yleiset";
 "Get Started" = "Aloita";
 "Getting ready to read" = "Valmistaudutaan lukemaan";
+"Getting ready…" = "Valmistellaan…";
 "Hands-free" = "Kädet vapaina";
 "Hide" = "Kätke";
 "Hide When Not in Use" = "Kätke, kun ei käytössä";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Puuttuva kieli: %@. Lataa se asetuksissa.";
 "Models" = "Mallit";
 "More languages" = "Lisää kieliä";
+"More natural voices" = "Luonnollisemmat äänet";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Luonnollisempi etenkin arkikielessä. Käyttää kääntäessään noin 2,3 Gt muistia.";
 "My own words" = "Omat sanani";
 "Needs macOS 26 or later" = "Vaatii macOS 26:n tai uudemman";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Toimii kokonaan tässä Macissa";
 "Same as this Mac" = "Sama kuin tässä Macissa";
 "Say something" = "Sano jotain";
+"Say “emoji” as well" = "Sano myös ”emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Sano ”sydän-emoji” tai pelkkä ”sydän” lauseen lopussa.";
 "Say “in Spanish” first" = "Sano ensin ”espanjaksi”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sano vaikka ”sähköpostini”, niin SayPill kirjoittaa sähköpostiosoitteesi.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill ei voi juuri nyt toistaa ääntä";
 "SayPill can’t see this window right now" = "SayPill ei näe tätä ikkunaa juuri nyt";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ei voi vielä kirjoittaa. Liitä teksti itse:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill tarkistaa, mitä appia käytät, jotta teksti sopii siihen: sähköposteihin tulee tervehdysrivi, eikä Päätteeseen tule rivinvaihtoja. Se tarkistaa myös kohdistinta edeltävän merkin nähdäkseen, puuttuuko väli. Se ei koskaan tallenna mitään tästä.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill tarkistaa, mitä appia käytät, jotta teksti sopii siihen: sähköposteihin tulee tervehdysrivi, eikä Päätteeseen tule rivinvaihtoja. Se lukee myös kohdistimen ympärillä olevat sanat, jotta välit ja isot kirjaimet menevät oikein. Se ei koskaan tallenna mitään tästä.";
 "SayPill doesn’t type into password fields" = "SayPill ei kirjoita salasanakenttiin";
 "SayPill hears you" = "SayPill kuulee sinut";
 "SayPill keeps running when you close this window." = "SayPill pysyy käynnissä, kun suljet tämän ikkunan.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Keskustelu, kun se kääntää sinulle";
 "The download didn’t work. %@" = "Lataus ei onnistunut. %@";
 "The market opens at eight." = "Tori aukeaa kahdeksalta.";
+"The name is enough" = "Nimi riittää";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Pilleri on pieni kuvio näytön alareunassa. Jos laitat tämän pois päältä, se näkyy vain, kun SayPill on työssä tai sillä on sinulle viesti.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Pilleri näyttää, millä kielellä sanasi kirjoitetaan. Käännös tehdään tässä Macissa.";
 "The server answered with code %@." = "Palvelin vastasi koodilla %@.";
 "The speech model is missing" = "Puhemalli puuttuu";
 "The speech model is missing." = "Puhemalli puuttuu.";
 "The speech model is still downloading" = "Puhemallia ladataan vielä";
+"The voices above don’t speak this language." = "Yllä olevat äänet eivät puhu tätä kieltä.";
 "The voices are still downloading" = "Ääniä ladataan vielä";
 "The voices don’t speak this language" = "Äänet eivät puhu tätä kieltä";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Varoitus näyttää hälyttävältä, koska macOS luettelee kaiken, mitä appi voisi tällä oikeudella tehdä.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Tässä ei ole tekstiä";
 "These also stay on this Mac." = "Nämäkin pysyvät tässä Macissa.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Nämä osat kuuluvat tekijöilleen, eikä niillä ole takuuta. Nimet eivät tarkoita, että tekijät suosittelevat SayPill-appia.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Ne puhuvat vain tässä mainittuja kieliä. Kaikki muut kielet SayPill lukee yllä valitsemallasi äänellä.";
 "This is how I sound when I read to you." = "Tältä kuulostan, kun luen sinulle.";
 "This needs extended access. You can set it up below." = "Tämä vaatii laajan käyttöoikeuden. Voit ottaa sen käyttöön alempana.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Tämä käyttöoikeus on paljon suurempi kuin muut. Se antaa apin hallita koko Maciasi, joten Macisi näyttää vahvan varoituksen. Pienempää käyttöoikeutta tähän ei ole. SayPill käyttää sitä vain liittääkseen tekstisi, vierittääkseen, kun se lukee sinulle, huomatakseen sanelunäppäimen ja nähdäkseen, millaisessa kentässä kohdistimesi on. Selaimissa se tarkistaa myös ikkunan otsikon tunnistaakseen sähköpostit. Mitään tästä ei tallenneta eikä lähetetä.";

@@ -44,6 +44,16 @@ func insert(_ text: String) -> InputLink.Reply {
     return reply
 }
 
+/// The few words around the cursor. SayPill writes "tomorrow" in the middle of a sentence and "Tomorrow" at its beginning.
+func look() -> InputLink.Reply {
+    guard let field = FieldController.current?.client() else { return .init(.noField) }
+    var reply = InputLink.Reply(.noField, app: field.bundleIdentifier())
+    let length = field.length(), start = Date()
+    // A busy app must not hold up the text itself.
+    reply.around = Around.read(selection: field.selectedRange(), length: length > 0 ? length : nil) { Date().timeIntervalSince(start) < 0.4 ? field.attributedSubstring(from: $0)?.string : nil }
+    return reply
+}
+
 /// Puts one text in the place of another. Only if that one is really still there: people may have sent the message or typed on.
 func replace(_ old: String, at start: Int, with text: String) -> InputLink.Reply {
     // A click on the pill can take the cursor away from the field for a moment.
@@ -75,7 +85,7 @@ let info = Bundle.main.infoDictionary ?? [:]
 guard let id = Bundle.main.bundleIdentifier, let name = info["InputMethodConnectionName"] as? String, let main = info["SayPillID"] as? String else { exit(1) }
 let server = IMKServer(name: name, bundleIdentifier: id)
 do {
-    try InputLink.listen(at: InputLink.path(for: id), client: main) { request in DispatchQueue.main.sync { if let old = request.instead, let at = request.at { return replace(old, at: at, with: request.text) }; return insert(request.text) } }
+    try InputLink.listen(at: InputLink.path(for: id), client: main) { request in DispatchQueue.main.sync { if let old = request.instead, let at = request.at { return replace(old, at: at, with: request.text) }; return request.look == true ? look() : insert(request.text) } }
 } catch { log.error("cannot listen: \(String(describing: error), privacy: .public)"); exit(1) }
 let timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { _ in keepOn() }
 timer.tolerance = 10

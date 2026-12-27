@@ -223,8 +223,9 @@ import Testing
     }
     @MainActor @Test func everyMenuEntryHasAnIcon() {
         let items = AppDelegate.menuItems(hasHistory: true).filter { !$0.isSeparatorItem }
-        #expect(items.map(\.title) == ["Copy Last Dictation", "Read Screen…", "Dictionary…", "History…", "Settings…", "Quit SayPill"])
-        #expect(items.allSatisfy { $0.image != nil && $0.action != nil })
+        #expect(items.map(\.title) == ["Copy Last Dictation", "Microphone", "Read Screen…", "Dictionary…", "Emojis…", "History…", "Settings…", "Quit SayPill"])
+        #expect(items[4].action.map(NSStringFromSelector) == "openEmojis")
+        #expect(items.allSatisfy { $0.image != nil && ($0.action != nil || $0.submenu != nil) })
         #expect(SettingsView.Page.allCases.allSatisfy { NSImage(systemSymbolName: $0.icon, accessibilityDescription: nil) != nil })
         #expect(AppDelegate.menuItems(hasHistory: false)[0].action == nil)
     }
@@ -263,18 +264,26 @@ import Testing
         #expect((1.8...2.8).contains(times.last!), "two seconds instead of three: \(times)")
     }
     @MainActor @Test func pausingKeepsThePlace() async throws {
-        let player = VoicePlayer(), start = Date()
-        // Not after a fixed time: on a busy Mac the passage could be over by then, or not have begun.
-        func begins() async throws { for _ in 0..<500 where !player.isPlaying { try await Task.sleep(for: .milliseconds(10)) } }
-        let playing = Task { try await player.play(VoiceHost.silence(4), volume: 0) }
-        try await begins(); player.pause(); let place = player.time
+        let player = VoicePlayer()
+        // Not after a fixed time: on a busy Mac the passage could be over before anyone looks, or not have begun. Then it plays again.
+        func begin(_ seconds: Double) async throws -> (playing: Task<Void, any Error>, start: Date) {
+            for _ in 0..<8 {
+                let start = Date(), playing = Task { try await player.play(VoiceHost.silence(seconds), volume: 0) }
+                while !player.isPlaying, Date().timeIntervalSince(start) < seconds * 2 { try await Task.sleep(for: .milliseconds(10)) }
+                if player.isPlaying { return (playing, start) }
+                playing.cancel(); _ = await playing.result
+            }
+            throw CancellationError()
+        }
+        let (playing, start) = try await begin(4)
+        player.pause(); let place = player.time
         #expect(player.isPaused && !player.isPlaying)
         try await Task.sleep(for: .milliseconds(900)); #expect(player.isPaused && abs(player.time - place) < 0.05, "it waits as long as it takes")
         player.resume(); #expect(player.isPlaying)
         try await playing.value
         #expect(Date().timeIntervalSince(start) > 4.5 && !player.isPaused)
-        let stopped = Task { try await player.play(VoiceHost.silence(5), volume: 0) }
-        try await begins(); player.pause(); stopped.cancel()
+        let stopped = try await begin(5).playing
+        player.pause(); stopped.cancel()
         _ = await stopped.result
         #expect(!player.isPaused, "stopping also works in a pause")
     }
@@ -313,5 +322,59 @@ import Testing
         settings.readAloud = true; settings.voice = .m3; settings.voiceSpeed = 1.25
         let again = Settings(store: store, folder: folder)
         #expect(again.readAloud && again.voice == .m3 && again.voiceSpeed == 1.25)
+    }
+}
+
+@Suite struct KokoroTests {
+    @Test(arguments: [
+        ("en", "From 9:30 to 11:05, or at 9:00.", "From 9 30 to 11 oh 5, or at 9 o’clock."), ("en", "Until 5:00 pm.", "Until 5 pm."), ("en", "Version v2.0.1 is 15% faster.", "Version two point zero point one is 15 percent faster."),
+        ("en", "3.5 million, 192.168.10 and 12:30:15.", "3.5 million, one hundred ninety-two point one hundred sixty-eight point ten and 12:30:15."),
+        ("es", "A las 9:30, 25 € y 15 %.", "A las 9 y 30, 25 euros y 15 por ciento."), ("fr", "À 10:00, 25 € et 2.0.1.", "À 10 heures, 25 euros et deux point zéro point un."),
+        ("ja", "9:30から15%", "9時30分から15パーセント"), ("zh", "9:30開始，15%，¥500", "9点30分开始，百分之15，500元"), ("en", "Nothing to change.", "Nothing to change."),
+    ]) func writesOut(_ language: String, _ text: String, _ spoken: String) { #expect(KokoroText.prepared(text, language: language) == spoken) }
+
+    @Test func splitsWithoutLosingAnything() async throws {
+        let ja = "長い夏休みが終わって委員会がようやく再開したとき、誰が報告書を書く約束をしたのか、だれも覚えていませんでした。", zh = String(repeating: "漫长的夏天结束以后", count: 30)
+        for (language, text) in [("ja", ja), ("zh", zh)] {
+            let parts = try await KokoroText.parts(text, language: language) { $0.count * 2 }
+            #expect(parts.count > 1 && parts.joined() == text && parts.allSatisfy { $0.count <= 60 })
+        }
+        let en = "When the committee met again, it had 1,234,567 reasons to go to github.com and read README.md. " + String(repeating: "Nobody knew why ", count: 12) + "it did."
+        let parts = try await KokoroText.parts(en, language: "en") { $0.count }
+        #expect(parts.joined(separator: " ") == en && parts.allSatisfy { $0.count <= 124 }); #expect(parts[0].hasSuffix("README.md."))
+        #expect(try await KokoroText.parts("Short.", language: "en") { $0.count } == ["Short."])
+    }
+    @Test func everyLanguageHasAVoiceAndIsNamedOnce() {
+        #expect(KokoroPack.allCases.flatMap(\.languages) == ["en", "es", "fr", "ja", "zh"])
+        for pack in KokoroPack.allCases { for language in pack.languages { #expect(KokoroPack.voice(language, male: false, chosen: [:]).map(KokoroPack.isMale) == false && KokoroPack.with(language) == pack) } }
+        #expect(KokoroPack.with("de") == nil && KokoroPack.voice("de", male: true, chosen: [:]) == nil)
+        #expect(!KokoroPack.western.model.files.contains("voices"), "the published voices are gone after the last step")
+    }
+    @Test func everyVoiceCanBeChosenAndIsInTheDownload() {
+        for pack in KokoroPack.allCases { for language in pack.languages { for voice in KokoroPack.voices(language) {
+            #expect(pack.model.contents.contains { $0.path.contains("/\(voice).") }, "\(voice)")
+            #expect(KokoroPack.voice(language, male: !KokoroPack.isMale(voice), chosen: [language: voice]) == voice)
+        } } }
+        #expect(KokoroPack.voice("en", male: true, chosen: ["en": "gone"]) == "am_michael" && KokoroPack.voice("fr", male: true, chosen: [:]) == "ff_siwis")
+        #expect(KokoroPack.name("am_puck") == "Puck" && KokoroPack.name("zm_009") == "Male 2")
+    }
+    /// A voice as text becomes the file that the library reads, and the library gets its list.
+    @Test func finishesADownload() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-kokoro-\(UUID())"); defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder.appendingPathComponent("voices"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: folder.appendingPathComponent("a/en/base"), withIntermediateDirectories: true)
+        let files = [ModelFile(path: "a/en/base/x.bin", size: 3, sha256: "abc", source: "rev/ANE/x.bin"), ModelFile(path: "voices/v.json", size: 1, sha256: "d", source: "rev/voices/v.json")]
+        let rows = Dictionary(uniqueKeysWithValues: (1...510).map { (String($0), [Float](repeating: Float($0), count: 256)) })
+        try JSONEncoder().encode(rows).write(to: folder.appendingPathComponent("voices/v.json"))
+        try KokoroFiles.finish(files, in: folder)
+        let data = try Data(contentsOf: folder.appendingPathComponent("a/en/voices/v.bin"))
+        #expect(data.count == 510 * 256 * 4 && data.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 256 * 4, as: Float.self) } == 2)
+        let list = try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent("a/en/base-index-v3.json"))) as? [[String: Any]]
+        #expect(list?.count == 1 && list?[0]["path"] as? String == "ANE/x.bin" && (list?[0]["lfs"] as? [String: Any])?["oid"] as? String == "abc")
+        #expect(!FileManager.default.fileExists(atPath: folder.appendingPathComponent("voices").path))
+    }
+    @Test func changesTheSampleRate() throws {
+        let sound = try KokoroHost.converted((0..<24_000).map { sin(Float($0) * 2 * .pi * 440 / 24_000) })
+        #expect(abs(sound.count - 44_100) < 100 && sound.contains { $0 > 0.9 })
     }
 }

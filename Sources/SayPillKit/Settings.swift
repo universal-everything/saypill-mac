@@ -35,6 +35,7 @@ public final class Settings: ObservableObject {
     @Published public var idleMinutes: Int { didSet { store.set(idleMinutes, forKey: "idleMinutes") } }
     @Published public var corrections: [Correction] { didSet { store.set(try? JSONEncoder().encode(corrections), forKey: "corrections") } }
     /// Names and other words, spelled the way the user wants them. See WordList.
+    static let address = "SayPill.com"
     @Published public var dictionary: [String] { didSet { store.set(dictionary, forKey: "dictionary") } }
     @Published public var keepHistory: Bool { didSet { store.set(keepHistory, forKey: "keepHistory"); if !keepHistory { history = [] } } }
     @Published public var history: [HistoryEntry] { didSet { saveHistory() } }
@@ -63,6 +64,12 @@ public final class Settings: ObservableObject {
     @Published public var recognizesChat: Bool { didSet { store.set(recognizesChat, forKey: "recognizesChat") } }
     /// Languages chosen for dictations, the newest first.
     @Published public var recentLanguages: [String] { didSet { store.set(recentLanguages, forKey: "recentLanguages") } }
+    /// Which of the more natural voices are in use, see `KokoroPack`.
+    @Published var naturalVoices: Set<String> { didSet { store.set(naturalVoices.sorted(), forKey: KokoroPack.key) } }
+    /// The natural voice for each language.
+    @Published var naturalVoice: [String: String] { didSet { store.set(naturalVoice, forKey: KokoroPack.voiceKey) } }
+    /// The microphone to dictate with. Nil is the one macOS uses.
+    @Published var microphone: MicrophoneChoice? { didSet { store.set(microphone.map { [$0.id, $0.name] }, forKey: MicrophoneChoice.key) } }
     @Published public var voiceSpeed: Double { didSet { store.set(voiceSpeed, forKey: "voiceSpeed") } }
 
     /// The user chose access to all apps for apps like Spark. Without this, it is left over from an older version.
@@ -85,6 +92,9 @@ public final class Settings: ObservableObject {
         voice = Voice(rawValue: store.string(forKey: "voice") ?? "") ?? .f1
         translateTo = store.string(forKey: "translateTo")
         voiceSpeed = store.double(forKey: "voiceSpeed")
+        naturalVoice = store.dictionary(forKey: KokoroPack.voiceKey) as? [String: String] ?? [:]
+        microphone = MicrophoneChoice.saved(in: store)
+        naturalVoices = Set(store.stringArray(forKey: KokoroPack.key) ?? [])
         betterTranslation = store.bool(forKey: BetterTranslation.key)
         translatesDictation = store.object(forKey: "translatesDictation") as? Bool ?? true
         recognizesChat = store.object(forKey: "recognizesChat") as? Bool ?? store.bool(forKey: "translatesDictation")  // in 1.0.10, one switch turned on both
@@ -100,7 +110,13 @@ public final class Settings: ObservableObject {
         idleMinutes = store.integer(forKey: "idleMinutes")
         corrections = store.data(forKey: "corrections").flatMap { try? JSONDecoder().decode([Correction].self, from: $0) }
             ?? []
-        dictionary = store.stringArray(forKey: "dictionary") ?? []
+        var words = store.stringArray(forKey: "dictionary") ?? []
+        // People tell others about SayPill. Only once, so that it stays away if someone removes it.
+        if !store.bool(forKey: "knowsSayPill") {
+            store.set(true, forKey: "knowsSayPill")
+            if !words.contains(where: { $0.caseInsensitiveCompare(Self.address) == .orderedSame }) { words.append(Self.address); store.set(words, forKey: "dictionary") }
+        }
+        dictionary = words
         keepHistory = store.bool(forKey: "keepHistory")
         history = []
         if let old = entries(in: historyFile) { history = old } else { isUnread = true }

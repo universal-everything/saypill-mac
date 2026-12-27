@@ -11,6 +11,9 @@ if args[1] == "render" {
 } else if args[1] == "screenshots" {
     NSApplication.shared.setActivationPolicy(.prohibited)
     try Screenshots.make(in: folder, icon: URL(fileURLWithPath: "Icon.icns"))
+} else if args[1] == "page" {  // page <folder> <general, emojis, …>: one page of the settings
+    NSApplication.shared.setActivationPolicy(.prohibited)
+    try Screenshots.page(args[3], in: folder)
 } else if args[1] == "waveforms" {
     try DevTools.waveforms(folder)
 } else if args[1] == "layout" {
@@ -34,6 +37,8 @@ if args[1] == "render" {
     await DevTools.stopAndAllow()
 } else if args[1] == "say" {  // say <folder for the sound files> <voice> <text file, one passage per line>
     try await DevTools.say(to: folder, voice: args[3], URL(fileURLWithPath: args[4]))
+} else if args[1] == "natural" {  // natural <folder for the sound files> <kokoro-en> <en> <F1> <text file>
+    try await DevTools.natural(to: folder, pack: args[3], language: args[4], voice: args[5], URL(fileURLWithPath: args[6]))
 } else if args[1] == "follow" {  // follow <web page> <x> <y> [film.mp4] [seconds]: reads it in a real window and checks the line under the text
     try await DevTools.follow(folder, at: CGPoint(x: Double(args[3])!, y: Double(args[4])!), film: args.count > 5 && args[5] != "-" ? URL(fileURLWithPath: args[5]) : nil, seconds: args.count > 6 ? Double(args[6])! : 40)
 } else if args[1] == "read" {  // read <web page> <x> <y> [noscroll] [de]: reads it like a window, without sound, translated if there is a language

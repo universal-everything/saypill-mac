@@ -11,16 +11,25 @@ enum Inserter {
     /// `unsure`: the app took the text, but nothing shows that it arrived.
     enum Outcome: Equatable { case inserted, unsure, passwordField, notAllowed, nowhereToPaste }
 
-    static func insert(_ text: String) async -> Outcome {
+    /// What was around the cursor at the last dictation. Only until the next one.
+    private(set) static var around: Around?
+
+    static func insert(_ text: String, _ rule: Fit.Rule = .init()) async -> Outcome {
+        around = nil
         guard !IsSecureEventInputEnabled() else { return .passwordField }
         guard let app = NSWorkspace.shared.frontmostApplication else { return .nowhereToPaste }
         if app.processIdentifier == getpid() {  // SayPill's own practice box needs no pasting
             guard let field = NSApp.keyWindow?.firstResponder as? NSTextView, field.isEditable else { return .nowhereToPaste }
-            type(text, into: field)
+            type(text, into: field, rule)
             return .inserted
         }
+        // What a terminal shows before the cursor is no sentence.
+        let fits = !Place.isTerminal(app.bundleIdentifier ?? "")
         if InputSource.isAdded {
-            let outcome = await InputSource.insert(text)
+            if fits { around = await InputSource.look() }
+            let fitted = Fit.apply(text, rule, into: around)
+            log.info("around the cursor: \(around == nil ? "unknown" : "known", privacy: .public), changed: \(fitted != text)")
+            let outcome = await InputSource.insert(fitted, space: Spacing.needsSpace(after: fitted.last, beforeRest: around?.after.first))
             if outcome == .unsure, Permissions.allApps { return focus(of: app).map(kind) ?? .unknown == .text ? .inserted : isPage(focus(of: app)) ? .nowhereToPaste : .unsure }
             if outcome == .inserted || outcome == .unsure || !Permissions.allApps { return outcome ?? .nowhereToPaste }
         }
@@ -30,7 +39,8 @@ enum Inserter {
         let what = focus.map(kind)
         log.info("SayPill Input couldn't type, trying Command V. Focus: \(focus.flatMap { attribute($0, kAXRoleAttribute) as? String } ?? "unknown", privacy: .public)")
         if what == .notText { return .nowhereToPaste }
-        let spaced = focus.map({ needsSpace($0, before: text) }) == true ? " " + text : text
+        around = focus.flatMap(look)
+        let spaced = spaced(fits ? Fit.apply(text, rule, into: around) : text, into: around)
         let loan = ClipboardLoan(spaced, on: .general)
         guard pressCommandV() else { loan.giveBack(); return .nowhereToPaste }
         for _ in 0..<24 where !loan.wasRead { try? await Task.sleep(for: .milliseconds(50)) }
@@ -53,10 +63,13 @@ enum Inserter {
         return .classify(bundleID: id, role: role, windowTitle: element(target, kAXFocusedWindowAttribute).flatMap { attribute($0, kAXTitleAttribute) as? String })
     }
 
-    static func type(_ text: String, into field: NSTextView) {
-        let start = field.selectedRange().location
-        let last = start > 0 ? (field.string as NSString).substring(with: (field.string as NSString).rangeOfComposedCharacterSequence(at: start - 1)).last : nil
-        field.insertText(Spacing.needsSpace(after: last, before: text.first) ? " " + text : text, replacementRange: field.selectedRange())
+    static func type(_ text: String, into field: NSTextView, _ rule: Fit.Rule = .init()) {
+        let all = field.string as NSString
+        around = Around.read(selection: field.selectedRange(), length: all.length) { all.substring(with: $0) }
+        field.insertText(spaced(Fit.apply(text, rule, into: around), into: around), replacementRange: field.selectedRange())
+    }
+    private static func spaced(_ text: String, into around: Around?) -> String {
+        (Spacing.needsSpace(after: around?.before.last, before: text.first) ? " " : "") + text + (Spacing.needsSpace(after: text.last, beforeRest: around?.after.first) ? " " : "")
     }
 
     private static func focus(of app: NSRunningApplication) -> AXUIElement? {
@@ -95,17 +108,16 @@ enum Inserter {
     private static func isPassword(_ element: AXUIElement) -> Bool {
         attribute(element, kAXSubroleAttribute) as? String == kAXSecureTextFieldSubrole
     }
-    /// Looks only at the one character before the cursor, so two dictations in a row don't stick together.
-    private static func needsSpace(_ element: AXUIElement, before text: String) -> Bool {
-        guard let value = attribute(element, kAXSelectedTextRangeAttribute), CFGetTypeID(value) == AXValueGetTypeID() else { return false }
+    private static func look(_ element: AXUIElement) -> Around? {
+        guard let value = attribute(element, kAXSelectedTextRangeAttribute), CFGetTypeID(value) == AXValueGetTypeID() else { return nil }
         var range = CFRange()
-        guard AXValueGetValue(value as! AXValue, .cfRange, &range), range.location > 0 else { return false }
-        var previous = CFRange(location: range.location - 1, length: 1)
-        var result: CFTypeRef?
-        guard let parameter = AXValueCreate(.cfRange, &previous),
-              AXUIElementCopyParameterizedAttributeValue(element, kAXStringForRangeParameterizedAttribute as CFString, parameter, &result) == .success,
-              let last = (result as? String)?.last else { return false }
-        return Spacing.needsSpace(after: last, before: text.first)
+        guard AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0, range.length >= 0 else { return nil }
+        return Around.read(selection: NSRange(location: range.location, length: range.length), length: attribute(element, kAXNumberOfCharactersAttribute) as? Int) { part in
+            var part = CFRange(location: part.location, length: part.length), result: CFTypeRef?
+            guard let parameter = AXValueCreate(.cfRange, &part),
+                  AXUIElementCopyParameterizedAttributeValue(element, kAXStringForRangeParameterizedAttribute as CFString, parameter, &result) == .success else { return nil }
+            return result as? String
+        }
     }
 }
 

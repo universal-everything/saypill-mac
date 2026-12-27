@@ -1,6 +1,7 @@
 import AVFoundation
 import FluidAudio
 import NaturalLanguage
+import os
 
 /// The computer voices that read the screen. All ten come with one download.
 public enum Voice: String, CaseIterable, Identifiable, Sendable {
@@ -23,7 +24,8 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
                                    megabytes: 219, credit: "By Supertone, OpenRAIL-M. Core ML version by FluidInference.", languages: [],
                                    load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
 
-    static func speaks(_ language: String) -> Bool { Supertonic3Constants.availableLanguages.contains(language) }
+    static func speaks(_ language: String) -> Bool { Supertonic3Constants.availableLanguages.contains(language) || KokoroPack.active(for: language) != nil }
+    var isMale: Bool { rawValue.first == "M" }
     /// The language to read a text in, or nil if the voice doesn't speak it. Short texts are easy to mistake, so they follow what was read before.
     static func language(of text: String, after previous: String?) -> String? {
         if let previous, text.count < 60 { return previous }
@@ -33,7 +35,7 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
         let sure = (recognizer.languageHypotheses(withMaximum: 1)[found] ?? 0) > 0.6
         if !sure { return previous ?? "en" }
         let code = String(found.rawValue.prefix(2))
-        return Supertonic3Constants.availableLanguages.contains(code) ? code : nil
+        return speaks(code) ? code : nil
     }
 
     /// The voice can say about 110 characters at once and would end each part of a longer sentence like a sentence of its own.
@@ -84,7 +86,8 @@ actor VoiceHost {
     private var loading: Task<Supertonic3Manager, Error>?
     private var styles: [Voice: Supertonic3VoiceStyle] = [:]
     private let root: URL
-    init(root: URL = SpeechModel.root) { self.root = root }
+    let natural: KokoroHost
+    init(root: URL = SpeechModel.root) { self.root = root; natural = KokoroHost(root: root) }
     static let sampleRate = Double(Supertonic3Constants.sampleRate)
 
     func prepare() async throws -> Supertonic3Manager {
@@ -97,6 +100,13 @@ actor VoiceHost {
 
     /// Always at the voice's natural speed. Asked to hurry, it swallows the end of every sentence, so `VoicePlayer` plays faster instead.
     func speak(_ text: String, language: String, voice: Voice, speed: Double = 1, steps: Int = 16) async throws -> [Float] {
+        if KokoroPack.active(for: language) != nil, let name = KokoroPack.voice(language, male: voice.isMale) {
+            do { return try await natural.speak(Voice.spoken(text, language: language), language: language, voice: name) } catch {
+                try Task.checkCancellation()
+                Logger(subsystem: "io.universaleverything.saypill", category: "reading").error("natural voice failed: \((error as NSError).domain, privacy: .public) \((error as NSError).code)")
+                guard Supertonic3Constants.availableLanguages.contains(language) else { throw error }  // otherwise the usual voice takes over
+            }
+        }
         let manager = try await prepare()
         if styles[voice] == nil { styles[voice] = try Supertonic3VoiceStyle.load(from: root.appendingPathComponent("\(Voice.model.id)/voice_styles/\(voice.rawValue).json")) }
         var sound: [Float] = []
@@ -137,7 +147,7 @@ actor VoiceHost {
 
     /// The first sentence in every new version of SayPill takes a few seconds, because macOS prepares the model for this Mac. Better before the first text.
     func warmUp() async { _ = try? await speak("Ready.", language: "en", voice: .f1); _ = try? await speak(String(repeating: "This one is longer, so that every part is ready. ", count: 2), language: "en", voice: .f1) }
-    func unload() { loading = nil; styles = [:] }
+    func unload() async { loading = nil; styles = [:]; await natural.free() }
 }
 
 /// Plays one passage after the other on whatever the Mac uses for sound right now.

@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (chưa kết nối)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Trước tiên, hãy di chuyển SayPill.** Thoát SayPill, kéo vào thư mục Ứng dụng rồi mở từ đó. Nếu không, máy Mac có thể quên những gì bạn cho phép ở đây.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Không thấy SayPill trong danh sách?** Bấm `+` bên dưới danh sách, rồi chọn **SayPill** trong thư mục Ứng dụng.";
 "1 minute" = "1 phút";
@@ -25,6 +26,8 @@
 "App language" = "Ngôn ngữ ứng dụng";
 "Are you coming tonight?" = "Tối nay bạn đến không?";
 "Automatic" = "Tự động";
+"Automatic (%@)" = "Tự động (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Tự động” là micrô mà máy Mac của bạn đang dùng. SayPill cũng dùng micrô đó nếu micrô bạn chọn chưa kết nối.";
 "Back" = "Quay lại";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Vì bạn đã cho phép quyền truy cập mở rộng, SayPill cũng kiểm tra loại ô văn bản bạn đang dùng và tiêu đề cửa sổ trong trình duyệt.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Tốt nhất cho hầu hết mọi người. 14 ngôn ngữ.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Của Cohere và Cohere Labs. Một mô hình giọng nói. SayPill chỉ tải về nếu bạn chọn. FluidInference đã chuyển đổi cho máy Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Của Cohere, Apache 2.0. Phiên bản Core ML của FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Của FluidInference. Chạy các mô hình giọng nói và giọng đọc. Được đưa vào nguyên bản.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Của hexgrad, Apache 2.0. Phiên bản Core ML của FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Của hexgrad. Giọng đọc tự nhiên hơn cho một số ngôn ngữ. SayPill chỉ tải về nếu bạn chọn. FluidInference đã chuyển đổi cho máy Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Của Moondream, dựa trên NVIDIA Parakeet, CC BY 4.0. Phiên bản Core ML của FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Của Moondream, dựa trên Parakeet TDT 0.6B v3 của NVIDIA. Một mô hình giọng nói. SayPill chỉ tải về nếu bạn chọn. FluidInference đã chuyển đổi cho máy Mac (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Của Supertone, OpenRAIL-M. Phiên bản Core ML của FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Tải mô hình giọng nói";
 "Download the voices in Settings, under Read Screen" = "Hãy tải giọng đọc trong Cài đặt, mục “Đọc màn hình”";
 "Download…" = "Tải về…";
+"Emojis" = "Emoji";
+"English names always work too." = "Tên tiếng Anh cũng luôn dùng được.";
 "Everything runs on this Mac" = "Mọi thứ đều chạy trên máy Mac này";
 "Extended access" = "Quyền truy cập mở rộng";
 "Extended access (optional)" = "Quyền truy cập mở rộng (tùy chọn)";
@@ -103,6 +110,7 @@
 "General" = "Chung";
 "Get Started" = "Bắt đầu";
 "Getting ready to read" = "Đang chuẩn bị đọc";
+"Getting ready…" = "Đang chuẩn bị…";
 "Hands-free" = "Rảnh tay";
 "Hide" = "Ẩn";
 "Hide When Not in Use" = "Ẩn khi không dùng";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Thiếu ngôn ngữ: %@. Hãy tải về trong Cài đặt.";
 "Models" = "Mô hình";
 "More languages" = "Ngôn ngữ khác";
+"More natural voices" = "Giọng đọc tự nhiên hơn";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Tự nhiên hơn, nhất là với ngôn ngữ đời thường. Dùng khoảng 2,3 GB bộ nhớ trong khi dịch.";
 "My own words" = "Lời gốc của tôi";
 "Needs macOS 26 or later" = "Cần macOS 26 trở lên";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Chạy hoàn toàn trên máy Mac này";
 "Same as this Mac" = "Giống máy Mac này";
 "Say something" = "Hãy nói gì đó";
+"Say “emoji” as well" = "Nói thêm “emoji”";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Nói “emoji trái tim”, hoặc chỉ “trái tim” ở cuối câu.";
 "Say “in Spanish” first" = "Trước tiên hãy nói “bằng tiếng Tây Ban Nha”";
 "Say “my email”, for example, and SayPill writes your email address." = "Ví dụ, khi bạn nói “email của tôi”, SayPill sẽ viết địa chỉ email của bạn.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill hiện không phát được âm thanh";
 "SayPill can’t see this window right now" = "SayPill hiện không thấy được cửa sổ này";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill chưa nhập được. Bạn hãy tự dán:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng kiểm tra ký tự trước con trỏ để biết có thiếu dấu cách không. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng đọc các từ quanh con trỏ để đặt dấu cách và chữ hoa cho đúng. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
 "SayPill doesn’t type into password fields" = "SayPill không nhập vào ô mật khẩu";
 "SayPill hears you" = "SayPill nghe thấy bạn";
 "SayPill keeps running when you close this window." = "SayPill vẫn chạy khi bạn đóng cửa sổ này.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Cuộc trò chuyện, khi dịch cho bạn";
 "The download didn’t work. %@" = "Tải về không thành công. %@";
 "The market opens at eight." = "Chợ mở cửa lúc tám giờ.";
+"The name is enough" = "Chỉ cần nói tên";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Thanh nổi là hình nhỏ ở cuối màn hình. Nếu bạn tắt mục này, thanh nổi chỉ hiện khi SayPill đang làm việc hoặc có thông báo cho bạn.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Thanh nổi cho biết lời của bạn sẽ hiện ra bằng ngôn ngữ nào. Việc dịch diễn ra trên máy Mac này.";
 "The server answered with code %@." = "Máy chủ trả về mã %@.";
 "The speech model is missing" = "Thiếu mô hình giọng nói";
 "The speech model is missing." = "Thiếu mô hình giọng nói.";
 "The speech model is still downloading" = "Mô hình giọng nói vẫn đang được tải về";
+"The voices above don’t speak this language." = "Các giọng ở trên không nói ngôn ngữ này.";
 "The voices are still downloading" = "Các giọng đọc vẫn đang được tải về";
 "The voices don’t speak this language" = "Các giọng đọc không nói ngôn ngữ này";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Cảnh báo trông đáng lo vì macOS liệt kê mọi thứ mà một ứng dụng có quyền này có thể làm.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Không có văn bản nào ở đây";
 "These also stay on this Mac." = "Những mục này cũng nằm trên máy Mac này.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Các thành phần này thuộc về tác giả của chúng và không kèm theo bảo hành. Việc nêu tên không có nghĩa là họ chứng thực SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Các giọng này chỉ nói những ngôn ngữ được nêu ở đây. SayPill đọc mọi ngôn ngữ khác bằng giọng bạn đã chọn ở trên.";
 "This is how I sound when I read to you." = "Đây là giọng của tôi khi đọc cho bạn nghe.";
 "This needs extended access. You can set it up below." = "Cần có quyền truy cập mở rộng. Bạn có thể thiết lập ở bên dưới.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Quyền này lớn hơn nhiều so với các quyền khác. Quyền này cho phép một ứng dụng điều khiển toàn bộ máy Mac, nên máy Mac hiển thị cảnh báo mạnh mẽ. Không có quyền nào nhỏ hơn cho việc này. SayPill chỉ dùng quyền này để dán văn bản của bạn, cuộn khi đọc cho bạn, nhận biết phím đọc chính tả và xem con trỏ đang ở loại ô nào. Trong trình duyệt, SayPill cũng kiểm tra tiêu đề cửa sổ để nhận ra email. Không có thông tin nào trong số này được lưu hay gửi đi.";

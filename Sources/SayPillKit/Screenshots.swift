@@ -48,7 +48,7 @@ public enum Screenshots {
         // What people see who come from a version with access to all apps.
         for (n, (allowed, byHand)) in [(false, false), (true, false), (true, true)].enumerated() {
             let old = DictationController(settings: settings)
-            let shot = window("SayPill", size: CGSize(width: 560, height: 640), before: { old.micAllowed = true; old.keysAllowed = true; old.inputAdded = allowed; old.fullAccess = true; old.removeByHand = byHand; old.fnUse = .nothing }) { SettingsView(controller: old) }
+            let shot = window("SayPill", size: CGSize(width: 640, height: 640), before: { old.micAllowed = true; old.keysAllowed = true; old.inputAdded = allowed; old.fullAccess = true; old.removeByHand = byHand; old.fnUse = .nothing }) { SettingsView(controller: old) }
             try save(backdrop { picture(shot) }, folder.appendingPathComponent("old-\(n + 1).png"))
         }
 
@@ -57,13 +57,26 @@ public enum Screenshots {
         try save(backdrop { picture(shot) }, folder.appendingPathComponent("extended.png"))
 
         settings.readAloud = true
+        let voices = DictationController(settings: settings)
+        let choice = window("SayPill", size: CGSize(width: 560, height: 1400), before: { voices.screenAllowed = true }) { Form { ReadAloudSections(controller: voices, canStop: true) }.formStyle(.grouped) }
+        try save(backdrop { picture(choice) }, folder.appendingPathComponent("voices.png"))
         for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
             let c = DictationController(settings: settings)
-            let shot = window("SayPill", size: CGSize(width: 560, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
+            let shot = window("SayPill", size: CGSize(width: 640, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
             try save(backdrop { picture(shot) }, folder.appendingPathComponent("settings-\(page.rawValue.lowercased()).png"))
         }
     }
 
+    /// One page of the settings as people see it, and one so high that everything fits.
+    @MainActor public static func page(_ name: String, in folder: URL) throws {
+        let store = UserDefaults(suiteName: "saypill-page")!, temp = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-page")
+        defer { store.removePersistentDomain(forName: "saypill-page"); try? FileManager.default.removeItem(at: temp) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        guard let page = SettingsView.Page.allCases.first(where: { "\($0)" == name }) else { print("pages: \(SettingsView.Page.allCases)"); return }
+        let settings = Settings(store: store, folder: temp), language = Bundle.main.preferredLocalizations.first ?? "en"
+        try save(backdrop { picture(window("SayPill", size: CGSize(width: 640, height: 610)) { SettingsView(controller: DictationController(settings: settings), page: page) }) }, folder.appendingPathComponent("\(name)-\(language).png"))
+        if page == .emojis { try save(picture(window("SayPill", size: CGSize(width: 640, height: 1330)) { EmojisView(settings: settings) }).padding(30).background(Color(white: 0.9)), folder.appendingPathComponent("\(name)-\(language)-all.png")) }
+    }
     @MainActor private static func picture(_ image: NSImage) -> some View {
         Image(nsImage: image).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.black.opacity(0.12), lineWidth: 0.5)).shadow(color: .black.opacity(0.28), radius: 24, y: -12)

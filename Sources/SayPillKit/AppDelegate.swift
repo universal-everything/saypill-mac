@@ -50,7 +50,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     public func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        for item in Self.menuItems(hasHistory: !controller.settings.history.isEmpty) { if !item.isSeparatorItem, item.action != #selector(NSApplication.terminate(_:)) { item.target = self }; menu.addItem(item) }
+        for item in Self.menuItems(hasHistory: !controller.settings.history.isEmpty, microphones: microphoneMenu()) { if !item.isSeparatorItem, item.action != #selector(NSApplication.terminate(_:)) { item.target = self }; menu.addItem(item) }
         if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
             menu.addItem(.separator())
             menu.addItem(withTitle: String(localized: "Version \(version)"), action: nil, keyEquivalent: "")  // no action: grey, only to read
@@ -64,23 +64,45 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     }
 
     /// The pages have the same icons here as in the settings.
-    static func menuItems(hasHistory: Bool) -> [NSMenuItem] {
+    static func menuItems(hasHistory: Bool, microphones: NSMenu = NSMenu()) -> [NSMenuItem] {
         func item(_ title: String, _ icon: String, _ action: Selector?, _ key: String = "") -> NSMenuItem {
             let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
             item.image = NSImage(systemSymbolName: icon, accessibilityDescription: nil)
             return item
         }
         func page(_ page: SettingsView.Page, _ action: Selector) -> NSMenuItem { item(page.label + "…", page.icon, action) }
-        return [item(String(localized: "Copy Last Dictation"), "doc.on.doc", hasHistory ? #selector(copyLastDictation) : nil), .separator(),
-                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.history, #selector(openHistory)), .separator(),
+        let microphone = item(String(localized: "Microphone"), "mic", nil)
+        microphone.submenu = microphones
+        return [item(String(localized: "Copy Last Dictation"), "doc.on.doc", hasHistory ? #selector(copyLastDictation) : nil), microphone, .separator(),
+                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.emojis, #selector(openEmojis)), page(.history, #selector(openHistory)), .separator(),
                 item(String(localized: "Settings…"), "gearshape", #selector(openGeneral), ","), item(String(localized: "Quit SayPill"), "power", #selector(NSApplication.terminate(_:)), "q")]
     }
+
+    private func microphoneMenu() -> NSMenu {
+        let menu = Self.microphoneItems(MicrophoneInput.all, current: MicrophoneInput.currentName, chosen: controller.settings.microphone)
+        for item in menu.items { item.target = self }
+        return menu
+    }
+    static func microphoneItems(_ all: [MicrophoneChoice], current: String?, chosen: MicrophoneChoice?) -> NSMenu {
+        let menu = NSMenu()
+        func add(_ title: String, _ choice: MicrophoneChoice?) {
+            let item = NSMenuItem(title: title, action: #selector(chooseMicrophone), keyEquivalent: "")
+            item.representedObject = choice; item.state = choice?.id == chosen?.id ? .on : .off
+            menu.addItem(item)
+        }
+        add(MicrophoneChoice.automatic(current), nil)
+        menu.addItem(.separator())
+        for (choice, title) in MicrophoneChoice.list(all, chosen: chosen) { add(title, choice) }
+        return menu
+    }
+    @objc private func chooseMicrophone(_ item: NSMenuItem) { controller.settings.microphone = item.representedObject as? MicrophoneChoice }
 
     @objc private func copyLastDictation() { if let last = controller.settings.history.first { copyToClipboard(last.text) } }
 
     @objc private func openReading() { place.page = .reading; openSettings() }
     @objc private func openGeneral() { openSettings() }
     @objc private func openDictionary() { place.page = .dictionary; openSettings() }
+    @objc private func openEmojis() { place.page = .emojis; openSettings() }
     @objc private func openHistory() { place.page = .history; openSettings() }
 
     @objc private func openSettings() {

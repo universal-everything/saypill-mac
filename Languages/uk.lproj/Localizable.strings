@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (не під’єднано)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Спершу перемістіть SayPill.** Завершіть SayPill, перетягніть його в папку «Програми» й відкрийте звідти. Інакше Mac може забути, що ви тут дозволили.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill немає в списку?** Клацніть `+` під списком, потім виберіть **SayPill** у папці «Програми».";
 "1 minute" = "Через 1 хвилину";
@@ -25,6 +26,8 @@
 "App language" = "Мова програми";
 "Are you coming tonight?" = "Прийдеш сьогодні ввечері?";
 "Automatic" = "Автоматично";
+"Automatic (%@)" = "Автоматично (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«Автоматично» — це мікрофон, який використовує ваш Mac. SayPill бере його й тоді, коли вибраний не під’єднано.";
 "Back" = "Назад";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Ви дозволили розширений доступ, тому SayPill перевіряє ще й тип текстового поля, у якому ви перебуваєте, і заголовок вікна в браузері.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Підходить більшості. 14 мов.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Автори: Cohere і Cohere Labs. Модель мовлення. SayPill завантажує її, лише якщо ви її виберете. Перетворено FluidInference для Mac (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "Автор: Cohere, Apache 2.0. Версія для Core ML: FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "Автор: FluidInference. Запускає моделі мовлення й голоси. Додано без змін.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "Автор: hexgrad, Apache 2.0. Версія Core ML від FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "Автор: hexgrad. Природніші голоси для деяких мов. SayPill завантажує їх, лише якщо ви їх виберете. FluidInference адаптувала модель для Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "Автор: Moondream, на основі NVIDIA Parakeet, CC BY 4.0. Версія для Core ML: FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "Автор: Moondream, на основі Parakeet TDT 0.6B v3 від NVIDIA. Модель мовлення. SayPill завантажує її, лише якщо ви її виберете. Перетворено FluidInference для Mac (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "Автор: Supertone, OpenRAIL-M. Версія для Core ML: FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Завантажте модель мовлення";
 "Download the voices in Settings, under Read Screen" = "Завантажте голоси в параметрах, розділ «Читати вголос»";
 "Download…" = "Завантажити…";
+"Emojis" = "Емодзі";
+"English names always work too." = "Англійські назви теж завжди працюють.";
 "Everything runs on this Mac" = "Усе працює на цьому Mac";
 "Extended access" = "Розширений доступ";
 "Extended access (optional)" = "Розширений доступ (необов’язково)";
@@ -103,6 +110,7 @@
 "General" = "Загальні";
 "Get Started" = "Почати";
 "Getting ready to read" = "Підготовка до читання";
+"Getting ready…" = "Підготовка…";
 "Hands-free" = "Вільні руки";
 "Hide" = "Сховати";
 "Hide When Not in Use" = "Ховати, коли не використовується";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Бракує мови: %@. Завантажте її в параметрах.";
 "Models" = "Моделі";
 "More languages" = "Інші мови";
+"More natural voices" = "Природніші голоси";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Природніший, особливо в розмовній мові. Під час перекладу використовує близько 2,3 ГБ пам’яті.";
 "My own words" = "Мої слова";
 "Needs macOS 26 or later" = "Потрібна macOS 26 або новіша версія";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Працює повністю на цьому Mac";
 "Same as this Mac" = "Як на цьому Mac";
 "Say something" = "Скажіть щось";
+"Say “emoji” as well" = "Скажіть також «емодзі»";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Скажіть «серце емодзі» або просто «серце» наприкінці речення.";
 "Say “in Spanish” first" = "Спочатку скажіть «іспанською»";
 "Say “my email”, for example, and SayPill writes your email address." = "Скажіть, наприклад, «моя пошта», і SayPill напише вашу адресу електронної пошти.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill зараз не може відтворити звук";
 "SayPill can’t see this window right now" = "SayPill зараз не бачить цього вікна";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ще не може вводити текст. Вставте самі:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill перевіряє, якою програмою ви користуєтеся, щоб текст пасував: у листах вітання має окремий рядок, а в Терміналі немає розривів рядків. Також він перевіряє символ перед курсором, щоб знати, чи не бракує пробілу. Нічого з цього ніколи не зберігається.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill перевіряє, якою програмою ви користуєтеся, щоб текст пасував: у листах вітання має окремий рядок, а в Терміналі немає розривів рядків. Також він читає слова навколо курсора, щоб пробіли й великі літери були правильними. Нічого з цього ніколи не зберігається.";
 "SayPill doesn’t type into password fields" = "SayPill не вводить текст у поля для паролів";
 "SayPill hears you" = "SayPill вас чує";
 "SayPill keeps running when you close this window." = "SayPill працюватиме й далі, якщо закрити це вікно.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Чат, коли SayPill перекладає для вас";
 "The download didn’t work. %@" = "Не вдалося завантажити. %@";
 "The market opens at eight." = "Ринок відкривається о восьмій.";
+"The name is enough" = "Достатньо назви";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Капсула — це маленька фігура внизу екрана. Якщо це вимкнути, вона з’являтиметься, лише коли SayPill працює або хоче вам щось повідомити.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Капсула показує, якою мовою з’являться ваші слова. Переклад виконується на цьому Mac.";
 "The server answered with code %@." = "Сервер відповів кодом %@.";
 "The speech model is missing" = "Немає моделі мовлення";
 "The speech model is missing." = "Немає моделі мовлення.";
 "The speech model is still downloading" = "Модель мовлення ще завантажується";
+"The voices above don’t speak this language." = "Голоси вище не говорять цією мовою.";
 "The voices are still downloading" = "Голоси ще завантажуються";
 "The voices don’t speak this language" = "Голоси не розмовляють цією мовою";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Попередження виглядає тривожно, бо macOS перелічує все, що могла б зробити програма з таким доступом.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Тут немає тексту";
 "These also stay on this Mac." = "Вони теж лишаються на цьому Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Ці компоненти належать їхнім авторам і надаються без гарантії. Їхні імена не означають, що вони схвалюють SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Вони говорять лише мовами, зазначеними тут. Усі інші мови SayPill читає голосом, який ви вибрали вище.";
 "This is how I sound when I read to you." = "Ось так звучить мій голос, коли я читаю вам.";
 "This needs extended access. You can set it up below." = "Для цього потрібен розширений доступ. Його можна налаштувати нижче.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Цей дозвіл набагато ширший за інші. Він дає програмі змогу керувати всім Mac, тому Mac показує суворе попередження. Вужчого дозволу для цього немає. SayPill використовує його, лише щоб вставляти ваш текст, прокручувати, коли читає вам, помічати клавішу диктування і бачити, у якому полі стоїть курсор. У браузерах він ще перевіряє заголовок вікна, щоб розпізнавати листи. Нічого з цього не зберігається і не надсилається.";

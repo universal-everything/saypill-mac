@@ -1,3 +1,4 @@
+"%@ (not connected)" = "%@ (не е свързан)";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Първо преместете SayPill.** Затворете SayPill, плъзнете го в папката Applications и го отворете оттам. Иначе вашият Mac може да забрави какво сте позволили тук.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill не е в списъка?** Щракнете върху `+` под списъка, после изберете **SayPill** в папката Applications.";
 "1 minute" = "След 1 минута";
@@ -25,6 +26,8 @@
 "App language" = "Език на приложението";
 "Are you coming tonight?" = "Ще дойдеш ли довечера?";
 "Automatic" = "Автоматично";
+"Automatic (%@)" = "Автоматично (%@)";
+"Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Автоматично“ е микрофонът, който използва вашият Mac. SayPill го използва и когато избраният не е свързан.";
 "Back" = "Назад";
 "Because you allowed extended access, it also checks what kind of text field you’re in and the window title in your browser." = "Понеже сте позволили разширен достъп, проверява и в какъв вид текстово поле сте, както и заглавието на прозореца в браузъра.";
 "Best for most people. Leaves out “um” and “uh”. 14 languages." = "Най-добър за повечето хора. 14 езика.";
@@ -33,6 +36,8 @@
 "By Cohere and Cohere Labs. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "От Cohere и Cohere Labs. Речеви модел. SayPill го изтегля само ако го изберете. Преобразуван за Mac от FluidInference (Core ML).";
 "By Cohere, Apache 2.0. Core ML version by FluidInference." = "От Cohere, Apache 2.0. Версия за Core ML от FluidInference.";
 "By FluidInference. Runs the speech models and voices. Included unchanged." = "От FluidInference. Задвижва речевите модели и гласовете. Включено без промени.";
+"By hexgrad, Apache 2.0. Core ML version by FluidInference." = "От hexgrad, Apache 2.0. Версия за Core ML от FluidInference.";
+"By hexgrad. More natural voices for some languages. SayPill downloads them only if you choose them. FluidInference converted it for Macs (Core ML)." = "От hexgrad. По-естествени гласове за някои езици. SayPill ги изтегля само ако ги изберете. FluidInference го преобразува за Mac (Core ML).";
 "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference." = "От Moondream, на основата на NVIDIA Parakeet, CC BY 4.0. Версия за Core ML от FluidInference.";
 "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it only if you choose it. FluidInference converted it for Macs (Core ML)." = "От Moondream, на основата на Parakeet TDT 0.6B v3 от NVIDIA. Речеви модел. SayPill го изтегля само ако го изберете. Преобразуван за Mac от FluidInference (Core ML).";
 "By Supertone, OpenRAIL-M. Core ML version by FluidInference." = "От Supertone, OpenRAIL-M. Версия за Core ML от FluidInference.";
@@ -88,6 +93,8 @@
 "Download the speech model" = "Изтеглете речевия модел";
 "Download the voices in Settings, under Read Screen" = "Изтеглете гласовете в настройките, раздел „Гласно четене“";
 "Download…" = "Изтегляне…";
+"Emojis" = "Емоджи";
+"English names always work too." = "Английските имена също винаги работят.";
 "Everything runs on this Mac" = "Всичко работи на този Mac";
 "Extended access" = "Разширен достъп";
 "Extended access (optional)" = "Разширен достъп (по избор)";
@@ -103,6 +110,7 @@
 "General" = "Общи";
 "Get Started" = "Начало";
 "Getting ready to read" = "Подготовка за четене";
+"Getting ready…" = "Подготвя се…";
 "Hands-free" = "Със свободни ръце";
 "Hide" = "Скрий";
 "Hide When Not in Use" = "Скривай, когато не се използва";
@@ -145,6 +153,7 @@
 "Missing language: %@. Download it in Settings." = "Липсващ език: %@. Изтеглете го в настройките.";
 "Models" = "Модели";
 "More languages" = "Още езици";
+"More natural voices" = "По-естествени гласове";
 "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "По-естествен, най-вече при разговорен език. Докато превежда, използва около 2,3 GB памет.";
 "My own words" = "Моите думи";
 "Needs macOS 26 or later" = "Изисква macOS 26 или по-нова версия";
@@ -197,6 +206,7 @@
 "Runs entirely on this Mac" = "Работи изцяло на този Mac";
 "Same as this Mac" = "Като на този Mac";
 "Say something" = "Кажете нещо";
+"Say “emoji” as well" = "Кажете и „емоджи“";
 "Say “heart emoji”, or just “heart” at the end of a sentence." = "Кажете „сърце емоджи“ или само „сърце“ в края на изречението.";
 "Say “in Spanish” first" = "Първо кажете „на испански“";
 "Say “my email”, for example, and SayPill writes your email address." = "Кажете например „моят имейл“ и SayPill ще напише имейл адреса ви.";
@@ -204,7 +214,7 @@
 "SayPill can’t play sound right now" = "SayPill не може да възпроизведе звук в момента";
 "SayPill can’t see this window right now" = "SayPill не вижда този прозорец в момента";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill още не може да пише. Поставете текста сами:";
-"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also checks the character before your cursor, to know whether a space is missing. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Проверява и знака преди курсора, за да знае дали липсва интервал. Никога не запазва нищо от това.";
+"SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Прочита и думите около курсора, за да са правилни интервалите и главните букви. Никога не запазва нищо от това.";
 "SayPill doesn’t type into password fields" = "SayPill не пише в полета за парола";
 "SayPill hears you" = "SayPill ви чува";
 "SayPill keeps running when you close this window." = "SayPill продължава да работи, когато затворите този прозорец.";
@@ -272,12 +282,14 @@
 "The chat, when it translates for you" = "Чатът, когато превежда за вас";
 "The download didn’t work. %@" = "Изтеглянето не се получи. %@";
 "The market opens at eight." = "Пазарът отваря в осем.";
+"The name is enough" = "Името стига";
 "The pill is the small shape at the bottom of your screen. If you turn this off, it only appears while SayPill is at work or has a message for you." = "Капсулата е малката форма долу на екрана. Ако изключите това, тя се появява само докато SayPill работи или има съобщение за вас.";
 "The pill shows the language your words will come out in. The translation happens on this Mac." = "Капсулата показва на какъв език ще се появят думите ви. Преводът става на този Mac.";
 "The server answered with code %@." = "Сървърът отговори с код %@.";
 "The speech model is missing" = "Речевият модел липсва";
 "The speech model is missing." = "Речевият модел липсва.";
 "The speech model is still downloading" = "Речевият модел още се изтегля";
+"The voices above don’t speak this language." = "Гласовете по-горе не говорят този език.";
 "The voices are still downloading" = "Гласовете още се изтеглят";
 "The voices don’t speak this language" = "Гласовете не говорят този език";
 "The warning looks alarming because macOS lists everything an app with this access could do." = "Предупреждението изглежда тревожно, защото macOS изброява всичко, което приложение с такъв достъп би могло да направи.";
@@ -286,6 +298,7 @@
 "There’s no text here" = "Тук няма текст";
 "These also stay on this Mac." = "Те също остават на този Mac.";
 "These parts belong to their authors and come without warranty. Their names don’t mean that they endorse SayPill." = "Тези части принадлежат на авторите си и се предоставят без гаранция. Имената им не означават, че те подкрепят SayPill.";
+"They speak only the languages named here. SayPill reads all other languages with the voice you chose above." = "Те говорят само езиците, посочени тук. Всички останали езици SayPill чете с гласа, който сте избрали по-горе.";
 "This is how I sound when I read to you." = "Така звуча, когато ви чета.";
 "This needs extended access. You can set it up below." = "За това е нужен разширен достъп. Може да го настроите по-долу.";
 "This permission is much bigger than the others. It allows an app to control your whole Mac, so your Mac shows a strong warning. There’s no smaller permission for this. SayPill uses it only to paste your text, to scroll when it reads to you, to notice the dictation key, and to see what kind of field your cursor is in. In browsers, it also checks the window title to recognize emails. None of this is saved or sent." = "Това разрешение е много по-широко от другите. С него едно приложение може да управлява целия ви Mac, затова се показва строго предупреждение. По-ограничено разрешение за това няма. SayPill го използва само за да поставя текста ви, да превърта, когато ви чете, да забелязва клавиша за диктовка и да вижда в какво поле е курсорът. В браузърите проверява и заглавието на прозореца, за да разпознава имейли. Нищо от това не се запазва и не се изпраща.";

@@ -282,7 +282,7 @@ private actor Broken {
         guard settings.model.isInstalled else { return nil }  // not on every Mac
         settings.translatesDictation = false
         let c = DictationController(settings: settings), typed = NSMutableArray()
-        c.micAllowed = true; c.insert = { typed.add($0); return .inserted }; c.recognizer = { _, _ in recognizer }; c.microphones = room.microphones
+        c.micAllowed = true; c.insert = { text, _ in typed.add(text); return .inserted }; c.recognizer = { _, _ in recognizer }; c.microphones = room.microphones
         return (c, typed)
     }
     private func until(_ done: () -> Bool) async { for _ in 0..<400 where !done() { try? await Task.sleep(for: .milliseconds(10)) } }
@@ -322,4 +322,21 @@ private actor Broken {
         var short = HotkeyMachine(); _ = short.trigger(down: true, at: 10); #expect(short.key(123, down: true, at: 11).actions == [.cancel])
         var esc = HotkeyMachine(); _ = esc.trigger(down: true, at: 10); #expect(esc.key(HotkeyMachine.escape, down: true, at: 40).actions == [.cancel])
     }
+}
+
+@Suite struct MicrophoneChoiceTests {
+    let mac = MicrophoneChoice(id: "mac", name: "MacBook"), pods = MicrophoneChoice(id: "pods", name: "AirPods")
+    @MainActor @Test func theMenuShowsWhatIsChosen() {
+        let menu = AppDelegate.microphoneItems([mac, pods], current: "AirPods", chosen: nil)
+        #expect(menu.items.filter { !$0.isSeparatorItem }.map(\.title) == ["Automatic (AirPods)", "MacBook", "AirPods"] && menu.items[0].state == .on)
+        let away = AppDelegate.microphoneItems([mac], current: nil, chosen: pods)
+        #expect(away.items.filter { !$0.isSeparatorItem }.map(\.title) == ["Automatic", "MacBook", "AirPods (not connected)"] && away.items.filter { $0.state == .on }.map(\.title) == ["AirPods (not connected)"])
+    }
+    @MainActor @Test func theChoiceIsRemembered() {
+        let store = UserDefaults(suiteName: "saypill-tests-mic")!; defer { store.removePersistentDomain(forName: "saypill-tests-mic") }
+        let settings = Settings(store: store, folder: FileManager.default.temporaryDirectory); #expect(settings.microphone == nil)
+        settings.microphone = pods; #expect(MicrophoneChoice.saved(in: store) == pods)
+        settings.microphone = nil; #expect(MicrophoneChoice.saved(in: store) == nil)
+    }
+    @Test func listsNoHiddenMicrophones() { #expect(MicrophoneInput.all.allSatisfy { !$0.name.isEmpty && !$0.id.hasPrefix("CADefaultDevice") } && Set(MicrophoneInput.all.map(\.id)).count == MicrophoneInput.all.count) }
 }

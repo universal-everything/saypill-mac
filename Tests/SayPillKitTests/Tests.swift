@@ -137,10 +137,15 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     ]) func numbersFollowTheRegion(_ region: String, _ said: String, _ written: String) { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
 
     /// Versions, dates, times, addresses, years, postcodes and phone numbers are not amounts.
-    @Test(arguments: ["Please install macOS 27.3 and version 0.2 today.", "We released SayPill 0.2.1 on 24.12.2026 at 10.30.", "The server is 192.168.100.200 on port 8080.", "She was born in 1984 and lives in 10317 Berlin.",
+    @Test(arguments: ["Please install macOS 27.3 and version 0.2 today.", "We released SayPill 0.2.1 on 24.12.2026 at 10:30.", "The server is 192.168.100.200 on port 8080.", "She was born in 1984 and lives in 10317 Berlin.",
                       "Das Treffen ist am 24.12.2026 um 10:30 Uhr in 10317 Berlin.", "My number is 017623456789, call me at 2:30.", "I like Claude Opus 5.5 and Python 3.12 best.", "It works with versions 1.5, 1.6 and 2.0 of the app.", "Please run curl --max-time 2.5 for me today."])
     func otherNumbersKeepTheirFormat(_ text: String) {
         for region in ["de_DE", "en_US", "de_CH"] { #expect(Numbers.apply(to: text, locale: Locale(identifier: region)) == text) }
+    }
+
+    /// "Until 9.30" would be "until 9,30" with German numbers.
+    @Test(arguments: ["en_US", "de_DE", "de_CH", "en_US@rg=dezzzz"]) func timesAreNotDecimals(_ region: String) {
+        for (said, written) in ["The shop is open until 9.30.": "The shop is open until 9:30.", "See you at 6.15.": "See you at 6:15.", "It starts at 6.15 pm and I am ready.": "It starts at 6:15 pm and I am ready."] { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
     }
 
     @Test func numbersInTheDictionaryStay() {
@@ -159,6 +164,27 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         #expect(fix("Fogel Stella called.") == "Vogelsteller called.")
         for same in ["You look so good, and the cloud is gone.", "We whisper and it flows.", "Use the max size, I have ben there on macOS.", "Jane said: say. Pill two.", ""] { #expect(fix(same) == same) }
         #expect(WordList.apply(["", " ", "+"], to: "Hello +.") { _ in .unknown } == "Hello +.")
+    }
+    /// What the speech models really wrote for "say pill dot com", in five languages.
+    @MainActor @Test func dictionaryKnowsAddresses() {
+        func fix(_ s: String, _ words: [String] = [Settings.address]) -> String { WordList.apply(words, to: s, judge: WordList.spelling(for: s)) }
+        for heard in ["saypill.com", "sapil.com", "saipil.com", "seipil.com", "Seipel.com", "saypil.com", "Say pill.com", "say-pill.COM", "say pill com"] {
+            #expect(fix("Go to \(heard) and click download.").lowercased() == "go to saypill.com and click download.", "\(heard)")
+            #expect(fix("Du kannst es auf \(heard) herunterladen.").contains("auf SayPill."), "\(heard)")
+        }
+        #expect(fix("Saypill.com") == "SayPill.com" && fix("www.sapil.com") == "www.SayPill.com" && fix("See sapil.com.", ["saypill", Settings.address]) == "See SayPill.com.", "wins over the user's own word without the ending")
+        for same in ["Herr Seipel kommt morgen.", "Sibyl.com, supple.com, simple.com, sample.com, paypal.com and apple.com.", "Did you say pill or bill?", "Seipel.community", "I like sapil.", "saipil.de", "Go to supply.com.", "See pillow.com for more.", "So people.com is nice.", "Look at sale.com today.", "Write to hello@saypill.com.", "Write to info@sapil.com", "https://sapil.com/x", "shop.sapil.com", "supply.com", "sale.com", "people.com"] { #expect(fix(same) == same) }
+        #expect(fix("We use node.js here.", ["Node.js"]) == "We use Node.js here." && fix("Write to tom@sapil.com", ["tom@example.com"]) == "Write to tom@sapil.com")
+    }
+    /// Once for everyone, also for people who had SayPill before. Whoever removes it doesn't get it back.
+    @MainActor @Test func addressIsThereFromTheStart() {
+        let store = UserDefaults(suiteName: "saypill-address-\(UUID())")!, folder = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-address-\(UUID())")
+        store.set(["LUKSO", "saypill"], forKey: "dictionary")
+        let old = Settings(store: store, folder: folder)
+        #expect(old.dictionary == ["LUKSO", "saypill", "SayPill.com"] && Settings(store: store, folder: folder).dictionary == old.dictionary)
+        old.dictionary.removeLast()
+        #expect(Settings(store: store, folder: folder).dictionary == ["LUKSO", "saypill"])
+        #expect(Settings(store: UserDefaults(suiteName: "saypill-address-\(UUID())")!, folder: folder).dictionary == ["SayPill.com"])
     }
     @MainActor @Test func dictionaryKnowsRealWords() {
         let text = "The weather is nice. I met John Miller in Berlin, and Vajlstiller called."
@@ -478,7 +504,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     }
     /// The setup is only for new people. Everyone else finds the old permission in the settings.
     @Test func modelFilesAreComplete() {
-        for model in SpeechModel.all + [Voice.model] {
+        for model in SpeechModel.all + [Voice.model] + KokoroPack.allCases.map(\.model) {
             #expect(!model.contents.isEmpty && Set(model.contents.map { ModelDownloader.assetName(model.id, $0.path) }).count == model.contents.count)
             #expect(model.contents.allSatisfy { $0.sha256.count == 64 && $0.size > 0 && !$0.path.split(separator: "/").contains("..") })
             #expect(Int((Double(model.contents.reduce(0) { $0 + $1.size }) / 1_000_000).rounded()) == model.megabytes, "\(model.name)")
@@ -526,7 +552,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
 @Suite struct CreditTests {
     /// Every speech model and every package SayPill uses must be credited on the About page.
     @Test func everythingIsCredited() throws {
-        for model in SpeechModel.all + [Voice.model] { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
+        for model in SpeechModel.all + [Voice.model] + KokoroPack.allCases.map(\.model) { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let package = try String(contentsOf: root.appendingPathComponent("Package.swift"), encoding: .utf8)
         #expect(package.components(separatedBy: ".package(").count - 1 == 2, "a new package needs a credit")
