@@ -42,6 +42,11 @@ struct SpokenEmojiTests {
     @Test(arguments: [("أراك غدًا، إيموجي قلب.", "أراك غدًا ❤️"), ("أراك غدًا، قلب.", "أراك غدًا ❤️"), ("أراك غدًا! إيموجي قلب.", "أراك غدًا! ❤️"), ("شكراً، قلب.", "شكراً ❤️"), ("شكراً، قلب، نار.", "شكراً ❤️🔥"), ("كيف حالك؟ قلب.", "كيف حالك؟ ❤️"), ("قلب، أراك غدًا.", "قلب، أراك غدًا."),
                       ("نحتاج بيض، حليب، نار.", "نحتاج بيض، حليب، نار."), ("قلبي يؤلمني، قلب مكسور جدًا.", "قلبي يؤلمني، قلب مكسور جدًا."), ("هل هذا قلب؟", "هل هذا قلب؟")])
     func inArabic(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["ar"]) == written, "\(said)") }
+    /// What the speech model really writes when someone says "إيموجي قلب".
+    @Test(arguments: [("أراك غدا إيموجي قلب", "أراك غدا ❤️"), ("أراك غدا، أي موجي قلب.", "أراك غدا ❤️"), ("أراك غدا. إي موجي قلب.", "أراك غدا. ❤️"), ("شكرا جزيلا ايموجي قلب", "شكرا جزيلا ❤️"), ("أراك غدا أي موج قلب", "أراك غدا ❤️"), ("كيف حالك؟ إيموج ابتسامة.", "كيف حالك؟ 😊"),
+                      ("كيف حالك إيموجي ابتسامة؟", "كيف حالك 😊؟"), ("أرسل لي إيموجينار", "أرسل لي 🔥"), ("أحسنت، إيموجي ابهام الأعلى.", "أحسنت 👍"), ("أحسنت إيموجي إبهام لأعلى", "أحسنت 👍"),
+                      ("البحر يموج نار", "البحر يموج نار"), ("هل ترى أي موجة في البحر؟", "هل ترى أي موجة في البحر؟"), ("أحب الإيموجيات", "أحب الإيموجيات"), ("أراك غدا قلب", "أراك غدا قلب")])
+    func asHeardInArabic(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["ar"]) == written, "\(said)") }
     /// People say "smiley face" and expect one.
     @Test(arguments: ["Smiley face.": "😊", "Smiley Face": "😊", "Smiley.": "😊", "Hello, smiley.": "Hello 😊", "See you tomorrow smiley face.": "See you tomorrow 😊", "See you tomorrow, smiley face.": "See you tomorrow 😊", "Smiley emoji.": "😊", "Smiley face emoji.": "😊", "Sad smiley face.": "😢",
                       "Happy face.": "😀", "I missed it. Sad face.": "I missed it. 😢", "Winking face.": "😉", "Laughing face.": "😂", "Party emoji.": "🥳", "Cool emoji.": "😎", "Angry face.": "😡",
