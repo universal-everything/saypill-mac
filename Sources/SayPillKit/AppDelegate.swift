@@ -24,6 +24,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let menu = NSMenu(); menu.delegate = self; item.menu = menu
         status = item
         InputSource.start()
+        controller.showReading = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openReading() } } }
         controller.activate()
         _ = updates  // starts the daily check
         let settings = controller.settings
@@ -49,24 +50,36 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     public func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        let copyLast = NSMenuItem(title: "Copy Last Dictation", action: #selector(copyLastDictation), keyEquivalent: "")
-        if controller.settings.history.isEmpty { copyLast.action = nil }
-        let items = [copyLast, NSMenuItem(title: "History…", action: #selector(openHistory), keyEquivalent: ""), NSMenuItem(title: "Dictionary…", action: #selector(openDictionary), keyEquivalent: ""), .separator(), NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ","), .separator()]
-        for item in items { if !item.isSeparatorItem { item.target = self }; menu.addItem(item) }
-        menu.addItem(withTitle: "Quit SayPill", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        for item in Self.menuItems(hasHistory: !controller.settings.history.isEmpty) { if !item.isSeparatorItem, item.action != #selector(NSApplication.terminate(_:)) { item.target = self }; menu.addItem(item) }
         if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
             menu.addItem(.separator())
-            menu.addItem(withTitle: "Version \(version)", action: nil, keyEquivalent: "")  // no action: grey, only to read
+            menu.addItem(withTitle: String(localized: "Version \(version)"), action: nil, keyEquivalent: "")  // no action: grey, only to read
         }
         if let title = updates.menuTitle {  // at the bottom, below the version; an update that is waiting goes to the top
             let update = NSMenuItem(title: title, action: #selector(Updates.check), keyEquivalent: "")
             update.target = updates
+            update.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
             if updates.waiting != nil { menu.insertItem(update, at: 0); menu.insertItem(.separator(), at: 1) } else { menu.addItem(update) }
         }
     }
 
+    /// The pages have the same icons here as in the settings.
+    static func menuItems(hasHistory: Bool) -> [NSMenuItem] {
+        func item(_ title: String, _ icon: String, _ action: Selector?, _ key: String = "") -> NSMenuItem {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            item.image = NSImage(systemSymbolName: icon, accessibilityDescription: nil)
+            return item
+        }
+        func page(_ page: SettingsView.Page, _ action: Selector) -> NSMenuItem { item(page.label + "…", page.icon, action) }
+        return [item(String(localized: "Copy Last Dictation"), "doc.on.doc", hasHistory ? #selector(copyLastDictation) : nil), .separator(),
+                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.history, #selector(openHistory)), .separator(),
+                item(String(localized: "Settings…"), "gearshape", #selector(openGeneral), ","), item(String(localized: "Quit SayPill"), "power", #selector(NSApplication.terminate(_:)), "q")]
+    }
+
     @objc private func copyLastDictation() { if let last = controller.settings.history.first { copyToClipboard(last.text) } }
 
+    @objc private func openReading() { place.page = .reading; openSettings() }
+    @objc private func openGeneral() { openSettings() }
     @objc private func openDictionary() { place.page = .dictionary; openSettings() }
     @objc private func openHistory() { place.page = .history; openSettings() }
 
@@ -84,13 +97,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     private func openSetup(from step: SetupModel.Step? = nil) {
         if setupWindow == nil {
-            if controller.settings.setup == .new { controller.settings.setup = .started }
-            let model = SetupModel(controller: controller, from: step) { [weak self] in
+            let isNew = controller.settings.setup == .new
+            if isNew { controller.settings.setup = .started }
+            let model = SetupModel(controller: controller, from: step ?? (isNew ? .welcome : nil)) { [weak self] in
                 self?.controller.settings.setup = .done
                 self?.setupWindow?.close()
             }
             let new = NSWindow(contentViewController: NSHostingController(rootView: SetupView(setup: model)))
-            new.title = "Set Up SayPill"; new.styleMask = [.titled, .closable, .miniaturizable]; new.isReleasedWhenClosed = false
+            new.title = String(localized: "Set Up SayPill"); new.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]; new.titlebarAppearsTransparent = true; new.titleVisibility = .hidden; new.isMovableByWindowBackground = true; new.isReleasedWhenClosed = false
             new.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
             new.delegate = self
             new.center()
@@ -109,7 +123,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     /// Menu bar apps have no menus, but text fields need these for Cmd+V and friends.
     private static func editMenu() -> NSMenu {
-        let main = NSMenu(), appItem = NSMenuItem(), editItem = NSMenuItem(), app = NSMenu(), edit = NSMenu(title: "Edit")
+        let main = NSMenu(), appItem = NSMenuItem(), editItem = NSMenuItem(), app = NSMenu(), edit = NSMenu()
+        // Never seen, because SayPill has no menu bar of its own. It only makes the shortcuts work.
         app.addItem(withTitle: "Quit SayPill", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         app.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")

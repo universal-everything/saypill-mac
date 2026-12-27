@@ -32,6 +32,16 @@ enum Permissions {
         }.value
     }
 
+    /// Screen Recording, only for reading the screen. A running app often learns about it only at its next start.
+    static var screen: Bool { CGPreflightScreenCaptureAccess() }
+    /// macOS asks only once, like for the keys.
+    @MainActor static func askForScreen() {
+        let asked = UserDefaults.standard.bool(forKey: "askedForScreen")
+        UserDefaults.standard.set(true, forKey: "askedForScreen")
+        _ = CGRequestScreenCaptureAccess()
+        if asked { openSystemSettings("com.apple.preference.security?Privacy_ScreenCapture") }
+    }
+
     static var allApps: Bool { check(ask: false) }
     /// macOS shows its question. The answer arrives later, so this returns nothing.
     static func askForAllApps() {

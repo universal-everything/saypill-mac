@@ -8,7 +8,8 @@ import os
 @MainActor
 enum Inserter {
     private static let log = Logger(subsystem: "io.universaleverything.saypill", category: "insert")
-    enum Outcome: Equatable { case inserted, passwordField, notAllowed, nowhereToPaste, replaced }
+    /// `unsure`: the app took the text, but nothing shows that it arrived.
+    enum Outcome: Equatable { case inserted, unsure, passwordField, notAllowed, nowhereToPaste }
 
     static func insert(_ text: String) async -> Outcome {
         guard !IsSecureEventInputEnabled() else { return .passwordField }
@@ -20,12 +21,11 @@ enum Inserter {
         }
         if InputSource.isAdded {
             let outcome = await InputSource.insert(text)
-            if outcome == .inserted || !Permissions.allApps { return outcome ?? .nowhereToPaste }
+            if outcome == .unsure, Permissions.allApps { return focus(of: app).map(kind) ?? .unknown == .text ? .inserted : isPage(focus(of: app)) ? .nowhereToPaste : .unsure }
+            if outcome == .inserted || outcome == .unsure || !Permissions.allApps { return outcome ?? .nowhereToPaste }
         }
         guard Permissions.allApps else { return .notAllowed }
-        let target = AXUIElementCreateApplication(app.processIdentifier)
-        AXUIElementSetMessagingTimeout(target, 0.25)
-        let focus = element(target, kAXFocusedUIElementAttribute)
+        let focus = focus(of: app)
         guard focus.map(isPassword) != true else { return .passwordField }
         let what = focus.map(kind)
         log.info("SayPill Input couldn't type, trying Command V. Focus: \(focus.flatMap { attribute($0, kAXRoleAttribute) as? String } ?? "unknown", privacy: .public)")
@@ -35,7 +35,9 @@ enum Inserter {
         guard pressCommandV() else { loan.giveBack(); return .nowhereToPaste }
         for _ in 0..<24 where !loan.wasRead { try? await Task.sleep(for: .milliseconds(50)) }
         // Nobody asked for the text within 1.2 s: there was no place to paste it.
-        guard loan.wasRead else { return loan.isCurrent ? .nowhereToPaste : .replaced }
+        guard loan.wasRead else { return .nowhereToPaste }
+        // Asked for, but perhaps not by a text field.
+        guard what == .text else { return .unsure }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { loan.giveBack() }
         return .inserted
     }
@@ -57,6 +59,13 @@ enum Inserter {
         field.insertText(Spacing.needsSpace(after: last, before: text.first) ? " " + text : text, replacementRange: field.selectedRange())
     }
 
+    private static func focus(of app: NSRunningApplication) -> AXUIElement? {
+        let target = AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(target, 0.25)
+        return element(target, kAXFocusedUIElementAttribute)
+    }
+    /// A web page itself has the focus, and no field in it.
+    private static func isPage(_ focus: AXUIElement?) -> Bool { focus.flatMap { attribute($0, kAXRoleAttribute) as? String } == "AXWebArea" }
     private static func kind(_ element: AXUIElement) -> Focus {
         var settable = DarwinBoolean(false)
         let known = AXUIElementIsAttributeSettable(element, kAXSelectedTextAttribute as CFString, &settable) == .success
@@ -107,11 +116,16 @@ final class ClipboardLoan {
     private let saved: [NSPasteboardItem]
     private let handover: Handover
     private let ours: Int
+    /// Still out. The next one takes over what has to be given back.
+    private static var open: ClipboardLoan?
+    /// Long enough to find a text field and paste.
+    static let keepSeconds = 120.0
 
     init(_ text: String, on board: NSPasteboard) {
         self.board = board
         handover = Handover(text)
-        saved = (board.pasteboardItems ?? []).map { old in
+        let open = Self.open.flatMap { $0.board.name == board.name && $0.isCurrent ? $0 : nil }
+        saved = open?.saved ?? (board.pasteboardItems ?? []).map { old in
             let copy = NSPasteboardItem()
             for type in old.types { if let data = old.data(forType: type) { copy.setData(data, forType: type) } }
             return copy
@@ -124,6 +138,14 @@ final class ClipboardLoan {
         item.setData(Data(), forType: .init("org.nspasteboard.ConcealedType"))
         board.writeObjects([item])
         ours = board.changeCount
+        Self.open = self
+    }
+
+    /// A dictation that found no text field can be pasted for a while. Then the clipboard gets back what was there before.
+    @discardableResult static func keep(_ text: String, on board: NSPasteboard = .general, seconds: Double = keepSeconds) -> ClipboardLoan {
+        let loan = ClipboardLoan(text, on: board)
+        Task { try? await Task.sleep(for: .seconds(seconds)); loan.giveBack() }
+        return loan
     }
 
     /// An app asked for the text, so a paste really happened.
@@ -132,6 +154,7 @@ final class ClipboardLoan {
     var isCurrent: Bool { board.changeCount == ours }
 
     func giveBack() {
+        if Self.open === self { Self.open = nil }
         guard isCurrent else { return }
         board.clearContents()
         if !saved.isEmpty { board.writeObjects(saved) }

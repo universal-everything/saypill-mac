@@ -4,18 +4,25 @@ import Foundation
 ///   hold the key            -> record while held
 ///   key + Space, double tap -> hands-free until the key is pressed again
 ///   Esc                     -> discard
-///   key + anything else     -> it was a normal shortcut (Fn + arrow), so discard
+///   Shift                   -> translate or not, if translation is on
+///   Tab, arrow left, right  -> through the languages, while their row is open
+///   key + anything else     -> it was a normal shortcut (Fn + arrow), so discard, but never after a few seconds of talking
 public struct HotkeyMachine {
-    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel }
+    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel, toggleTranslation, nextLanguage, previousLanguage }
     public enum State: Equatable { case idle, holding(since: TimeInterval), locked }
 
-    static let space: UInt16 = 49, escape: UInt16 = 53
+    static let space: UInt16 = 49, escape: UInt16 = 53, tab: UInt16 = 48
     static let tapLimit = 0.35, doubleTapGap = 0.5
 
     public private(set) var state = State.idle
     public private(set) var triggerIsDown = false
     private var lastTap: TimeInterval?
     private var swallowed: Set<UInt16> = []
+    /// Shift went down hands-free, and nothing was typed since.
+    private var shiftAlone = false
+    /// The row of languages is open. `arrowsElsewhere`: macOS already gives the arrow keys to SayPill in another way.
+    var isChoosing = false, arrowsElsewhere = false
+    static let arrows: [UInt16: Action] = [123: .previousLanguage, 115: .previousLanguage, 124: .nextLanguage, 119: .nextLanguage, tab: .nextLanguage]  // with Fn they are Home and End
 
     public init() {}
 
@@ -41,9 +48,29 @@ public struct HotkeyMachine {
         }
     }
 
+    /// While the key is held, it counts at once. Hands-free, people may be typing, so only Shift by itself counts, when it is let go.
+    public mutating func shift(down: Bool) -> [Action] {
+        switch state {
+        case .idle: return []
+        case .holding: shiftAlone = false; return down ? [.toggleTranslation] : []
+        case .locked:
+            defer { shiftAlone = down }
+            return shiftAlone && !down ? [.toggleTranslation] : []
+        }
+    }
+
+    /// `isShortcut`: another key is held as well, such as Command with Tab, which has to keep working.
     /// `swallow` keeps the key from also reaching the app you dictate into.
-    public mutating func key(_ code: UInt16, down: Bool) -> (actions: [Action], swallow: Bool) {
+    /// Someone who has held the key this long is dictating, so another key was a slip.
+    static let dictating = 3.0
+    public mutating func key(_ code: UInt16, down: Bool, at time: TimeInterval = 0, isShortcut: Bool = false) -> (actions: [Action], swallow: Bool) {
+        shiftAlone = false
         guard down else { return ([], swallowed.remove(code) != nil) }
+        if isChoosing, state != .idle, let step = Self.arrows[code], code != Self.tab || !isShortcut {
+            guard !arrowsElsewhere else { return ([], false) }
+            swallowed.insert(code)
+            return ([step], true)
+        }
         switch (state, code) {
         case (.holding, Self.space):
             state = .locked
@@ -55,6 +82,8 @@ public struct HotkeyMachine {
             state = .idle
             swallowed.insert(code)
             return ([.cancel], true)
+        case (.holding(let since), _) where time - since > Self.dictating:
+            return ([], false)
         case (.holding, _):
             state = .idle
             return ([.cancel], false)
@@ -70,6 +99,15 @@ public struct HotkeyMachine {
         state = .idle
         return [.finish]
     }
+
+    /// Hands-free, or long enough into a dictation that another key must not end it.
+    func isBusy(at now: TimeInterval) -> Bool {
+        switch state { case .idle: return false; case .locked: return true; case .holding(let since): return now - since > Self.doubleTapGap }
+    }
+    /// The key was part of another shortcut, so only remember whether it is down.
+    mutating func ignore(down: Bool) { triggerIsDown = down; lastTap = nil }
+    /// This key was used up when it went down, so its release stays hidden too.
+    mutating func swallow(_ code: UInt16) { swallowed.insert(code) }
 
     /// The recording ended for another reason.
     public mutating func reset() { state = .idle; lastTap = nil }

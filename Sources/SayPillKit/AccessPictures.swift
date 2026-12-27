@@ -55,7 +55,7 @@ struct AccessPicture: View {
                 Text("Choose App…").padding(.leading, 5)
                 Divider()
                 Text("Recently Requested").fontWeight(.semibold).foregroundStyle(.secondary).padding(.leading, 5)
-                HStack(spacing: 5) { icon(13); Text("SayPill"); Spacer() }.padding(.horizontal, 5).padding(.vertical, 3).modifier(ClickHere())
+                HStack(spacing: 5) { icon(13); Text(verbatim: "SayPill"); Spacer() }.padding(.horizontal, 5).padding(.vertical, 3).modifier(ClickHere())
             }.padding(7).frame(width: 136).background(RoundedRectangle(cornerRadius: 8).fill(.primary.opacity(0.07)))
         }.padding(9).frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -63,11 +63,11 @@ struct AccessPicture: View {
     private var choose: some View {
         VStack(spacing: 6) {
             icon(24)
-            Text("Choose Apps for “SayPill” to Control").font(.system(size: 9.5, weight: .bold))
+            Text("Choose Apps for “SayPill” to Control").font(.system(size: 9.5, weight: .bold)).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 6)
             lines([170, 130])
             Divider().padding(.top, 2)
             HStack(spacing: 5) {
-                button("Override System Protections").modifier(ClickHere())
+                button("Override System Protections", lines: 2).modifier(ClickHere())
                 Spacer(minLength: 0)
                 button("Cancel")
                 button("Choose Apps", fill: .accentColor, text: .white)
@@ -78,7 +78,7 @@ struct AccessPicture: View {
     private var warning: some View {
         VStack(spacing: 6) {
             Image(systemName: "exclamationmark.octagon.fill").font(.system(size: 20)).foregroundStyle(.white, .red)
-            Text("Your Mac will not be able to protect\nyour data from “SayPill”.").font(.system(size: 9.5, weight: .bold)).lineLimit(2).multilineTextAlignment(.center)
+            Text("Your Mac will not be able to protect\nyour data from “SayPill”.").font(.system(size: 9.5, weight: .bold)).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center).padding(.horizontal, 6)
             VStack(spacing: 4) {
                 ForEach([110, 90] as [CGFloat], id: \.self) { width in
                     HStack(spacing: 7) {
@@ -91,7 +91,7 @@ struct AccessPicture: View {
             }.padding(.horizontal, 8)
             Divider().padding(.top, 2)
             HStack {
-                button("Allow System & App Protection Override", text: .red).modifier(ClickHere())
+                button("Allow System & App Protection Override", text: .red, lines: 2).modifier(ClickHere())
                 Spacer(minLength: 0)
                 button("Cancel")
             }.font(.system(size: 8)).padding(.horizontal, 8)
@@ -99,8 +99,8 @@ struct AccessPicture: View {
     }
 
     private func icon(_ size: CGFloat) -> some View { Image(nsImage: NSApplication.shared.applicationIconImage).resizable().frame(width: size, height: size) }
-    private func button(_ title: String, fill: Color = .primary.opacity(0.1), text: Color = .primary) -> some View {
-        Text(title).fixedSize().foregroundStyle(text).padding(.horizontal, 6).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 4).fill(fill))
+    private func button(_ title: LocalizedStringKey, fill: Color = .primary.opacity(0.1), text: Color = .primary, lines: Int = 1) -> some View {  // long names get two lines
+        Text(title).lineLimit(lines).minimumScaleFactor(0.65).multilineTextAlignment(.center).fixedSize(horizontal: lines == 1, vertical: true).foregroundStyle(text).padding(.horizontal, 6).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 4).fill(fill))
     }
     private func line(_ width: CGFloat) -> some View { Capsule().fill(.primary.opacity(0.14)).frame(width: width, height: 4) }
     private func lines(_ widths: [CGFloat]) -> some View { VStack(spacing: 4) { ForEach(widths, id: \.self) { line($0) } } }

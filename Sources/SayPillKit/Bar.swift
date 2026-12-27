@@ -6,7 +6,9 @@ import SwiftUI
 @MainActor
 final class BarStage: ObservableObject {
     @Published var phase: DictationController.Phase
-    init(_ phase: DictationController.Phase) { self.phase = phase }
+    @Published var output: Output
+    @Published var tag: ReadingTag?
+    init(_ phase: DictationController.Phase, _ output: Output = Output(), _ tag: ReadingTag? = nil) { self.phase = phase; self.output = output; self.tag = tag }
 }
 
 public struct BarView: View {
@@ -17,27 +19,54 @@ public struct BarView: View {
     @State private var hovering = false
 
     public init(controller: DictationController, openSettings: @escaping () -> Void = {}) {
-        self.init(controller: controller, stage: BarStage(controller.phase), openSettings: openSettings)
+        self.init(controller: controller, stage: BarStage(controller.phase, controller.output, controller.readingTag), openSettings: openSettings)
     }
     init(controller: DictationController, stage: BarStage, openSettings: @escaping () -> Void) {
         self.stage = stage; self.controller = controller; settings = controller.settings; self.openSettings = openSettings
     }
 
-    static func size(for phase: DictationController.Phase) -> CGSize {
+    /// The pill, and above it the row of languages if it is open.
+    static func size(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
+        let pill = pillSize(for: phase, output: output, tag: tag)
+        guard case .recording = phase, output.isOpen else { return pill }
+        return CGSize(width: max(pill.width, LanguageRow.width(output) + 6), height: pill.height + LanguageRow.height + 4)
+    }
+    static func pillSize(for phase: DictationController.Phase, output: Output = Output(), tag: ReadingTag? = nil) -> CGSize {
         switch phase {
         case .idle: return CGSize(width: 72, height: 32)
-        case .recording(let free): return CGSize(width: free ? 190 : 130, height: 44)
+        case .recording(let free) where output.isDeaf: return CGSize(width: fit(Self.noSound, (free ? 92 : 32) + LanguageTag.width(output), atLeast: 190), height: 44)
+        case .recording(let free): return CGSize(width: (free ? 190 : 130 + (output.isOn ? Self.edge : 0)) + LanguageTag.width(output), height: 44)
         case .working: return CGSize(width: 130, height: 44)
-        case .preparing: return CGSize(width: 270, height: 44)
-        case .message: return CGSize(width: 400, height: 44)
-        case .pasteYourself: return CGSize(width: 392, height: 44)
+        case .patience(let text): return CGSize(width: fit(text, 74, atLeast: 200), height: 44)
+        case .translated(_, _, open: false): return CGSize(width: 72, height: 32)
+        case .translated(let language, let own, _): return CGSize(width: LanguageTag.width(own ? String(localized: "My own words") : Translation.name(language)) + LanguageTag.width(own ? Translation.name(language) : String(localized: "Use my words")) + 82, height: 44)
+        case .preparing: return CGSize(width: fit(Self.preparing, 60, atLeast: 270), height: 44)
+        case .unwritten: return CGSize(width: fit(Self.unwritten, 60, atLeast: 200) + LanguageTag.width(Self.again), height: 44)
+        case .message(let text): return CGSize(width: fit(text, 40, atLeast: 400), height: 44)
+        case .pasteYourself(let text): return CGSize(width: fit(text, 172, atLeast: 392), height: 44)
+        case .reading(let state): return CGSize(width: state == .waitingForScroll ? fit(Self.scrollDown, 100, atLeast: 262) : 170 + (Self.shows(tag, state) ? tag!.width + 8 : 0), height: 44)
         }
+    }
+
+    private static func shows(_ tag: ReadingTag?, _ state: ReadingState) -> Bool { tag != nil && (state == .reading || state == .paused) }
+    /// The round end of the pill needs more room next to something with corners.
+    private static let edge: CGFloat = 7
+    private static var preparing: String { String(localized: "Preparing the speech model…") }
+    private static var noSound: String { String(localized: "No sound from the microphone") }
+    private static var unwritten: String { String(localized: "That didn’t work. Your recording is still here.") }
+    private static var again: String { String(localized: "Try Again") }
+    private static var scrollDown: String { String(localized: "Scroll down to hear more") }
+    /// Other languages need more room. `rest` is what stands next to the text.
+    private static func fit(_ text: String, _ rest: CGFloat, atLeast: CGFloat) -> CGFloat {
+        min(max(((text as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 12.5, weight: .medium)]).width + rest).rounded(.up), atLeast), 620)
     }
 
     /// One pill for everything, so it can grow and shrink between states.
     public var body: some View {
-        let idle = stage.phase == .idle, size = Self.size(for: stage.phase)
-        let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : CGSize(width: size.width - 6, height: size.height - 6)
+        let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output, tag: stage.tag), whole = Self.size(for: stage.phase, output: stage.output, tag: stage.tag)
+        let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
+        VStack(spacing: 4) {
+        if whole.height > size.height { LanguageRow(controller: controller, output: stage.output).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too
@@ -53,6 +82,9 @@ public struct BarView: View {
                     .onHover { inside in withAnimation(.easeOut(duration: 0.12)) { hovering = inside } }
                     .help("Click to dictate hands-free, or hold \(settings.trigger.label)")
             }
+            if small { Button(action: controller.openPill) { Color.clear.frame(width: size.width, height: size.height).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel("Use my words") }
+        }
+        .contentShape(Rectangle()).onContinuousHover { if case .active = $0 { controller.pointer(over: true) } else { controller.pointer(over: false) } }
         }
         .onChange(of: idle) { _, idle in if !idle { hovering = false } }
         .contextMenu {
@@ -62,8 +94,10 @@ public struct BarView: View {
             Button(settings.showBar ? "Hide When Not in Use" : "Always Show") { settings.showBar.toggle() }
             Button("Settings…", action: openSettings)
         }
-        .frame(minWidth: size.width, maxWidth: .infinity, minHeight: size.height, maxHeight: .infinity, alignment: .bottom)
+        .frame(minWidth: whole.width, maxWidth: .infinity, minHeight: whole.height, maxHeight: .infinity, alignment: .bottom)
     }
+
+    private var isSmall: Bool { if case .translated(_, _, open: false) = stage.phase { true } else { false } }
 
     @ViewBuilder private var content: some View {
         switch stage.phase {
@@ -71,23 +105,62 @@ public struct BarView: View {
             Image(systemName: "mic.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(.white).opacity(hovering ? 1 : 0)
         case .recording(let free):
             pill {
-                if free { round("xmark", .white.opacity(0.18), "Discard", controller.cancelClicked) }
-                Waveform(meter: controller.meter).frame(maxWidth: .infinity)
-                if free { round("stop.fill", .red, "Stop and insert", controller.barClicked) }
+                if free { round("xmark", .white.opacity(0.18), String(localized: "Discard"), controller.cancelClicked) }
+                if stage.output.isOn { LanguageTag(output: stage.output, action: controller.toggleLanguages).onHover { controller.pointer(overKey: $0) }.padding(.leading, free ? 0 : Self.edge) }
+                if stage.output.isDeaf { label(Self.noSound).frame(maxWidth: .infinity) } else { Waveform(meter: controller.meter).frame(maxWidth: .infinity) }
+                if free { round("checkmark", .white, String(localized: "Stop and insert"), controller.barClicked) }
             }
         case .working:
             pill { Dots() }
+        case .patience(let text):
+            pill { Dots(name: text).padding(.leading, 8); label(text) }
+        case .translated(_, let own, open: false):
+            Image(systemName: own ? "arrow.uturn.forward" : "arrow.uturn.backward").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+        case .translated(let language, let own, _):
+            pill {
+                Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(.white.opacity(0.8)).padding(.leading, 8).accessibilityHidden(true)
+                label(own ? String(localized: "My own words") : Translation.name(language)).fixedSize()
+                Spacer(minLength: 0)
+                Button(action: controller.swapWords) { LanguageTag.text(own ? Translation.name(language) : String(localized: "Use my words"), on: own) }.buttonStyle(.plain)
+                round("xmark", .white.opacity(0.18), String(localized: "Close"), controller.dismissNotice)
+            }
         case .preparing:
-            pill { ProgressView().controlSize(.small).colorScheme(.dark); label("Preparing the speech model…") }
+            pill { ProgressView().controlSize(.small).colorScheme(.dark); label(Self.preparing) }
         case .message(let text):
             pill { label(text) }
+        case .unwritten:
+            pill {
+                label(Self.unwritten).padding(.leading, 8)
+                Spacer(minLength: 0)
+                Button(action: controller.tryAgain) { LanguageTag.text(Self.again, on: true) }.buttonStyle(.plain)
+                round("xmark", .white.opacity(0.18), String(localized: "Discard"), controller.giveUpUnwritten)
+            }
+        case .reading(let state):
+            pill {
+                round("xmark", .white.opacity(0.18), String(localized: "Stop reading"), controller.reader.stop)
+                if let tag = stage.tag, Self.shows(tag, state) {
+                    Button(action: controller.toggleReadingTranslation) { tag.label.contentShape(Rectangle()) }.buttonStyle(.plain).onHover { controller.pointer(overTag: $0) }
+                        .accessibilityLabel(tag.name).accessibilityHint(tag.translation.canStop ? tag.action : "").help(tag.translation.canStop ? tag.action : tag.name)
+                }
+                switch state {
+                case .paused: label(String(localized: "Paused")).frame(maxWidth: .infinity)
+                case .waitingForScroll: label(Self.scrollDown).frame(maxWidth: .infinity)
+                case .reading: Waveform(meter: controller.meter, name: String(localized: "Reading your screen")).frame(maxWidth: .infinity)
+                default: Dots(name: String(localized: "Getting ready to read")).frame(maxWidth: .infinity)
+                }
+                switch state {
+                case .reading: round("pause.fill", .white, String(localized: "Pause"), controller.reader.togglePause)
+                case .paused: round("play.fill", .white, String(localized: "Continue reading"), controller.reader.togglePause)
+                default: Image(systemName: "speaker.wave.2.fill").font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.8)).padding(.trailing, 6).accessibilityHidden(true)
+                }
+            }
         case .pasteYourself(let text):
             pill {
                 Image(systemName: "doc.on.clipboard").font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.8)).padding(.leading, 6)
                 label(text)
-                HStack(spacing: 3) { keycap("⌘"); keycap("V") }.accessibilityElement(children: .ignore).accessibilityLabel("Command V")
+                HStack(spacing: 3) { keycap("⌘"); keycap("V") }.environment(\.layoutDirection, .leftToRight).accessibilityElement(children: .ignore).accessibilityLabel(Text(verbatim: "Command V"))
                 Spacer(minLength: 0)
-                Countdown(ends: controller.noticeEnds, total: DictationController.pasteNoteSeconds) { round("xmark", .white.opacity(0.18), "Dismiss", controller.dismissNotice) }
+                Countdown(ends: controller.noticeEnds, total: DictationController.pasteNoteSeconds) { round("xmark", .white.opacity(0.18), String(localized: "Close"), controller.dismissNotice) }
             }
         }
     }
@@ -102,11 +175,18 @@ public struct BarView: View {
         Text(key).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white).frame(width: 21, height: 21)
             .background(RoundedRectangle(cornerRadius: 5).fill(.white.opacity(0.22)))
     }
+    /// The way out is grey and on the left. What people want most is white and on the right.
     private func round(_ icon: String, _ fill: Color, _ name: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 10, weight: .bold)).foregroundStyle(.white).frame(width: 26, height: 26).background(Circle().fill(fill))
+            BarView.circle(icon, fill)
                 .frame(width: 38, height: 38).contentShape(Rectangle())  // clicks next to the circle count too
         }.buttonStyle(.plain).padding(-6).accessibilityLabel(name).help(name)
+    }
+}
+
+extension BarView {
+    static func circle(_ icon: String, _ fill: Color) -> some View {
+        Image(systemName: icon).font(.system(size: fill == .white ? 11 : 10, weight: .bold)).foregroundStyle(fill == .white ? .black : .white).frame(width: 26, height: 26).background(Circle().fill(fill))
     }
 }
 
@@ -124,8 +204,8 @@ struct Countdown<B: View>: View {
         TimelineView(.animation(minimumInterval: 1 / 30)) { time in
             let left = Self.left(until: ends, at: time.date, total: total)
             HStack(spacing: 7) {
-                Text("\(left.seconds)").font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(.white.opacity(0.7))
-                    .accessibilityLabel("Disappears in \(left.seconds) seconds")
+                Text(verbatim: "\(left.seconds)").font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(.white.opacity(0.7))
+                    .accessibilityLabel("Time left: \(Duration.seconds(left.seconds).formatted(.units(allowed: [.seconds], width: .wide)))")
                 button.overlay {
                     Circle().trim(from: 0, to: left.share).stroke(.white, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                         .rotationEffect(.degrees(-90)).padding(1).allowsHitTesting(false)
@@ -137,16 +217,18 @@ struct Countdown<B: View>: View {
 
 struct Waveform: View {
     @ObservedObject var meter: LevelMeter
+    var name = String(localized: "Listening")
     var body: some View {
         HStack(spacing: 3) {
             ForEach(meter.levels.indices, id: \.self) { i in
                 Capsule().fill(.white).frame(width: 3, height: 3 + 16 * CGFloat(meter.levels[i]))
             }
-        }.animation(.linear(duration: 0.08), value: meter.levels).accessibilityLabel("Listening")
+        }.animation(.linear(duration: 0.08), value: meter.levels).accessibilityLabel(name)
     }
 }
 
 private struct Dots: View {
+    var name = String(localized: "Writing…")
     var body: some View {
         TimelineView(.animation) { time in
             HStack(spacing: 6) {
@@ -155,7 +237,7 @@ private struct Dots: View {
                     Circle().fill(.white).frame(width: 6, height: 6).opacity(0.35 + 0.65 * max(0, wave))
                 }
             }
-        }.accessibilityLabel("Transcribing")
+        }.accessibilityLabel(name)
     }
 }
 
@@ -189,27 +271,27 @@ final class BarPanel {
         view.sizingOptions = []
         panel.contentView = view
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
-        controller.$phase.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
+        controller.$phase.combineLatest(controller.$output, controller.$readingTag).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         controller.settings.$showBar.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .sink { [weak self] _ in self?.screen = nil; self?.refresh() }.store(in: &bag)
     }
 
-    private func refresh() { update(controller.phase) }
+    private func refresh() { update(controller.phase, controller.output, controller.readingTag) }
 
     /// The window first grows to fit both sizes, then the pill animates inside it, then the window shrinks to fit.
-    private func update(_ phase: DictationController.Phase) {
+    private func update(_ phase: DictationController.Phase, _ output: Output, _ tag: ReadingTag?) {
         let hide = phase == .idle && !controller.settings.showBar
         if hide, !panel.isVisible { return }
-        if screen == nil || phase == .recording(handsFree: false) {
+        if screen == nil || phase == .recording(handsFree: false) && stage.phase != phase {
             screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         }
-        let size = BarView.size(for: phase)
+        let size = BarView.size(for: phase, output: output, tag: tag)
         changes += 1
-        let mine = changes, animated = phase != stage.phase && !reduceMotion()
+        let mine = changes, animated = (phase != stage.phase || output != stage.output || tag != stage.tag) && !reduceMotion()
         place(CGSize(width: max(size.width, room.width), height: max(size.height, room.height)))
         if !hide { panel.orderFrontRegardless() }
-        withAnimation(animated ? .smooth(duration: Self.duration) : nil) { stage.phase = phase }
+        withAnimation(animated ? .smooth(duration: Self.duration) : nil) { stage.phase = phase; stage.output = output; stage.tag = tag }
         Task {
             if animated { try? await Task.sleep(for: .seconds(Self.duration + 0.05)) }
             guard mine == changes else { return }

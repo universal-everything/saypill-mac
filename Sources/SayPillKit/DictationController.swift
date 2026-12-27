@@ -14,9 +14,21 @@ public final class LevelMeter: ObservableObject {
 
 @MainActor
 public final class DictationController: ObservableObject {
-    public enum Phase: Equatable { case idle, recording(handsFree: Bool), working, preparing, message(String), pasteYourself(String) }
+    public enum Phase: Equatable { case idle, recording(handsFree: Bool), working, preparing, message(String), pasteYourself(String), reading(ReadingState)
+        /// A dictation couldn't be written. Its sound is still there, until the user has decided.
+        case unwritten
+        /// Still working, and it takes long enough to say so.
+        case patience(String)
+        /// A dictation came out in another language. `own`: the user's own words are there now.
+        /// `open`: the mouse is on the pill, so it says what a click does. Otherwise it is small and covers nothing.
+        case translated(String, own: Bool, open: Bool = false)
+    }
 
     @Published public internal(set) var phase = Phase.idle
+    /// The language of the current dictation, and what else can be chosen.
+    @Published var output = Output()
+    /// A dictation couldn't be translated because this Mac lacks a language.
+    @Published var missingPair: LanguagePair?
     @Published var downloads: [String: Double] = [:]
     @Published var downloadProblem: String?
     /// Allow was clicked for the dictation key since SayPill started.
@@ -33,6 +45,17 @@ public final class DictationController: ObservableObject {
     var allAllowed: Bool { micAllowed && appsAllowed && (keysAllowed || fullAccess) }
     /// Still allowed from an older version, but no longer needed.
     var hasOldAccess: Bool { InputSource.isAvailable && fullAccess && !settings.extendedAccess }
+    /// Screen Recording, only for reading the screen.
+    @Published var screenAllowed = Permissions.screen
+    /// Everything that reading the screen needs is there.
+    var canRead: Bool { settings.readAloud && screenAllowed && Voice.model.isInstalled }
+    /// Only tests put another one here.
+    var reader = ReadAloud()
+    /// What the reading pill says about the translation. Nil if nothing is translated.
+    @Published private(set) var readingTag: ReadingTag?
+    var languages = Languages()
+    /// Shows the Read Screen page, or the setup if it is open.
+    var showReading: () -> Void = {}
     /// macOS didn't let SayPill give up its old access, so it has to be done by hand.
     @Published var removeByHand = false
     @Published var inputProblem: String?
@@ -47,13 +70,19 @@ public final class DictationController: ObservableObject {
     let host = EngineHost()
 
     /// One dictation, from key press to pasted text.
-    private final class Session {
-        let recorder = AudioRecorder(), model: SpeechModel, language: SpokenLanguage
-        var text = Task<String, Error> { "" }
+    final class Session {
+        let recorder: AudioRecorder, words: Transcript, language: SpokenLanguage, id = UUID()
         var style = Style.hold
-        init(model: SpeechModel, language: SpokenLanguage) { self.model = model; self.language = language }
+        /// Looks for the language of the chat.
+        var chat: Task<Void, Never>?
+        var isLooking = false
+        /// How often the beginning was listened to, and the language the user said there.
+        var looks = 0, said: String?
+        /// Its language, once the user has stopped talking. Until then it is in the controller, where the pill sees it.
+        var output = Output()
+        init(_ recorder: AudioRecorder, _ words: Transcript, _ language: SpokenLanguage) { self.recorder = recorder; self.words = words; self.language = language }
     }
-    private var session: Session?
+    private(set) var session: Session?
     private var hotkey: HotkeyMonitor?
     /// Never logs what was said.
     private let log = Logger(subsystem: "io.universaleverything.saypill", category: "dictation")
@@ -61,13 +90,55 @@ public final class DictationController: ObservableObject {
     private var permissionTimer: Timer?
     private var bag = Set<AnyCancellable>()
 
-    public init(settings: Settings) { self.settings = settings }
+    /// Tests have their own.
+    var home: () -> String? = { Translation.home() }
+    var microphones = Microphones(), insert: (String) async -> Inserter.Outcome = { await Inserter.insert($0) }
+    var recognizer: (SpeechModel, SpokenLanguage) -> Transcript.Recognizer = { _, _ in { _, _ in "" } }
+    /// Dictations that couldn't be written.
+    private var unwritten: [Session] = []
+
+    public init(settings: Settings) {
+        self.settings = settings
+        recognizer = { [host] model, language in
+            { audio, fresh in
+                if fresh { await host.startAgain() }
+                // A piece usually takes less than a second, but loading the model can take a while.
+                guard let text = try await within(120, { try await host.transcribe(audio, with: model, language: language) }) else { throw CocoaError(.userCancelled) }
+                return text
+            }
+        }
+        // The offer to try again comes back after everything else.
+        $phase.filter { $0 == .idle }.receive(on: DispatchQueue.main).sink { [weak self] _ in
+            if let self, !self.unwritten.isEmpty, self.phase == .idle { self.show(.unwritten, seconds: 86_400) }
+        }.store(in: &bag)
+    }
 
     /// Connects to the keyboard and warms up the model. Not used by previews and tests.
     func activate() {
+        settings.recoverUnfinished()
+        // Two signs that the Mac was unlocked, in case macOS sends only one. Doing it twice changes nothing.
+        NotificationCenter.default.publisher(for: .NSApplicationProtectedDataDidBecomeAvailable).map { _ in }
+            .merge(with: DistributedNotificationCenter.default().publisher(for: Notification.Name("com.apple.screenIsUnlocked")).delay(for: .seconds(2), scheduler: DispatchQueue.main).map { _ in })
+            .receive(on: DispatchQueue.main).sink { [weak settings] in MainActor.assumeIsolated { settings?.catchUp() } }.store(in: &bag)
         let monitor = HotkeyMonitor(trigger: settings.trigger)
         monitor.onAction = { [weak self] in self?.handle($0) }
+        monitor.onRead = { [weak self] in switch $0 { case .stop: self?.reader.stop(); case .toggle: self?.toggleReading(); case .translate: self?.toggleReadingTranslation() } }
         hotkey = monitor
+        followReader()
+        settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice() } else { self?.reader.stop(); self?.unloadVoice() } }.store(in: &bag)
+        settings.$readKey.sink { [weak self] in self?.hotkey?.setReading(key: $0) }.store(in: &bag)
+        settings.$translatesDictation.combineLatest(settings.$recognizesChat).sink { [weak self] on, looks in
+            guard let self else { return }
+            let on = on && self.languages.translator != nil
+            self.hotkey?.setTranslating(allowed: on)
+            guard on else { return }
+            Task { await self.languages.refresh(target: self.settings.translateTo) }
+            if looks, self.screenAllowed { Task { await WindowText.prepare() } }
+        }.store(in: &bag)
+        // The better translator loads while the user is still talking.
+        $output.map { $0.chosen != nil }.removeDuplicates().sink { [weak self] in if $0, let self, let session = self.session { self.translatorUse.hold(self.languages.translator, for: session.id.uuidString) } }.store(in: &bag)
+        settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
+        $output.map(\.isOpen).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0) }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host] m in Task { await host.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } }.store(in: &bag)
         settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
@@ -87,6 +158,8 @@ public final class DictationController: ObservableObject {
         if full != fullAccess { fullAccess = full; if !full { removeByHand = false } }
         let use = FnKey.use
         if use != fnUse { fnUse = use }
+        let screen = Permissions.screen
+        if screen != screenAllowed { screenAllowed = screen }
         if mic != micAllowed { micAllowed = mic }
         if keys != keysAllowed { keysAllowed = keys; log.info("may listen: \(keys)") }
         if added != inputAdded { inputAdded = added; log.info("can type: \(added)") }
@@ -97,42 +170,351 @@ public final class DictationController: ObservableObject {
         Task {
             // The very first load of a model compiles it for the Neural Engine, which can take 15-40 s.
             let notice = Task { try await Task.sleep(for: .seconds(1)); if phase == .idle { phase = .preparing } }
-            do { try await host.prepare(model) } catch { show("Could not load \(model.name)") }
+            do { try await host.prepare(model) } catch { show(String(localized: "Couldn’t load \(model.name)")) }
             notice.cancel()
             if phase == .preparing { phase = .idle }
         }
     }
 
+    let translatorUse = TranslatorUse()
+    /// With the better translator, no language is missing.
+    private func translatorChanged() {
+        Task {
+            await languages.refresh(target: settings.translateTo)
+            if let pair = missingPair, await languages.translator?.state(from: pair.from, to: pair.to) == .ready { missingPair = nil }
+        }
+    }
+    func removeBetterTranslation() {
+        settings.betterTranslation = false
+        try? FileManager.default.removeItem(at: BetterTranslation.model.folder)
+        objectWillChange.send()
+    }
+
+    // MARK: Reading the screen
+
+    /// Gets everything ready in the background, when SayPill starts or as soon as the voices are there.
+    private func warmUpVoice() {
+        Task { [voices = reader.host] in
+            await WindowText.prepare()
+            if Voice.model.isInstalled { await voices.warmUp() }
+        }
+    }
+    private func unloadVoice() { Task { [voices = reader.host] in await voices.unload() } }
+
+    func toggleReading() {
+        if reader.state != .stopped { reader.stop(); return }
+        guard session == nil, !isWorking else { return }
+        guard screenAllowed else { show(String(localized: "Allow Screen Recording in Settings, under Read Screen")); return }
+        guard Voice.model.isInstalled else { show(downloads[Voice.model.id] != nil ? String(localized: "The voices are still downloading") : String(localized: "Download the voices in Settings, under Read Screen")); return }
+        guard var window = WindowText(under: WindowText.mouse) else { show(String(localized: "There’s no text here")); return }
+        let words = ReadingWords(dictionary: settings.dictionary, corrections: settings.corrections)
+        window.words = words.known; window.scrolls = settings.scrolls
+        reader.start(window, at: window.point, voice: settings.voice, speed: settings.voiceSpeed, words: words, translation: translation, originals: settings.readInOriginal)
+    }
+    private var translation: Translation? {
+        guard let target = settings.translateTo, let translator = languages.translator else { return nil }
+        return Translation(target: target, translator: translator, declined: languages.wanted)
+    }
+    func followReader() {
+        reader.onChange = { [weak self] state in
+            guard let self else { return }
+            self.hotkey?.setReading(active: state != .stopped)
+            if state != .stopped { self.phase = .reading(state) } else if case .reading = self.phase { self.phase = .idle }
+            self.readTicker?.invalidate(); self.readTicker = nil
+            self.meter.clear()
+            guard state == .reading else { return }
+            self.readTicker = Timer.scheduledTimer(withTimeInterval: 0.07, repeats: true) { [weak self] _ in MainActor.assumeIsolated { if let self { self.meter.push(self.reader.player.level) } } }
+        }
+        reader.onTranslation = { [weak self] new in
+            guard let self else { return }
+            self.hotkey?.setReading(translates: new?.canStop == true)
+            guard let new else { self.readingTag = nil; return }
+            self.readingTag = ReadingTag(translation: new, isOver: self.readingTag?.isOver ?? false)
+            self.tagTimer?.cancel()
+            self.tagTimer = Task { try? await Task.sleep(for: .seconds(Self.nameSeconds)); if !Task.isCancelled { self.readingTag?.isNamed = false } }
+        }
+        reader.onSwitch = { [weak self] language, isOn in
+            if isOn { self?.settings.readInOriginal.remove(language) } else { self?.settings.readInOriginal.insert(language) }
+        }
+        reader.onProblem = { [weak self] in self?.show($0) }
+        reader.onMissing = { [weak self] language in
+            guard let self else { return }
+            self.languages.want(language)
+            self.show(String(localized: "Missing language: \(Translation.name(language)). Download it in Settings."), seconds: 8)
+            self.showReading()
+        }
+    }
+    private var readTicker: Timer?, tagTimer: Task<Void, Never>?, leaveTimer: Task<Void, Never>?
+    func pointer(overTag inside: Bool) {
+        leaveTimer?.cancel()
+        if inside { readingTag?.isOver = true } else { leaveTimer = Task { try? await Task.sleep(for: .milliseconds(200)); if !Task.isCancelled { readingTag?.isOver = false } } }
+    }
+    /// Afterwards it shows for a moment which language is read now, although the mouse is still there.
+    func toggleReadingTranslation() {
+        guard readingTag?.translation.canStop == true else { return }
+        readingTag?.isOver = false
+        reader.toggleTranslation()
+    }
+    /// A short example, so that people can choose a voice.
+    func tryVoice() {
+        guard session == nil, Voice.model.isInstalled else { return }
+        let here = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2)), known = Voice.speaks(here)
+        reader.sample(known ? String(localized: "This is how I sound when I read to you.") : "This is how I sound when I read to you.", language: known ? here : "en", voice: settings.voice, speed: settings.voiceSpeed)
+    }
+    func askForScreen() { Permissions.askForScreen(); refreshPermissions() }
+    func stopScreen() { giveUp("ScreenCapture", page: "Privacy_ScreenCapture") { self.screenAllowed } }
+
     func barClicked() { hotkey?.click() }
     func cancelClicked() { hotkey?.reset(); cancel() }
 
-    private func handle(_ action: HotkeyMachine.Action) {
+    func handle(_ action: HotkeyMachine.Action) {
         log.info("key action: \(String(describing: action), privacy: .public)")
         switch action {
         case .begin: begin()
         case .lock: if let session { session.style = .handsFree; phase = .recording(handsFree: true) }
         case .finish: finish()
         case .cancel: cancel()
+        case .toggleTranslation: change { $0.toggle() }
+        case .nextLanguage: change { $0.move(1) }
+        case .previousLanguage: change { $0.move(-1) }
         }
     }
 
-    private func begin() {
+    // MARK: The language it comes out in
+
+    private func startOutput(of new: Session) {
+        output = Output()
+        guard settings.translatesDictation, languages.translator != nil else { InputSource.wakeUp(); return }
+        output = Output(recent: settings.recentLanguages, usual: Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"], available: Set(languages.writable), home: home(), off: settings.notTranslated)
+        output.name(true); nameForAMoment()
+        guard output.isOn, settings.recognizesChat, screenAllowed, let window = ChatWindow() else { InputSource.wakeUp(); return }
+        new.isLooking = true
+        new.chat = Task { [weak self, weak new] in
+            defer { new?.isLooking = false }
+            let began = Date(), caret = await InputSource.wake()
+            guard let found = await window.language(caret: caret), let self, let new, !Task.isCancelled else { return }
+            // Only the language and the time, never what was there.
+            self.log.info("chat in \(found, privacy: .public) after \(Int(Date().timeIntervalSince(began) * 1000)) ms, cursor known: \(caret != nil)")
+            guard self.languages.writable.contains(Translation.base(found)) else { return }
+            self.found(found, for: new)
+        }
+    }
+    /// The language of the chat is known, perhaps only after the dictation has ended.
+    func found(_ language: String, for one: Session) {
+        if one === session { output.find(language); nameForAMoment(); remember(output) } else { one.output.find(language); remember(one.output) }
+    }
+    private func remember(_ output: Output) {
+        guard let isOff = output.isSwitchedOff, let language = output.found.map(Translation.base) else { return }
+        if isOff { settings.notTranslated.insert(language) } else { settings.notTranslated.remove(language) }
+    }
+    /// "In Spanish, …": the pill shows the language while the user is still talking. What counts in the end is the finished text.
+    private func listenForLanguage(in one: Session) {
+        guard output.isOn, !output.isOffByHand, one.said == nil, one.looks < Self.looks.count, languages.translator != nil else { return }
+        var start: [Float] = []
+        _ = one.recorder.take { start = $0.count >= Int(Self.looks[one.looks] * 16_000) ? $0 : []; return nil }
+        guard !start.isEmpty else { return }
+        one.looks += 1
+        let model = settings.model, available = Set(languages.writable.map(Translation.base))
+        Task { [host] in
+            guard let text = try? await host.transcribe(start, with: model, language: one.language), one === session,
+                  let command = SpokenCommand.find(in: text, available: available, isBeginning: true), output.isOn, !output.isOffByHand else { return }
+            one.said = command.target
+            output.say(command.target); nameForAMoment()
+        }
+    }
+    /// Seconds after which the beginning is long enough. The second time is for people who start slowly.
+    private static let looks = [2.0, 4.0]
+    /// What the user said at the start, unless they changed it by hand after that.
+    func command(in text: String, for done: Session) -> SpokenCommand? {
+        guard done.output.isOn, !done.output.isOffByHand, done.said == nil || done.output.isSpoken else { return nil }
+        return SpokenCommand.find(in: text, available: Set(languages.writable.map(Translation.base)))
+    }
+    func choose(_ language: String?) { if session != nil { output.choose(language); remember(output); nameForAMoment() } }
+    func toggleLanguages() { output.toggleRow(); closeRowSoon() }
+    private func change(_ change: (inout Output) -> Void) {
+        guard session != nil else { return }
+        change(&output)
+        remember(output)
+        closeRowSoon()
+    }
+    /// The mouse is on the Shift key in the pill. A slip next to it doesn't count.
+    func pointer(overKey inside: Bool) {
+        keyTimer?.cancel()
+        if inside { output.isOver = true } else { keyTimer = Task { try? await Task.sleep(for: .milliseconds(200)); if !Task.isCancelled { output.isOver = false } } }
+    }
+    private var keyTimer: Task<Void, Never>?
+    static let nameSeconds = 2.5
+    var rowSeconds = 5.0
+    private var nameTimer: Task<Void, Never>?, rowTimer: Task<Void, Never>?
+    /// People read it once. After that, the Shift key alone is enough, and it is blue while SayPill translates.
+    private func nameForAMoment() {
+        nameTimer?.cancel()
+        nameTimer = Task { try? await Task.sleep(for: .seconds(Self.nameSeconds)); if !Task.isCancelled { output.name(false) } }
+    }
+    var isOverRow = false { didSet { if oldValue, !isOverRow, output.isOpen { closeRowSoon() } } }
+    /// Starts anew with every key and click. Shift can't close the row, so it always goes by itself.
+    /// Not while the mouse moves on it, because someone is about to click. One that only rests where the row opened doesn't count.
+    private func closeRowSoon() {
+        rowTimer?.cancel()
+        guard output.isOpen else { return }
+        rowTimer = Task {
+            var before: CGPoint, now = mouse(), isBusy = true
+            while isBusy {
+                before = now
+                try? await Task.sleep(for: .seconds(rowSeconds))
+                if Task.isCancelled { return }
+                now = mouse()
+                isBusy = isOverRow && now != before || RunLoop.main.currentMode == .eventTracking  // the menu with all languages is open
+            }
+            output.close()
+        }
+    }
+
+    /// Short dictations can be over before the chat was recognized. It gets a moment more, unless the user has chosen.
+    private func wantedLanguage(of done: Session) async -> String? {
+        let limit = Date().addingTimeInterval(1)
+        while done.isLooking, done.output.needsChat, Date() < limit { try? await Task.sleep(for: .milliseconds(25)) }
+        done.chat?.cancel()
+        return done.output.chosen
+    }
+
+    enum Translated: Equatable { case no, yes(String, language: String), missing(LanguagePair), failed }
+    private func translated(_ text: String, for done: Session) async -> Translated {
+        guard let target = await wantedLanguage(of: done), let translator = languages.translator, !text.isEmpty,
+              ChatLanguage.pieces(text, into: target).contains(where: \.isForeign),
+              let source = ChatLanguage.spoken(text, chosen: done.language), Translation.base(source) != Translation.base(target) else {
+            if settings.translatesDictation { log.info("not translated: \(ChatLanguage.spoken(text, chosen: done.language) ?? "?", privacy: .public) into \(done.output.chosen ?? "nothing", privacy: .public)") }
+            return .no
+        }
+        if done.output.isDecided { settings.recentLanguages = Array(Output.unique([target] + settings.recentLanguages).prefix(Output.most)) }
+        return await translate(text, from: source, to: target, with: translator)
+    }
+    /// The user said which language they want. Nil if it was only a sentence that sounds like it.
+    private func translated(_ rest: String, as command: SpokenCommand, for done: Session) async -> (text: String, other: Translated)? {
+        guard let translator = languages.translator else { return nil }
+        var output = done.output
+        output.say(command.target)
+        let target = output.chosen ?? command.target
+        guard let source = SpokenCommand.source(of: rest, command, chosen: done.language), Translation.base(source) != command.target else {
+            // "Auf Deutsch, …" in German: the user doesn't want a translation, where there would be one, or asked for it. Otherwise it is just a sentence.
+            if command.isOrder { done.chat?.cancel(); return (rest, .no) }
+            let usual = await wantedLanguage(of: done), before = done.said == nil ? usual : done.output.found
+            return before.map(Translation.base) ?? command.target != command.target ? (rest, .no) : nil
+        }
+        done.chat?.cancel()
+        settings.recentLanguages = Array(Output.unique([target] + settings.recentLanguages).prefix(Output.most))
+        return (rest, await translate(rest, from: source, to: target, with: translator, all: true))
+    }
+    private func translate(_ text: String, from source: String, to target: String, with translator: any Translator, all: Bool = false) async -> Translated {
+        let state = await translator.state(from: source, to: target)
+        log.info("translating \(source, privacy: .public) into \(target, privacy: .public): \(String(describing: state), privacy: .public)")
+        switch state {
+        case .ready: break
+        case .missing: return .missing(LanguagePair(from: source, to: target))
+        case .impossible: return .failed
+        }
+        if let note = Self.patience(text), isWorking { phase = .patience(note) }
+        do {
+            // Longer texts take longer. Without an answer, the user gets their own words.
+            guard let words = try await within(20 + Double(text.count) / 50, { try await ChatLanguage.translate(text, from: source, to: target, with: translator, all: all) }) else { log.error("no translation in time"); return .failed }
+            return .yes(words, language: target)
+        } catch {
+            log.error("translation failed: \((error as NSError).domain, privacy: .public) \((error as NSError).code)")
+            return .failed
+        }
+    }
+
+    private var isWorking: Bool { if case .patience = phase { true } else { phase == .working } }
+    /// Apple translates about 250 letters in a second, one text after the other, so several at once aren't faster. Nil if that is over soon.
+    static func patience(_ text: String) -> String? {
+        switch Double(text.count) / 250 {
+        case ..<8: nil
+        case ..<70: String(localized: "Translating. This can take a minute.")
+        default: String(localized: "Translating. This can take a few minutes.")
+        }
+    }
+
+    /// What was inserted last, to change between the translation and the user's own words.
+    private var swap: (own: String, translation: String, place: InputSource.Inserted?)?
+    static let translatedOpenSeconds = 4.0
+    /// After that, the resting pill is back, or nothing if it is hidden. It counts from the last time the mouse moved on the pill.
+    var translatedSeconds = 10.0
+    private var usedPill = Date.distantPast
+    /// Tests put it where they need it, because people use the mouse meanwhile.
+    var mouse: () -> CGPoint = { NSEvent.mouseLocation }
+    private var isOverPill = false, mouseBefore = CGPoint.zero, pillTimer: Task<Void, Never>?
+    /// Small, at the place of the resting pill. It grows under the mouse.
+    func showTranslated(_ language: String, own: Bool, open: Bool = false) {
+        guard session == nil, reader.state == .stopped else { return }
+        noticeCount += 1
+        let mine = noticeCount
+        mouseBefore = mouse(); usedPill = Date()
+        phase = .translated(language, own: own, open: open)
+        if open, !isOverPill { closePill(after: Self.translatedOpenSeconds) }
+        Task {
+            while noticeCount == mine, case .translated = phase {
+                // Even if it is open: macOS doesn't always say that the mouse has left.
+                if Date().timeIntervalSince(usedPill) > translatedSeconds { phase = .idle; return }
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+        }
+    }
+    /// The mouse has moved on the pill, or away from it.
+    func pointer(over: Bool) {
+        isOverPill = over
+        guard case .translated(let language, let own, let open) = phase else { return }
+        guard over else { closePill(after: 0.4); return }
+        pillTimer?.cancel()
+        // After a click on Stop the mouse is still there, but nobody asked for anything.
+        let now = mouse()
+        guard hypot(now.x - mouseBefore.x, now.y - mouseBefore.y) > 3 else { return }
+        usedPill = Date(); mouseBefore = now
+        if !open { phase = .translated(language, own: own, open: true) }
+    }
+    func openPill() { if case .translated(let language, let own, false) = phase { phase = .translated(language, own: own, open: true); if !isOverPill { closePill(after: Self.translatedOpenSeconds) } } }
+    private func closePill(after seconds: Double) {
+        pillTimer?.cancel()
+        pillTimer = Task {
+            try? await Task.sleep(for: .seconds(seconds))
+            if !Task.isCancelled, !isOverPill, case .translated(let language, let own, true) = phase { phase = .translated(language, own: own) }
+        }
+    }
+    func swapWords() {
+        guard case .translated(let language, let own, _) = phase, let now = swap else { return }
+        let wanted = own ? now.translation : now.own
+        Task {
+            if let place = now.place, await InputSource.replace(place, with: wanted) {
+                swap?.place = InputSource.last
+                showTranslated(language, own: !own, open: true)
+            } else {  // sent already, or the app doesn't allow it
+                ClipboardLoan.keep(wanted)
+                show(.pasteYourself(String(localized: "Couldn’t swap it here. Click a text field and paste:")), seconds: Self.pasteNoteSeconds)
+            }
+        }
+    }
+
+    func begin() {
         guard session == nil else { return }
+        reader.stop()  // otherwise the microphone hears the voice
         guard micAllowed else {
             hotkey?.reset()
-            show("Allow the microphone in Settings")
+            show(String(localized: "Allow the microphone in Settings"))
             return
         }
         let model = settings.model
         guard model.isInstalled else { hotkey?.reset(); show(missingModelNote); return }
-        InputSource.wake()
-        let new = Session(model: model, language: settings.language)
+        let new = Session(AudioRecorder(microphones), Transcript(recognizer(model, settings.language)), settings.language)
+        new.words.onText = { [settings, id = new.id] in settings.keepUnfinished($0, of: id) }
         session = new
+        startOutput(of: new)
         meter.clear()
         phase = .recording(handsFree: false)
         if settings.sounds { NSSound(named: "Tink")?.play() }
         new.recorder.onLevel = { [weak self, weak new] v in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, self.session === new { self.meter.push(v) } } }
+        }
+        new.recorder.onDeaf = { [weak self, weak new] deaf in
+            DispatchQueue.main.async { MainActor.assumeIsolated { if let self, self.session === new { self.output.isDeaf = deaf } } }
         }
         new.recorder.onInterrupted = { [weak self, weak new] in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, let new, self.session === new { self.hotkey?.reset(); self.finish() } } }
@@ -148,44 +530,74 @@ public final class DictationController: ObservableObject {
             MainActor.assumeIsolated {
                 guard let self, let session = self.session else { return }
                 self.hotkey?.checkPasswordEntry()
-                if let piece = session.recorder.take(Segmenter.cutPoint) { self.enqueue(piece, in: session) }
+                self.listenForLanguage(in: session)
+                while let piece = session.recorder.take(Segmenter.cutPoint) { session.words.add(piece) }
             }
         }
     }
 
-    /// Pieces are transcribed in order, each one after the previous.
-    private func enqueue(_ audio: [Float], in session: Session) {
-        let previous = session.text
-        session.text = Task { [host, model = session.model, language = session.language] in
-            let before = try await previous.value
-            try Task.checkCancellation()
-            return TextRules.join(before, try await host.transcribe(audio, with: model, language: language))
-        }
-    }
-
-    private func finish() {
+    func finish() {
         guard let done = session else { return }
+        done.output = output
         endSession()
         phase = .working
         if settings.sounds { NSSound(named: "Pop")?.play() }
         Task {
             try? await Task.sleep(for: .milliseconds(150))  // people let go of the key on the last syllable
             await done.recorder.stop()
-            if let rest = done.recorder.take({ $0.count }) { enqueue(rest, in: done) }
-            do {
-                let raw = try await done.text.value
-                let fixed = TextRules.apply(settings.corrections, to: Numbers.apply(to: raw, keep: settings.dictionary + settings.corrections.map(\.heard), locale: .current))
-                let text = await laidOut(settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed)))
-                if phase == .working { phase = .idle }
-                if !text.isEmpty { practiced.insert(done.style) }
-                await deliver(text)
-            } catch {
-                log.error("transcription failed: \(error.localizedDescription)"); show("That didn’t work. Please try again")
-            }
+            if let rest = done.recorder.take({ $0.count }) { done.words.add(rest) }
+            await write(done)
         }
     }
 
-    private func laidOut(_ text: String) async -> String {
+    private func write(_ done: Session) async {
+        defer { translatorUse.release(languages.translator, for: done.id.uuidString) }
+        await done.words.finish()
+        guard !done.words.isLost else {
+            unwritten.append(done)
+            if isWorking { phase = .idle }  // now the pill offers to try again
+            return
+        }
+        let raw = done.words.text
+        let fixed = TextRules.apply(settings.corrections, to: Signs.apply(to: Numbers.apply(to: raw, keep: settings.dictionary + settings.corrections.map(\.heard), locale: .current)))
+        let said = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
+        let (text, other) = await worded(said, for: done)
+        if isWorking { phase = .idle }
+        if !text.isEmpty { practiced.insert(done.style) }
+        await deliver(text, other)
+        settings.forgetUnfinished(done.id)
+        if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
+        done.words.cancel()
+    }
+    /// The user's own words, and what they become in another language.
+    func worded(_ said: String, for done: Session) async -> (text: String, other: Translated) {
+        if let command = command(in: said, for: done), let result = await translated(laidOut(command.rest, done.language), as: command, for: done) {
+            log.info("said the language: \(command.target, privacy: .public)")
+            // Without a translation, the user gets every word they said.
+            if case .no = result.other { return result }
+            return (await laidOut(said, done.language), result.other)
+        }
+        // Said, as far as the first seconds told, but it was a sentence: as if nothing had happened.
+        if done.output.isSpoken { done.output.unsay() }
+        let text = await laidOut(said, done.language)
+        return (text, await translated(text, for: done))
+    }
+    func tryAgain() {
+        guard session == nil, !unwritten.isEmpty else { return }
+        let all = unwritten
+        unwritten = []; phase = .working
+        Task { for one in all { if session == nil { phase = .working }; await write(one) } }
+    }
+    func giveUpUnwritten() { unwritten.forEach { $0.words.cancel(); settings.forgetUnfinished($0.id) }; unwritten = []; phase = .idle }
+
+    /// The languages the user speaks. A few words aren't enough to be sure of one.
+    private func withEmojis(_ text: String, _ language: SpokenLanguage) -> String {
+        guard settings.writesEmojis else { return text }
+        let spoken = [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } + Translation.ownLanguages
+        return SpokenEmoji.apply(to: text, languages: spoken, keep: settings.dictionary)
+    }
+    private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String {
+        let text = withEmojis(text, language)
         guard settings.formatting, !text.isEmpty else { return text }
         let place = Inserter.place(), started = Date()
         let formatted = await TextLayout.format(text, for: place)
@@ -193,23 +605,36 @@ public final class DictationController: ObservableObject {
         return Inserter.place() == place ? formatted : text  // moved elsewhere meanwhile, maybe to a terminal
     }
 
-    private func deliver(_ text: String) async {
-        guard !text.isEmpty else { if phase == .idle { show("Didn’t hear anything", seconds: 1.5) }; return }
-        settings.remember(text)
-        let outcome = await Inserter.insert(text)
+    private func deliver(_ own: String, _ other: Translated) async {
+        var text = own, translation: String?
+        if case .yes(let words, _) = other { text = words; translation = words }
+        guard !text.isEmpty else { if phase == .idle { show(String(localized: "Didn’t hear anything"), seconds: 1.5) }; return }
+        settings.remember(text, original: translation == nil ? nil : own)
+        swap = nil
+        let outcome = await insert(text)
         log.info("insert: \(String(describing: outcome), privacy: .public)")
         switch outcome {
-        case .inserted: break
-        case .passwordField: show("SayPill doesn’t type into password fields")
+        case .inserted, .unsure:
+            if outcome == .unsure { ClipboardLoan.keep(text) }
+            if case .missing(let pair) = other { missingPair = pair }
+            switch other {
+            case .no: break
+            case .yes(_, let language):
+                swap = (own, text, InputSource.last)
+                showTranslated(language, own: false)
+            case .missing(let pair): show(String(localized: "Missing language: \(Translation.name(pair.unknown())). Download it in Settings."), seconds: 8)
+            case .failed: show(String(localized: "Couldn’t translate this. Here are your own words."), seconds: 5)
+            }
+        case .passwordField:
+            ClipboardLoan.keep(text)  // some apps say they are a password field all the time
+            show(String(localized: "SayPill doesn’t type into password fields"))
         case .notAllowed:
-            copyToClipboard(text, onlyThisMac: true)
-            show(.pasteYourself("SayPill can’t type yet. For now, press"), seconds: Self.pasteNoteSeconds)
+            ClipboardLoan.keep(text)
+            show(.pasteYourself(String(localized: "SayPill can’t type yet. Paste it yourself:")), seconds: Self.pasteNoteSeconds)
             if !InputSource.isAvailable, !askedForApps { askForApps() }  // once per launch, not after every dictation
         case .nowhereToPaste:
-            copyToClipboard(text, onlyThisMac: true)
-            show(.pasteYourself("Couldn’t type here. Click a text field, then"), seconds: Self.pasteNoteSeconds)
-        case .replaced:
-            show("Not pasted. You can find it in History")
+            ClipboardLoan.keep(text)
+            show(.pasteYourself(String(localized: "Couldn’t type here. Click a text field and paste:")), seconds: Self.pasteNoteSeconds)
         }
     }
 
@@ -217,16 +642,17 @@ public final class DictationController: ObservableObject {
         guard let old = session else { return }
         endSession()
         phase = .idle
-        old.text.cancel()
+        old.words.cancel(); old.chat?.cancel(); settings.forgetUnfinished(old.id)
+        translatorUse.release(languages.translator, for: old.id.uuidString)
         Task { await old.recorder.stop() }
     }
 
-    private func endSession() { session = nil; ticker?.invalidate(); ticker = nil }
+    private func endSession() { session = nil; nameTimer?.cancel(); rowTimer?.cancel(); isOverRow = false; keyTimer?.cancel(); output.isOver = false; output.close(); ticker?.invalidate(); ticker = nil }
 
     func show(_ message: String, seconds: Double = 4) { show(.message(message), seconds: seconds) }
 
     func show(_ notice: Phase, seconds: Double) {
-        guard session == nil else { return }  // never cover a running recording
+        guard session == nil, reader.state == .stopped else { return }  // never cover a running recording or the stop button
         noticeEnds = Date().addingTimeInterval(seconds)
         phase = notice
         noticeCount += 1
@@ -244,8 +670,8 @@ public final class DictationController: ObservableObject {
 
     /// During the setup, its window has the button for this.
     var missingModelNote: String {
-        if downloads[settings.model.id] != nil { return "The speech model is still downloading" }
-        return settings.setup == .done ? "Download \(settings.model.name) in Settings" : "The speech model is missing"
+        if downloads[settings.model.id] != nil { return String(localized: "The speech model is still downloading") }
+        return settings.setup == .done ? String(localized: "Download \(settings.model.name) in Settings") : String(localized: "The speech model is missing")
     }
 
     func download(_ model: SpeechModel) {
@@ -257,6 +683,12 @@ public final class DictationController: ObservableObject {
                 try await ModelDownloader.download(model) { value in Task { @MainActor in if self.downloads[model.id] != nil { self.downloads[model.id] = value } } }
                 downloads[model.id] = nil
                 if settings.modelID == model.id { warmUp(model) }
+                if model.id == Voice.model.id, settings.readAloud { warmUpVoice() }
+                if model.id == BetterTranslation.model.id {
+                    translatorChanged()
+                    // macOS prepares it once, for about six seconds. Better now than in the first dictation.
+                    translatorUse.hold(languages.translator, for: "first"); translatorUse.release(languages.translator, for: "first")
+                }
             } catch {
                 downloads[model.id] = nil
                 downloadProblem = error.localizedDescription
@@ -294,7 +726,7 @@ public final class DictationController: ObservableObject {
             if removed { restart() } else { removeByHand = true; openSystemSettings("com.apple.preference.security?Privacy_Accessibility") }
         }
     }
-    private func restart() { settings.openSettingsOnce = true; startAgain() }
+    func restart() { settings.openSettingsOnce = true; startAgain() }
     /// For apps that take no text from SayPill Input: SayPill presses ⌘V there.
     func askForExtendedAccess() { settings.extendedAccess = true; askForAppsOrOpenSettings() }
     func stopMicrophone() { giveUp("Microphone", page: "Privacy_Microphone") { self.micAllowed } }

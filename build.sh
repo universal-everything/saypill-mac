@@ -16,10 +16,13 @@ program() { if [[ -n "$UNIVERSAL" ]]; then lipo -create ".build/release/$1" ".bu
 [[ "$1" == universal ]] && UNIVERSAL=1
 program SayPill "$A/MacOS/SayPill"
 cp Icon.icns "$A/Resources/"
+rm -rf "$A/Resources/"*.lproj(N); cp -R Languages/*.lproj "$A/Resources/"
 # Sparkle installs updates. Its two XPC services are only for sandboxed apps.
 F="$A/Frameworks/Sparkle.framework"; rm -rf "$A/Frameworks"; mkdir -p "$A/Frameworks"
 ditto .build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework "$F"
 rm -rf "$F/XPCServices" "$F/Versions/B/XPCServices"
+# llama.cpp runs the optional translation model.
+L="$A/Frameworks/llama.framework"; ditto .build/artifacts/*/llama/llama.xcframework/macos-arm64_x86_64/llama.framework "$L"; rm -rf "$L/Versions/A/Headers" "$L/Versions/A/Modules" "$L/Headers" "$L/Modules"
 otool -l "$A/MacOS/SayPill" | grep -q '@executable_path/../Frameworks' || install_name_tool -add_rpath @executable_path/../Frameworks "$A/MacOS/SayPill" 2>/dev/null
 rm -rf "$A/Resources/Licenses"; mkdir -p "$A/Resources/Licenses"; cp Licenses/*.txt LICENSE.md NOTICE.md "$A/Resources/Licenses/"
 cat > "$A/Info.plist" <<'P'
@@ -27,8 +30,8 @@ cat > "$A/Info.plist" <<'P'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>SayPill</string><key>CFBundleIdentifier</key><string>io.universaleverything.saypill</string>
-<key>CFBundleName</key><string>SayPill</string><key>CFBundleIconFile</key><string>Icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.9</string><key>CFBundleVersion</key><string>14</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleName</key><string>SayPill</string><key>CFBundleIconFile</key><string>Icon</string><key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.24</string><key>CFBundleVersion</key><string>43</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>© 2026 Universal Everything GmbH</string>
 <key>NSMicrophoneUsageDescription</key><string>SayPill turns your speech into text on this Mac. Audio is never saved or sent anywhere.</string>
@@ -41,7 +44,7 @@ if [[ -n "$UPDATE_FEED" && -n "$UPDATE_KEY" ]]; then
 fi
 # A stable certificate lets macOS remember the permissions after a rebuild.
 ID=${SIGN:-$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')}
-for part in "$F/Versions/B/Autoupdate" "$F/Versions/B/Updater.app" "$F"; do codesign --force ${=SIGN_FLAGS} --sign "${ID:--}" "$part"; done
+for part in "$F/Versions/B/Autoupdate" "$F/Versions/B/Updater.app" "$F" "$L"; do codesign --force ${=SIGN_FLAGS} --sign "${ID:--}" "$part"; done
 # SayPill Input, the input source that types. SayPill copies it to ~/Library/Input Methods.
 VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$A/Info.plist"); BUILD=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$A/Info.plist")
 I="$A/Helpers/SayPill Input.app"; rm -rf "$A/Helpers"; mkdir -p "$I/Contents/MacOS" "$I/Contents/Resources"

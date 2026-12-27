@@ -1,0 +1,96 @@
+import Foundation
+import Testing
+@testable import SayPillKit
+
+struct SpokenCommandTests {
+    static let all = Set(SpokenCommand.targets)
+    private func find(_ text: String, isBeginning: Bool = false) -> SpokenCommand? { SpokenCommand.find(in: text, available: Self.all, isBeginning: isBeginning) }
+
+    /// As the speech models write it.
+    @Test(arguments: [
+        ("In Englisch, ich komme morgen etwas später.", "en", "Ich komme morgen etwas später."), ("In Englisch ich komme morgen etwas später.", "en", "Ich komme morgen etwas später."),
+        ("Übersetze ins Spanische. Wir treffen uns um acht.", "es", "Wir treffen uns um acht."), ("Übersetze in Deutsch wir treffen uns um acht.", "de", "Wir treffen uns um acht."),
+        ("Auf Französisch? Kannst du mir bitte die Rechnung schicken?", "fr", "Kannst du mir bitte die Rechnung schicken?"), ("In Spanisch kannst du mir helfen?", "es", "Kannst du mir helfen?"),
+        ("Bitte übersetze das ins Italienische: Wir sind gleich da.", "it", "Wir sind gleich da."), ("Ins Englische übersetzen. Danke für alles.", "en", "Danke für alles."), ("Übersetze in die englische Sprache: Guten Morgen", "en", "Guten Morgen"),
+        ("In Spanish, I will be a bit late tomorrow.", "es", "I will be a bit late tomorrow."), ("In German I will be a bit late tomorrow.", "de", "I will be a bit late tomorrow."), ("in Italian. Can you help me?", "it", "Can you help me?"),
+        ("Translate this into German can you send me the invoice please?", "de", "Can you send me the invoice please?"), ("Please translate to Japanese: see you soon", "ja", "See you soon")])
+    func atTheStart(_ text: String, _ target: String, _ rest: String) { let c = find(text); #expect(c?.target == target && c?.rest == rest, "\(text)") }
+
+    /// People also just talk about languages, or give orders to someone else. Their words must stay as they are.
+    @Test(arguments: ["In Englisch bin ich schlecht.", "In Englisch heißt das anders.", "Auf Deutsch, sagt man das anders.", "In Deutschland ist es kalt.", "In Spanien, da ist es warm.", "Übersetze das ins Englische.", "Übersetze das bitte ins Englische. Danke!",
+                      "Übersetze ins Englische und schick es Marie.", "Kannst du das ins Englische übersetzen?", "Ich lerne auf Spanisch, weil es Spaß macht.", "In German we say Schmetterling.", "In German, we say Schmetterling.", "In Spanish the word is mariposa.",
+                      "Translate this to French.", "Translate this to French. Thanks!", "Translate to French and send it to Anna.", "In English", "Deutsch, Mathe und Bio.", "In Italy, it is warm.", "In Englisch.", "Haha", ""])
+    func onlyTalkingAboutIt(_ text: String) { #expect(find(text) == nil, "\(text)") }
+
+    @Test func whileStillTalking() {
+        #expect(find("In Englisch.", isBeginning: true)?.target == "en" && find("In Englisch", isBeginning: true)?.target == "en" && find("Translate to French", isBeginning: true)?.target == "fr")
+        #expect(find("In Englisch bin ich", isBeginning: true) == nil && find("Ich komme", isBeginning: true) == nil)
+        #expect(SpokenCommand.find(in: "Auf Finnisch, ich komme.", available: ["en", "de"]) == nil, "the Mac can't translate into it")
+    }
+
+    /// "In English, …" and "Translate into Spanish: …" in every language SayPill understands.
+    static let everywhere: [(String, String, String)] = [
+        ("en", "In English", "Translate into Spanish"), ("de", "Auf Englisch", "Übersetze ins Spanische"), ("fr", "En anglais", "Traduis en espagnol"), ("es", "En inglés", "Traduce al español"), ("it", "In inglese", "Traduci in spagnolo"), ("pt", "Em inglês", "Traduz para espanhol"),
+        ("pt", "Em inglês", "Traduza para o espanhol"), ("nl", "In het Engels", "Vertaal naar het Spaans"), ("pl", "Po angielsku", "Przetłumacz na hiszpański"), ("el", "Στα αγγλικά", "Μετάφρασε στα ισπανικά"), ("ar", "بالإنجليزية", "ترجم إلى الإسبانية"), ("ar", "باللغة الإنجليزية", "ترجم هذا إلى الإسبانية"),
+        ("ja", "英語で", "スペイン語に翻訳して"), ("zh", "用英语", "翻译成西班牙语"), ("zh", "用英文", "請翻譯成西班牙文"), ("vi", "Bằng tiếng Anh", "Dịch sang tiếng Tây Ban Nha"), ("ko", "영어로", "스페인어로 번역해 줘"), ("bg", "На английски", "Преведи на испански"), ("hr", "Na engleskom", "Prevedi na španjolski"),
+        ("cs", "Anglicky", "Přelož do španělštiny"), ("cs", "V angličtině", "Přelož to do španělštiny"), ("da", "På engelsk", "Oversæt til spansk"), ("et", "Inglise keeles", "Tõlgi hispaania keelde"), ("fi", "Englanniksi", "Käännä espanjaksi"), ("hu", "Angolul", "Fordítsd spanyolra"), ("hu", "Angolul", "Fordítsd le spanyolra"),
+        ("lv", "Angliski", "Tulko spāņu valodā"), ("lv", "Angļu valodā", "Iztulko spāniski"), ("lt", "Angliškai", "Išversk į ispanų kalbą"), ("lt", "Anglų kalba", "Išversk ispaniškai"), ("mt", "Bl-Ingliż", "Ittraduċi għall-Ispanjol"), ("ro", "În engleză", "Tradu în spaniolă"), ("ro", "În limba engleză", "Traduceți în spaniolă"),
+        ("ru", "По-английски", "Переведи на испанский"), ("ru", "На английском", "Переведите на испанский язык"), ("sk", "Po anglicky", "Prelož do španielčiny"), ("sk", "V angličtine", "Prelož do španielčiny"), ("sl", "V angleščini", "Prevedi v španščino"), ("sl", "Po angleško", "Prevedi v španščino"), ("sv", "På engelska", "Översätt till spanska"),
+        ("uk", "Англійською", "Переклади іспанською"), ("uk", "Англійською мовою", "Переклади на іспанську")]
+    @Test(arguments: everywhere) func inEveryLanguage(_ code: String, _ short: String, _ order: String) {
+        let comma = ["ja", "zh"].contains(code) ? "、" : code == "ar" ? "، " : ", "
+        for (said, target) in [(short, "en"), (order, "es")] {
+            #expect(find(said + comma + "Xyz abc def")?.target == target && find(said + ": xyz abc def")?.rest == "Xyz abc def", "\(code): \(said)")
+            #expect(find(said) == nil && find(said, isBeginning: true)?.target == target, "\(code): \(said)")
+        }
+        #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
+    }
+
+    /// The names macOS uses, in languages where they stand unchanged after "in". None may be taken for another language.
+    @Test func everyName() {
+        let frames = ["en": "In %, xyz abc", "de": "Auf %, xyz abc", "fr": "En %, xyz abc", "es": "En %, xyz abc", "it": "In %, xyz abc", "pt": "Em %, xyz abc", "nl": "In het %, xyz abc", "el": "Στα %, xyz abc", "ja": "%で、xyz abc", "ko": "%로, xyz abc", "vi": "Bằng %, xyz abc",
+                      "da": "På %, xyz abc", "sv": "På %, xyz abc", "ro": "În %, xyz abc", "zh": "用%，xyz abc", "ru": "На %, xyz abc", "bg": "На %, xyz abc", "hr": "Na %, xyz abc", "pl": "Na %, xyz abc", "sl": "V %, xyz abc", "cs": "V %, xyz abc", "sk": "V %, xyz abc", "et": "% keeles, xyz abc", "lv": "% valodā, xyz abc", "lt": "% kalba, xyz abc", "ar": "ب%، xyz abc", "mt": "Bil-%, xyz abc"]  // Ukrainian names only appear with an ending
+        for (code, frame) in frames { for target in SpokenCommand.targets where target != "nb" {
+            let name = Locale(identifier: code).localizedString(forLanguageCode: target)!
+            #expect(find(frame.replacingOccurrences(of: "%", with: name))?.target == target, "\(code): \(name)")
+        } }
+    }
+    /// Speech models often leave out the comma.
+    @Test(arguments: ["英語で明日は少し遅れます。", "영어로 내일 조금 늦을 거예요.", "Englanniksi tulen huomenna vähän myöhemmin.", "Na engleskom sutra dolazim malo kasnije.", "Po angielsku jutro przyjdę trochę później.", "V angleščini jutri pridem malo pozneje.", "Англійською завтра я прийду трохи пізніше.", "Bằng tiếng Anh ngày mai tôi sẽ đến muộn một chút", "На английски утре ще дойда малко по-късно.", "En anglais demain j’arriverai plus tard.", "用英语我明天会晚一点到。"])
+    func withoutAComma(_ text: String) { #expect(find(text)?.target == "en", "\(text)") }
+    @Test(arguments: ["Po angielsku mówię słabo.", "英語で話すのは難しい。", "En inglés hablo muy mal.", "En anglais on dit butterfly.", "По-английски я говорю плохо.", "Po angielsku ja mówię słabo.", "In German I can speak a little.", "Em inglês eu falo pouco.", "영어로 말하기는 어려워요.", "På engelska heter det butterfly."])
+    func onlyTalkingAboutItElsewhere(_ text: String) { #expect(find(text) == nil, "\(text)") }
+    @Test func isFast() {
+        let long = String(repeating: "Ich komme morgen etwas später, weil mein Zug ausfällt. ", count: 200); _ = find(long)
+        let start = Date(); for _ in 0..<50 { _ = find(long) }
+        #expect(Date().timeIntervalSince(start) < 1.5)
+    }
+
+    @MainActor @Test func inADictation() async throws {
+        let name = "saypill-said-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        struct Fake: Translator { func targets() async -> Set<String> { ["de", "es", "en", "zh"] }; func state(from: String, to: String) async -> LanguageState { to == "es" ? .missing : .ready }
+            func translate(_ text: String, from: String, to: String) async throws -> String { "\(from)>\(to): \(text)" } }
+        let settings = Settings(store: store, folder: folder); settings.formatting = false
+        let c = DictationController(settings: settings); c.languages = Languages(translator: Fake()); await c.languages.refresh(target: nil)
+        func session(_ change: (inout Output) -> Void = { _ in }) -> DictationController.Session {
+            let one = DictationController.Session(AudioRecorder(), Transcript { _, _ in "" }, .auto)
+            one.output = Output(recent: ["en"], usual: ["es"], available: ["de", "es", "en", "zh"], home: "de"); change(&one.output); return one
+        }
+        let own = "In Englisch, ich komme morgen etwas später."
+        #expect(await c.worded(own, for: session()) == (own, .yes("de>en: Ich komme morgen etwas später.", language: "en")), "every word is kept, in case it wasn't meant")
+        #expect(settings.recentLanguages == ["en"])
+        #expect(await c.worded(own, for: session { $0.find("es") }) == (own, .yes("de>en: Ich komme morgen etwas später.", language: "en")), "what the user says counts more than the chat")
+        #expect(await c.worded("Auf Spanisch, ich komme morgen etwas später.", for: session()).other == .missing(LanguagePair(from: "de", to: "es")))
+        #expect(await c.worded("Auf Deutsch, ich komme morgen etwas später.", for: session { $0.find("en") }) == ("Ich komme morgen etwas später.", .no), "not translated, although the chat is in English")
+        #expect(await c.worded("Auf Deutsch, ich komme morgen etwas später.", for: session()) == ("Auf Deutsch, ich komme morgen etwas später.", .no))
+        #expect(await c.worded("Übersetze in Deutsch, ich komme morgen etwas später.", for: session()) == ("Ich komme morgen etwas später.", .no), "an order is never part of the text")
+        #expect(await c.worded(own, for: session { $0.toggle(); $0.toggle() }) == (own, .no), "switched off by hand")
+        // The pill had shown it already, and then the user switched it off.
+        let off = session { $0.say("en") }; off.said = "en"; #expect(off.output.chosen == "en" && off.output.isSpoken); off.output.toggle(); #expect(await c.worded(own, for: off) == (own, .no))
+        // It sounded like it, but it was a sentence.
+        let sentence = session { $0.say("en") }; sentence.said = "en"; #expect(await c.worded("In Englisch heißt das anders, glaube ich.", for: sentence) == ("In Englisch heißt das anders, glaube ich.", .no))
+        let chat = session { $0.find("en"); $0.say("es") }; chat.said = "es"; #expect(await c.worded("In Spanisch heißt das anders, glaube ich.", for: chat).other == .yes("de>en: In Spanisch heißt das anders, glaube ich.", language: "en"))
+        var o = session { $0.find("zh-Hant"); $0.toggle(); $0.toggle() }.output; o.say("zh"); #expect(o.chosen == "zh-Hant" && o.isSwitchedOff == nil, "what is said counts for one dictation and is not remembered")
+    }
+}

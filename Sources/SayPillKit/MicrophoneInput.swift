@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreAudio
+import IOKit
 
 /// A microphone, straight from the system. It runs from creation until `stop`.
 final class MicrophoneInput: @unchecked Sendable {
@@ -50,6 +51,26 @@ final class MicrophoneInput: @unchecked Sendable {
 
     /// Bluetooth headphones send silence for up to two seconds while they switch from listening to talking.
     static func isSlow(_ device: AudioObjectID) -> Bool { [kAudioDeviceTransportTypeBluetooth, kAudioDeviceTransportTypeBluetoothLE].contains(transport(of: device)) }
+    /// Opening the microphone of Bluetooth headphones stops what they play for a second, and closing it does so again. True if somebody would hear that:
+    /// something plays on the same headphones, and no call or other app uses their microphone already.
+    static func wouldInterrupt(_ device: AudioObjectID) -> Bool {
+        guard isSlow(device), !isRunning(device), let name = headset(device) else { return false }
+        let output = get(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultOutputDevice, AudioObjectID(kAudioObjectUnknown)) ?? 0
+        return output != kAudioObjectUnknown && isRunning(output) && headset(output) == name
+    }
+    private static func isRunning(_ device: AudioObjectID) -> Bool { get(device, kAudioDevicePropertyDeviceIsRunningSomewhere, UInt32(0)) == 1 }
+    /// Headphones are two devices, "address:input" and "address:output".
+    private static func headset(_ device: AudioObjectID) -> String? {
+        var address = address(kAudioDevicePropertyDeviceUID), name: Unmanaged<CFString>?, size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+        guard AudioObjectGetPropertyData(device, &address, 0, nil, &size, &name) == noErr, let name = name?.takeRetainedValue() as String? else { return nil }
+        return headset(name)
+    }
+    static func headset(_ name: String) -> String { name.replacingOccurrences(of: ":(input|output)$", with: "", options: .regularExpression) }
+    /// A closed MacBook cuts off its own microphone.
+    static var isLidClosed: Bool {
+        let root = IORegistryEntryFromPath(kIOMainPortDefault, "IOPower:/IOPowerConnection/IOPMrootDomain"); defer { if root != 0 { IOObjectRelease(root) } }
+        return root != 0 && IORegistryEntryCreateCFProperty(root, "AppleClamshellState" as CFString, nil, 0)?.takeRetainedValue() as? Bool == true
+    }
     private static func transport(of device: AudioObjectID) -> UInt32? { get(device, kAudioDevicePropertyTransportType, UInt32(0)) }
     /// The Mac's own microphone.
     static var builtIn: AudioObjectID? {

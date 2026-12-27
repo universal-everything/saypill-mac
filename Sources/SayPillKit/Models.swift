@@ -6,7 +6,12 @@ public enum SpokenLanguage: String, CaseIterable, Identifiable, Sendable {
     case auto, en, de, fr, es, it, pt, nl, pl, el, ar, ja, zh, vi, ko
     case bg, hr, cs, da, et, fi, hu, lv, lt, mt, ro, ru, sk, sl, sv, uk
     public var id: String { rawValue }
-    public var label: String { self == .auto ? "Automatic" : Locale(identifier: "en").localizedString(forLanguageCode: rawValue) ?? rawValue }
+    /// In the language SayPill is shown in, with a capital letter even where names of languages have none.
+    public var label: String {
+        if self == .auto { return String(localized: "Automatic") }
+        let here = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en"), name = here.localizedString(forLanguageCode: rawValue) ?? rawValue
+        return name.prefix(1).uppercased(with: here) + name.dropFirst()
+    }
 }
 
 /// The one thing a speech model has to do.
@@ -16,28 +21,40 @@ public protocol SpeechEngine: Sendable {
 
 /// To add a model, add an entry to `all`. If FluidAudio already runs it, that is usually the only change.
 public struct SpeechModel: Identifiable, Sendable {
-    public let id: String, name: String, note: String
+    public let id: String, name: String, note: LocalizedStringResource
     /// Where the model comes from on Hugging Face, and the exact version of it.
     let repo: String, revision: String, subfolder: String
     /// Every file with its size and fingerprint, see ModelFiles.swift.
     let contents: [ModelFile]
     public let megabytes: Int
     /// Named in Settings, as the licences ask for.
-    var credit = ""
+    var credit: LocalizedStringResource = ""
     var languages: [SpokenLanguage] = [.en, .de]
+    /// Is there a copy on GitHub, in case Hugging Face doesn’t answer?
+    var hasCopy = true
     let load: @Sendable (URL) async throws -> SpeechEngine
 
     public static let all: [SpeechModel] = [
-        SpeechModel(id: "nano", name: "Cohere Transcribe 2.0 Nano", note: "Best for most people. It leaves out “um” and “uh”, and understands 14 languages.",
+        SpeechModel(id: "nano", name: "Cohere Transcribe 2.0 Nano", note: "Best for most people. Leaves out “um” and “uh”. 14 languages.",
                     repo: "FluidInference/cohere-transcribe-2.0-nano-coreml", revision: "e7abe35295a4d6e7cea3d8c81655f7223f10b31f", subfolder: "q8/", contents: ModelFile.nano,
                     megabytes: 454, credit: "By Cohere, Apache 2.0. Core ML version by FluidInference.",
                     languages: sorted([.en, .de, .fr, .es, .it, .pt, .nl, .pl, .el, .ar, .ja, .zh, .vi, .ko]), load: { try await NanoEngine(folder: $0) }),
-        SpeechModel(id: "parakeet-ultra-coreml", name: "Parakeet Ultra", note: "This one is faster and understands 25 languages, but it’s a bigger download.",
+        SpeechModel(id: "parakeet-ultra-coreml", name: "Parakeet Ultra", note: "Faster, and understands 25 languages. A bigger download.",
                     repo: "FluidInference/parakeet-ultra-coreml", revision: "95eaa59a39d4394f047a4dc5cce480388a60d1b6", subfolder: "", contents: ModelFile.parakeetUltra,
                     megabytes: 632, credit: "By Moondream, based on NVIDIA Parakeet, CC BY 4.0. Core ML version by FluidInference.",
                     languages: sorted([.en, .de, .fr, .es, .it, .pt, .nl, .pl, .el, .bg, .hr, .cs, .da, .et, .fi, .hu, .lv, .lt, .mt, .ro, .ru, .sk, .sl, .sv, .uk]), load: { try await ParakeetEngine(folder: $0) }),
     ]
-    private static func sorted(_ list: [SpokenLanguage]) -> [SpokenLanguage] { list.sorted { $0.label < $1.label } }
+    private static func sorted(_ list: [SpokenLanguage]) -> [SpokenLanguage] { list.sorted { $0.label.localizedCompare($1.label) == .orderedAscending } }
+    /// The one to start with: the best for most people, unless it doesn't know the language of this Mac and another one does.
+    static func first(for languages: [String] = Locale.preferredLanguages, installed: Bool = all[0].isInstalled) -> SpeechModel {
+        guard let mine = languages.first.flatMap({ SpokenLanguage(rawValue: String($0.prefix(2))) }), !all[0].languages.contains(mine), !installed else { return all[0] }
+        return all.first { $0.languages.contains(mine) } ?? all[0]
+    }
+    /// What to know before choosing it. Someone whose language is missing has to see that first.
+    func about(in language: String = Bundle.main.preferredLocalizations.first ?? "en") -> LocalizedStringResource {
+        guard let mine = SpokenLanguage(rawValue: String(language.prefix(2))), !languages.contains(mine) else { return note }
+        return languages.count == 14 ? "Doesn’t know your language. 14 other languages." : "Doesn’t know your language. 25 other languages."
+    }
     public static func with(id: String) -> SpeechModel { all.first { $0.id == id } ?? all[0] }
 
     public static var root: URL { AppFolder.url.appendingPathComponent("Models", isDirectory: true) }
@@ -120,6 +137,9 @@ public actor EngineHost {
         return try await prepare(model).transcribe(samples, language: language)
     }
 
+    /// Something went wrong with it, so it is loaded again.
+    func startAgain() { loaded = nil; loading = nil }
+
     public func unload() { if busy == 0 { loaded = nil } }
 
     private func restartTimer() {
@@ -156,7 +176,7 @@ public enum ModelDownloader {
         try? fm.removeItem(at: temp)
         defer { try? fm.removeItem(at: temp) }
         let total = Double(max(model.contents.reduce(0) { $0 + $1.size }, 1))
-        var done: Int64 = 0, sources = sources
+        var done: Int64 = 0, sources = model.hasCopy ? sources : Array(sources.prefix(1))
         for file in model.contents {
             let target = temp.appendingPathComponent(file.path), before = done
             try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -180,7 +200,7 @@ public enum ModelDownloader {
         let (temporary, response) = try await URLSession.shared.download(from: url, delegate: watcher)
         defer { try? FileManager.default.removeItem(at: temporary) }
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard code == 200 else { throw Failure(errorDescription: "The server answered with code \(code).") }
+        guard code == 200 else { throw Failure(errorDescription: String(localized: "The server answered with code \(String(code)).")) }
         try verify(temporary, file)
         try FileManager.default.moveItem(at: temporary, to: target)
     }
@@ -191,7 +211,7 @@ public enum ModelDownloader {
         var hash = SHA256(), size: Int64 = 0
         while let chunk = try handle.read(upToCount: 4 << 20), !chunk.isEmpty { hash.update(data: chunk); size += Int64(chunk.count) }
         let hex = hash.finalize().map { String(format: "%02x", $0) }.joined()
-        guard size == file.size, hex == file.sha256 else { throw Failure(errorDescription: "A downloaded file is damaged.") }
+        guard size == file.size, hex == file.sha256 else { throw Failure(errorDescription: String(localized: "A downloaded file is damaged.")) }
     }
 
     private final class Watcher: NSObject, URLSessionTaskDelegate, @unchecked Sendable {

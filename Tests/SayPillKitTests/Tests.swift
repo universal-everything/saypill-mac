@@ -199,6 +199,21 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         loan.giveBack()
         #expect(board.string(forType: .string) == "old"); #expect(board.data(forType: .png) == Data([1, 2, 3]))
     }
+    @Test func keepsADictationForAWhile() async throws {
+        let board = NSPasteboard.withUniqueName(); defer { board.releaseGlobally() }
+        board.clearContents(); board.setString("old", forType: .string)
+        ClipboardLoan.keep("first", on: board, seconds: 0.3); #expect(board.string(forType: .string) == "first" && ClipboardLoan.keepSeconds >= 60)
+        // Another one meanwhile: the clipboard still gets back what was there before both.
+        ClipboardLoan.keep("second", on: board, seconds: 0.8); #expect(board.string(forType: .string) == "second")
+        try await Task.sleep(for: .milliseconds(500)); #expect(board.string(forType: .string) == "second", "pasting twice works")
+        for _ in 0..<50 where board.string(forType: .string) != "old" { try await Task.sleep(for: .milliseconds(100)) }  // a busy Mac takes longer
+        #expect(board.string(forType: .string) == "old")
+        ClipboardLoan.keep("third", on: board, seconds: 0.2); board.clearContents(); board.setString("copied since", forType: .string)
+        try await Task.sleep(for: .milliseconds(500)); #expect(board.string(forType: .string) == "copied since")
+    }
+    @Test func aCursorThatDoesntMoveProvesNothing() {
+        #expect(InputSource.hasMoved(from: 0, to: 5)); #expect(!InputSource.hasMoved(from: 3, to: 3) && !InputSource.hasMoved(from: nil, to: nil) && !InputSource.hasMoved(from: 0, to: nil))
+    }
     @Test func leavesNewerCopiesAlone() {
         let board = NSPasteboard.withUniqueName(); defer { board.releaseGlobally() }
         let loan = ClipboardLoan("new", on: board)
@@ -295,6 +310,13 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         #expect(check { $0.openAtLoginOnce(isNew: true, app: image, register: $1) } == 0)  // not from the disk image
         #expect(check { $0.openAtLoginOnce(isNew: true, app: image, register: $1); $0.openAtLoginOnce(isNew: false, app: installed, register: $1) } == 1)  // set up from the disk image, installed later
         #expect(check { s, r in s.openAtLoginOnce(isNew: true, app: installed) { false }; s.openAtLoginOnce(isNew: false, app: installed, register: r) } == 1)  // macOS refused, so again
+        var shown: [Bool] = []
+        let count = check { s, r in
+            s.openAtLoginOnce(isNew: true, app: image, register: r); shown.append(s.openAtLogin)
+            s.openAtLogin = false; shown.append(s.openAtLogin)
+            s.openAtLoginOnce(isNew: true, app: installed, register: r); shown.append(s.openAtLogin)
+        }
+        #expect(shown == [true, false, false] && count == 0, "on by itself, also before it is installed, and switched off in the setup stays off")
         #expect(Settings.isInstalled(FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications/SayPill.app")))
         #expect(!Settings.isInstalled(FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads/SayPill.app")))
     }
@@ -339,6 +361,9 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         #expect(SetupModel.firstOpen(allowed: false, installed: true) == .permissions)
         #expect(SetupModel.firstOpen(allowed: true, installed: false) == .model)
         #expect(SetupModel.firstOpen(allowed: true, installed: true) == .microphone)
+        #expect(SetupModel.firstOpen(allowed: true, installed: true, reading: true) == .reading)
+        #expect(SetupModel.firstOpen(allowed: true, installed: true, translating: true) == .translation, "macOS restarted SayPill there")
+        #expect(!SetupModel.steps(translates: false).contains(.translation) && SetupModel.steps(translates: true) == SetupModel.Step.allCases)
     }
     @Test func blocksOnlyWhatIsRequired() {
         func can(_ s: SetupModel.Step, _ a: Bool, _ i: Bool, _ d: Bool) -> Bool { SetupModel.canContinue(s, allowed: a, installed: i, downloading: d) }
@@ -351,7 +376,8 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
             let controller = DictationController(settings: settings)
             controller.micAllowed = false; controller.inputAdded = true; controller.keysAllowed = true; controller.fullAccess = false
             var finished = false
-            let setup = SetupModel(controller: controller, from: .permissions) { finished = true }
+            let setup = SetupModel(controller: controller, from: .welcome) { finished = true }
+            #expect(setup.canContinue); setup.next(); setup.back(); #expect(setup.step == .welcome); setup.next()
             setup.next(); #expect(setup.step == .permissions, "needs every permission")
             controller.micAllowed = true; controller.keysAllowed = false
             setup.next(); #expect(setup.step == .permissions, "macOS wouldn't report Fn")
@@ -361,7 +387,10 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
             setup.next(); #expect(setup.step == .microphone)
             setup.next(); #expect(setup.step == .practice && !finished)
             setup.back(); #expect(setup.step == .microphone)
-            setup.next(); setup.next(); #expect(finished)
+            setup.next(); setup.next()
+            if controller.languages.translator != nil { #expect(setup.step == .translation && !settings.recognizesChat); setup.next() }
+            #expect(setup.step == .reading && !finished && !settings.readAloud, "an extra that is off")
+            setup.next(); #expect(finished)
         }
     }
     @Test func hearsAVoiceButNotSilenceOrAClick() throws {
@@ -449,7 +478,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     }
     /// The setup is only for new people. Everyone else finds the old permission in the settings.
     @Test func modelFilesAreComplete() {
-        for model in SpeechModel.all {
+        for model in SpeechModel.all + [Voice.model] {
             #expect(!model.contents.isEmpty && Set(model.contents.map { ModelDownloader.assetName(model.id, $0.path) }).count == model.contents.count)
             #expect(model.contents.allSatisfy { $0.sha256.count == 64 && $0.size > 0 && !$0.path.split(separator: "/").contains("..") })
             #expect(Int((Double(model.contents.reduce(0) { $0 + $1.size }) / 1_000_000).rounded()) == model.megabytes, "\(model.name)")
@@ -497,7 +526,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
 @Suite struct CreditTests {
     /// Every speech model and every package SayPill uses must be credited on the About page.
     @Test func everythingIsCredited() throws {
-        for model in SpeechModel.all { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
+        for model in SpeechModel.all + [Voice.model] { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let package = try String(contentsOf: root.appendingPathComponent("Package.swift"), encoding: .utf8)
         #expect(package.components(separatedBy: ".package(").count - 1 == 2, "a new package needs a credit")
