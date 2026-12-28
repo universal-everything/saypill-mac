@@ -101,6 +101,8 @@ enum Numbers {
                 while let next = nextItem(after: run.last!) { run.append(next) }
                 i = run.last!.range.upperBound + 1
                 read(run, &out, &small)
+                // What follows "point" belongs to the number already: never read "zero point seven" in "two point zero point seven" again.
+                if let end = out.last?.range.upperBound, end >= i { i = end + 1 }
             }
             // "one, two, three": a list of numbers.
             var list: [Item] = []
@@ -126,7 +128,9 @@ enum Numbers {
             if run.count == 1 {
                 let n = run[0]
                 if n.times > 1 { return }
-                if ["point", "komma", "comma", "punkt"].contains(after), before != "at", let tail = fraction(from: end + 2) {
+                if ["point", "komma", "comma", "punkt"].contains(after), before != "at", var tail = fraction(from: end + 2) {
+                    // "Two point zero point seven" is a version.
+                    while after == "point" || after == "punkt", joined(tail.end + 1), word(tail.end + 1) == after, let more = fraction(from: tail.end + 2) { tail = (tail.digits + "." + more.digits, more.end) }
                     out.append(Change(range: n.range.lowerBound...tail.end, text: "\(n.value)\(after == "komma" ? "," : ".")\(tail.digits)"))
                     return
                 }

@@ -143,6 +143,23 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
         for region in ["de_DE", "en_US", "de_CH"] { #expect(Numbers.apply(to: text, locale: Locale(identifier: region)) == text) }
     }
 
+    /// "Please test 2.1" was "please test 2,1" with German numbers. The sentences are what the speech models wrote.
+    @Test(arguments: ["Please test 2.1 today.", "The fix will be in 2.1, not in 2.0.", "Can you upload 2.0.6 and then start with 2.1?", "Say pill 2.0 is live now.", "We go from 2.0 to 2.1 next week.", "The 2.1 update comes on Monday.", "The 0.9 release was good.", "Something like 2.0 or 2.1.", "It should come out as 2.0.7, 2.0.5.",
+                      "The new version is 2.0.7.", "I am still on version 1.0.12.", "2.1", "2.0.7", "2.0 is out, 2.1 is next.", "I think 1.5 was better than 1.6.", "Do you have 2.0 installed?", "We just released version 2.0.", "Version 2.10 fixes that.", "Let's call it V2.1.", "Is 2.1 worth the wait?", "We tested 2.1 and 2.0.3.", "We use 2026.1 at work.",
+                      "Bitte teste heute die 2.1.", "Der Fehler ist in 2.1 behoben, nicht in 2.0.", "Kannst du 2.0.6 hochladen?", "Das Update auf 2.1 kommt am Montag.", "Die neue Version ist 2.0.7."])
+    func versionsKeepTheirDots(_ text: String) {
+        for region in ["de_DE", "en_US@rg=dezzzz", "en_US", "de_CH", "fr_FR"] { #expect(Numbers.written(text, locale: Locale(identifier: region)) == text) }
+    }
+    @Test(arguments: [
+        ("We go from two point zero point seven to two point one.", "We go from 2.0.7 to 2.1."), ("It is one point zero point twelve now.", "It is 1.0.12 now."), ("Pi is three point one four one five nine.", "Pi is 3.14159."), ("Wir testen zwei Punkt null Punkt sieben und zwei Punkt eins.", "Wir testen 2.0.7 und 2.1."),
+    ]) func spokenVersions(_ said: String, _ written: String) { for region in ["de_DE", "en_US"] { #expect(Numbers.written(said, locale: Locale(identifier: region)) == (said.hasPrefix("Pi") && region == "de_DE" ? "Pi is 3,14159." : written)) } }
+    @Test(arguments: [
+        ("The apartment costs 2.5 million euros.", "The apartment costs 2,5 million euros."), ("It is 2.5 kilometers away.", "It is 2,5 kilometers away."), ("Inflation was 2.1%.", "Inflation was 2,1%."), ("Between 2.1 and 2.5%.", "Between 2,1 and 2,5%."), ("It takes about 2.5 hours.", "It takes about 2,5 hours."),
+        ("The average rating is 4.7.", "The average rating is 4,7."), ("It rose by 2.1 last year.", "It rose by 2,1 last year."), ("A 2.5-hour flight is fine.", "A 2,5-hour flight is fine."), ("Pi is 3.14159.", "Pi is 3,14159."), ("We pay $1.5 to 2.5 per day.", "We pay $1,5 to 2,5 per day."), ("2.1 took 2.5 hours to build.", "2.1 took 2,5 hours to build."),
+    ]) func amountsStillFollowTheRegion(_ said: String, _ german: String) {
+        #expect(Numbers.written(said, locale: Locale(identifier: "de_DE")) == german); #expect(Numbers.written(said, locale: Locale(identifier: "en_US")) == said)
+    }
+
     /// "Until 9.30" would be "until 9,30" with German numbers.
     @Test(arguments: ["en_US", "de_DE", "de_CH", "en_US@rg=dezzzz"]) func timesAreNotDecimals(_ region: String) {
         for (said, written) in ["The shop is open until 9.30.": "The shop is open until 9:30.", "See you at 6.15.": "See you at 6:15.", "It starts at 6.15 pm and I am ready.": "It starts at 6:15 pm and I am ready."] { #expect(Numbers.apply(to: said, locale: Locale(identifier: region)) == written) }
