@@ -13,7 +13,7 @@ enum SpokenEmail {
         var out = Rewriting.apply(written, to: clear, keep: keep) { f in address(f.part("local"), f.part("domain"), isGerman) }
         out = Rewriting.apply(spoken, to: out, keep: keep) { f in
             let local = f.part("local"), at = f.part("at").trimmingCharacters(in: .whitespaces).lowercased(), domain = f.part("domain")
-            guard hasEnding(domain), !Rewriting.words(domain).dropLast().contains(where: never.contains) else { return nil }
+            guard hasEnding(domain), !isSentence(domain) else { return nil }
             guard at != "at" || isAddress(local, domain, f, isGerman) else { return nil }
             return named(f, domain, isGerman)
         }
@@ -123,6 +123,13 @@ enum SpokenEmail {
     }
     private static let endings: Set = ["com", "org", "net", "info", "app", "dev", "biz", "edu", "gov", "eu", "uk", "io", "ai", "xyz", "online", "shop", "store", "tech", "cloud", "email", "mail", "site", "website", "blog", "agency", "studio", "design", "digital", "company", "gmbh", "group", "team", "work", "works", "world", "global", "solutions", "systems", "network", "foundation", "berlin", "wien", "hamburg", "koeln", "swiss", "london", "nyc", "paris", "museum", "coop", "pro", "name", "me", "tv", "software", "consulting", "finance", "capital", "ventures", "media", "news", "social", "space", "live", "life", "health", "care", "house", "cafe", "club", "art", "academy", "school", "university", "church", "law", "legal", "tax"]
 
+    /// "At home and visit example.com" is no domain. But "Universal Everything.io" is one: right before the dot, nearly any word can be a company.
+    private static func isSentence(_ domain: String) -> Bool {
+        let names = Rewriting.words(domain.replacingOccurrences(of: point, with: ".", options: [.regularExpression, .caseInsensitive]).split(separator: ".").first.map(String.init) ?? "")
+        return names.dropLast().contains(where: never.contains) || names.count == 1 && never.contains(names[0]) && !brands.contains(names[0])
+    }
+    private static let brands: Set = ["everything", "something", "anything", "people", "friends", "folks", "stuff", "things", "love", "live", "better", "best", "free", "deals", "price", "prices", "team", "point", "aim", "engineer", "developer", "website"]
+
     // MARK: Is it one?
 
     private static func isAddress(_ local: String, _ domain: String, _ f: Rewriting.Found, _ isGerman: Bool) -> Bool {
@@ -130,7 +137,7 @@ enum SpokenEmail {
         if never.contains(name) || name.allSatisfy({ $0.isNumber || ".,-".contains($0) }) { return false }
         // "anna.miller", "john_smith", "tom84": nothing else looks like this.
         if name.contains(where: { "._+".contains($0) }) || name.contains(" ") || name.contains(where: \.isNumber) && name.contains(where: \.isLetter) { return true }
-        let company = String(domain.lowercased().prefix { $0 != "." }).filter { !$0.isWhitespace }
+        let company = String(domain.lowercased().replacingOccurrences(of: point, with: ".", options: .regularExpression).prefix { $0 != "." }).filter { !$0.isWhitespace }
         if name == company { return false }  // "Get SayPill at saypill.com"
         // German has no "at", so it can only be the sign. The same after "Lähetä se osoitteeseen".
         if isGerman || asks(f.before) { return true }
@@ -139,11 +146,26 @@ enum SpokenEmail {
         let isFree = link.isEmpty || links.contains(link) || isCue(link)
         if isFree, before.contains(where: isCue) || Rewriting.words(f.after).prefix(4).contains(where: isNoun) || boxes.contains(name) { return true }
         // Only a few companies have an ending in their own name.
-        if ["booking", "monday", "crypto", "amazon", "hotels", "cars", "match"].contains(company) || seen.contains(last) { return false }
+        if ["booking", "monday", "crypto", "amazon", "hotels", "cars", "match"].contains(company) { return false }
+        let pause = said.last(where: { !$0.isWhitespace }).map { ",:;".contains($0) } == true, ends = f.after.first(where: { !$0.isWhitespace }).map { ",;:)".contains($0) } ?? true
+        // "I met Sarah at stripe.com", but "you can use Sarah at stripe.com".
+        if !pause, seen.contains(last), !(["use", "try"].contains(last) && (ends || ["for", "instead", "please", "and", "or"].contains(f.next)) && isFirstName(local)) { return false }
         // Nothing but the address, dictated into a field.
-        if f.text.length - f.match.range.length <= 1 || last.isEmpty && f.after.range(of: "^(?:,| and| or) \\S+(?: \\S+)? at \\S+\\.\\p{L}{2,}$", options: .regularExpression) != nil { return isPerson(local, in: said + local) || !isVerb(local) }
+        if f.text.length - f.match.range.length <= 1 || last.isEmpty && f.after.range(of: "^(?:,| and| or) \\S+(?: \\S+)? at \\S+(?:\\.|\(point))\\p{L}{2,}$", options: .regularExpression) != nil { return isPerson(local, in: said + local) || !isVerb(local) || isFirstName(local) }
+        // "I said this. Daniel at example.org." or "I said this: Daniel at example.org": nothing but the address in its own part of the text.
+        if last.isEmpty || pause, ends, isFirstName(local) { return true }
         // "Give it to Peter at apple.com", but not "Peter at apple.com said yes".
         return !last.isEmpty && local.first?.isUppercase == true && isPerson(local, in: said + local)
+    }
+    /// "Daniel", "zdenka", but not "lunch". Names the system doesn't know as such are often missing in its dictionary, too.
+    private static func isFirstName(_ word: String) -> Bool {
+        let name = word.prefix(1).uppercased() + word.dropFirst()
+        if ["claude", "alexa", "siri", "gemini", "brunch", "docs", "faq", "faqs"].contains(name.lowercased()) || name.count < 2 { return false }
+        if isPerson(name, in: name) { return true }
+        let tagger = NLTagger(tagSchemes: [.nameType, .lemma]); tagger.string = name + " and Peter are here."
+        if tagger.tag(at: tagger.string!.startIndex, unit: .word, scheme: .nameType).0 == .personalName { return true }
+        tagger.string = name.lowercased(); tagger.setLanguage(.english, range: tagger.string!.startIndex..<tagger.string!.endIndex)
+        return name.count > 2 && name.allSatisfy(\.isLetter) && (tagger.tag(at: tagger.string!.startIndex, unit: .word, scheme: .lemma).0?.rawValue ?? "").isEmpty
     }
     /// "Email", "Mailadresse".
     private static func isNoun(_ word: String) -> Bool { nouns.contains(word) || word.hasSuffix("mail") || word.hasSuffix("mailadresse") || word.hasSuffix("mail-adresse") }

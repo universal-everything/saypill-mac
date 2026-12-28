@@ -83,6 +83,17 @@ import Testing
         "Sarah at monday.com is my contact.", "Peter at stripe.com said yes.", "The team at stripe.com is great.", "Shop at apple.com", "More at example.org", "Please contact our support team at apple.com.", "Send an email to the team at stripe.com.", "We looked at node.js at work.", "Schau mal auf saypill.com.", "Er arbeitet bei booking.com.", "We met at 2.15 at home.", "I was at home.Then I left.", "See www.gmail.com for the email.", "Meet me at the station.", "",
     ]) func leavesTheRest(_ text: String) { #expect(SpokenEmail.apply(to: text) == text) }
 
+    /// An address in its own sentence, and names of companies in several words.
+    @Test(arguments: [
+        ("I said this. Daniel at heavyexample dot io.", "I said this. daniel@heavyexample.io."), ("I said this.  Daniel at heavyexample.io. But it didn't work.", "I said this.  daniel@heavyexample.io. But it didn't work."), ("I said this: Daniel at heavyexample.io.", "I said this: daniel@heavyexample.io."), ("I said this, Daniel at heavyexample.io.", "I said this, daniel@heavyexample.io."),
+        ("Daniel at Heavy Everything dot io.", "daniel@heavyeverything.io."), ("Daniel at heavy everything.io", "daniel@heavyeverything.io"), ("Here it is. Zdenka at heavy everything.io.", "Here it is. zdenka@heavyeverything.io."), ("daniel at heavyexample dot io", "daniel@heavyexample.io"), ("You can use Daniel at heavyexample.io.", "You can use daniel@heavyexample.io."), ("Please use Zdenka at heavyexample.io for the invoice.", "Please use zdenka@heavyexample.io for the invoice."),
+        ("Daniel at example dot org and Anna at example dot org.", "daniel@example.org and anna@example.org."), ("Two addresses: daniel at example dot org, and anna at example dot org.", "Two addresses: daniel@example.org, and anna@example.org."), ("Ich habe das gesagt. Daniel ät Heavy Everything punkt io.", "Ich habe das gesagt. daniel@heavyeverything.io."),
+    ]) func addressesInTheirOwnSentence(_ heard: String, _ right: String) { #expect(SpokenEmail.apply(to: heard) == right) }
+    @Test(arguments: [
+        "I like it. Look at saypill.com.", "I like it. SayPill at saypill dot com.", "Lunch at booking.com. Then home.", "Big sale. Shoes at zalando.de. Buy now.", "We had a look. Everything at amazon.com. Nothing here.", "Thanks. Brunch at nobu.com. Dinner at nobu.com. Docs at example.org.", "Careers at stripe.com. Pricing at stripe.com. Booking at stripe.com.",
+        "Use Claude at anthropic.com.", "Try Photoshop at adobe.com.", "I use Sarah at stripe.com as my contact.", "Shop at everything.com today.", "Meet me at home and visit example.com.", "He works at apple dot com.", "I was at work.It was late. Then I left.", "Peter at apple.com said yes. I met Peter at apple.com.",
+    ]) func sentencesNextToOthersStay(_ text: String) { #expect(SpokenEmail.apply(to: text) == text) }
+
     /// What the models wrote in other languages: the word for the sign sticks to the name or to the provider.
     @Test(arguments: [
         ("Můj e-mail je mariazavináč.gmail.com", "Můj e-mail je maria@gmail.com"), ("Pošlete to na infozavináčexample.com", "Pošlete to na info@example.com"), ("Moja adresa je Tomas zavináčoutlook.com.", "Moja adresa je tomas@outlook.com."),
