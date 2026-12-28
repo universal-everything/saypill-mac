@@ -15,6 +15,8 @@ export UPDATE_FEED=https://saypill.com/appcast.xml UPDATE_KEY="$(cat update-key.
 rm -rf dist; mkdir -p dist/disk
 OUT=dist/disk SIGN="$ID" SIGN_FLAGS="--options runtime --timestamp" ./build.sh universal
 codesign --verify --strict --deep dist/disk/SayPill.app
+# Nobody needs to see the folders of the Mac it was built on.
+if grep -rqaF "$HOME" dist/disk/SayPill.app; then echo "The app contains paths from this Mac ($HOME)." >&2; exit 1; fi
 VERSION=$(defaults read "$PWD/dist/disk/SayPill.app/Contents/Info" CFBundleShortVersionString)
 BUILD=$(defaults read "$PWD/dist/disk/SayPill.app/Contents/Info" CFBundleVersion)
 ln -s /Applications dist/disk/Applications
