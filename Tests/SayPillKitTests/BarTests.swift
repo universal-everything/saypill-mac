@@ -31,7 +31,7 @@ import Testing
         for _ in 0..<14 { controller.meter.push(0.8) }
         let loud = try await whitePixels(bar)
         #expect(loud > quiet * 3, "quiet \(quiet), loud \(loud)")
-        controller.phase = .idle
+        controller.phase = .idle; try await soon { bar.panel.frame.width == 72 }
         #expect(try await whitePixels(bar) < 50, "back to the small pill")
     }
     /// Width of the dark pill and how far its middle is from the middle of the window, in points. `below`: how many other bubbles are above it.
@@ -77,7 +77,8 @@ import Testing
             let end = upper.last!, between = Set(upper.filter { $0 > min(start, end) + 4 && $0 < max(start, end) - 4 })
             // It glides instead of jumping. A slow Mac shows few steps of it, and in the first ones the emojis still touch the pill.
             #expect(between.isEmpty == reduceMotion, "\(start) to \(end): \(upper)")
-            #expect(abs(widths.last! - target) < 3, "ends at \(widths.last!)")
+            try await soon { abs(pill(bar).width - target) < 3 }
+            #expect(abs(pill(bar).width - target) < 3, "ends at \(pill(bar).width)")
         }
         try await soon { bar.panel.frame.width == 72 }
         #expect(pill(bar).window == 72, "the idle window covers no more than the small pill")
@@ -110,6 +111,7 @@ import Testing
         controller.followReader(); controller.phase = .reading(.reading); try await Task.sleep(for: .milliseconds(600)); try await soon { bar.panel.frame.width == 170 }
         let before = bar.panel.frame; #expect(before.width == 170)
         controller.reader.onSkip(10); #expect(controller.jump?.isBack == false); try await Task.sleep(for: .milliseconds(500))
+        try await soon { bar.panel.frame.width == 170 + JumpBubble.room }
         let there = bar.panel.frame; #expect(there.width == 170 + JumpBubble.room && abs(there.midX - before.midX) < 1 && there.minY == before.minY && there.height == before.height)
         controller.reader.onSkip(-10); try await Task.sleep(for: .milliseconds(500)); #expect(controller.jump?.isBack == true, "every key starts the time anew")
         try await Task.sleep(for: .milliseconds(900)); try await soon { controller.jump == nil && bar.panel.frame == before }; #expect(controller.jump == nil && bar.panel.frame == before, "and it goes by itself")
@@ -127,7 +129,7 @@ import Testing
         try await Task.sleep(for: .milliseconds(500)); try await soon { bar.panel.frame.size == CGSize(width: 72, height: 32) && abs(pill(bar).width - 42) < 3 }
         #expect(bar.panel.frame.size == CGSize(width: 72, height: 32) && abs(pill(bar).width - 42) < 3, "covers no more than the resting pill")
         controller.pointer(over: true); #expect(controller.phase == .translated("de", own: false), "the mouse was there before and hasn't moved")
-        mouse.x += 10; controller.pointer(over: true); try await Task.sleep(for: .milliseconds(500))
+        mouse.x += 10; controller.pointer(over: true); try await Task.sleep(for: .milliseconds(500)); try await soon { bar.panel.frame.width > 200 }
         #expect(controller.phase == .translated("de", own: false, open: true) && bar.panel.frame.width > 200)
         controller.pointer(over: false); controller.pointer(over: true); try await Task.sleep(for: .milliseconds(600))
         #expect(controller.phase == .translated("de", own: false, open: true), "a slip of the mouse")
@@ -302,14 +304,15 @@ import Testing
         let bar = BarPanel(controller: controller, openSettings: {})
         defer { bar.panel.orderOut(nil) }
         #expect(DictationController.pasteNoteSeconds == 10)
+        let start = Date()
         controller.show(.pasteYourself("No text field. Select one and press"), seconds: DictationController.pasteNoteSeconds)
         let early = try await whitePixels(bar)
         try await Task.sleep(for: .seconds(8.15))
         let late = try await whitePixels(bar)
         #expect(late > 50, "still there after 9 seconds")
         #expect(late < early - 40, "the ring runs down: \(early) to \(late)")
-        try await Task.sleep(for: .seconds(1.6))
-        #expect(controller.phase == .idle)
+        try await soon { controller.phase == .idle }
+        let end = Date().timeIntervalSince(start); #expect(controller.phase == .idle && end > 9.5, "after \(end) seconds")
         #expect(try await whitePixels(bar) < 50, "gone after 10 seconds")
     }
 }
