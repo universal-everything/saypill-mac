@@ -12,17 +12,28 @@ public enum Screenshots {
         let settings = Settings(store: store, folder: temp)
         settings.dictionary = ["SayPill", "Siobhan", "Köpenicker"]; settings.corrections = [Correction(heard: "my email", write: "tom@example.com")]
 
-        func bar(_ phase: DictationController.Phase) -> BarView {
+        func bar(_ phase: DictationController.Phase, _ output: Output = Output()) -> BarView {
             let c = DictationController(settings: settings)
             for v in [0.1, 0.3, 0.7, 0.9, 0.5, 0.2, 0.4, 0.8, 1, 0.6, 0.3, 0.5, 0.2, 0.1] as [Float] { c.meter.push(v) }
             if case .pasteYourself = phase { c.show(phase, seconds: 7.5) } else { c.phase = phase }
+            c.output = output
             return BarView(controller: c)
         }
-        let email = "Hi Anna,\n\nThanks for the draft. I like the new structure, and the second chapter is much clearer now.\n\nOn another topic, the office is closed on Friday. Could you move your meetings to Thursday?\n\nBest regards,\nTom"
-        let message = window("New Message", size: CGSize(width: 600, height: 330)) {
+        // Each feature in one picture: what is said or heard, the window, and the pill.
+        let email = "Hi Anna,\n\nThanks for the draft. I like the new structure, and the second chapter is much clearer now.\n\nBest regards,\nTom"
+        let message = window("New Message", size: CGSize(width: 600, height: 210)) {
             Text(email).font(.system(size: 15)).lineSpacing(3).padding(24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(Color(nsColor: .textBackgroundColor))
         }
-        try save(backdrop { VStack(spacing: 34) { picture(message); bar(.recording(handsFree: true)).fixedSize().scaleEffect(1.25) } }, folder.appendingPathComponent("dictation.png"))
+        try save(feature("person.wave.2.fill", "“hi Anna um thanks for the draft I like the new structure uh and the second chapter is much clearer now best regards Tom”", picture(message), bar(.recording(handsFree: true))), folder.appendingPathComponent("dictation.png"))
+
+        let languages: Set = ["en", "es", "fr", "de"]
+        let page = window("News", size: CGSize(width: 600, height: 186)) { SpanishPage() }
+        var heard = Output(reading: ReadingTranslation(from: "es", to: "en", isOn: true, canStop: true), recent: [], usual: ["en", "de", "fr"], available: languages); heard.name(true)
+        try save(feature("speaker.wave.2.fill", "“From Saturday, the market is back on the main square.”", picture(page), bar(.reading(.reading), heard)), folder.appendingPathComponent("reading.png"))
+
+        let chat = window("María", size: CGSize(width: 600, height: 146)) { SpanishChat() }
+        var written = Output(recent: ["es"], usual: ["fr", "de"], available: languages); written.find("es"); written.toggleRow()
+        try save(feature("person.wave.2.fill", "“Yes, I’ll be there at eight, and I’m bringing cake!”", picture(chat), bar(.recording(handsFree: true), written)), folder.appendingPathComponent("translation.png"))
 
         func state(_ phase: DictationController.Phase, _ text: String) -> some View {
             HStack(spacing: 26) {
@@ -36,6 +47,7 @@ public enum Screenshots {
                 state(.recording(handsFree: false), "Hold Fn and talk")
                 state(.recording(handsFree: true), "Tap Fn twice for hands-free")
                 state(.working, "Turning speech into text")
+                state(.translated("es", own: false, open: true), "Translated? Your own words are one click away")
                 state(.reading(.reading), "Reading your screen to you")
                 state(.pasteYourself("Couldn’t type here. Click a text field and paste:"), "No text field? Nothing gets lost")
             }
@@ -65,7 +77,7 @@ public enum Screenshots {
         for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
             let c = DictationController(settings: settings)
             let shot = window("SayPill", size: CGSize(width: 640, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
-            try save(backdrop { picture(shot) }, folder.appendingPathComponent("settings-\(page.rawValue.lowercased()).png"))
+            try save(backdrop { picture(shot) }, folder.appendingPathComponent("settings-\(page).png"))
         }
     }
 
@@ -78,6 +90,20 @@ public enum Screenshots {
         let settings = Settings(store: store, folder: temp), language = Bundle.main.preferredLocalizations.first ?? "en"
         try save(backdrop { picture(window("SayPill", size: CGSize(width: 640, height: 610)) { SettingsView(controller: DictationController(settings: settings), page: page) }) }, folder.appendingPathComponent("\(name)-\(language).png"))
         if page == .emojis { try save(picture(window("SayPill", size: CGSize(width: 640, height: 1330)) { EmojisView(settings: settings) }).padding(30).background(Color(white: 0.9)), folder.appendingPathComponent("\(name)-\(language)-all.png")) }
+    }
+    /// What someone says or hears is above the window, and the pill below it.
+    @MainActor private static func feature(_ icon: String, _ said: String, _ window: some View, _ bar: BarView) -> some View {
+        backdrop {
+            VStack(spacing: 26) {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(LanguageTag.color).frame(width: 28, height: 21)
+                    Text(said).font(.system(size: 16, weight: .medium)).lineSpacing(2).foregroundStyle(.black.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
+                }.padding(.horizontal, 18).padding(.vertical, 14).background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.white.opacity(0.92)))
+                    .frame(maxWidth: 600, alignment: .leading)
+                window
+                bar.fixedSize().scaleEffect(1.25, anchor: .top).padding(.bottom, 22)
+            }
+        }
     }
     @MainActor private static func picture(_ image: NSImage) -> some View {
         Image(nsImage: image).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -112,6 +138,32 @@ public enum Screenshots {
         let image = host.bitmapImageRepForCachingDisplay(in: host.bounds)!
         host.cacheDisplay(in: host.bounds, to: image)
         try image.representation(using: .png, properties: [:])!.write(to: url)
+    }
+}
+
+/// A page in another language, with the line below the words that are read.
+private struct SpanishPage: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: "Los sábados, mercado").font(.system(size: 23, weight: .bold)).padding(.bottom, 4)
+            Text(verbatim: "Desde el sábado, el mercado estará otra vez en la plaza mayor.").overlay(alignment: .bottomLeading) {
+                GeometryReader { g in Capsule().fill(Color(nsColor: ReadingLine.color)).frame(width: g.size.width * 0.62, height: 3.5).offset(y: g.size.height + 1) }
+            }.overlay(alignment: .bottomLeading) {
+                Image(systemName: "cursorarrow").font(.system(size: 22, weight: .medium)).foregroundStyle(.black).shadow(color: .white, radius: 1).offset(x: 52, y: 20)
+            }
+            Text(verbatim: "Habrá fruta, pan y flores de los pueblos de la región.")
+            Text(verbatim: "Abre a las ocho y cierra a las dos de la tarde.")
+        }.font(.system(size: 17)).foregroundStyle(.black.opacity(0.88)).padding(26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(.white)
+    }
+}
+
+/// A chat in another language.
+private struct SpanishChat: View {
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(verbatim: "¿Vienes a cenar esta noche?").foregroundStyle(.black.opacity(0.88)).padding(.horizontal, 15).padding(.vertical, 9).background(Capsule().fill(Color(white: 0.92))).frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: "Sí, llego a las ocho, ¡y llevo tarta!").foregroundStyle(.white).padding(.horizontal, 15).padding(.vertical, 9).background(Capsule().fill(LanguageTag.color)).frame(maxWidth: .infinity, alignment: .trailing)
+        }.font(.system(size: 16)).padding(26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(.white)
     }
 }
 
