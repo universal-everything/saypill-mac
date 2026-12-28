@@ -83,5 +83,29 @@ import Testing
         "Sarah at monday.com is my contact.", "Peter at stripe.com said yes.", "The team at stripe.com is great.", "Shop at apple.com", "More at example.org", "Please contact our support team at apple.com.", "Send an email to the team at stripe.com.", "We looked at node.js at work.", "Schau mal auf saypill.com.", "Er arbeitet bei booking.com.", "We met at 2.15 at home.", "I was at home.Then I left.", "See www.gmail.com for the email.", "Meet me at the station.", "",
     ]) func leavesTheRest(_ text: String) { #expect(SpokenEmail.apply(to: text) == text) }
 
+    /// What the models wrote in other languages: the word for the sign sticks to the name or to the provider.
+    @Test(arguments: [
+        ("Můj e-mail je mariazavináč.gmail.com", "Můj e-mail je maria@gmail.com"), ("Pošlete to na infozavináčexample.com", "Pošlete to na info@example.com"), ("Moja adresa je Tomas zavináčoutlook.com.", "Moja adresa je tomas@outlook.com."),
+        ("Az email címem Anna.bergkukat gmail.com", "Az email címem anna.berg@gmail.com"), ("Írjon ide, Júlia kukacjahu.com", "Írjon ide, julia@yahoo.com"), ("Mój adres to tomasmałpaoutlook.com", "Mój adres to tomas@outlook.com"),
+        ("Mijn e-mail is mariaapenstaartje@gmail.com", "Mijn e-mail is maria@gmail.com"), ("Mijn adres is thomas@penstaartjeoutlook.com.", "Mijn adres is thomas@outlook.com."), ("Mon adresse est anna.bergarobase gmail.com", "Mon adresse est anna.berg@gmail.com"),
+        ("La mia email è mariachiocciola gmail.com", "La mia email è maria@gmail.com"), ("Min e-post är anna.bergsnabela gmail.com.", "Min e-post är anna.berg@gmail.com."), ("Min e-mail er Mariasnabel at email.com", "Min e-mail er maria@gmail.com"),
+        ("Pišite na lauraafna.hotmail.com", "Pišite na laura@hotmail.com"), ("Moj naslov je Tomas Afna Outlook Pikacom.", "Moj naslov je tomas@outlook.com."), ("Môj e-mail je Anna bodkaberg zavináč gmail bodkacom.", "Môj e-mail je anna.berg@gmail.com."),
+        ("Scrieți la infoarondexample.com.", "Scrieți la info@example.com."), ("Rašykite adresu Julia eta yaho.com", "Rašykite adresu julia@yahoo.com"), ("Moj e-mail je maria atgmail.com", "Moj e-mail je maria@gmail.com"), ("Kirjoita osoitteeseen julia.jahu.com.", "Kirjoita osoitteeseen julia@yahoo.com."),
+        ("Lähetä se osoitteeseen info at example.com.", "Lähetä se osoitteeseen info@example.com."), ("Το email μου είναι mariapapaki gmail.com", "Το email μου είναι maria@gmail.com"), ("Địa chỉ của tôi là thomas a còng outlook com", "Địa chỉ của tôi là thomas@outlook.com"),
+        // The name stays in its own letters: nobody knows how it is spelled in the address.
+        ("Моя почта Мария собака джемейл.ком.", "Моя почта мария@gmail.com."), ("Напишите на Юлия собакаяху точка ком.", "Напишите на юлия@yahoo.com."), ("제 이메일은 마리아골뱅이지메일닷컴이에요.", "제 이메일은 마리아@gmail.com이에요."), ("인포골뱅이example.com으로 연락 주세요.", "info@example.com으로 연락 주세요."),
+        ("メールアドレスはアナ.ペルアットマークgmail.comです。", "メールアドレスはアナ.ペル@gmail.comです。"),
+    ]) func otherLanguages(_ heard: String, _ right: String) { #expect(SpokenEmail.apply(to: heard) == right) }
+    @Test(arguments: [
+        "Una arroba de patatas cuesta poco en example.com.", "Наша собака example.com не читает.", "Купил корм для собаки на example.com.", "Собака лает на example.com.", "Ta małpa jest znana z example.com.", "Egy kukac van az almában, írja az example.com.",
+        "La chiocciola è lenta. Leggi example.com.", "Kúpil som zavináč na example.com.", "Πήγα με το παπάκι στο example.com.", "어제 골뱅이 example.com에서 주문했어요.", "Il a parlé à Paul et gmail.com est tombé en panne.", "Marie et outlook.com, c'est une longue histoire.", "Моя почта на gmail.com не работает.",
+        // Not certain: "ana" or "an", "Thomas" or "Thoma", "Martin" or "tiền", and a company nobody can spell.
+        "Mi correo es anarroba gmail.com.", "Min adresse er Thomasnabela outlook.com", "Ma tiền a còng gmail com", "Отправьте на Мартин собакаэкземпл точка ком.", "Stuur het naar martijnapenstaartjexample.org",
+    ]) func animalsStay(_ text: String) { #expect(SpokenEmail.apply(to: text) == text) }
+    @Test func staysQuick() {
+        let text = String(repeating: "Наша собака любит гулять, a una arroba de trigo pesa once kilos. メールはアットマークで。 Mój kot i małpa z example.com. ", count: 2_200), start = Date()
+        #expect(SpokenEmail.apply(to: text) == text); #expect(Date().timeIntervalSince(start) < 10)
+    }
+
     @Test func yourOwnAddressStays() { #expect(SpokenEmail.apply(to: "Write to Daniel.V@Example.com.", keep: ["Daniel.V@Example.com"]) == "Write to Daniel.V@Example.com.") }
 }
