@@ -15,6 +15,8 @@ import Testing
         } }
         return count
     }
+    /// GitHub's Mac can take much longer for the same movement. Whether it ended right is checked after this.
+    private func soon(_ isThere: () -> Bool) async throws { for _ in 0..<500 where !isThere() { try await Task.sleep(for: .milliseconds(10)) } }
     @Test func waveformAppearsAndMovesWithTheVoice() async throws {
         let name = "saypill-bar-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -60,7 +62,7 @@ import Testing
         let bar = BarPanel(controller: controller, openSettings: {})
         defer { bar.panel.orderOut(nil) }
         bar.reduceMotion = { reduceMotion }
-        try await Task.sleep(for: .milliseconds(400))
+        try await Task.sleep(for: .milliseconds(400)); try await soon { bar.panel.frame.width == 72 }
         #expect(abs(pill(bar).width - 42) < 3 && pill(bar).window == 72)
         for (phase, target) in [(DictationController.Phase.recording(handsFree: false), 124.0), (.recording(handsFree: true), 184), (.idle, 42)] {
             let start = pill(bar).upper
@@ -77,6 +79,7 @@ import Testing
             #expect(between.isEmpty == reduceMotion, "\(start) to \(end): \(upper)")
             #expect(abs(widths.last! - target) < 3, "ends at \(widths.last!)")
         }
+        try await soon { bar.panel.frame.width == 72 }
         #expect(pill(bar).window == 72, "the idle window covers no more than the small pill")
     }
     @Test func theRowOfLanguagesOpensAndCloses() async throws {
@@ -87,14 +90,14 @@ import Testing
         defer { bar.panel.orderOut(nil) }
         var output = Output(recent: ["es"], usual: ["de", "ja"], available: ["es", "de", "ja"])
         controller.output = output; controller.phase = .recording(handsFree: false)
-        try await Task.sleep(for: .milliseconds(700))
+        try await Task.sleep(for: .milliseconds(700)); try await soon { bar.panel.frame.height == 44 + EmojiRow.height }
         let bottom = bar.panel.frame.minY, low = bar.panel.frame.height
         output.find("de"); output.toggle(); controller.output = output
-        try await Task.sleep(for: .milliseconds(700))
+        try await Task.sleep(for: .milliseconds(700)); try await soon { bar.panel.frame.height == low + LanguageRow.height + 4 && abs(pill(bar, below: 1).width - (BarView.pillSize(for: controller.phase, output: output).width - 6)) < 3 }
         #expect(bar.panel.frame.height == low + LanguageRow.height + 4 && bar.panel.frame.minY == bottom && bar.panel.frame.width >= LanguageRow.width(output))
         #expect(abs(pill(bar, below: 1).width - (BarView.pillSize(for: controller.phase, output: output).width - 6)) < 3 && abs(pill(bar, below: 1).offset) < 1.5)
         output.close(); controller.output = output; controller.phase = .working
-        try await Task.sleep(for: .milliseconds(700))
+        try await Task.sleep(for: .milliseconds(700)); try await soon { bar.panel.frame.height == low - EmojiRow.height && abs(pill(bar).width - 124) < 3 }
         #expect(bar.panel.frame.height == low - EmojiRow.height && abs(pill(bar).width - 124) < 3, "the emojis are only there while someone talks")
     }
     /// The arrow keys while something is read: a small bubble on the side they go to. The pill itself doesn't move.
@@ -104,12 +107,12 @@ import Testing
         defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
         let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
         defer { bar.panel.orderOut(nil) }
-        controller.followReader(); controller.phase = .reading(.reading); try await Task.sleep(for: .milliseconds(600))
+        controller.followReader(); controller.phase = .reading(.reading); try await Task.sleep(for: .milliseconds(600)); try await soon { bar.panel.frame.width == 170 }
         let before = bar.panel.frame; #expect(before.width == 170)
         controller.reader.onSkip(10); #expect(controller.jump?.isBack == false); try await Task.sleep(for: .milliseconds(500))
         let there = bar.panel.frame; #expect(there.width == 170 + JumpBubble.room && abs(there.midX - before.midX) < 1 && there.minY == before.minY && there.height == before.height)
         controller.reader.onSkip(-10); try await Task.sleep(for: .milliseconds(500)); #expect(controller.jump?.isBack == true, "every key starts the time anew")
-        try await Task.sleep(for: .milliseconds(900)); #expect(controller.jump == nil && bar.panel.frame == before, "and it goes by itself")
+        try await Task.sleep(for: .milliseconds(900)); try await soon { controller.jump == nil && bar.panel.frame == before }; #expect(controller.jump == nil && bar.panel.frame == before, "and it goes by itself")
         controller.reader.onSkip(10); controller.reader.onChange(.stopped); #expect(controller.jump == nil && controller.phase == .idle)
     }
     /// After a translation, only the small pill is there. It grows under the mouse and shrinks when the mouse leaves.
@@ -121,14 +124,14 @@ import Testing
         defer { bar.panel.orderOut(nil) }
         var mouse = CGPoint(x: 500, y: 500); controller.mouse = { mouse }
         controller.showTranslated("de", own: false)
-        try await Task.sleep(for: .milliseconds(500))
+        try await Task.sleep(for: .milliseconds(500)); try await soon { bar.panel.frame.size == CGSize(width: 72, height: 32) && abs(pill(bar).width - 42) < 3 }
         #expect(bar.panel.frame.size == CGSize(width: 72, height: 32) && abs(pill(bar).width - 42) < 3, "covers no more than the resting pill")
         controller.pointer(over: true); #expect(controller.phase == .translated("de", own: false), "the mouse was there before and hasn't moved")
         mouse.x += 10; controller.pointer(over: true); try await Task.sleep(for: .milliseconds(500))
         #expect(controller.phase == .translated("de", own: false, open: true) && bar.panel.frame.width > 200)
         controller.pointer(over: false); controller.pointer(over: true); try await Task.sleep(for: .milliseconds(600))
         #expect(controller.phase == .translated("de", own: false, open: true), "a slip of the mouse")
-        controller.pointer(over: false); try await Task.sleep(for: .milliseconds(1000))
+        controller.pointer(over: false); try await Task.sleep(for: .milliseconds(1000)); try await soon { bar.panel.frame.width == 72 }
         #expect(controller.phase == .translated("de", own: false) && bar.panel.frame.width == 72)
         controller.dismissNotice(); #expect(controller.phase == .idle)
         // It goes away by itself, also if macOS never says that the mouse has left. While the mouse moves on it, it stays.
@@ -147,14 +150,14 @@ import Testing
         let settings = Settings(store: store, folder: folder), controller = DictationController(settings: settings)
         let bar = BarPanel(controller: controller, openSettings: {})
         defer { bar.panel.orderOut(nil) }
-        func visible() async throws -> Bool { try await Task.sleep(for: .milliseconds(400)); return bar.panel.isVisible }
-        #expect(try await visible())
-        settings.showBar = false; #expect(try await !visible())
-        controller.phase = .recording(handsFree: false); #expect(try await visible())
-        controller.phase = .idle; #expect(try await !visible())
-        controller.show("Hello", seconds: 5); #expect(try await visible())
-        controller.dismissNotice(); #expect(try await !visible())
-        settings.showBar = true; #expect(try await visible())
+        func isVisible(_ wanted: Bool) async throws -> Bool { try await Task.sleep(for: .milliseconds(400)); try await soon { bar.panel.isVisible == wanted }; return bar.panel.isVisible == wanted }
+        #expect(try await isVisible(true))
+        settings.showBar = false; #expect(try await isVisible(false))
+        controller.phase = .recording(handsFree: false); #expect(try await isVisible(true))
+        controller.phase = .idle; #expect(try await isVisible(false))
+        controller.show("Hello", seconds: 5); #expect(try await isVisible(true))
+        controller.dismissNotice(); #expect(try await isVisible(false))
+        settings.showBar = true; #expect(try await isVisible(true))
     }
     /// Real mouse events on the X of the ⌘V note: quick and slow clicks, in the middle and near the edge, also with a small slip.
     @Test func closeButtonAlwaysWorks() async throws {
@@ -200,6 +203,7 @@ import Testing
         }
         for phase in [DictationController.Phase.recording(handsFree: true), .reading(.reading), .reading(.paused)] {
             controller.phase = phase; try await Task.sleep(for: .milliseconds(600)); let width = bar.panel.frame.width, edge = (width - BarView.pillSize(for: phase).width) / 2
+            try await soon { light(edge + 22 - 9) < 0.4 && light(width - edge - 22 + 9) > 0.95 }
             #expect(light(edge + 22 - 9) < 0.4 && light(width - edge - 22 + 9) > 0.95, "\(phase): grey on the left, white on the right")
         }
         controller.phase = .idle
@@ -213,7 +217,7 @@ import Testing
         defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
         var typed: [String] = []; controller.insert = { text, _ in typed.append(text); return .inserted }
         controller.mouse = { .zero }; bar.coverAfter = 60
-        controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600))
+        controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600)); try await soon { bar.panel.frame.width == EmojiRow.width + 6 }
         let window = bar.panel.frame.size, left = (window.width - EmojiRow.width) / 2 + 4
         #expect(window == CGSize(width: EmojiRow.width + 6, height: 44 + EmojiRow.height))
         func click(_ x: CGFloat) async throws {
@@ -244,7 +248,7 @@ import Testing
         #expect(sky.isVisible && sky.ignoresMouseEvents && !sky.isKeyWindow && sky.frame.contains(spot))
         controller.risen.send(Rising(emoji: "🎉", from: CGPoint(x: spot.x + 60, y: spot.y))); try await Task.sleep(for: .milliseconds(250)); let high = seen()
         #expect(low > high && high >= 0, "it moves up: \(low) to \(high)")
-        try await Task.sleep(for: .milliseconds(1100)); #expect(!sky.isVisible && sky.contentView?.subviews.isEmpty != false, "nothing is left over")
+        try await Task.sleep(for: .milliseconds(1100)); try await soon { !sky.isVisible }; #expect(!sky.isVisible && sky.contentView?.subviews.isEmpty != false, "nothing is left over")
         #expect(RisingEmoji.look(1).opacity == 0 && RisingEmoji.look(0).up == 0 && RisingEmoji.look(0.5, reduceMotion: true).up == 0)
         // Emojis that wait make the pill wider.
         let free = DictationController.Phase.recording(handsFree: true); var output = Output(), widths: [CGFloat] = []
@@ -273,7 +277,7 @@ import Testing
         try await until(true); try await film("down"); for _ in 0..<60 where bar.panel.frame.size != narrow { try await Task.sleep(for: .milliseconds(20)) }
         #expect(bar.panel.frame.size == narrow && bar.panel.frame.minY == open.minY && bar.panel.frame.midX == open.midX, "the pill is where the emojis were: \(bar.panel.frame), \(open)")
         // With the mouse on it, the emojis come back right under the mouse.
-        mouse = CGPoint(x: open.midX, y: open.minY + 17); try await until(false); try await film("up"); try await Task.sleep(for: .milliseconds(500))
+        mouse = CGPoint(x: open.midX, y: open.minY + 17); try await until(false); try await film("up"); try await Task.sleep(for: .milliseconds(500)); try await soon { bar.panel.frame == open }
         #expect(bar.panel.frame == open && bar.cover?.isCovered == false, "they stay while the mouse is there")
         try await Task.sleep(for: .milliseconds(900)); #expect(bar.cover?.isCovered == false)
         mouse = CGPoint(x: -500, y: -500); let left = Date(); try await until(true)
