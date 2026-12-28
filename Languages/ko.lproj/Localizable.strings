@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "텍스트를 가리키면 SayPill이 읽어 줍니다. 추가 기능이며, 나중에 설정에서 켜도 됩니다.";
 "Point at it, then press `%@` and `%@`" = "글을 가리키고 `%@` 및 `%@` 누르기";
 "Practice text" = "연습용 텍스트";
-"Preparing the speech model…" = "음성 모델 준비 중…";
+"SayPill is getting ready. This can take a minute." = "SayPill을 준비 중입니다. 1분 정도 걸릴 수 있습니다.";
 "Press `%@` and `%@`" = "`%@` 및 `%@` 누르기";
 "Press `Esc`" = "`Esc` 누름";
 "Press `←` or `→` while it reads" = "읽는 동안 `←` 또는 `→` 누르기";

@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Посочете някакъв текст и SayPill ви го прочита. Това е допълнителна функция. Може да я включите и по-късно в настройките.";
 "Point at it, then press `%@` and `%@`" = "Посочете го, после натиснете `%@` и `%@`";
 "Practice text" = "Пробен текст";
-"Preparing the speech model…" = "Подготовка на речевия модел…";
+"SayPill is getting ready. This can take a minute." = "SayPill се подготвя. Може да отнеме минута.";
 "Press `%@` and `%@`" = "Натиснете `%@` и `%@`";
 "Press `Esc`" = "Натиснете `Esc`";
 "Press `←` or `→` while it reads" = "Натиснете `←` или `→` по време на четенето";

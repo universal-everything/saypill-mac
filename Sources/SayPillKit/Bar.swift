@@ -69,7 +69,7 @@ public struct BarView: View {
     }
     /// The round end of the pill needs more room next to something with corners.
     private static let edge: CGFloat = 7
-    private static var preparing: String { String(localized: "Preparing the speech model…") }
+    static var preparing: String { String(localized: "SayPill is getting ready. This can take a minute.") }
     private static var noSound: String { String(localized: "No sound from the microphone") }
     private static var noScreen: String { String(localized: "SayPill isn’t allowed to see the screen") }
     private static var allow: String { String(localized: "Allow…") }

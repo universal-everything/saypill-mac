@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "أشر إلى أي نص، فيقرأه لك SayPill. هذه ميزة إضافية. يمكنك أيضًا تشغيلها لاحقًا في الإعدادات.";
 "Point at it, then press `%@` and `%@`" = "أشر إليه، ثم اضغط على `%@` و`%@`";
 "Practice text" = "نص للتجربة";
-"Preparing the speech model…" = "جارٍ تحضير نموذج الكلام…";
+"SayPill is getting ready. This can take a minute." = "يجري تجهيز SayPill. قد يستغرق ذلك دقيقة.";
 "Press `%@` and `%@`" = "اضغط على `%@` و`%@`";
 "Press `Esc`" = "اضغط على `Esc`";
 "Press `←` or `→` while it reads" = "اضغط على `←` أو `→` أثناء القراءة";

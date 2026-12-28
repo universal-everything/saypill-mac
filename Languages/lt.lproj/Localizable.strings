@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Užveskite pelę ant bet kokio teksto, ir SayPill jums jį perskaitys. Tai papildoma funkcija. Ją galite įjungti ir vėliau nustatymuose.";
 "Point at it, then press `%@` and `%@`" = "Nurodykite jį ir paspauskite `%@` ir `%@`";
 "Practice text" = "Bandomasis tekstas";
-"Preparing the speech model…" = "Ruošiamas kalbos modelis…";
+"SayPill is getting ready. This can take a minute." = "SayPill ruošiasi. Tai gali užtrukti minutę.";
 "Press `%@` and `%@`" = "Paspauskite `%@` ir `%@`";
 "Press `Esc`" = "Paspauskite `Esc`";
 "Press `←` or `→` while it reads" = "Skaitymo metu paspauskite `←` arba `→`";

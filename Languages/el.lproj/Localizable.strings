@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Δείξτε ένα οποιοδήποτε κείμενο και το SayPill σας το διαβάζει. Είναι προαιρετικό. Μπορείτε να το ενεργοποιήσετε και αργότερα στις Ρυθμίσεις.";
 "Point at it, then press `%@` and `%@`" = "Δείξτε το και πατήστε `%@` και `%@`";
 "Practice text" = "Κείμενο δοκιμής";
-"Preparing the speech model…" = "Προετοιμασία του μοντέλου ομιλίας…";
+"SayPill is getting ready. This can take a minute." = "Το SayPill ετοιμάζεται. Μπορεί να πάρει ένα λεπτό.";
 "Press `%@` and `%@`" = "Πατήστε `%@` και `%@`";
 "Press `Esc`" = "Πατήστε `Esc`";
 "Press `←` or `→` while it reads" = "Πατήστε `←` ή `→` κατά την ανάγνωση";
