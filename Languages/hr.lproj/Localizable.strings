@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nije povezan)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: ovaj jezik treba drugi govorni model. Dok ne bude spreman, ništa se ne mijenja.";
 "%@ needs its own voice" = "%@: potreban je zaseban glas";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Najprije premjestite SayPill.** Zatvorite SayPill, povucite ga u mapu Aplikacije i otvorite ga odande. Inače bi vaš Mac mogao zaboraviti što ovdje dozvolite.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nije na popisu?** Kliknite `+` ispod popisa, a zatim odaberite **SayPill** u mapi Aplikacije.";
@@ -28,6 +29,7 @@
 "App" = "Aplikacija";
 "App language" = "Jezik aplikacije";
 "Are you coming tonight?" = "Dolaziš li večeras?";
+"Automatic recognizes these languages: %@." = "„Automatski“ prepoznaje ove jezike: %@.";
 "Automatic" = "Automatski";
 "Automatic (%@)" = "Automatski (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automatski” je mikrofon koji koristi vaš Mac. SayPill ga koristi i ako odabrani nije povezan.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kad je tekst dulji od prozora, SayPill sam lista dalje.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kad počnete diktirati, SayPill pogleda poruke u prozoru u koji pišete. Ako nije siguran u jezik, ne prevodi.";
 "Where your text goes" = "Kamo ide vaš tekst";
+"Which language do you speak?" = "Kojim jezikom govorite?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez njega se ništa ne gubi: SayPill kopira vaš tekst, a vi sami pritisnete `⌘V`.";
 "Write emojis" = "Piši emojije";
 "Writing…" = "Pišem…";

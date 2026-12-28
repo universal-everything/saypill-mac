@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (mhux imqabbad)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: din il-lingwa teħtieġ mudell tad-diskors ieħor. Sakemm ikun lest, ma jinbidel xejn.";
 "%@ needs its own voice" = "%@: hemm bżonn vuċi għaliha";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**L-ewwel mexxi SayPill.** Oħroġ minn SayPill, kaxkarha fil-folder “Applications” u iftaħha minn hemm. Inkella l-Mac jista’ jinsa dak li tippermetti hawn.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill mhix fil-lista?** Ikklikkja `+` taħt il-lista, imbagħad agħżel **SayPill** fil-folder “Applications”.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Lingwa tal-app";
 "Are you coming tonight?" = "Ġej illejla?";
+"Automatic recognizes these languages: %@." = "“Awtomatiku” jagħraf dawn il-lingwi: %@.";
 "Automatic" = "Awtomatiku";
 "Automatic (%@)" = "Awtomatiku (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Awtomatiku” huwa l-mikrofonu li juża l-Mac tiegħek. SayPill tużah ukoll jekk dak li tagħżel ma jkunx imqabbad.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Meta test ikun itwal mit-tieqa, SayPill tkompli tiskrollja waħedha.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Meta tibda tiddetta, SayPill tħares lejn il-messaġġi fit-tieqa li qed tikteb fiha. Jekk ma tkunx ċerta mil-lingwa, ma tittraduċix.";
 "Where your text goes" = "Fejn imur it-test tiegħek";
+"Which language do you speak?" = "Liema lingwa titkellem?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Mingħajru, xejn ma jintilef: SayPill tikkopja t-test tiegħek, u int tagħfas `⌘V`.";
 "Write emojis" = "Ikteb emojis";
 "Writing…" = "Qed nikteb…";

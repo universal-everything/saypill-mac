@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (não ligado)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: esta língua precisa de outro modelo de voz. Até estar pronto, nada muda.";
 "%@ needs its own voice" = "%@ precisa de uma voz própria";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Mova primeiro o SayPill.** Saia do SayPill, arraste-o para a pasta Aplicações e abra-o a partir daí. Caso contrário, o Mac pode esquecer o que permitir aqui.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**O SayPill não aparece na lista?** Clique em `+` por baixo da lista e escolha **SayPill** na pasta Aplicações.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Idioma da app";
 "Are you coming tonight?" = "Vens hoje à noite?";
+"Automatic recognizes these languages: %@." = "“Automático” reconhece estas línguas: %@.";
 "Automatic" = "Automático";
 "Automatic (%@)" = "Automático (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Automático” é o microfone que o seu Mac usa. O SayPill também o usa se o escolhido não estiver ligado.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Quando um texto não cabe na janela, o SayPill avança sozinho.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Quando começa a ditar, o SayPill olha para as mensagens na janela em que escreve. Se não tiver a certeza do idioma, não traduz.";
 "Where your text goes" = "Para onde vai o seu texto";
+"Which language do you speak?" = "Que língua fala?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Sem ele, nada se perde: o SayPill copia o seu texto e basta premir `⌘V`.";
 "Write emojis" = "Escrever emojis";
 "Writing…" = "A escrever…";

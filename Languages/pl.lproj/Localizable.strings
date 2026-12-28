@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (niepodłączony)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: ten język wymaga innego modelu mowy. Dopóki nie będzie gotowy, nic się nie zmieni.";
 "%@ needs its own voice" = "%@: potrzebny osobny głos";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Najpierw przenieś SayPill.** Zakończ SayPill, przeciągnij go do folderu Aplikacje i otwórz stamtąd. Inaczej Mac może zapomnieć, na co tu zezwolisz.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Nie ma SayPill na liście?** Kliknij `+` pod listą, a potem wybierz **SayPill** w folderze Aplikacje.";
@@ -28,6 +29,7 @@
 "App" = "Aplikacja";
 "App language" = "Język aplikacji";
 "Are you coming tonight?" = "Przyjdziesz dziś wieczorem?";
+"Automatic recognizes these languages: %@." = "„Automatycznie” rozpoznaje te języki: %@.";
 "Automatic" = "Automatycznie";
 "Automatic (%@)" = "Automatycznie (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automatycznie” oznacza mikrofon, którego używa Twój Mac. SayPill używa go też, gdy wybrany nie jest podłączony.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Gdy tekst nie mieści się w oknie, SayPill sam przewija dalej.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Gdy zaczynasz dyktować, SayPill patrzy na wiadomości w oknie, w którym piszesz. Jeśli nie ma pewności co do języka, nie tłumaczy.";
 "Where your text goes" = "Dokąd trafia Twój tekst";
+"Which language do you speak?" = "W jakim języku mówisz?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez niego nic nie przepada: SayPill kopiuje Twój tekst, a Ty naciskasz `⌘V`.";
 "Write emojis" = "Pisz emoji";
 "Writing…" = "Piszę…";

@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (δεν είναι συνδεδεμένο)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: αυτή η γλώσσα χρειάζεται άλλο μοντέλο ομιλίας. Μέχρι να είναι έτοιμο, δεν αλλάζει τίποτα.";
 "%@ needs its own voice" = "%@: χρειάζεται δική του φωνή";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Μετακινήστε πρώτα το SayPill.** Τερματίστε το SayPill, σύρετέ το στον φάκελο «Εφαρμογές» και ανοίξτε το από εκεί. Διαφορετικά, το Mac μπορεί να ξεχάσει όσα επιτρέπετε εδώ.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Δεν είναι το SayPill στη λίστα;** Κάντε κλικ στο `+` κάτω από τη λίστα και επιλέξτε **SayPill** στον φάκελο «Εφαρμογές».";
@@ -28,6 +29,7 @@
 "App" = "Εφαρμογή";
 "App language" = "Γλώσσα εφαρμογής";
 "Are you coming tonight?" = "Θα έρθεις απόψε;";
+"Automatic recognizes these languages: %@." = "Η επιλογή «Αυτόματα» αναγνωρίζει αυτές τις γλώσσες: %@.";
 "Automatic" = "Αυτόματα";
 "Automatic (%@)" = "Αυτόματα (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«Αυτόματα» είναι το μικρόφωνο που χρησιμοποιεί το Mac σας. Το SayPill το χρησιμοποιεί και όταν αυτό που επιλέξατε δεν είναι συνδεδεμένο.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Όταν ένα κείμενο δεν χωρά στο παράθυρο, το SayPill κάνει κύλιση μόνο του.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Όταν αρχίζετε να υπαγορεύετε, το SayPill κοιτάζει τα μηνύματα στο παράθυρο στο οποίο γράφετε. Αν δεν είναι σίγουρο για τη γλώσσα, δεν μεταφράζει.";
 "Where your text goes" = "Πού πηγαίνει το κείμενό σας";
+"Which language do you speak?" = "Ποια γλώσσα μιλάτε;";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Χωρίς αυτήν δεν χάνεται τίποτα: το SayPill αντιγράφει το κείμενό σας και πατάτε εσείς `⌘V`.";
 "Write emojis" = "Γραφή emoji";
 "Writing…" = "Γράφει…";

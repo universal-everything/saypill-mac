@@ -480,6 +480,31 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
             settings.language = .de; settings.modelID = "nano"; #expect(settings.language == .de)
         }
     }
+    @Test func theModelFollowsTheLanguage() throws {
+        try fresh { settings, _, _ in
+            let c = DictationController(settings: settings); var here: Set = ["nano"]; c.isHere = { here.contains($0.id) }
+            settings.modelID = "nano"; settings.language = .de
+            @MainActor func now() -> [String] { [settings.modelID, settings.language.rawValue, c.wantedLanguage?.rawValue ?? "-"] }
+            c.speak(.hu); #expect(now() == ["nano", "de", "hu"] && c.wantedModel?.id == "parakeet-ultra-coreml", "nothing changes before the download")
+            c.speak(.ja); #expect(now() == ["nano", "ja", "-"], "another choice drops the one that waits")
+            c.speak(.hu); settings.modelID = "nano"; c.speak(.auto); #expect(now() == ["nano", "auto", "-"])
+            c.speak(.hu); here.insert("parakeet-ultra-coreml"); c.modelArrived(SpeechModel.all[1]); #expect(now() == ["parakeet-ultra-coreml", "hu", "-"])
+            c.speak(.de); #expect(now() == ["parakeet-ultra-coreml", "de", "-"], "the model stays if it knows the language")
+            c.speak(.ja); #expect(now() == ["nano", "ja", "-"])
+            c.speak(.fi); c.speak(.auto); #expect(now() == ["parakeet-ultra-coreml", "auto", "-"], "Automatic keeps the model")
+            here = ["nano"]; c.speak(.ja); c.speak(.hu); c.speak(.ko); here.insert("parakeet-ultra-coreml"); c.modelArrived(SpeechModel.all[1])
+            #expect(now() == ["nano", "ko", "-"], "another choice during the download counts")
+            // In the setup there is no model yet.
+            here = []; c.speak(.ko); #expect(now() == ["nano", "ko", "-"]); c.speak(.sv); #expect(now() == ["parakeet-ultra-coreml", "sv", "-"])
+            c.speak(.ko); c.downloads["nano"] = 0.3; c.speak(.hu); #expect(now() == ["nano", "ko", "hu"], "the first download goes on, and the language waits behind it")
+            // SayPill was closed meanwhile: the choice still waits, or works if the model has arrived.
+            for done in [false, true] {
+                let next = DictationController(settings: settings); next.isHere = { $0.id == "nano" || done }; next.goOnWaiting()
+                #expect(next.wantedLanguage == (done ? nil : .hu) && settings.modelID == (done ? "parakeet-ultra-coreml" : "nano") && settings.waitingLanguage == next.wantedLanguage)
+            }
+            #expect(settings.language == .hu)
+        }
+    }
 }
 
 @Suite @MainActor struct UpdateTests {

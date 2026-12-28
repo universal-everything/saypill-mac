@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (ikke tilsluttet)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@ kræver en anden talemodel. Indtil den er klar, ændres intet.";
 "%@ needs its own voice" = "%@ kræver sin egen stemme";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Flyt SayPill først.** Slut SayPill, træk den til din mappe ”Apps”, og åbn den derfra. Ellers glemmer din Mac måske det, du tillader her.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Er SayPill ikke på listen?** Klik på `+` under listen, og vælg så **SayPill** i din mappe ”Apps”.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Appens sprog";
 "Are you coming tonight?" = "Kommer du i aften?";
+"Automatic recognizes these languages: %@." = "Automatisk genkender disse sprog: %@.";
 "Automatic" = "Automatisk";
 "Automatic (%@)" = "Automatisk (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Automatisk” er den mikrofon, din Mac bruger. SayPill bruger den også, hvis den valgte ikke er tilsluttet.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Når en tekst er længere end vinduet, ruller SayPill selv videre.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Når du begynder at diktere, ser SayPill på beskederne i det vindue, du skriver i. Hvis sproget ikke er sikkert, oversættes der ikke.";
 "Where your text goes" = "Hvor din tekst havner";
+"Which language do you speak?" = "Hvilket sprog taler du?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Uden den går intet tabt: SayPill kopierer din tekst, og du trykker selv på `⌘V`.";
 "Write emojis" = "Skriv emojier";
 "Writing…" = "Skriver…";

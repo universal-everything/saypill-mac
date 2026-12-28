@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nincs csatlakoztatva)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: ehhez a nyelvhez másik beszédmodell kell. Amíg nincs kész, semmi sem változik.";
 "%@ needs its own voice" = "%@: külön hang kell hozzá";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Előbb helyezze át a SayPillt.** Lépjen ki a SayPillből, húzza az Alkalmazások mappába, és onnan nyissa meg. Különben a Mac elfelejtheti, amit itt engedélyez.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Nincs a listában a SayPill?** Kattintson a lista alatt a `+` gombra, majd válassza az Alkalmazások mappában ezt: **SayPill**.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Az app nyelve";
 "Are you coming tonight?" = "Jössz ma este?";
+"Automatic recognizes these languages: %@." = "Az „Automatikus” ezeket a nyelveket ismeri fel: %@.";
 "Automatic" = "Automatikus";
 "Automatic (%@)" = "Automatikus (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "Az „Automatikus” a Mac által használt mikrofon. A SayPill akkor is ezt használja, ha a kiválasztott nincs csatlakoztatva.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Ha a szöveg hosszabb az ablaknál, a SayPill magától továbbgörget.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Amikor diktálni kezd, a SayPill megnézi az üzeneteket abban az ablakban, amelybe ír. Ha nem biztos a nyelvben, nem fordít.";
 "Where your text goes" = "Hová kerül a szövege?";
+"Which language do you speak?" = "Milyen nyelven beszél?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Enélkül sem vész el semmi: a SayPill kimásolja a szövegét, a `⌘V` billentyűket pedig Ön nyomja meg.";
 "Write emojis" = "Emojik írása";
 "Writing…" = "Írás…";

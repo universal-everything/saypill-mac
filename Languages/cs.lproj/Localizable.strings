@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nepřipojeno)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: tento jazyk potřebuje jiný řečový model. Dokud nebude připravený, nic se nezmění.";
 "%@ needs its own voice" = "%@ potřebuje vlastní hlas";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Nejdřív prosím SayPill přesuňte.** Ukončete SayPill, přetáhněte ho do složky Aplikace a otevřete ho odtud. Jinak může Mac zapomenout, co tu povolíte.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill v seznamu není?** Klikněte pod seznamem na `+` a pak vyberte **SayPill** ve složce Aplikace.";
@@ -28,6 +29,7 @@
 "App" = "Aplikace";
 "App language" = "Jazyk aplikace";
 "Are you coming tonight?" = "Přijdeš dnes večer?";
+"Automatic recognizes these languages: %@." = "Možnost Automaticky rozpozná tyto jazyky: %@.";
 "Automatic" = "Automaticky";
 "Automatic (%@)" = "Automaticky (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automaticky“ znamená mikrofon, který používá váš Mac. SayPill ho použije také, když vybraný není připojený.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Když se text nevejde do okna, SayPill ho sám posune dál.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Když začnete diktovat, SayPill se podívá na zprávy v okně, do kterého píšete. Když si jazykem není jistý, nepřekládá.";
 "Where your text goes" = "Kam váš text putuje";
+"Which language do you speak?" = "Jakým jazykem mluvíte?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ani bez něj se nic neztratí: SayPill váš text zkopíruje a `⌘V` stisknete sami.";
 "Write emojis" = "Psát emoji";
 "Writing…" = "Píšu…";

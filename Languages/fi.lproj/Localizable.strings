@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (ei yhdistetty)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: tämä kieli tarvitsee toisen puhemallin. Mikään ei muutu ennen kuin se on valmis.";
 "%@ needs its own voice" = "%@ tarvitsee oman äänen";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Siirrä SayPill ensin.** Lopeta SayPill, vedä se Apit-kansioon ja avaa se sieltä. Muuten Macisi voi unohtaa, mitä sallit tässä.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Eikö SayPill ole luettelossa?** Klikkaa luettelon alla `+` ja valitse sitten **SayPill** Apit-kansiosta.";
@@ -28,6 +29,7 @@
 "App" = "Appi";
 "App language" = "Apin kieli";
 "Are you coming tonight?" = "Tuletko tänä iltana?";
+"Automatic recognizes these languages: %@." = "Automaattinen tunnistaa nämä kielet: %@.";
 "Automatic" = "Automaattinen";
 "Automatic (%@)" = "Automaattinen (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "”Automaattinen” on mikrofoni, jota Macisi käyttää. SayPill käyttää sitä myös, jos valitsemasi ei ole yhdistetty.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kun teksti on ikkunaa pidempi, SayPill vierittää itse eteenpäin.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kun aloitat sanelun, SayPill katsoo viestejä ikkunassa, johon kirjoitat. Jos kieli on epävarma, se ei käännä.";
 "Where your text goes" = "Minne tekstisi menee";
+"Which language do you speak?" = "Mitä kieltä puhut?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilman sitä mitään ei katoa: SayPill kopioi tekstisi, ja sinä painat itse `⌘V`.";
 "Write emojis" = "Kirjoita emojit";
 "Writing…" = "Kirjoitetaan…";

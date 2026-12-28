@@ -34,6 +34,9 @@ public final class DictationController: ObservableObject {
     @Published var missingPair: LanguagePair?
     @Published var downloads: [String: Double] = [:]
     @Published var downloadProblem: String?
+    /// Chosen, but the model for it isn't here yet. Until then, everything stays as it was.
+    @Published private(set) var wantedLanguage: SpokenLanguage? { didSet { settings.waitingLanguage = wantedLanguage } }
+    var isHere: (SpeechModel) -> Bool = { $0.isInstalled }
     /// Allow was clicked for the dictation key since SayPill started.
     @Published var askedForKeys = false
     enum Style: Hashable { case hold, handsFree }
@@ -58,6 +61,7 @@ public final class DictationController: ObservableObject {
     var languages = Languages()
     /// Shows the Read Screen page, or the setup if it is open.
     var showReading: () -> Void = {}
+    var showGeneral: () -> Void = {}
     /// macOS didn't let SayPill give up its old access, so it has to be done by hand.
     @Published var removeByHand = false
     @Published var inputProblem: String?
@@ -152,7 +156,8 @@ public final class DictationController: ObservableObject {
         $output.map(\.takesKeys).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host] m in Task { await host.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } }.store(in: &bag)
-        settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
+        goOnWaiting()
+        settings.$modelID.removeDuplicates().sink { [weak self] id in if id != self?.settings.modelID { self?.wantedLanguage = nil }; self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
         refreshPermissions()
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { if let self, !self.allAllowed || self.watching || self.hotkey?.isRunning == false { self.refreshPermissions() } }
@@ -909,6 +914,22 @@ public final class DictationController: ObservableObject {
         return settings.setup == .done ? String(localized: "Download \(settings.model.name) in Settings") : String(localized: "The speech model is missing")
     }
 
+    /// The user chooses the language, and the model follows. Whoever speaks Hungarian shouldn't have to know which model does.
+    func speak(_ language: SpokenLanguage) {
+        wantedLanguage = nil
+        guard language != .auto, !settings.model.languages.contains(language) else { settings.language = language; return }
+        let able = SpeechModel.all.filter { $0.languages.contains(language) }
+        // Without any model yet, not even on its way, there is nothing to keep: the setup simply downloads the right one.
+        guard let model = able.first(where: isHere) ?? (isHere(settings.model) || downloads[settings.modelID] != nil ? nil : able.first) else { downloadProblem = nil; wantedLanguage = language; return }
+        settings.modelID = model.id; settings.language = language
+    }
+    /// SayPill was closed before the download was finished.
+    func goOnWaiting() { if let waiting = settings.waitingLanguage { speak(waiting) } }
+    func modelArrived(_ model: SpeechModel) {
+        if let wantedLanguage, model.languages.contains(wantedLanguage) { speak(wantedLanguage) } else if settings.modelID == model.id { warmUp(model) }
+    }
+    var wantedModel: SpeechModel? { wantedLanguage.flatMap { l in SpeechModel.all.first { $0.languages.contains(l) } } }
+
     func download(_ model: SpeechModel) {
         guard downloads[model.id] == nil else { return }
         downloads[model.id] = 0
@@ -917,7 +938,7 @@ public final class DictationController: ObservableObject {
             do {
                 try await ModelDownloader.download(model) { value in Task { @MainActor in if self.downloads[model.id] != nil { self.downloads[model.id] = value } } }
                 downloads[model.id] = nil
-                if settings.modelID == model.id { warmUp(model) }
+                modelArrived(model)
                 if model.id == Voice.model.id, settings.readAloud { warmUpVoice() }
                 if let pack = KokoroPack(rawValue: model.id) {
                     await prepare(pack)

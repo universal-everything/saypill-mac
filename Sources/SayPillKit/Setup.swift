@@ -252,6 +252,9 @@ public struct SetupView: View {
     private var model: some View {
         Form {
             Section {
+                LanguagePicker(controller: controller)
+            } header: { Text("Which language do you speak?") } footer: { note("Choose Automatic if you speak more than one language. If you only speak one, choose it here. SayPill then understands short sentences better.") }
+            Section {
                 LabeledContent {
                     if let progress = controller.downloads[settings.model.id] {
                         ProgressView(value: progress).frame(width: 130)
@@ -262,11 +265,8 @@ public struct SetupView: View {
                         Button("Download \(settings.model.megabytes) MB") { controller.download(settings.model) }
                     }
                 } label: { Text(settings.model.name); Text(settings.model.about()) }
-                if controller.downloadProblem != nil { MissingModel(controller: controller) }
+                if controller.downloadProblem != nil, controller.wantedLanguage == nil { MissingModel(controller: controller) }
             } footer: { if controller.downloads[settings.model.id] != nil { note("You can continue while it downloads.") } else { note("You can choose a different speech model later in Settings.") } }
-            Section {
-                LanguagePicker(settings: settings)
-            } footer: { note("Choose Automatic if you speak more than one language. If you only speak one, choose it here. SayPill then understands short sentences better.") }
         }.formStyle(.grouped).scrollContentBackground(.hidden)
     }
 
@@ -509,13 +509,39 @@ struct PermissionRow: View {
     }
 }
 
+/// Every language that any model knows. The right model comes along by itself.
 struct LanguagePicker: View {
+    @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
+    /// Says below which languages "Automatic" recognizes.
+    var explains = true
+    /// The language needs a download first.
+    var needsMore = {}
+    init(controller: DictationController, explains: Bool = true, needsMore: @escaping () -> Void = {}) {
+        self.controller = controller; settings = controller.settings; self.explains = explains; self.needsMore = needsMore
+    }
     var body: some View {
-        Picker("Spoken language", selection: $settings.language) {
+        Picker(selection: Binding { controller.wantedLanguage ?? settings.language } set: { controller.speak($0); if controller.wantedLanguage != nil { needsMore() } }) {
             Text(SpokenLanguage.auto.label).tag(SpokenLanguage.auto)
             Divider()
-            ForEach(settings.model.languages) { Text($0.label).tag($0) }
+            ForEach(SpeechModel.allLanguages) { Text($0.label).tag($0) }
+        } label: {
+            Text("Spoken language")
+            if explains, settings.language == .auto, controller.wantedLanguage == nil { Text("Automatic recognizes these languages: \(settings.model.languageNames).") }
+        }
+        if explains, let language = controller.wantedLanguage, let model = controller.wantedModel {
+            LabeledContent {
+                if let progress = controller.downloads[model.id] {
+                    ProgressView(value: progress).frame(width: 110)
+                } else if controller.downloadProblem != nil {
+                    Button("Try Again") { controller.download(model) }
+                } else {
+                    Button("Download \(model.megabytes) MB") { controller.download(model) }
+                }
+            } label: {
+                Text("\(language.label) needs another speech model. Until it’s ready, nothing changes.")
+                if let problem = controller.downloadProblem { Text("The download didn’t work. \(problem)") }
+            }
         }
     }
 }

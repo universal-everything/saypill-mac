@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (не подключён)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: для этого языка нужна другая речевая модель. Пока она не готова, ничего не изменится.";
 "%@ needs its own voice" = "%@: нужен отдельный голос";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Сначала переместите SayPill.** Завершите SayPill, перетащите его в папку «Программы» и откройте оттуда. Иначе Mac может забыть, что вы здесь разрешили.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill нет в списке?** Нажмите `+` под списком, затем выберите **SayPill** в папке «Программы».";
@@ -28,6 +29,7 @@
 "App" = "Приложение";
 "App language" = "Язык приложения";
 "Are you coming tonight?" = "Придёшь сегодня вечером?";
+"Automatic recognizes these languages: %@." = "«Автоматически» распознаёт эти языки: %@.";
 "Automatic" = "Автоматически";
 "Automatic (%@)" = "Автоматически (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«Автоматически» — это микрофон, который использует ваш Mac. SayPill берёт его и тогда, когда выбранный не подключён.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Если текст не помещается в окно, SayPill сам прокручивает его дальше.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Когда вы начинаете диктовать, SayPill смотрит на сообщения в окне, в котором вы пишете. Если язык определить не удалось, перевода не будет.";
 "Where your text goes" = "Куда попадает ваш текст";
+"Which language do you speak?" = "На каком языке вы говорите?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без него ничего не пропадёт: SayPill скопирует ваш текст, а вы сами нажмёте `⌘V`.";
 "Write emojis" = "Писать эмодзи";
 "Writing…" = "Пишу…";

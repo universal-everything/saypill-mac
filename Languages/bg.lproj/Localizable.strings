@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (не е свързан)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: за този език е нужен друг речеви модел. Докато не е готов, нищо не се променя.";
 "%@ needs its own voice" = "%@: нужен е отделен глас";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Първо преместете SayPill.** Затворете SayPill, плъзнете го в папката Applications и го отворете оттам. Иначе вашият Mac може да забрави какво сте позволили тук.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill не е в списъка?** Щракнете върху `+` под списъка, после изберете **SayPill** в папката Applications.";
@@ -28,6 +29,7 @@
 "App" = "Приложение";
 "App language" = "Език на приложението";
 "Are you coming tonight?" = "Ще дойдеш ли довечера?";
+"Automatic recognizes these languages: %@." = "„Автоматично“ разпознава тези езици: %@.";
 "Automatic" = "Автоматично";
 "Automatic (%@)" = "Автоматично (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Автоматично“ е микрофонът, който използва вашият Mac. SayPill го използва и когато избраният не е свързан.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Когато текстът е по-дълъг от прозореца, SayPill превърта сам.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Когато започнете да диктувате, SayPill поглежда съобщенията в прозореца, в който пишете. Ако не е сигурен за езика, не превежда.";
 "Where your text goes" = "Къде отива текстът ви";
+"Which language do you speak?" = "Какъв език говорите?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без него нищо не се губи: SayPill копира текста ви, а вие сами натискате `⌘V`.";
 "Write emojis" = "Писане на емоджита";
 "Writing…" = "Пиша…";

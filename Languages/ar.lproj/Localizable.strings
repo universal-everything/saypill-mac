@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (غير متصل)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: تحتاج هذه اللغة إلى نموذج كلام آخر. حتى يصبح جاهزًا، لن يتغيّر شيء.";
 "%@ needs its own voice" = "%@: تحتاج إلى صوت خاص بها";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**يُرجى نقل SayPill أولاً.** أنهِ SayPill واسحبه إلى مجلد التطبيقات وافتحه من هناك. وإلا فقد ينسى Mac ما تسمح به هنا.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**ألا ترى SayPill في القائمة؟** انقر على `+` أسفل القائمة، ثم اختر **SayPill** في مجلد التطبيقات.";
@@ -28,6 +29,7 @@
 "App" = "التطبيق";
 "App language" = "لغة التطبيق";
 "Are you coming tonight?" = "هل ستأتي الليلة؟";
+"Automatic recognizes these languages: %@." = "يتعرّف الخيار «تلقائي» على هذه اللغات: %@.";
 "Automatic" = "تلقائي";
 "Automatic (%@)" = "تلقائي (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«تلقائي» هو الميكروفون الذي يستخدمه جهاز Mac. ويستخدمه SayPill أيضًا إذا لم يكن الميكروفون الذي اخترته متصلًا.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "عندما يكون النص أطول من النافذة، يواصل SayPill التمرير من تلقاء نفسه.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "عندما تبدأ الإملاء، ينظر SayPill إلى الرسائل في النافذة التي تكتب فيها. وإذا لم يكن متأكدًا من اللغة، فلا يترجم.";
 "Where your text goes" = "أين يذهب نصك";
+"Which language do you speak?" = "ما اللغة التي تتحدثها؟";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "من دونه، لا يضيع شيء: ينسخ SayPill نصك، وتضغط أنت على `⌘V`.";
 "Write emojis" = "كتابة الإيموجي";
 "Writing…" = "جارٍ الكتابة…";

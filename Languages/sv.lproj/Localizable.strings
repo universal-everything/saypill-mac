@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (inte ansluten)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@ behöver en annan talmodell. Inget ändras förrän den är klar.";
 "%@ needs its own voice" = "%@ behöver en egen röst";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Flytta SayPill först.** Avsluta SayPill, dra det till mappen ”Appar” och öppna det därifrån. Annars kanske datorn glömmer vad du tillåter här.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Finns inte SayPill i listan?** Klicka på `+` under listan och välj sedan **SayPill** i mappen ”Appar”.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Appens språk";
 "Are you coming tonight?" = "Kommer du i kväll?";
+"Automatic recognizes these languages: %@." = "Automatiskt känner igen de här språken: %@.";
 "Automatic" = "Automatiskt";
 "Automatic (%@)" = "Automatiskt (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "”Automatiskt” är mikrofonen som din Mac använder. SayPill använder den också om den du valt inte är ansluten.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "När en text är längre än fönstret rullar SayPill vidare av sig självt.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "När du börjar diktera tittar SayPill på meddelandena i fönstret du skriver i. Om språket är osäkert översätts inget.";
 "Where your text goes" = "Vart din text tar vägen";
+"Which language do you speak?" = "Vilket språk talar du?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Utan den går inget förlorat: SayPill kopierar din text och du trycker själv på `⌘V`.";
 "Write emojis" = "Skriv emojier";
 "Writing…" = "Skriver…";

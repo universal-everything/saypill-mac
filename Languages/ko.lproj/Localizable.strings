@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (연결 안 됨)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: 이 언어에는 다른 음성 모델이 필요합니다. 준비될 때까지는 아무것도 바뀌지 않습니다.";
 "%@ needs its own voice" = "%@: 별도의 음성이 필요합니다";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**먼저 SayPill을 옮겨 주세요.** SayPill을 종료하고 응용 프로그램 폴더로 드래그한 다음 거기에서 여세요. 그러지 않으면 여기에서 허용한 내용을 Mac이 잊을 수 있습니다.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**목록에 SayPill이 없나요?** 목록 아래의 `+`를 클릭한 다음 응용 프로그램 폴더에서 **SayPill**을 선택하세요.";
@@ -28,6 +29,7 @@
 "App" = "앱";
 "App language" = "앱 언어";
 "Are you coming tonight?" = "오늘 저녁에 와?";
+"Automatic recognizes these languages: %@." = "‘자동’이 인식하는 언어: %@.";
 "Automatic" = "자동";
 "Automatic (%@)" = "자동 (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "‘자동’은 Mac이 사용하는 마이크입니다. 선택한 마이크가 연결되어 있지 않을 때도 SayPill은 이 마이크를 사용합니다.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "텍스트가 윈도우보다 길면 SayPill이 알아서 스크롤합니다.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "받아쓰기를 시작하면 SayPill이 입력 중인 윈도우의 메시지를 봅니다. 언어가 확실하지 않으면 번역하지 않습니다.";
 "Where your text goes" = "텍스트가 들어가는 곳";
+"Which language do you speak?" = "어떤 언어로 말하시나요?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "없어도 잃어버리는 것은 없습니다. SayPill이 텍스트를 복사하고, 사용자가 직접 `⌘V`를 누르면 됩니다.";
 "Write emojis" = "이모지 쓰기";
 "Writing…" = "받아쓰는 중…";

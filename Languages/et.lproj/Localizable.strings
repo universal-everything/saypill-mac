@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (pole ühendatud)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: see keel vajab teist kõnemudelit. Kuni see pole valmis, ei muutu midagi.";
 "%@ needs its own voice" = "%@ vajab oma häält";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Palun teisalda enne SayPill.** Sulge SayPill, lohista see kausta „Applications“ ja ava sealt. Muidu võib Mac unustada, mida sa siin lubad.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPilli pole loendis?** Klõpsa loendi all `+` ja vali siis kaustast „Applications“ **SayPill**.";
@@ -28,6 +29,7 @@
 "App" = "Äpp";
 "App language" = "Äpi keel";
 "Are you coming tonight?" = "Kas tuled täna õhtul?";
+"Automatic recognizes these languages: %@." = "„Automaatne“ tunneb ära need keeled: %@.";
 "Automatic" = "Automaatne";
 "Automatic (%@)" = "Automaatne (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automaatne“ on mikrofon, mida sinu Mac kasutab. SayPill kasutab seda ka siis, kui valitud mikrofon pole ühendatud.";
@@ -358,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kui tekst on aknast pikem, kerib SayPill ise edasi.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kui hakkad dikteerima, vaatab SayPill sõnumeid aknas, kuhu kirjutad. Kui keel pole kindel, siis ta ei tõlgi.";
 "Where your text goes" = "Kuhu su tekst läheb";
+"Which language do you speak?" = "Mis keelt sa räägid?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilma selleta ei lähe midagi kaotsi: SayPill kopeerib su teksti ja sina vajutad ise `⌘V`.";
 "Write emojis" = "Kirjuta emojisid";
 "Writing…" = "Kirjutan…";
