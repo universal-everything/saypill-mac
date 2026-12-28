@@ -47,11 +47,16 @@ public struct SpeechModel: Identifiable, Sendable {
                     languages: sorted([.en, .de, .fr, .es, .it, .pt, .nl, .pl, .el, .bg, .hr, .cs, .da, .et, .fi, .hu, .lv, .lt, .mt, .ro, .ru, .sk, .sl, .sv, .uk]), load: { try await ParakeetEngine(folder: $0) }),
     ]
     private static func sorted(_ list: [SpokenLanguage]) -> [SpokenLanguage] { list.sorted { $0.label.localizedCompare($1.label) == .orderedAscending } }
-    /// The one to start with: the best for most people, unless it doesn't know the language of this Mac and another one does.
-    static func first(for languages: [String] = Locale.preferredLanguages, installed: Bool = all[0].isInstalled) -> SpeechModel {
-        guard let mine = languages.first.flatMap({ SpokenLanguage(rawValue: String($0.prefix(2))) }), !all[0].languages.contains(mine), !installed else { return all[0] }
-        return all.first { $0.languages.contains(mine) } ?? all[0]
+    /// The one to start with: the first that knows every language of this person that any model knows, or else at least their first one. Whoever has a model keeps it.
+    static func first(for own: [String] = Translation.ownLanguages, installed: [String] = all.filter(\.isInstalled).map(\.id)) -> SpeechModel {
+        if let here = all.first(where: { installed.contains($0.id) }) { return here }
+        let mine = own.compactMap { SpokenLanguage(rawValue: Translation.base($0)) }
+        return all.first { model in mine.allSatisfy(model.languages.contains) } ?? all.first { $0.languages.contains(mine[0]) } ?? all[0]
     }
+    /// Everything that can be dictated, whichever model it needs.
+    static var allLanguages: [SpokenLanguage] { sorted(SpokenLanguage.allCases.filter { l in all.contains { $0.languages.contains(l) } }) }
+    /// "Arabic, Chinese, Dutch …"
+    var languageNames: String { languages.map(\.label).formatted(.list(type: .and, width: .narrow).locale(Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en"))) }
     /// What to know before choosing it. Someone whose language is missing has to see that first.
     func about(in language: String = Bundle.main.preferredLocalizations.first ?? "en") -> LocalizedStringResource {
         guard let mine = SpokenLanguage(rawValue: String(language.prefix(2))), !languages.contains(mine) else { return note }

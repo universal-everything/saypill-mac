@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (neprijungtas)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: šiai kalbai reikia kito kalbos modelio. Kol jis neparengtas, niekas nesikeičia.";
 "%@ needs its own voice" = "%@: reikia atskiro balso";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Pirma perkelkite SayPill.** Išjunkite SayPill, nutempkite ją į aplanką „Applications“ ir atidarykite iš ten. Kitaip „Mac“ gali pamiršti, ką čia leidžiate.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nėra sąraše?** Po sąrašu spustelėkite `+`, tada aplanke „Applications“ pasirinkite **SayPill**.";
@@ -28,6 +29,7 @@
 "App" = "Programa";
 "App language" = "Programos kalba";
 "Are you coming tonight?" = "Ar ateisi šįvakar?";
+"Automatic recognizes these languages: %@." = "„Automatinė“ atpažįsta šias kalbas: %@.";
 "Automatic" = "Automatinė";
 "Automatic (%@)" = "Automatinė (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automatinis“ yra mikrofonas, kurį naudoja jūsų „Mac“. SayPill jį naudoja ir tada, kai pasirinktas neprijungtas.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Čia pakeisti nepavyko. Spustelėkite teksto lauką ir įklijuokite:";
 "Couldn’t translate this. Here are your own words." = "Išversti nepavyko. Štai jūsų pačių žodžiai.";
 "Couldn’t type here. Click a text field and paste:" = "Čia įrašyti nepavyko. Spustelėkite teksto lauką ir įklijuokite:";
+"Text didn’t arrive? Click a text field and paste:" = "Tekstas neatsirado? Spustelėkite teksto lauką ir įklijuokite:";
 "Delete All" = "Ištrinti viską";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Diktavimas";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kai tekstas ilgesnis už langą, SayPill pati slenka toliau.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kai pradedate diktuoti, SayPill pažiūri į žinutes lange, kuriame rašote. Jei kalba neaiški, ji neverčia.";
 "Where your text goes" = "Kur patenka jūsų tekstas";
+"Which language do you speak?" = "Kokia kalba kalbate?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Be jos niekas nedingsta: SayPill nukopijuoja jūsų tekstą, o `⌘V` paspaudžiate jūs.";
 "Write emojis" = "Rašyti jaustukus";
 "Writing…" = "Rašoma…";

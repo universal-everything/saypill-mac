@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (не під’єднано)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: для цієї мови потрібна інша модель мовлення. Поки вона не готова, нічого не зміниться.";
 "%@ needs its own voice" = "%@: потрібен окремий голос";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Спершу перемістіть SayPill.** Завершіть SayPill, перетягніть його в папку «Програми» й відкрийте звідти. Інакше Mac може забути, що ви тут дозволили.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill немає в списку?** Клацніть `+` під списком, потім виберіть **SayPill** у папці «Програми».";
@@ -28,6 +29,7 @@
 "App" = "Програма";
 "App language" = "Мова програми";
 "Are you coming tonight?" = "Прийдеш сьогодні ввечері?";
+"Automatic recognizes these languages: %@." = "«Автоматично» розпізнає ці мови: %@.";
 "Automatic" = "Автоматично";
 "Automatic (%@)" = "Автоматично (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "«Автоматично» — це мікрофон, який використовує ваш Mac. SayPill бере його й тоді, коли вибраний не під’єднано.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Тут не вдалося замінити. Клацніть текстове поле і вставте:";
 "Couldn’t translate this. Here are your own words." = "Не вдалося перекласти. Ось ваші власні слова.";
 "Couldn’t type here. Click a text field and paste:" = "Тут не вийшло. Клацніть текстове поле і вставте:";
+"Text didn’t arrive? Click a text field and paste:" = "Текст не з’явився? Клацніть текстове поле і вставте:";
 "Delete All" = "Видалити всі";
 "Device Control and Data Access" = "Керування пристроєм і доступ до даних";
 "Dictation" = "Диктування";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Якщо текст не вміщується у вікно, SayPill сам прокручує його далі.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Коли ви починаєте диктувати, SayPill дивиться на повідомлення у вікні, у якому ви пишете. Якщо мову визначити не вдалося, перекладу не буде.";
 "Where your text goes" = "Куди потрапляє ваш текст";
+"Which language do you speak?" = "Якою мовою ви говорите?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без нього нічого не зникне: SayPill скопіює ваш текст, а ви самі натиснете `⌘V`.";
 "Write emojis" = "Писати емодзі";
 "Writing…" = "Пишу…";

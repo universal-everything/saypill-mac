@@ -24,6 +24,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let menu = NSMenu(); menu.delegate = self; item.menu = menu
         status = item
         InputSource.start()
+        controller.showGeneral = { [weak self] in self?.place.page = .general; self?.openSettings() }
         controller.showReading = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openReading() } } }
         controller.activate()
         _ = updates  // starts the daily check

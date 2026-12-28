@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (未連接)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@需要另一個語音模型。在它準備好之前，一切維持不變。";
 "%@ needs its own voice" = "%@需要單獨的語音";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**請先移動 SayPill**。結束 SayPill，將它拖到「應用程式」檔案夾，然後從那裡打開。否則，Mac 可能會忘記你在這裡允許的內容。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**列表裡沒有 SayPill**？按一下列表下方的 `+`，然後在「應用程式」檔案夾中選擇 **SayPill**。";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "App 語言";
 "Are you coming tonight?" = "你今晚來嗎？";
+"Automatic recognizes these languages: %@." = "「自動」可辨識這些語言：%@。";
 "Automatic" = "自動";
 "Automatic (%@)" = "自動 (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "「自動」是你的 Mac 正在使用的麥克風。如果你選擇的麥克風未連接，SayPill 也會使用它。";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "無法在此處替換。請按一下文字欄位並貼上：";
 "Couldn’t translate this. Here are your own words." = "無法翻譯。這是你的原話。";
 "Couldn’t type here. Click a text field and paste:" = "無法在這裡輸入。請按一下文字欄位並貼上：";
+"Text didn’t arrive? Click a text field and paste:" = "文字沒有出現？請按一下文字欄位並貼上：";
 "Delete All" = "全部刪除";
 "Device Control and Data Access" = "裝置控制和資料取用";
 "Dictation" = "聽寫";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "文字超出視窗時，SayPill 會自動向下捲動。";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "你開始聽寫時，SayPill 會查看你正在輸入的視窗中的訊息。如果不確定是哪種語言，就不會翻譯。";
 "Where your text goes" = "文字輸入到哪裡";
+"Which language do you speak?" = "你說哪種語言？";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "沒有它也不會遺失任何內容：SayPill 會拷貝你的文字，由你自己按下 `⌘V`。";
 "Write emojis" = "輸入表情符號";
 "Writing…" = "正在轉成文字…";

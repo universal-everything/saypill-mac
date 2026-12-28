@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (non connecté)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@ : cette langue a besoin d’un autre modèle vocal. Rien ne change tant qu’il n’est pas prêt.";
 "%@ needs its own voice" = "%@ : il faut une voix à part";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Déplacez d’abord SayPill.** Quittez SayPill, faites-le glisser dans votre dossier Applications et ouvrez-le à partir de là. Sinon, votre Mac risque d’oublier ce que vous autorisez ici.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill n’est pas dans la liste ?** Cliquez sur `+` sous la liste, puis choisissez **SayPill** dans votre dossier Applications.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "Langue de l’app";
 "Are you coming tonight?" = "Tu viens ce soir ?";
+"Automatic recognizes these languages: %@." = "« Automatique » reconnaît ces langues : %@.";
 "Automatic" = "Automatique";
 "Automatic (%@)" = "Automatique (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "« Automatique » est le micro utilisé par votre Mac. SayPill l’utilise aussi si celui que vous avez choisi n’est pas connecté.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Impossible de remplacer ici. Cliquez dans un champ et collez :";
 "Couldn’t translate this. Here are your own words." = "Impossible de traduire. Voici vos propres mots.";
 "Couldn’t type here. Click a text field and paste:" = "Impossible d’écrire ici. Cliquez dans un champ et collez :";
+"Text didn’t arrive? Click a text field and paste:" = "Texte non arrivé ? Cliquez dans un champ et collez :";
 "Delete All" = "Tout supprimer";
 "Device Control and Data Access" = "Contrôle de l’appareil et accès aux données";
 "Dictation" = "Dictée";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Quand un texte dépasse de la fenêtre, SayPill le fait défiler tout seul.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Quand vous commencez à dicter, SayPill regarde les messages dans la fenêtre où vous écrivez. S’il n’est pas sûr de la langue, il ne traduit pas.";
 "Where your text goes" = "Où va votre texte";
+"Which language do you speak?" = "Quelle langue parlez-vous ?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Sans lui, rien n’est perdu : SayPill copie votre texte, et vous appuyez vous-même sur `⌘V`.";
 "Write emojis" = "Écrire des emojis";
 "Writing…" = "Écriture…";

@@ -768,7 +768,7 @@ public enum DevTools {
         for v in [0.1, 0.3, 0.7, 0.9, 0.5, 0.2, 0.4, 0.8, 1, 0.6, 0.3, 0.5, 0.2, 0.1] as [Float] { controller.meter.push(v) }
         let phases: [(String, DictationController.Phase)] = [("idle", .idle), ("hold", .recording(handsFree: false)), ("handsfree", .recording(handsFree: true)),
             ("working", .working), ("preparing", .preparing), ("message", .message(String(localized: "SayPill doesn’t type into password fields"))),
-            ("missing", .message(String(localized: "Missing language: \(Translation.name("tr")). Download it in Settings."))), ("paste", .pasteYourself(String(localized: "Couldn’t type here. Click a text field and paste:"))), ("allow", .pasteYourself(String(localized: "SayPill can’t type yet. Paste it yourself:"))),
+            ("missing", .message(String(localized: "Missing language: \(Translation.name("tr")). Download it in Settings."))), ("paste", .pasteYourself(String(localized: "Couldn’t type here. Click a text field and paste:"))), ("perhaps", .pasteYourself(String(localized: "Text didn’t arrive? Click a text field and paste:"))), ("allow", .pasteYourself(String(localized: "SayPill can’t type yet. Paste it yourself:"))),
             ("read1", .reading(.preparing)), ("read2", .reading(.reading)), ("paused", .reading(.paused)), ("read3", .reading(.waitingForScroll))]
         NSApplication.shared.appearance = NSAppearance(named: .aqua)
         let sheet = VStack(spacing: 14) {
@@ -846,6 +846,13 @@ public enum DevTools {
         controller.micAllowed = true; controller.keysAllowed = false; controller.inputAdded = false; controller.fullAccess = false
         let updates = Updates(info: ["SUFeedURL": "", "SUPublicEDKey": ""], start: false)
         for page in SettingsView.Page.allCases { try save(SettingsView(controller: controller, updates: updates, page: page), folder.appendingPathComponent("settings-\(page.rawValue).png")) }
+        // Automatic, a language whose model isn't here, its download, and a failed one.
+        try save(VStack(spacing: 0) {
+            ForEach(0..<4) { n in
+                Form { LanguagePicker(controller: { let c = DictationController(settings: settings); c.isHere = { $0.id == "nano" }; if n > 0 { c.speak(.hu) }; if n == 2 { c.downloads[SpeechModel.all[1].id] = 0.4 }; if n == 3 { c.downloadProblem = String(localized: "The speech model is missing") }; return c }()) }
+                    .formStyle(.grouped).frame(width: 560, height: n == 0 ? 130 : 160)
+            }
+        }, folder.appendingPathComponent("spoken-language.png"))
         Film.standsStill = true
         settings.recognizesChat = true; controller.screenAllowed = false
         try save(SetupView(setup: SetupModel(controller: controller, from: .translation)), folder.appendingPathComponent("setup-translation-on.png"))

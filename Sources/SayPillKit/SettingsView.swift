@@ -89,7 +89,7 @@ public struct SettingsView: View {
                 KeyRow(keys: "Tap `\(settings.trigger.label)` twice", does: "Records until you tap it again")
                 KeyRow(keys: "Press `Esc`", does: "Cancels the recording")
                 MicrophonePicker(settings: settings)
-                LanguagePicker(settings: settings)
+                LanguagePicker(controller: controller)
                 Toggle(isOn: $settings.formatting) {
                     Text("Add paragraphs for me")
                     Text("Splits longer dictations into short paragraphs. Your words stay the same. In English and German, greetings and sign-offs also get their own lines, and you can say “new paragraph” or “new line”.")
@@ -145,7 +145,7 @@ public struct SettingsView: View {
                         } else {
                             Button("Use") { settings.modelID = model.id }
                         }
-                    } label: { Text(model.name); Text(model.about()); Text(model.credit).font(.caption) }
+                    } label: { Text(model.name); Text(model.about()); Text(model.languageNames); Text(model.credit).font(.caption).foregroundStyle(.secondary) }
                 }
             }
             if controller.languages.translator != nil, BetterTranslation.isPossible { translators }

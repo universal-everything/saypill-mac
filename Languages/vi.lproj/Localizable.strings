@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (chưa kết nối)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@ cần một mô hình giọng nói khác. Cho đến khi sẵn sàng, mọi thứ vẫn như cũ.";
 "%@ needs its own voice" = "%@ cần giọng đọc riêng";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Trước tiên, hãy di chuyển SayPill.** Thoát SayPill, kéo vào thư mục Ứng dụng rồi mở từ đó. Nếu không, máy Mac có thể quên những gì bạn cho phép ở đây.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Không thấy SayPill trong danh sách?** Bấm `+` bên dưới danh sách, rồi chọn **SayPill** trong thư mục Ứng dụng.";
@@ -28,6 +29,7 @@
 "App" = "Ứng dụng";
 "App language" = "Ngôn ngữ ứng dụng";
 "Are you coming tonight?" = "Tối nay bạn đến không?";
+"Automatic recognizes these languages: %@." = "“Tự động” nhận ra các ngôn ngữ này: %@.";
 "Automatic" = "Tự động";
 "Automatic (%@)" = "Tự động (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "“Tự động” là micrô mà máy Mac của bạn đang dùng. SayPill cũng dùng micrô đó nếu micrô bạn chọn chưa kết nối.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Không đổi được ở đây. Hãy bấm vào một ô văn bản và dán:";
 "Couldn’t translate this. Here are your own words." = "Không dịch được. Đây là lời gốc của bạn.";
 "Couldn’t type here. Click a text field and paste:" = "Không nhập được ở đây. Bấm vào một ô văn bản rồi dán:";
+"Text didn’t arrive? Click a text field and paste:" = "Không thấy văn bản? Bấm vào một ô văn bản rồi dán:";
 "Delete All" = "Xóa tất cả";
 "Device Control and Data Access" = "Điều khiển thiết bị và truy cập dữ liệu";
 "Dictation" = "Đọc chính tả";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Khi văn bản dài hơn cửa sổ, SayPill tự cuộn tiếp.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Khi bạn bắt đầu đọc chính tả, SayPill xem các tin nhắn trong cửa sổ bạn đang viết. Nếu không chắc về ngôn ngữ, SayPill sẽ không dịch.";
 "Where your text goes" = "Văn bản của bạn đi đâu";
+"Which language do you speak?" = "Bạn nói ngôn ngữ nào?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Nếu không có quyền này, không có gì bị mất: SayPill sao chép văn bản, còn bạn tự nhấn `⌘V`.";
 "Write emojis" = "Viết emoji";
 "Writing…" = "Đang viết…";

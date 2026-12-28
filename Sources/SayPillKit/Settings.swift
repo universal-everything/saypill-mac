@@ -19,6 +19,8 @@ public final class Settings: ObservableObject {
 
     @Published public var trigger: TriggerKey { didSet { store.set(trigger.rawValue, forKey: "trigger") } }
     @Published public var language: SpokenLanguage { didSet { store.set(language.rawValue, forKey: "language") } }
+    /// Chosen, but its model isn't downloaded yet. See DictationController.speak.
+    var waitingLanguage: SpokenLanguage? { get { store.string(forKey: "waitingLanguage").flatMap(SpokenLanguage.init) } set { store.set(newValue?.rawValue, forKey: "waitingLanguage") } }
     @Published public var modelID: String {
         didSet {
             store.set(modelID, forKey: "model")
@@ -126,6 +128,8 @@ public final class Settings: ObservableObject {
         keepHistory = store.bool(forKey: "keepHistory")
         history = []
         if let old = entries(in: historyFile) { history = old } else { isUnread = true }
+        // Another language for the Mac or another download must not change it later.
+        if model.isInstalled, store.string(forKey: "model") == nil { store.set(modelID, forKey: "model") }
     }
 
     public var model: SpeechModel { SpeechModel.with(id: modelID) }

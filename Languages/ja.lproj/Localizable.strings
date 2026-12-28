@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (未接続)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@には別の音声モデルが必要です。準備ができるまで、今の設定のままです。";
 "%@ needs its own voice" = "%@には専用の音声が必要です";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**先にSayPillを移動してください**。SayPillを終了し、「アプリケーション」フォルダにドラッグして、そこから開きます。そうしないと、ここで許可した内容をMacが忘れることがあります。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**リストにSayPillがない場合は**、リストの下の`+`をクリックし、「アプリケーション」フォルダの**SayPill**を選びます。";
@@ -28,6 +29,7 @@
 "App" = "アプリ";
 "App language" = "アプリの言語";
 "Are you coming tonight?" = "今夜来る？";
+"Automatic recognizes these languages: %@." = "「自動」で認識できる言語：%@。";
 "Automatic" = "自動";
 "Automatic (%@)" = "自動 (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "「自動」はMacが使っているマイクです。選んだマイクが接続されていないときも、SayPillはこのマイクを使います。";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "ここでは置き換えできませんでした。入力欄をクリックしてペースト：";
 "Couldn’t translate this. Here are your own words." = "翻訳できませんでした。話したままの言葉を入力しました。";
 "Couldn’t type here. Click a text field and paste:" = "入力できませんでした。入力欄をクリックしてペースト：";
+"Text didn’t arrive? Click a text field and paste:" = "入力されていませんか？入力欄をクリックしてペースト：";
 "Delete All" = "すべて削除";
 "Device Control and Data Access" = "デバイスの制御とデータへのアクセス";
 "Dictation" = "音声入力";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "テキストがウインドウに収まらないときは、SayPillが自動でスクロールします。";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "音声入力を始めると、SayPillは入力中のウインドウにあるメッセージを見ます。言語がはっきりしないときは翻訳しません。";
 "Where your text goes" = "テキストの入力先";
+"Which language do you speak?" = "どの言語を話しますか？";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "なくても、何も失われません。SayPillがテキストをコピーするので、自分で`⌘V`を押します。";
 "Write emojis" = "絵文字を書く";
 "Writing…" = "文字起こし中…";

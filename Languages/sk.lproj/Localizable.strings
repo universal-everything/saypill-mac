@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nepripojené)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@: tento jazyk potrebuje iný rečový model. Kým nebude pripravený, nič sa nezmení.";
 "%@ needs its own voice" = "%@ potrebuje vlastný hlas";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Najprv, prosím, SayPill presuňte.** Ukončite SayPill, potiahnite ho do priečinka Aplikácie a otvorte ho odtiaľ. Inak môže Mac zabudnúť, čo tu povolíte.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nie je v zozname?** Kliknite pod zoznamom na `+` a potom vyberte **SayPill** v priečinku Aplikácie.";
@@ -28,6 +29,7 @@
 "App" = "Apka";
 "App language" = "Jazyk apky";
 "Are you coming tonight?" = "Prídeš dnes večer?";
+"Automatic recognizes these languages: %@." = "Možnosť Automaticky rozpozná tieto jazyky: %@.";
 "Automatic" = "Automaticky";
 "Automatic (%@)" = "Automaticky (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "„Automaticky“ znamená mikrofón, ktorý používa váš Mac. SayPill ho použije aj vtedy, keď vybraný nie je pripojený.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Tu sa to vymeniť nepodarilo. Kliknite do textového poľa a vložte:";
 "Couldn’t translate this. Here are your own words." = "Preložiť sa to nepodarilo. Tu sú vaše vlastné slová.";
 "Couldn’t type here. Click a text field and paste:" = "Sem sa nepodarilo písať. Kliknite do textového poľa a vložte:";
+"Text didn’t arrive? Click a text field and paste:" = "Text sa neobjavil? Kliknite do textového poľa a vložte:";
 "Delete All" = "Vymazať všetko";
 "Device Control and Data Access" = "Ovládanie zariadenia a prístup k dátam";
 "Dictation" = "Diktovanie";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "Keď sa text nezmestí do okna, SayPill sám roluje ďalej.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Keď začnete diktovať, SayPill sa pozrie na správy v okne, do ktorého píšete. Keď si jazykom nie je istý, neprekladá.";
 "Where your text goes" = "Kam váš text putuje";
+"Which language do you speak?" = "Akým jazykom hovoríte?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ani bez neho sa nič nestratí: SayPill váš text skopíruje a `⌘V` stlačíte sami.";
 "Write emojis" = "Písať emoji";
 "Writing…" = "Píšem…";

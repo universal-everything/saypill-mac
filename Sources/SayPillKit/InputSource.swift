@@ -122,7 +122,9 @@ enum InputSource {
         try? await Task.sleep(for: .milliseconds(200))
         let now = await send(.init(text: ""))
         log.info("cursor later: \(now?.before ?? -1)")
-        return hasMoved(from: reply.before, to: now?.before) ? .inserted : .unsure
+        if hasMoved(from: reply.before, to: now?.before) { return .inserted }
+        // Google Docs and others have a cursor that never moves. Without any cursor, there was probably no field.
+        return [reply.before, reply.after, now?.before].allSatisfy { $0 == nil } ? .perhapsLost : .unsure
     }
     static func hasMoved(from before: Int?, to after: Int?) -> Bool { if let before, let after { return after > before }; return false }
 

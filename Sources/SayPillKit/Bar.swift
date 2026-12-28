@@ -115,7 +115,7 @@ public struct BarView: View {
         }
         .onChange(of: idle) { _, idle in if !idle { hovering = false } }
         .contextMenu {
-            LanguagePicker(settings: settings)
+            LanguagePicker(controller: controller, explains: false, needsMore: controller.showGeneral)
             Picker("Speech model", selection: $settings.modelID) { ForEach(SpeechModel.all.filter(\.isInstalled)) { Text($0.name).tag($0.id) } }
             Divider()
             Button(settings.showBar ? "Hide When Not in Use" : "Always Show") { settings.showBar.toggle() }

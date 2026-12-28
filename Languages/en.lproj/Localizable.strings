@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (not connected)";
+"%@ needs another speech model. Until it’s ready, nothing changes." = "%@ needs another speech model. Until it’s ready, nothing changes.";
 "%@ needs its own voice" = "%@ needs its own voice";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder.";
@@ -28,6 +29,7 @@
 "App" = "App";
 "App language" = "App language";
 "Are you coming tonight?" = "Are you coming tonight?";
+"Automatic recognizes these languages: %@." = "Automatic recognizes these languages: %@.";
 "Automatic" = "Automatic";
 "Automatic (%@)" = "Automatic (%@)";
 "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too." = "Automatic is the one your Mac uses. If the one you choose isn’t connected, SayPill uses that one too.";
@@ -79,6 +81,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Couldn’t swap it here. Click a text field and paste:";
 "Couldn’t translate this. Here are your own words." = "Couldn’t translate this. Here are your own words.";
 "Couldn’t type here. Click a text field and paste:" = "Couldn’t type here. Click a text field and paste:";
+"Text didn’t arrive? Click a text field and paste:" = "Text didn’t arrive? Click a text field and paste:";
 "Delete All" = "Delete All";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Dictation";
@@ -357,6 +360,7 @@
 "When a text is longer than the window, SayPill scrolls on by itself." = "When a text is longer than the window, SayPill scrolls on by itself.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate.";
 "Where your text goes" = "Where your text goes";
+"Which language do you speak?" = "Which language do you speak?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself.";
 "Write emojis" = "Write emojis";
 "Writing…" = "Writing…";
