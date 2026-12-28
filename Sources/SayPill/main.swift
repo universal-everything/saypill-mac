@@ -1,6 +1,7 @@
 import AppKit
 import SayPillKit
 
+TextRecognition.prepareIfAsked()
 MainActor.assumeIsolated {
     let app = NSApplication.shared
     let delegate = AppDelegate()

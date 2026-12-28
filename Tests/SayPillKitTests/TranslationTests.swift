@@ -166,7 +166,8 @@ private actor FakeTranslator: Translator {
         mine.skip(-10); try await wait(3); #expect(house() == 0 && abs(clock - 1) < 0.9, "exactly the same way back: \(house()) at \(clock)")
         mine.skip(10); mine.skip(10); mine.skip(10); mine.skip(10); try await wait(4)
         let far = house(); #expect(far > there + 3 && page.offset > 0, "\(far), \(page.offset)")
-        mine.togglePause(); mine.skip(-10); try await Task.sleep(for: .milliseconds(700))
+        mine.togglePause(); mine.skip(-10); for _ in 0..<1000 where !(0..<far).contains(house()) { try await Task.sleep(for: .milliseconds(10)) }
+        try await Task.sleep(for: .milliseconds(300))
         #expect(mine.state == .paused && plays == 4 && house() < far && house() >= 0, "it stays paused, at the new place")
         mine.togglePause(); try await wait(5); #expect(mine.state == .reading)
         page.scrolls = []; for _ in 0..<8 { mine.skip(-10) }; try await wait(6); #expect(house() == 0 && clock == 0)

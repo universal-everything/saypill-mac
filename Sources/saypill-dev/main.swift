@@ -2,6 +2,7 @@ import AppKit
 import SayPillKit
 
 // saypill-dev clips <folder> <model id>  |  saypill-dev render <folder>
+TextRecognition.prepareIfAsked()
 let args = CommandLine.arguments
 guard args.count >= 3 else { print("usage: saypill-dev clips <folder> <model> | render <folder>"); exit(2) }
 let folder = URL(fileURLWithPath: args[2])
@@ -14,6 +15,8 @@ if args[1] == "render" {
 } else if args[1] == "page" {  // page <folder> <general, emojis, …>: one page of the settings
     NSApplication.shared.setActivationPolicy(.prohibited)
     try Screenshots.page(args[3], in: folder)
+} else if args[1] == "repair" {  // repair <any folder>: empties its own cache like macOS sometimes does, and reads again
+    try await DevTools.repair()
 } else if args[1] == "waveforms" {
     try DevTools.waveforms(folder)
 } else if args[1] == "layout" {
