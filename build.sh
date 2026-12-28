@@ -11,8 +11,8 @@ if [[ "$1" == universal ]]; then
   swift build -c release --product SayPill --arch x86_64 --scratch-path .build-intel
   swift build -c release --product SayPillInput --arch x86_64 --scratch-path .build-intel
 fi
-# Copies a finished program, or joins the ones for both kinds of Mac.
-program() { if [[ -n "$UNIVERSAL" ]]; then lipo -create ".build/release/$1" ".build-intel/release/$1" -output "$2"; else cp ".build/release/$1" "$2"; fi }
+# Copies a finished program, or joins the ones for both kinds of Mac. Without strip, it would list the folders of the Mac it was built on.
+program() { if [[ -n "$UNIVERSAL" ]]; then lipo -create ".build/release/$1" ".build-intel/release/$1" -output "$2"; else cp ".build/release/$1" "$2"; fi; strip -S "$2" 2>/dev/null }
 [[ "$1" == universal ]] && UNIVERSAL=1
 program SayPill "$A/MacOS/SayPill"
 cp Icon.icns "$A/Resources/"
@@ -31,7 +31,7 @@ cat > "$A/Info.plist" <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>SayPill</string><key>CFBundleIdentifier</key><string>io.universaleverything.saypill</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleName</key><string>SayPill</string><key>CFBundleIconFile</key><string>Icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>2.0.10</string><key>CFBundleVersion</key><string>69</string>
+<key>CFBundleShortVersionString</key><string>2.0.11</string><key>CFBundleVersion</key><string>70</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>© 2026 Universal Everything GmbH</string>
 <key>NSMicrophoneUsageDescription</key><string>SayPill turns your speech into text on this Mac. Audio is never saved or sent anywhere.</string>
