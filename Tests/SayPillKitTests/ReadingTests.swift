@@ -271,7 +271,7 @@ import Testing
 @Suite struct VoiceTests {
     @Test(arguments: [("de", "Das kostet 49,90 € im Monat.", "Das kostet 49,90 Euro im Monat."), ("en", "It costs $1,250 now.", "It costs 1,250 dollars now."), ("en", "Nothing to change.", "Nothing to change."), ("fr", "Cela coûte 5 €.", "Cela coûte 5 €.")])
     func saysCurrencies(_ language: String, _ text: String, _ spoken: String) { #expect(Voice.spoken(text, language: language) == spoken) }
-    @Test func findsTheLanguage() {
+    @Test(.onlyDefaultVoices) func findsTheLanguage() {
         #expect(Voice.language(of: "Wir haben die Unterlagen geprüft und schicken sie bis Donnerstag.", after: "en") == "de")
         #expect(Voice.language(of: "Overview", after: "de") == "de", "too short to tell")
         #expect(Voice.language(of: "我们已经检查了这些文件，并将在星期四之前把简短的摘要发送给您，如果您有任何问题，请随时与我们联系，我们会尽快回复您。谢谢您的耐心等待和理解，祝您一切顺利。", after: nil) == nil)

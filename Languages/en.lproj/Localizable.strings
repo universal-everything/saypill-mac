@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (not connected)";
+"%@ needs its own voice" = "%@ needs its own voice";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder.";
 "1 minute" = "1 minute";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Download %lld MB";
 "Download the speech model" = "Download the speech model";
 "Download the voices in Settings, under Read Screen" = "Download the voices in Settings, under Read Screen";
+"Downloading the voice for %@" = "Downloading the voice for %@";
 "Download…" = "Download…";
 "Emojis" = "Emojis";
 "English names always work too." = "English names always work too.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading.";
 "SayPill can’t play sound right now" = "SayPill can’t play sound right now";
 "SayPill can’t see this window right now" = "SayPill can’t see this window right now";
+"SayPill has no voice for %@ yet" = "SayPill has no voice for %@ yet";
 "SayPill isn’t allowed to see the screen" = "SayPill isn’t allowed to see the screen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill can’t type yet. Paste it yourself:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "That didn’t work. Your recording is still here.";
 "The bars should move when you talk and stay flat when you’re quiet." = "The bars should move when you talk and stay flat when you’re quiet.";
 "The chat, when it translates for you" = "The chat, when it translates for you";
+"The download didn’t work" = "The download didn’t work";
 "The download didn’t work. %@" = "The download didn’t work. %@";
 "The market opens at eight." = "The market opens at eight.";
 "The name is enough" = "The name is enough";

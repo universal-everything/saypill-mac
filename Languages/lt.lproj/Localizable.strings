@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (neprijungtas)";
+"%@ needs its own voice" = "%@: reikia atskiro balso";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Pirma perkelkite SayPill.** Išjunkite SayPill, nutempkite ją į aplanką „Applications“ ir atidarykite iš ten. Kitaip „Mac“ gali pamiršti, ką čia leidžiate.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nėra sąraše?** Po sąrašu spustelėkite `+`, tada aplanke „Applications“ pasirinkite **SayPill**.";
 "1 minute" = "Po 1 minutės";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Atsisiųsti %lld MB";
 "Download the speech model" = "Atsisiųskite kalbos modelį";
 "Download the voices in Settings, under Read Screen" = "Atsisiųskite balsus nustatymų skiltyje „Skaitymas“";
+"Downloading the voice for %@" = "Atsisiunčiamas balsas: %@";
 "Download…" = "Atsisiųsti…";
 "Emojis" = "Jaustukai";
 "English names always work too." = "Angliški pavadinimai taip pat visada veikia.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill gali skaityti tik tai, kas matoma ekrane. Kad ilgesniuose tekstuose slinktų pati, jai reikia išplėstinės prieigos. Be jos slenkate jūs, o SayPill skaito toliau.";
 "SayPill can’t play sound right now" = "SayPill dabar negali paleisti garso";
 "SayPill can’t see this window right now" = "SayPill dabar nemato šio lango";
+"SayPill has no voice for %@ yet" = "SayPill dar neturi balso: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill neleidžiama matyti ekrano";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill dar negali rašyti. Įklijuokite tekstą patys:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill patikrina, kurią programą naudojate, kad tekstas tiktų: laiškuose atsiranda pasisveikinimo eilutė, o „Terminal“ negauna eilučių lūžių. Ji perskaito ir žodžius aplink žymeklį, kad tarpai ir didžiosios raidės būtų teisingi. Nieko iš to ji niekada neišsaugo.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Nepavyko. Jūsų įrašas vis dar čia.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Juostelės turėtų judėti, kai kalbate, ir likti žemos, kai tylite.";
 "The chat, when it translates for you" = "Pokalbis, kai ji jums verčia";
+"The download didn’t work" = "Atsisiųsti nepavyko";
 "The download didn’t work. %@" = "Atsisiųsti nepavyko. %@";
 "The market opens at eight." = "Turgus atidaromas aštuntą.";
 "The name is enough" = "Užtenka pavadinimo";

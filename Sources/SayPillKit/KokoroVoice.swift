@@ -26,7 +26,16 @@ enum KokoroPack: String, CaseIterable, Identifiable, Sendable {
         return false
     }
     /// Without its own voices, SayPill can't read Chinese at all, so those are never off.
-    var isActive: Bool { Self.isPossible && (self == .chinese || (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).contains(rawValue)) && model.isInstalled }
+    var isActive: Bool {
+        if let test = Self.forTests { return test.has.contains(self) }
+        return Self.isPossible && (self == .chinese || (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).contains(rawValue)) && model.isInstalled
+    }
+    /// The voices a test pretends to have, whatever is on the Mac.
+    final class Pretended: @unchecked Sendable {
+        private let lock = NSLock(); private var all: Set<KokoroPack> = []
+        var has: Set<KokoroPack> { get { lock.withLock { all } } set { lock.withLock { all = newValue } } }
+    }
+    @TaskLocal static var forTests: Pretended?
     /// macOS prepares the voices for every version of SayPill and of macOS again.
     static let preparedKey = "naturalVoicesPrepared"
     var preparation: String { "\(rawValue) \(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") \(ProcessInfo.processInfo.operatingSystemVersionString)" }

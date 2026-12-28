@@ -15,4 +15,5 @@
 - SayPill speaks 32 languages.
 - Translation can be more natural now: under Models, you can download “Better translation”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
 - More natural voices for Read Screen: under Read Screen in the settings, you can download them for English, Spanish and French, for Japanese, and for Chinese. Most languages have several voices to choose from. All other languages keep the voices you know. Needs macOS 15 and a Mac with Apple silicon.
+- To hear a Chinese text in Chinese, choose “Don’t translate” while SayPill reads. If the Chinese voice is missing, SayPill offers the download right there and switches to it by itself.
 - Choose your microphone, in the settings under General or right in the menu at the top of the screen. “Automatic” is the one your Mac uses.

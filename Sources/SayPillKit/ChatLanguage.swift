@@ -17,6 +17,14 @@ struct Output: Equatable {
     private func isHome(_ language: String?) -> Bool { language.map(Translation.base) == home && home != nil }
     /// The row of languages above the pill.
     private(set) var isOpen = false
+    /// The language of a text that no voice speaks, so it can't be read without a translation.
+    private(set) var needsVoice: String?
+    /// The row says so instead of showing the languages.
+    private(set) var offer: MissingVoice?
+    /// The language a text is translated into now, whatever the row shows.
+    private var reads: String?
+    /// The arrow keys, Tab and Return belong to the row.
+    var takesKeys: Bool { isOpen && offer?.isLoading != true }
     /// The language the user picked by name, with the arrow keys or the mouse.
     private var picked: String?
     /// The user has decided, so nothing may change it any more.
@@ -45,21 +53,22 @@ struct Output: Equatable {
         guard !available.isEmpty else { return }
         choices = [nil] + Self.unique(recent + usual).filter { available.contains(Translation.base($0)) }.prefix(Self.most - 1).map(Optional.some)
     }
-    /// For a text that is read aloud. Its own language is no choice, and neither is the original if the voices don't speak it.
+    /// For a text that is read aloud. Its own language is no choice.
     init(reading now: ReadingTranslation, recent: [String], usual: [String], available: Set<String>) {
         let from = Translation.base(now.from), all = [now.to].compactMap { $0 } + (recent + usual).map(Translation.base).filter(available.contains)
         home = from
         let others = Self.unique(all).filter { Translation.base($0) != from }.prefix(Self.most - 1).map(Optional.some)
         guard !others.isEmpty else { return }
-        choices = (now.canStop ? [nil] : []) + others
+        choices = [nil] + others
         chosen = now.isOn ? now.to : nil
+        needsVoice = now.canStop ? nil : from; reads = chosen
     }
     /// The next passage. In the same language, the row stays as it is, so nothing moves under the mouse.
     mutating func follow(_ new: Output) {
-        guard isOn, home == new.home, choices.contains(nil) == new.choices.contains(nil), new.chosen == nil || choices.contains(new.chosen) else {
+        guard isOn, home == new.home, needsVoice == new.needsVoice, new.chosen == nil || choices.contains(new.chosen) else {
             let over = isOver; self = new; isOver = over; return
         }
-        chosen = new.chosen
+        chosen = new.chosen; reads = new.reads
     }
     /// The language of the chat could still change what comes out.
     var needsChat: Bool { found == nil && (!isDecided || chosen != nil && picked == nil) }
@@ -80,13 +89,17 @@ struct Output: Equatable {
     mutating func toggle() {
         guard isOn else { return }
         let others = choices.compactMap { $0 }
-        guard chosen == nil || choices.contains(nil) else { isOpen = true; isNamed = false; return }  // nothing to switch off to
+        if needsVoice != nil {  // it can't just be switched off, so the row comes first, and then what is missing
+            if offer != nil { offer = nil } else if isOpen { chosen = chosen == nil ? reads : nil }
+            isOpen = true; isNamed = false; return
+        }
         chosen = chosen == nil ? picked ?? (isAtHome ? nil : found) ?? others.first { !isHome($0) } ?? others.first : nil
         isOpen = true; isDecided = true; isSpoken = false; isNamed = false
     }
     /// To the right or to the left in the row, and around at its ends.
     mutating func move(_ step: Int) {
         guard isOn else { return }
+        if offer != nil { chosen = nil; offer = nil }  // goes on from "Don't translate"
         chosen = choices[((choices.firstIndex(of: chosen) ?? 0) + step + choices.count) % choices.count]
         if let chosen { picked = chosen }
         isOpen = true; isDecided = true; isSpoken = false; isNamed = false
@@ -95,7 +108,7 @@ struct Output: Equatable {
         guard isOn else { return }
         if !choices.contains(language) { if choices.count >= Self.most { choices.removeLast() }; choices.append(language) }
         if let language { picked = language }
-        chosen = language; isOpen = false; isDecided = true; isSpoken = false; isNamed = true
+        chosen = language; isOpen = false; offer = nil; isDecided = true; isSpoken = false; isNamed = true
     }
     mutating func say(_ language: String) {
         guard isOn, !isOffByHand else { return }
@@ -103,8 +116,10 @@ struct Output: Equatable {
         isSpoken = true
     }
     mutating func unsay() { chosen = isAtHome || off.contains(found.map(Translation.base) ?? "") ? nil : found; picked = nil; isDecided = false; isSpoken = false }
-    mutating func toggleRow() { if isOn { isOpen.toggle(); isNamed = false } }
-    mutating func close() { isOpen = false }
+    mutating func toggleRow() { if isOn { if offer != nil { offer = nil } else if isOpen { close() } else { isOpen = true }; isNamed = false } }
+    mutating func close() { isOpen = false; offer = nil; if needsVoice != nil, chosen == nil { chosen = reads } }
+    /// Says what is missing for "Don't translate". The translation goes on.
+    mutating func offer(_ voice: MissingVoice) { guard needsVoice != nil else { return }; offer = voice; chosen = reads; isOpen = true; isNamed = false }
     mutating func name(_ on: Bool) { if isOn { isNamed = on && !isOpen } }
 
     static func unique(_ languages: [String]) -> [String] {

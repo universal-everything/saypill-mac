@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (не під’єднано)";
+"%@ needs its own voice" = "%@: потрібен окремий голос";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Спершу перемістіть SayPill.** Завершіть SayPill, перетягніть його в папку «Програми» й відкрийте звідти. Інакше Mac може забути, що ви тут дозволили.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill немає в списку?** Клацніть `+` під списком, потім виберіть **SayPill** у папці «Програми».";
 "1 minute" = "Через 1 хвилину";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Завантажити %lld МБ";
 "Download the speech model" = "Завантажте модель мовлення";
 "Download the voices in Settings, under Read Screen" = "Завантажте голоси в параметрах, розділ «Читати вголос»";
+"Downloading the voice for %@" = "Завантажується голос: %@";
 "Download…" = "Завантажити…";
 "Emojis" = "Емодзі";
 "English names always work too." = "Англійські назви теж завжди працюють.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill може читати лише те, що видно на екрані. Щоб самостійно прокручувати довгі тексти, йому потрібен розширений доступ. Без нього прокручуєте ви, а SayPill читає далі.";
 "SayPill can’t play sound right now" = "SayPill зараз не може відтворити звук";
 "SayPill can’t see this window right now" = "SayPill зараз не бачить цього вікна";
+"SayPill has no voice for %@ yet" = "У SayPill ще немає голосу: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill не має дозволу бачити екран";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ще не може вводити текст. Вставте самі:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill перевіряє, якою програмою ви користуєтеся, щоб текст пасував: у листах вітання має окремий рядок, а в Терміналі немає розривів рядків. Також він читає слова навколо курсора, щоб пробіли й великі літери були правильними. Нічого з цього ніколи не зберігається.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Не вийшло. Ваш запис усе ще тут.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Смужки мають рухатися, коли ви говорите, і завмирати, коли ви мовчите.";
 "The chat, when it translates for you" = "Чат, коли SayPill перекладає для вас";
+"The download didn’t work" = "Не вдалося завантажити";
 "The download didn’t work. %@" = "Не вдалося завантажити. %@";
 "The market opens at eight." = "Ринок відкривається о восьмій.";
 "The name is enough" = "Достатньо назви";

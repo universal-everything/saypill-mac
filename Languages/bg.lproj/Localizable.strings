@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (не е свързан)";
+"%@ needs its own voice" = "%@: нужен е отделен глас";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Първо преместете SayPill.** Затворете SayPill, плъзнете го в папката Applications и го отворете оттам. Иначе вашият Mac може да забрави какво сте позволили тук.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill не е в списъка?** Щракнете върху `+` под списъка, после изберете **SayPill** в папката Applications.";
 "1 minute" = "След 1 минута";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Изтегли %lld MB";
 "Download the speech model" = "Изтеглете речевия модел";
 "Download the voices in Settings, under Read Screen" = "Изтеглете гласовете в настройките, раздел „Гласно четене“";
+"Downloading the voice for %@" = "Изтегля се гласът: %@";
 "Download…" = "Изтегляне…";
 "Emojis" = "Емоджи";
 "English names always work too." = "Английските имена също винаги работят.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill може да чете само това, което е на екрана. За да превърта сам в по-дълги текстове, му е нужен разширен достъп. Без него вие превъртате, а SayPill продължава да чете.";
 "SayPill can’t play sound right now" = "SayPill не може да възпроизведе звук в момента";
 "SayPill can’t see this window right now" = "SayPill не вижда този прозорец в момента";
+"SayPill has no voice for %@ yet" = "SayPill още няма глас: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill няма разрешение да вижда екрана";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill още не може да пише. Поставете текста сами:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill проверява кое приложение използвате, за да е подходящ текстът: в имейлите поздравът е на отделен ред, а в Terminal няма нови редове. Прочита и думите около курсора, за да са правилни интервалите и главните букви. Никога не запазва нищо от това.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Не се получи. Записът ви още е тук.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Чертичките трябва да се движат, когато говорите, и да стоят равни, когато мълчите.";
 "The chat, when it translates for you" = "Чатът, когато превежда за вас";
+"The download didn’t work" = "Изтеглянето не успя";
 "The download didn’t work. %@" = "Изтеглянето не се получи. %@";
 "The market opens at eight." = "Пазарът отваря в осем.";
 "The name is enough" = "Името стига";

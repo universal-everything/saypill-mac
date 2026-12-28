@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (chưa kết nối)";
+"%@ needs its own voice" = "%@ cần giọng đọc riêng";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Trước tiên, hãy di chuyển SayPill.** Thoát SayPill, kéo vào thư mục Ứng dụng rồi mở từ đó. Nếu không, máy Mac có thể quên những gì bạn cho phép ở đây.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Không thấy SayPill trong danh sách?** Bấm `+` bên dưới danh sách, rồi chọn **SayPill** trong thư mục Ứng dụng.";
 "1 minute" = "1 phút";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Tải về %lld MB";
 "Download the speech model" = "Tải mô hình giọng nói";
 "Download the voices in Settings, under Read Screen" = "Hãy tải giọng đọc trong Cài đặt, mục “Đọc màn hình”";
+"Downloading the voice for %@" = "Đang tải giọng đọc: %@";
 "Download…" = "Tải về…";
 "Emojis" = "Emoji";
 "English names always work too." = "Tên tiếng Anh cũng luôn dùng được.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill chỉ đọc được những gì có trên màn hình. Để tự cuộn trong văn bản dài hơn, SayPill cần quyền truy cập mở rộng. Nếu không có quyền này, bạn cuộn và SayPill đọc tiếp.";
 "SayPill can’t play sound right now" = "SayPill hiện không phát được âm thanh";
 "SayPill can’t see this window right now" = "SayPill hiện không thấy được cửa sổ này";
+"SayPill has no voice for %@ yet" = "SayPill chưa có giọng đọc: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill không được phép xem màn hình";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill chưa nhập được. Bạn hãy tự dán:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kiểm tra bạn đang dùng ứng dụng nào để văn bản phù hợp: email có dòng chào riêng, còn Terminal thì không ngắt dòng. SayPill cũng đọc các từ quanh con trỏ để đặt dấu cách và chữ hoa cho đúng. SayPill không bao giờ lưu bất cứ điều gì trong số này.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Không thành công. Bản ghi của bạn vẫn còn đây.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Các vạch sẽ chuyển động khi bạn nói và nằm yên khi bạn im lặng.";
 "The chat, when it translates for you" = "Cuộc trò chuyện, khi dịch cho bạn";
+"The download didn’t work" = "Không tải xuống được";
 "The download didn’t work. %@" = "Tải về không thành công. %@";
 "The market opens at eight." = "Chợ mở cửa lúc tám giờ.";
 "The name is enough" = "Chỉ cần nói tên";

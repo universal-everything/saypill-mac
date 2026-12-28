@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (未連接)";
+"%@ needs its own voice" = "%@需要單獨的語音";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**請先移動 SayPill**。結束 SayPill，將它拖到「應用程式」檔案夾，然後從那裡打開。否則，Mac 可能會忘記你在這裡允許的內容。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**列表裡沒有 SayPill**？按一下列表下方的 `+`，然後在「應用程式」檔案夾中選擇 **SayPill**。";
 "1 minute" = "1 分鐘";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "下載 %lld MB";
 "Download the speech model" = "下載語音模型";
 "Download the voices in Settings, under Read Screen" = "請在「設定」的「朗讀」中下載聲音";
+"Downloading the voice for %@" = "正在下載語音：%@";
 "Download…" = "下載…";
 "Emojis" = "表情符號";
 "English names always work too." = "英文名稱也一律可用。";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill 只能朗讀螢幕上顯示的內容。要在較長的文字中自動捲動，它需要擴充權限。沒有此權限時，你來捲動，SayPill 會接著讀。";
 "SayPill can’t play sound right now" = "SayPill 現在無法播放聲音";
 "SayPill can’t see this window right now" = "SayPill 現在看不到此視窗";
+"SayPill has no voice for %@ yet" = "SayPill 還沒有%@語音";
 "SayPill isn’t allowed to see the screen" = "SayPill 未獲准查看螢幕";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill 還不能輸入。請自行貼上：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill 會查看你正在使用哪個 App，讓文字更合適：郵件的問候語自成一行，「終端機」中不換行。它也會讀取游標前後的文字，以便正確處理空格和大寫字母。這些內容絕不會儲存。";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "沒有成功。你的錄音還在。";
 "The bars should move when you talk and stay flat when you’re quiet." = "說話時，聲音條應該會動；安靜時，應該保持平直。";
 "The chat, when it translates for you" = "翻譯時的聊天內容";
+"The download didn’t work" = "下載失敗";
 "The download didn’t work. %@" = "下載沒有成功。%@";
 "The market opens at eight." = "市場八點開門。";
 "The name is enough" = "只說名稱即可";

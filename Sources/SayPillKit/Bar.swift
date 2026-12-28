@@ -86,7 +86,7 @@ public struct BarView: View {
         let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output), whole = Self.size(for: stage.phase, output: stage.output, isCovered: stage.isCovered, jumps: stage.jump != nil)
         let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
         VStack(spacing: 0) {
-        if Self.isOpen(stage.phase, stage.output) { LanguageRow(controller: controller, output: stage.output).padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
+        if Self.isOpen(stage.phase, stage.output) { Group { if let offer = stage.output.offer { VoiceOffer(controller: controller, voice: offer) } else { LanguageRow(controller: controller, output: stage.output) } }.padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too

@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (neconectat)";
+"%@ needs its own voice" = "%@ are nevoie de o voce proprie";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Mai întâi mutați SayPill.** Închideți SayPill, trageți-l în dosarul Aplicații și deschideți-l de acolo. Altfel, Mac-ul ar putea uita ce permiteți aici.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill nu este în listă?** Faceți clic pe `+` sub listă, apoi alegeți **SayPill** din dosarul Aplicații.";
 "1 minute" = "1 minut";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Descărcați %lld MB";
 "Download the speech model" = "Descărcați modelul vocal";
 "Download the voices in Settings, under Read Screen" = "Descărcați vocile în Configurări, la „Citire ecran”";
+"Downloading the voice for %@" = "Se descarcă vocea: %@";
 "Download…" = "Descărcați…";
 "Emojis" = "Emoji";
 "English names always work too." = "Numele în engleză funcționează și ele întotdeauna.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill poate citi doar ce este pe ecran. Ca să deruleze singur textele mai lungi, are nevoie de acces extins. Fără el, dumneavoastră derulați, iar SayPill citește mai departe.";
 "SayPill can’t play sound right now" = "SayPill nu poate reda sunet acum";
 "SayPill can’t see this window right now" = "SayPill nu poate vedea această fereastră acum";
+"SayPill has no voice for %@ yet" = "SayPill nu are încă o voce: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill nu are permisiunea să vadă ecranul";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill nu poate scrie încă. Lipiți manual textul:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill verifică ce aplicație folosiți, ca textul să se potrivească: e-mailurile primesc un rând de salut, iar Terminal nu primește rânduri noi. Citește și cuvintele din jurul cursorului, ca spațiile și majusculele să fie corecte. Nu salvează niciodată nimic din toate acestea.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Nu a mers. Înregistrarea dvs. este încă aici.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Barele ar trebui să se miște când vorbiți și să rămână plate când tăceți.";
 "The chat, when it translates for you" = "Conversația, când traduce pentru dumneavoastră";
+"The download didn’t work" = "Descărcarea nu a reușit";
 "The download didn’t work. %@" = "Descărcarea nu a mers. %@";
 "The market opens at eight." = "Piața se deschide la opt.";
 "The name is enough" = "Numele este suficient";

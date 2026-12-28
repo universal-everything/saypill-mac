@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (nepřipojeno)";
+"%@ needs its own voice" = "%@ potřebuje vlastní hlas";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Nejdřív prosím SayPill přesuňte.** Ukončete SayPill, přetáhněte ho do složky Aplikace a otevřete ho odtud. Jinak může Mac zapomenout, co tu povolíte.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPill v seznamu není?** Klikněte pod seznamem na `+` a pak vyberte **SayPill** ve složce Aplikace.";
 "1 minute" = "Po 1 minutě";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Stáhnout %lld MB";
 "Download the speech model" = "Stáhněte řečový model";
 "Download the voices in Settings, under Read Screen" = "V Nastavení v sekci „Předčítání“ stáhněte hlasy";
+"Downloading the voice for %@" = "Stahuje se hlas: %@";
 "Download…" = "Stáhnout…";
 "Emojis" = "Emoji";
 "English names always work too." = "Anglické názvy fungují vždy také.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill umí číst jen to, co je na obrazovce. Aby mohl delší texty sám posouvat, potřebuje rozšířený přístup. Bez něj posouváte vy a SayPill čte dál.";
 "SayPill can’t play sound right now" = "SayPill teď nemůže přehrávat zvuk";
 "SayPill can’t see this window right now" = "SayPill teď toto okno nevidí";
+"SayPill has no voice for %@ yet" = "SayPill zatím nemá hlas: %@";
 "SayPill isn’t allowed to see the screen" = "SayPill nemá povoleno vidět obrazovku";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill zatím nemůže psát. Vložte text ručně:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill zjišťuje, kterou aplikaci používáte, aby se do ní text hodil: e-maily dostanou řádek s oslovením a Terminál žádné zalomení řádků. Čte také slova kolem kurzoru, aby byly správně mezery a velká písmena. Nic z toho nikdy neukládá.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Nepovedlo se. Vaše nahrávka tu pořád je.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Když mluvíte, proužky se mají hýbat, a když mlčíte, mají zůstat v klidu.";
 "The chat, when it translates for you" = "Chat, když vám překládá";
+"The download didn’t work" = "Stahování se nezdařilo";
 "The download didn’t work. %@" = "Stahování se nepovedlo. %@";
 "The market opens at eight." = "Trh se otevírá v osm.";
 "The name is enough" = "Stačí název";

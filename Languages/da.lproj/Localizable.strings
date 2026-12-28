@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (ikke tilsluttet)";
+"%@ needs its own voice" = "%@ kræver sin egen stemme";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Flyt SayPill først.** Slut SayPill, træk den til din mappe ”Apps”, og åbn den derfra. Ellers glemmer din Mac måske det, du tillader her.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Er SayPill ikke på listen?** Klik på `+` under listen, og vælg så **SayPill** i din mappe ”Apps”.";
 "1 minute" = "1 minut";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Hent %lld MB";
 "Download the speech model" = "Hent talemodellen";
 "Download the voices in Settings, under Read Screen" = "Hent stemmerne i Indstillinger under ”Oplæsning”";
+"Downloading the voice for %@" = "Henter stemmen til %@";
 "Download…" = "Hent…";
 "Emojis" = "Emojis";
 "English names always work too." = "Engelske navne virker også altid.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan kun læse det, der er på skærmen. For selv at rulle i længere tekster skal den have udvidet adgang. Uden den ruller du, og SayPill læser videre.";
 "SayPill can’t play sound right now" = "SayPill kan ikke afspille lyd lige nu";
 "SayPill can’t see this window right now" = "SayPill kan ikke se dette vindue lige nu";
+"SayPill has no voice for %@ yet" = "SayPill har endnu ingen stemme til %@";
 "SayPill isn’t allowed to see the screen" = "SayPill har ikke lov til at se skærmen";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill kan ikke skrive endnu. Indsæt selv teksten:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill ser, hvilken app du bruger, så teksten passer: Mails får en linje til hilsenen, og Terminal får ingen linjeskift. Den læser også ordene omkring din markør, så mellemrum og store bogstaver bliver rigtige. Den gemmer aldrig noget af dette.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Det virkede ikke. Din optagelse er her stadig.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Søjlerne skal bevæge sig, når du taler, og være flade, når du er stille.";
 "The chat, when it translates for you" = "Chatten, når den oversætter for dig";
+"The download didn’t work" = "Overførslen lykkedes ikke";
 "The download didn’t work. %@" = "Hentningen mislykkedes. %@";
 "The market opens at eight." = "Markedet åbner klokken otte.";
 "The name is enough" = "Navnet er nok";

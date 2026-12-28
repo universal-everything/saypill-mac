@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (pole ühendatud)";
+"%@ needs its own voice" = "%@ vajab oma häält";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Palun teisalda enne SayPill.** Sulge SayPill, lohista see kausta „Applications“ ja ava sealt. Muidu võib Mac unustada, mida sa siin lubad.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**SayPilli pole loendis?** Klõpsa loendi all `+` ja vali siis kaustast „Applications“ **SayPill**.";
 "1 minute" = "1 minuti pärast";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Laadi alla %lld MB";
 "Download the speech model" = "Laadi alla kõnemudel";
 "Download the voices in Settings, under Read Screen" = "Laadi hääled alla seadete jaotises „Ettelugemine“";
+"Downloading the voice for %@" = "Hääle allalaadimine: %@";
 "Download…" = "Laadi alla…";
 "Emojis" = "Emojid";
 "English names always work too." = "Ingliskeelsed nimed toimivad samuti alati.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill saab lugeda ainult seda, mis on ekraanil. Et pikemates tekstides ise kerida, vajab see laiendatud juurdepääsu. Ilma selleta kerid sina ja SayPill loeb edasi.";
 "SayPill can’t play sound right now" = "SayPill ei saa praegu heli esitada";
 "SayPill can’t see this window right now" = "SayPill ei näe seda akent praegu";
+"SayPill has no voice for %@ yet" = "SayPillil pole veel häält: %@";
 "SayPill isn’t allowed to see the screen" = "SayPillil pole luba ekraani näha";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill ei saa veel kirjutada. Kleebi tekst ise:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill kontrollib, millist äppi sa kasutad, et tekst sobiks: e-kirjad saavad tervitusrea ja Terminal ei saa reavahetusi. See loeb ka sõnu kursori ümber, et tühikud ja suured tähed oleksid õiged. Midagi sellest ei salvestata kunagi.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "See ei õnnestunud. Sinu salvestis on alles.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Tulbad peaksid rääkides liikuma ja püsima madalad, kui oled vait.";
 "The chat, when it translates for you" = "Vestlus, kui ta sinu jaoks tõlgib";
+"The download didn’t work" = "Allalaadimine ei õnnestunud";
 "The download didn’t work. %@" = "Allalaadimine ei õnnestunud. %@";
 "The market opens at eight." = "Turg avatakse kell kaheksa.";
 "The name is enough" = "Nimest piisab";

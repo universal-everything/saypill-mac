@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (未连接)";
+"%@ needs its own voice" = "%@需要单独的语音";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**请先移动 SayPill**。退出 SayPill，将它拖到“应用程序”文件夹，然后从那里打开。否则，Mac 可能会忘记你在这里允许的内容。";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**列表里没有 SayPill**？点按列表下方的 `+`，然后在“应用程序”文件夹中选择 **SayPill**。";
 "1 minute" = "1 分钟";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "下载 %lld MB";
 "Download the speech model" = "下载语音模型";
 "Download the voices in Settings, under Read Screen" = "请在“设置”的“朗读”中下载嗓音";
+"Downloading the voice for %@" = "正在下载语音：%@";
 "Download…" = "下载…";
 "Emojis" = "表情符号";
 "English names always work too." = "英文名称也始终可用。";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill 只能朗读屏幕上显示的内容。要在较长的文字中自动滚动，它需要扩展权限。没有此权限时，你来滚动，SayPill 接着读。";
 "SayPill can’t play sound right now" = "SayPill 现在无法播放声音";
 "SayPill can’t see this window right now" = "SayPill 现在看不到此窗口";
+"SayPill has no voice for %@ yet" = "SayPill 还没有%@语音";
 "SayPill isn’t allowed to see the screen" = "SayPill 未获准查看屏幕";
 "SayPill can’t type yet. Paste it yourself:" = "SayPill 还不能输入。请自行粘贴：";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "SayPill 会查看你正在使用哪个 App，让文字更合适：邮件的问候语单独成行，“终端”中不换行。它还会读取光标前后的文字，以便正确处理空格和大写字母。这些内容绝不会存储。";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "没有成功。你的录音还在。";
 "The bars should move when you talk and stay flat when you’re quiet." = "说话时，声音条应该会动；安静时，应该保持平直。";
 "The chat, when it translates for you" = "翻译时的聊天内容";
+"The download didn’t work" = "下载失败";
 "The download didn’t work. %@" = "下载没有成功。%@";
 "The market opens at eight." = "市场八点开门。";
 "The name is enough" = "只说名称即可";

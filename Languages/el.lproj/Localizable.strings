@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (δεν είναι συνδεδεμένο)";
+"%@ needs its own voice" = "%@: χρειάζεται δική του φωνή";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Μετακινήστε πρώτα το SayPill.** Τερματίστε το SayPill, σύρετέ το στον φάκελο «Εφαρμογές» και ανοίξτε το από εκεί. Διαφορετικά, το Mac μπορεί να ξεχάσει όσα επιτρέπετε εδώ.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**Δεν είναι το SayPill στη λίστα;** Κάντε κλικ στο `+` κάτω από τη λίστα και επιλέξτε **SayPill** στον φάκελο «Εφαρμογές».";
 "1 minute" = "1 λεπτό";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Λήψη %lld MB";
 "Download the speech model" = "Κατεβάστε το μοντέλο ομιλίας";
 "Download the voices in Settings, under Read Screen" = "Κατεβάστε τις φωνές στις Ρυθμίσεις, στην «Ανάγνωση»";
+"Downloading the voice for %@" = "Λήψη φωνής: %@";
 "Download…" = "Λήψη…";
 "Emojis" = "Emoji";
 "English names always work too." = "Τα αγγλικά ονόματα λειτουργούν πάντα επίσης.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "Το SayPill διαβάζει μόνο ό,τι φαίνεται στην οθόνη. Για να κάνει κύλιση μόνο του σε μεγαλύτερα κείμενα, χρειάζεται εκτεταμένη πρόσβαση. Χωρίς αυτήν, κάνετε εσείς κύλιση και το SayPill συνεχίζει να διαβάζει.";
 "SayPill can’t play sound right now" = "Το SayPill δεν μπορεί να αναπαράγει ήχο τώρα";
 "SayPill can’t see this window right now" = "Το SayPill δεν μπορεί να δει αυτό το παράθυρο τώρα";
+"SayPill has no voice for %@ yet" = "Το SayPill δεν έχει ακόμα φωνή: %@";
 "SayPill isn’t allowed to see the screen" = "Το SayPill δεν επιτρέπεται να βλέπει την οθόνη";
 "SayPill can’t type yet. Paste it yourself:" = "Το SayPill δεν μπορεί να γράψει ακόμη. Επικολλήστε το:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "Το SayPill ελέγχει ποια εφαρμογή χρησιμοποιείτε, ώστε να ταιριάζει το κείμενο: τα email παίρνουν γραμμή χαιρετισμού και το Τερματικό δεν παίρνει αλλαγές γραμμής. Διαβάζει και τις λέξεις γύρω από τον δρομέα, ώστε τα κενά και τα κεφαλαία να είναι σωστά. Δεν αποθηκεύει ποτέ τίποτα από αυτά.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Δεν λειτούργησε. Η εγγραφή σας είναι ακόμα εδώ.";
 "The bars should move when you talk and stay flat when you’re quiet." = "Οι μπάρες πρέπει να κινούνται όταν μιλάτε και να μένουν χαμηλά όταν σωπαίνετε.";
 "The chat, when it translates for you" = "Η συνομιλία, όταν μεταφράζει για εσάς";
+"The download didn’t work" = "Η λήψη δεν πέτυχε";
 "The download didn’t work. %@" = "Η λήψη δεν πέτυχε. %@";
 "The market opens at eight." = "Η αγορά ανοίγει στις οκτώ.";
 "The name is enough" = "Αρκεί το όνομα";

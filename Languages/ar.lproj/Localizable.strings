@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (غير متصل)";
+"%@ needs its own voice" = "%@: تحتاج إلى صوت خاص بها";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**يُرجى نقل SayPill أولاً.** أنهِ SayPill واسحبه إلى مجلد التطبيقات وافتحه من هناك. وإلا فقد ينسى Mac ما تسمح به هنا.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**ألا ترى SayPill في القائمة؟** انقر على `+` أسفل القائمة، ثم اختر **SayPill** في مجلد التطبيقات.";
 "1 minute" = "دقيقة واحدة";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "تنزيل %lld ميغابايت";
 "Download the speech model" = "تنزيل نموذج الكلام";
 "Download the voices in Settings, under Read Screen" = "نزّل الأصوات في الإعدادات، ضمن «قراءة الشاشة»";
+"Downloading the voice for %@" = "جارٍ تنزيل الصوت: %@";
 "Download…" = "تنزيل…";
 "Emojis" = "الإيموجي";
 "English names always work too." = "الأسماء الإنجليزية تعمل دائمًا أيضًا.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "لا يستطيع SayPill أن يقرأ إلا ما يظهر على الشاشة. وللتمرير من تلقاء نفسه في النصوص الأطول، يحتاج إلى الوصول الموسّع. ومن دونه، تمرّر أنت ويواصل SayPill القراءة.";
 "SayPill can’t play sound right now" = "لا يستطيع SayPill تشغيل الصوت الآن";
 "SayPill can’t see this window right now" = "لا يستطيع SayPill رؤية هذه النافذة الآن";
+"SayPill has no voice for %@ yet" = "لا يوجد صوت في SayPill بعد: %@";
 "SayPill isn’t allowed to see the screen" = "غير مسموح لـ SayPill برؤية الشاشة";
 "SayPill can’t type yet. Paste it yourself:" = "لا يمكن لتطبيق SayPill الكتابة بعد. الصق النص بنفسك:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "يتحقق SayPill من التطبيق الذي تستخدمه ليكون النص مناسبًا: تحصل رسائل البريد الإلكتروني على سطر للتحية، ولا تُضاف فواصل أسطر في الوحدة الطرفية. ويقرأ أيضًا الكلمات المحيطة بالمؤشر ليضبط المسافات والأحرف الكبيرة. ولا يحفظ أيًا من ذلك أبدًا.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "لم ينجح ذلك. تسجيلك ما زال هنا.";
 "The bars should move when you talk and stay flat when you’re quiet." = "يجب أن تتحرك الأشرطة عندما تتحدث وأن تبقى ساكنة عندما تصمت.";
 "The chat, when it translates for you" = "الدردشة، عندما يترجم لك";
+"The download didn’t work" = "لم ينجح التنزيل";
 "The download didn’t work. %@" = "لم ينجح التنزيل. %@";
 "The market opens at eight." = "يفتح السوق في الثامنة.";
 "The name is enough" = "الاسم يكفي";

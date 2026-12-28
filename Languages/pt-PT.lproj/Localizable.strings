@@ -1,4 +1,5 @@
 "%@ (not connected)" = "%@ (não ligado)";
+"%@ needs its own voice" = "%@ precisa de uma voz própria";
 "**Please move SayPill first.** Quit SayPill, drag it into your Applications folder and open it from there. Otherwise your Mac may forget what you allow here." = "**Mova primeiro o SayPill.** Saia do SayPill, arraste-o para a pasta Aplicações e abra-o a partir daí. Caso contrário, o Mac pode esquecer o que permitir aqui.";
 "**SayPill isn’t in the list?** Click `+` below the list, then choose **SayPill** in your Applications folder." = "**O SayPill não aparece na lista?** Clique em `+` por baixo da lista e escolha **SayPill** na pasta Aplicações.";
 "1 minute" = "1 minuto";
@@ -95,6 +96,7 @@
 "Download %lld MB" = "Descarregar %lld MB";
 "Download the speech model" = "Descarregue o modelo de voz";
 "Download the voices in Settings, under Read Screen" = "Descarregue as vozes nas Definições, em “Ler o ecrã”";
+"Downloading the voice for %@" = "A descarregar a voz: %@";
 "Download…" = "Descarregar…";
 "Emojis" = "Emojis";
 "English names always work too." = "Os nomes em inglês também funcionam sempre.";
@@ -224,6 +226,7 @@
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "O SayPill só consegue ler o que está no ecrã. Para avançar sozinho em textos mais longos, precisa do acesso alargado. Sem ele, avança o texto à mão e o SayPill continua a ler.";
 "SayPill can’t play sound right now" = "O SayPill não consegue reproduzir som agora";
 "SayPill can’t see this window right now" = "O SayPill não consegue ver esta janela agora";
+"SayPill has no voice for %@ yet" = "O SayPill ainda não tem voz: %@";
 "SayPill isn’t allowed to see the screen" = "O SayPill não tem permissão para ver o ecrã";
 "SayPill can’t type yet. Paste it yourself:" = "O SayPill ainda não consegue escrever. Cole o texto:";
 "SayPill checks which app you’re using, so that the text fits: emails get a greeting line, and Terminal gets no line breaks. It also reads the words around your cursor, to get spaces and capital letters right. It never saves any of this." = "O SayPill verifica que app está a usar, para que o texto se adapte: os e-mails recebem uma linha de saudação e o Terminal não recebe quebras de linha. Também lê as palavras à volta do cursor, para acertar nos espaços e nas maiúsculas. Nunca guarda nada disto.";
@@ -295,6 +298,7 @@
 "That didn’t work. Your recording is still here." = "Não funcionou. A sua gravação ainda está aqui.";
 "The bars should move when you talk and stay flat when you’re quiet." = "As barras devem mexer-se quando fala e ficar em baixo quando está em silêncio.";
 "The chat, when it translates for you" = "A conversa, quando traduz para si";
+"The download didn’t work" = "A descarga não funcionou";
 "The download didn’t work. %@" = "A descarga não resultou. %@";
 "The market opens at eight." = "O mercado abre às oito.";
 "The name is enough" = "Basta o nome";

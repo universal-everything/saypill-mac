@@ -149,7 +149,7 @@ public final class DictationController: ObservableObject {
         // The better translator loads while the user is still talking.
         $output.map { $0.chosen != nil }.removeDuplicates().sink { [weak self] in if $0, let self, let session = self.session { self.translatorUse.hold(self.languages.translator, for: session.id.uuidString) } }.store(in: &bag)
         settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
-        $output.map(\.isOpen).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
+        $output.map(\.takesKeys).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host] m in Task { await host.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } }.store(in: &bag)
         settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
@@ -267,6 +267,7 @@ public final class DictationController: ObservableObject {
         }
         reader.onProblem = { [weak self] in self?.show($0) }
         reader.onNotAllowed = { [weak self] in self?.show(.screenNotAllowed, seconds: Self.pasteNoteSeconds) }
+        reader.onNeedsVoice = { [weak self] language in self?.show(VoiceOffer.text(.download(language)), seconds: 8); self?.showReading() }
         reader.onMissing = { [weak self] language in
             guard let self else { return }
             self.languages.want(language)
@@ -291,14 +292,43 @@ public final class DictationController: ObservableObject {
         guard let from = reader.shown.map({ Translation.base($0.from) }) else { return }
         let language = output.chosen
         readingChoice?.cancel(); readingChoice = nil
-        guard seconds > 0 else { return read(from, in: language) }
-        readingChoice = Task { try? await Task.sleep(for: .seconds(seconds)); if !Task.isCancelled { readingChoice = nil; read(from, in: language) } }
+        let needed = language == nil ? output.needsVoice : nil
+        func take() { if let needed { if isReading { offerVoice(for: needed) } } else { read(from, in: language) } }  // it still counts if the reading has ended by then
+        guard seconds > 0 else { return take() }
+        readingChoice = Task { try? await Task.sleep(for: .seconds(seconds)); if !Task.isCancelled { readingChoice = nil; take() } }
+    }
+    /// The voice for "Don't translate" isn't there. The translation goes on, and nothing is downloaded before the person says so.
+    private func offerVoice(for language: String) {
+        guard let pack = KokoroPack.with(language), KokoroPack.isPossible else { output.offer(.none(language)); return closeRowSoon() }
+        if downloads[pack.id] != nil || preparing.contains(pack.id) { waitsForVoice = language; output.offer(.loading(language)) } else { output.offer(.download(language)); offeredVoice = Date() }
+        closeRowSoon()
+    }
+    private var offeredVoice = Date.distantPast
+    /// As soon as the voice for this language is there, texts in it are read in the original.
+    private var waitsForVoice: String?
+    var getsVoice: (DictationController, KokoroPack) -> Void = { $0.download($1) }
+    func loadVoice() {
+        guard let language = output.needsVoice, output.offer?.canLoad == true, let pack = KokoroPack.with(language) else { return }
+        waitsForVoice = language; rowTimer?.cancel(); isOverRow = false
+        output.offer(.loading(language)); getsVoice(self, pack)
+    }
+    func voiceArrived(_ pack: KokoroPack) {
+        guard let language = waitsForVoice, pack.languages.contains(language) else { return }
+        waitsForVoice = nil
+        guard reader.shown.map({ Translation.base($0.from) }) == language else { settings.readInOriginal.insert(language); return }
+        if isReading { output.close() }
+        read(language, in: nil)
+    }
+    func voiceFailed(_ pack: KokoroPack) {
+        guard let language = waitsForVoice, pack.languages.contains(language) else { return }
+        waitsForVoice = nil
+        if output.offer?.isLoading == true { output.offer(.failed(language)); offeredVoice = Date(); closeRowSoon() }
     }
     private func read(_ from: String, in language: String?) {
         let before = beforeReading ?? (settings.translateTo, settings.readInOriginal)
         beforeReading = before
         if let language {
-            if settings.translateTo != language { settings.translateTo = language }
+            if settings.translateTo != language { waitsForVoice = nil; settings.translateTo = language }
             settings.readInOriginal.remove(from)
         } else if before.target == nil || before.target == from {
             if settings.translateTo != before.target { settings.translateTo = before.target }
@@ -422,13 +452,19 @@ public final class DictationController: ObservableObject {
     }
     func choose(_ language: String?) {
         guard session != nil || isReading else { return }
+        if language == nil, session == nil, let needed = output.needsVoice { readingChoice?.cancel(); readingChoice = nil; return offerVoice(for: needed) }
         output.choose(language); nameForAMoment()
         if session != nil { remember(output) } else { readInChosen() }
     }
     /// The language is right, so the row goes away and the arrow keys are free again.
     func takeLanguage() {
         guard output.isOpen else { return }
-        if readingChoice != nil { readInChosen() }
+        if let offer = output.offer {  // a second Return right after the first one isn't meant for the download
+            if offer.canLoad { if Date().timeIntervalSince(offeredVoice) > 0.5 { loadVoice() } } else if !offer.isLoading { rowTimer?.cancel(); output.close() }
+            return
+        }
+        if readingChoice != nil || output.chosen == nil && output.needsVoice != nil { readInChosen() }
+        if output.offer != nil { return }
         rowTimer?.cancel(); output.close(); isOverRow = false; output.name(true); nameForAMoment()
     }
     func toggleLanguages() { output.toggleRow(); closeRowSoon() }
@@ -458,7 +494,7 @@ public final class DictationController: ObservableObject {
     /// Not while the mouse moves on it, because someone is about to click. One that only rests where the row opened doesn't count.
     private func closeRowSoon() {
         rowTimer?.cancel()
-        guard output.isOpen else { return }
+        guard output.isOpen, output.offer?.isLoading != true else { return }  // a download stays in sight
         rowTimer = Task {
             var before: CGPoint, now = mouse(), isBusy = true
             while isBusy {
@@ -872,6 +908,7 @@ public final class DictationController: ObservableObject {
                 if let pack = KokoroPack(rawValue: model.id) {
                     await prepare(pack)
                     await languages.refresh(target: settings.translateTo)
+                    voiceArrived(pack)
                 }
                 if model.id == BetterTranslation.model.id {
                     translatorChanged()
@@ -881,6 +918,7 @@ public final class DictationController: ObservableObject {
             } catch {
                 downloads[model.id] = nil
                 downloadProblem = error.localizedDescription
+                if let pack = KokoroPack(rawValue: model.id) { voiceFailed(pack) }
                 show(error.localizedDescription)
             }
         }
