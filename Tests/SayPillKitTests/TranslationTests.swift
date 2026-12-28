@@ -213,13 +213,15 @@ private actor FakeTranslator: Translator {
             for _ in 0..<600 where c.reader.state != .reading { try await Task.sleep(for: .milliseconds(20)) }; try await Task.sleep(for: .milliseconds(500))
         }
         func click(right: Bool) async throws {
-            let p = CGPoint(x: right ? bar.panel.frame.width - 22 : 22, y: 22)
+            let half = BarView.pillSize(for: c.phase, output: c.output).width / 2 - 22  // the window is wider than the pill while the languages are open
+            let p = CGPoint(x: bar.panel.frame.width / 2 + (right ? half : -half), y: 22)
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] { bar.panel.sendEvent(NSEvent.mouseEvent(with: type, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: bar.panel.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!); try await Task.sleep(for: .milliseconds(60)) }
             try await Task.sleep(for: .milliseconds(300))
         }
         try await start(english, settings); #expect(spoken == ["en→de: " + english] && c.output.chosen == "de")
         try await click(right: true); #expect(c.reader.state == .paused); try await click(right: true); #expect(c.reader.state == .reading, "the white button pauses and goes on")
         c.handle(.toggleTranslation); #expect(settings.readInOriginal == ["en"] && settings.translateTo == "de" && c.output.isOpen)
+        try await Task.sleep(for: .milliseconds(600))  // until they are open
         try await click(right: false); #expect(c.reader.state == .stopped && c.phase == .idle, "the X stops")
         try await start(english, Settings(store: store, folder: folder)); #expect(spoken == [english] && c.output.isOn && c.output.chosen == nil, "still off, and the pill says so")
         try await start("La biblioteca está abierta hasta las ocho de la tarde todos los días.", settings); #expect(spoken.first?.hasPrefix("es→de: ") == true, "other languages are still translated")

@@ -22,6 +22,11 @@ jobs:
       - run: swift build --build-tests
         id: build
       # The pill's tests take the longest and use real time, so they run apart from the others.
-      - run: swift test --skip-build --skip BarTests
+      # Twice, this one never ended. After 5 minutes (it takes 3 at most), it shows where it hangs and stops.
+      - run: |
+          (sleep 300; for p in $(pgrep -f swiftpm-testing-helper); do sample $p 3 -file hang.txt; cat hang.txt; kill -9 $p; done) & watcher=$!
+          swift test --skip-build --skip BarTests || failed=$?
+          kill $watcher 2>/dev/null || true
+          exit ${failed:-0}
       - run: swift test --skip-build --filter BarTests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}  # also when others failed, to see everything at once
