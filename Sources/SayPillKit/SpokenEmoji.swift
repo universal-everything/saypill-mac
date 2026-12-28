@@ -6,10 +6,17 @@ import Foundation
 enum SpokenEmoji {
     /// Everyday things that people also say as a whole answer ("Coffee."), and words that only describe a face. They need the word "emoji", except names with an equals sign.
     /// The iPhone app has the same rules and names: changes belong in both.
-    static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈"]
+    static let needsWord: Set<String> = ["😂", "😀", "😊", "😎", "🤔", "😢", "😭", "😡", "😱", "😴", "🥳", "😇", "🤗", "☀️", "🌈", "🎂", "🎁", "⚠️", "💡", "👀", "🌹", "☕", "🍕", "🍺", "🐶", "🐱", "💩", "👻", "🙈",
+                                         "🤖", "💻", "📱", "🧠", "📈", "📉", "🎯", "📌", "📅", "⏰", "📧", "🔗", "🔒", "⚡", "🐛", "🛠️", "🏆", "💰", "💸", "🚨", "🚩",
+                                         "🥰", "😅", "😁", "🥺", "🥹", "😳", "🤩", "🙃", "😬", "🤯", "🫠", "🫡", "🤓", "🤡", "💀", "🤢", "🤮", "🥵", "🥶", "😈", "😏", "😋", "😩", "🤪", "🤭",
+                                         "😒", "😌", "🫣", "🤬", "✌️", "🤙", "🤌", "💅", "🎈", "🥂", "🍷", "🍻", "🌸", "💐", "🎄", "🎵", "🎶", "🎧", "🎮", "📸", "🏠", "🚗", "✈️", "🌴", "🌍", "🌙", "❄️", "⚽", "👑", "💎", "💥", "👶", "🦄", "🦋"]
+    /// "The emoji calendar" and "der Emoji-Link" are things with emojis. In languages that say it this way, these names only count before the word "emoji".
+    static let onlyBefore: Set<String> = ["💻", "📱", "📅", "📧", "🔗", "🐛", "🎮", "🎵", "🎶", "📸", "🌍", "📌", "🛠️", "🎯"], nameFirst: Set<String> = ["en", "de", "nl", "da", "sv", "fi", "et", "hu", "ja", "zh", "ko"]
     /// The word itself. "Emojis" stays: "these are cool emojis" isn't about one of them.
     /// Speech models write the Arabic one in many ways: "إي موجي", "أي موج", "إيموجينار". "يموج" is a verb.
-    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодзи|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|[إأا]ي ?موجي|[إأا]ي ?موج(?!\\p{L})|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
+    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодз[ие]|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|[إأا]ي ?موجي|[إأا]ي ?موج(?!\\p{L})|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
+    /// What speech models write when they don't recognize the word "emoji". Many of these mean something else, so they only count right after a name that starts a new part of the sentence, and only at its end: "See you tomorrow, wine glass MOG."
+    private static let heard = ["en": "i?m[ol]g", "de": "[eé]-?mo(?:j[eé]|ll?i(?:e|er|ert|é)?|[iy]e|uje|lje)", "nl": "emotie"]
     private static let links = "(?:mit|von|with|of|a|de|du|del|de la|la|el|le|un|una|une|con|di|do|da|com|met|van|z|ze|s|se|sa|с|со|з|із|på|med|av|af|cu|cu o|hình|ir|su|με|της|του|مع)"
     /// Laughing is written in many ways.
     private static let laughing: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
@@ -17,7 +24,8 @@ enum SpokenEmoji {
 
     /// `languages`: in which names are looked for. English is always one of them, because everybody says "sparkles". `keep`: words of the user's own dictionary.
     static func apply(to text: String, languages: [String], keep: [String] = []) -> String {
-        let books = (languages.map(Translation.base) + ["en"]).reduce(into: [String]()) { if !$0.contains($1), names[$1] != nil { $0.append($1) } }.map(book)
+        let words = Words(text)
+        let books = (languages.map(Translation.base) + ["en"]).reduce(into: [String]()) { if !$0.contains($1), names[$1] != nil { $0.append($1) } }.map { Found(book($0), in: words) }
         let kept = Set(keep.map { $0.lowercased() })
         var out = text
         func put(_ found: String, _ base: UInt32) -> String? {
@@ -26,16 +34,17 @@ enum SpokenEmoji {
             return nil
         }
         // In the middle of a sentence, and then those that can't be anything else.
-        for book in books { out = replace(book.named, in: out) { m, part in part(m, "name").flatMap { book.number(of: $0) }.map { mark($0, inline) } } }
-        for book in books { out = replace(book.clear, in: out) { m, part in part(m, "name").flatMap { put($0, alone) } } }
+        for book in books { guard let named = book.named else { continue }; out = replace(named, in: out, near: anyWord) { m, part in part(m, "name").flatMap { book.number(of: $0) }.map { mark($0, inline) } } }
+        for book in books { guard let ending = book.ending else { continue }; out = replace(ending, in: out, near: Self.ending(book.code)) { m, part in part(m, "name").flatMap { book.number(of: $0) }.map { mark($0, inline) } } }
+        for book in books { guard let clear = book.clear else { continue }; out = replace(clear, in: out) { m, part in part(m, "name").flatMap { put($0, alone) } } }
         out = replace(laugh, in: out) { m, part in part(m, "lol") != nil ? mark(all.firstIndex(of: "🤣")!, alone) : mark(all.firstIndex(of: "😂")!, alone) }
         // By themselves, up to the end of the sentence.
-        let item = "(?:[\u{E000}-\u{E1FF}]|" + books.map(\.single).joined(separator: "|") + ")"
-        if let run = regex("(?<=^|[.!?…:;。！？؟؛\\n]\\s{0,3}|(?<comma>[,，、،])\\s{0,3})\(item)(?:(?:\\s*[,，、،.。]\\s*|\\s+)\(item))*(?=\\s*(?:[.!…。！\\n]|$))", cached: true) {
+        let item = "(?:" + (["[\u{E000}-\u{E1FF}]"] + books.compactMap(\.single)).joined(separator: "|") + ")"
+        if let run = regex("(?<=^|[.!?…:;。！？؟؛\\n]\\s{0,3}|(?<comma>[,，、،])\\s{0,3})\(item)(?:(?:\\s*[,，、،.。]\\s*|\\s+)\(item))*(?=\\s*(?:[.!…。！\\n]|$))"), let one = regex(item) {
             out = replace(run, in: out) { m, part in
                 guard let range = Range(m.range, in: out), !isList(out[..<range.lowerBound]) else { return nil }
                 var failed = false
-                let new = replace(regex(item, cached: true)!, in: String(out[range])) { m, part in
+                let new = replace(one, in: String(out[range])) { m, part in
                     guard let found = part(m, nil) else { return nil }
                     if found.unicodeScalars.first.map({ 0xE000...0xE1FF ~= $0.value }) == true { return found }
                     let new = put(found, alone); if new == nil { failed = true }; return new
@@ -76,66 +85,116 @@ enum SpokenEmoji {
 
     /// Every emoji once. A mark is its number in here.
     static let all: [String] = names["en"]!.components(separatedBy: ";").map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix { $0 != " " }) }
-    static func entries(_ code: String) -> [(emoji: String, name: String, isClear: Bool, isAlone: Bool)] {
-        names[code]!.components(separatedBy: ";").flatMap { entry -> [(String, String, Bool, Bool)] in
+    static func entries(_ code: String) -> [(emoji: String, name: String, isClear: Bool, isAlone: Bool, isMisheard: Bool)] {
+        names[code]!.components(separatedBy: ";").flatMap { entry -> [(String, String, Bool, Bool, Bool)] in
             let entry = entry.trimmingCharacters(in: .whitespacesAndNewlines), emoji = String(entry.prefix { $0 != " " })
-            return entry.dropFirst(emoji.count).split(separator: ",").map { let name = $0.trimmingCharacters(in: .whitespaces); return (emoji, "+=".contains(name.prefix(1)) ? String(name.dropFirst()) : name, name.hasPrefix("+"), name.hasPrefix("=")) }
+            return entry.dropFirst(emoji.count).split(separator: ",").map { let name = $0.trimmingCharacters(in: .whitespaces); return (emoji, "+=~".contains(name.prefix(1)) ? String(name.dropFirst()) : name, name.hasPrefix("+"), name.hasPrefix("="), name.hasPrefix("~")) }
         }
     }
-    private final class Book: @unchecked Sendable {
-        /// With the word "emoji", clear by themselves, and the pattern of those that have to stand alone.
-        let named: NSRegularExpression, clear: NSRegularExpression, single: String
-        private let exact: [String: Int], stems: [(NSRegularExpression, Int)]
-        init(_ code: String) {
-            let asian = ["ja", "zh", "ko"].contains(code), list = SpokenEmoji.entries(code).sorted { $0.name.count > $1.name.count }
-            let before = asian ? "" : "(?<![\\p{L}\\p{N}])" + (code == "ar" ? "(?:ال)?" : ""), after = asian ? "" : "(?![\\p{L}\\p{N}])"
-            func pattern(_ name: String) -> String {
-                let name = NSRegularExpression.escapedPattern(for: name).replacingOccurrences(of: " ", with: asian ? "\\s*" : "[\\s-]+").replacingOccurrences(of: "’", with: "[’'ʼ]").replacingOccurrences(of: "œ", with: "(?:œ|oe)").replacingOccurrences(of: "ё", with: "[её]")
-                // Speech models leave out or swap the small marks on an alef, and mix up "لأعلى" and "الأعلى".
-                return code != "ar" ? name : name.replacingOccurrences(of: "[اأإآ]", with: "[اأإآ]", options: .regularExpression).replacingOccurrences(of: "ل[اأإآ]على", with: "(?:ل|ال|لل)[اأإآ]على")
-            }
-            // Next to the word "emoji", names have the endings of the language: "trauriger Smiley", "emoji serca".
-            let (cut, tail) = switch code { case "de", "da", "sv": (0, 2); case "nl": (0, 1); case "fr", "es", "it", "pt": (1, 1); case "en", "vi", "ar", "ja", "zh", "ko": (0, 0); default: (1, 3) }
-            func bent(_ name: String) -> String {
-                guard tail > 0, name.split(separator: " ").last!.count > 3 else { return pattern(name) }
-                return pattern(String(name.dropLast(cut))) + "\\p{L}{0,\(tail)}"
-            }
-            let any = "(?<name>" + list.map { bent($0.name) }.joined(separator: "|") + ")"
-            let link = asian ? "\\s*(?:の|的|한|하는|-)?\\s*" : "[\\s-]+"
-            named = SpokenEmoji.regex("\(before)(?:\(any)\(link)(?:\(SpokenEmoji.word))|(?:\(SpokenEmoji.word))\(asian ? "\\s*" : "[\\s-]\(code == "ar" ? "*" : "+")(?:\(SpokenEmoji.links)\\s+){0,2}(?:d’|d')?")\(any.replacingOccurrences(of: "?<name>", with: "?<second>"))\(after))")!
-            clear = SpokenEmoji.regex("\(before)(?<name>\(list.filter(\.isClear).map { pattern($0.name) }.joined(separator: "|")))\(after)")!
-            single = "\(before)(?:" + list.filter { $0.isClear || $0.isAlone || !SpokenEmoji.needsWord.contains($0.emoji) }.map { pattern($0.name) }.joined(separator: "|") + ")\(after)"
-            exact = Dictionary(list.map { (Self.plain($0.name), SpokenEmoji.all.firstIndex(of: $0.emoji)!) }, uniquingKeysWith: { a, _ in a })
-            stems = list.map { (SpokenEmoji.regex("^\(bent($0.name))$")!, SpokenEmoji.all.firstIndex(of: $0.emoji)!) }
+    /// The words of a text, to find out quickly which of the many names can be in it at all.
+    private struct Words {
+        let all: String, sorted: [String]
+        init(_ text: String) { all = SpokenEmoji.folded(text); sorted = Set(all.split { !$0.isLetter && !$0.isNumber }.map(String.init)).sorted() }
+        func hasWord(startingWith start: String) -> Bool {
+            var low = 0, high = sorted.count
+            while low < high { let middle = (low + high) / 2; if sorted[middle] < start { low = middle + 1 } else { high = middle } }
+            return low < sorted.count && sorted[low].hasPrefix(start)
         }
-        private static func plain(_ name: String) -> String {
-            name.lowercased().replacingOccurrences(of: "[\\s-]+", with: " ", options: .regularExpression).replacingOccurrences(of: "[’ʼ]", with: "'", options: .regularExpression).replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "œ", with: "oe")
+    }
+    private static func folded(_ text: String) -> String {
+        [("ё", "е"), ("œ", "oe"), ("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ς", "σ")].reduce(text.lowercased()) { $0.replacingOccurrences(of: $1.0, with: $1.1) }
+    }
+    /// The names of one language. No patterns are kept: for all names they would take many megabytes, and the keyboard has little memory.
+    private final class Book: @unchecked Sendable {
+        struct Name { let text: String, number: Int, isClear: Bool, isSingle: Bool, isSecond: Bool, start: String }
+        let code: String, list: [Name], exact: [String: Int]
+        /// Next to the word "emoji", names have the endings of the language: "trauriger Smiley", "emoji serca".
+        let cut: Int, tail: Int
+        var isAsian: Bool { ["ja", "zh", "ko"].contains(code) }
+        init(_ code: String) {
+            let (cut, tail) = switch code { case "de", "da", "sv": (0, 2); case "nl": (0, 1); case "fr", "es", "it", "pt": (1, 1); case "en", "vi", "ar", "ja", "zh", "ko": (0, 0); default: (1, 3) }
+            let numbers = Dictionary(uniqueKeysWithValues: SpokenEmoji.all.enumerated().map { ($1, $0) })
+            (self.code, self.cut, self.tail) = (code, cut, tail)
+            list = SpokenEmoji.entries(code).sorted { $0.name.count > $1.name.count }.map { one in
+                let words = SpokenEmoji.folded(one.name).split { !$0.isLetter && !$0.isNumber }
+                return Name(text: one.name, number: numbers[one.emoji]!, isClear: one.isClear, isSingle: one.isClear || one.isAlone || !one.isMisheard && !SpokenEmoji.needsWord.contains(one.emoji),
+                            isSecond: !SpokenEmoji.nameFirst.contains(code) || !SpokenEmoji.onlyBefore.contains(one.emoji), start: String(words.count > 1 ? words[0] : words[0].dropLast(cut)))
+            }
+            exact = Dictionary(list.map { (SpokenEmoji.plain($0.text), $0.number) }, uniquingKeysWith: { a, _ in a })
+        }
+        func pattern(_ name: String) -> String {
+            // "Wineglass", "Blueheart": speech models join words.
+            let name = NSRegularExpression.escapedPattern(for: name).replacingOccurrences(of: " ", with: isAsian ? "\\s*" : "[\\s-]*").replacingOccurrences(of: "’", with: "[’'ʼ]").replacingOccurrences(of: "œ", with: "(?:œ|oe)").replacingOccurrences(of: "ё", with: "[её]")
+            // Speech models leave out or swap the small marks on an alef, and mix up "لأعلى" and "الأعلى".
+            return code != "ar" ? name : name.replacingOccurrences(of: "[اأإآ]", with: "[اأإآ]", options: .regularExpression).replacingOccurrences(of: "ل[اأإآ]على", with: "(?:ل|ال|لل)[اأإآ]على")
+        }
+        func bent(_ name: String) -> String {
+            guard tail > 0, name.split(separator: " ").last!.count > 3 else { return pattern(name) }
+            return pattern(String(name.dropLast(cut))) + "\\p{L}{0,\(tail)}"
+        }
+    }
+    /// The names that can be in a text, and the patterns that find them.
+    private struct Found {
+        /// With the word "emoji", clear by themselves, and the pattern of those that have to stand alone. Nil: none of them is in the text.
+        let named: NSRegularExpression?, ending: NSRegularExpression?, clear: NSRegularExpression?, single: String?
+        var code: String { book.code }
+        private let book: Book, list: [Book.Name]
+        init(_ book: Book, in words: Words) {
+            let asian = book.isAsian, code = book.code, whole = !asian && code != "ar"
+            // Languages without spaces, and Arabic with its article in front of the word.
+            let list = book.list.filter { whole ? words.hasWord(startingWith: $0.start) : words.all.contains($0.start) }
+            (self.book, self.list) = (book, list)
+            let before = asian ? "" : "(?<![\\p{L}\\p{N}])" + (code == "ar" ? "(?:ال)?" : ""), after = asian ? "" : "(?![\\p{L}\\p{N}])"
+            func any(_ names: [Book.Name], _ pattern: (String) -> String) -> String? { names.isEmpty ? nil : names.map { pattern($0.text) }.joined(separator: "|") }
+            let link = asian ? "\\s*(?:の|的|한|하는|-)?\\s*" : "[\\s-]*", word = "(?:\(SpokenEmoji.word))"
+            let first = any(list, book.bent).map { "(?:(?<name>\($0))\(link)\(word)" } ?? "(?:(?<name>(?!))"
+            let second = any(list.filter(\.isSecond), book.bent).map { "|\(word)\(asian ? "\\s*" : "[\\s-]\(code == "ar" ? "*" : "+")(?:\(SpokenEmoji.links)\\s+){0,2}(?:d’|d')?")(?<second>\($0))\(after))" } ?? "|(?<second>(?!)))"
+            named = list.isEmpty ? nil : SpokenEmoji.regex(before + first + second)!
+            ending = asian ? nil : any(list, book.bent).map { SpokenEmoji.regex("(?<=^|[.,!?…:;]\\s{0,3})(?<name>\($0)),?[\\s-]*(?:\(word)\(SpokenEmoji.heard[code].map { "|(?:\($0))" } ?? ""))(?=\\s*(?:[.,!?…]|$))")! }
+            clear = any(list.filter(\.isClear), book.pattern).map { SpokenEmoji.regex("\(before)(?<name>\($0))\(after)")! }
+            single = any(list.filter(\.isSingle), book.pattern).map { "\(before)(?:\($0))\(after)" }
         }
         func number(of found: String) -> Int? {
-            if let n = exact[Self.plain(found)] { return n }
+            if let n = book.exact[SpokenEmoji.plain(found)] { return n }
             let all = NSRange(found.startIndex..., in: found)
-            return stems.first { $0.0.firstMatch(in: found, range: all) != nil }?.1
+            return list.first { SpokenEmoji.regex("^\(book.bent($0.text))$")!.firstMatch(in: found, range: all) != nil }?.number
         }
     }
+    private static func plain(_ name: String) -> String {
+        name.lowercased().replacingOccurrences(of: "[\\s-]+", with: " ", options: .regularExpression).replacingOccurrences(of: "[’ʼ]", with: "'", options: .regularExpression).replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "œ", with: "oe")
+    }
     private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughing[0].1))|(?<lol>\(laughing[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
+    private static let anyWord = regex(word)!
+    /// The word "emoji" at the end of a part of the sentence, also as `heard`.
+    private static func ending(_ code: String) -> NSRegularExpression { regex("(?:\(word)\(heard[code].map { "|(?:\($0))(?![\\p{L}\\p{N}])" } ?? ""))(?=\\s*(?:[.,!?…]|$))", cached: true)! }
     private static let lock = NSLock()
     nonisolated(unsafe) private static var books: [String: Book] = [:], patterns: [String: NSRegularExpression] = [:]
     private static func book(_ code: String) -> Book { lock.withLock { if let known = books[code] { return known }; let new = Book(code); books[code] = new; return new } }
-    fileprivate static func regex(_ pattern: String, cached: Bool = false) -> NSRegularExpression? {
+    private static func regex(_ pattern: String, cached: Bool = false) -> NSRegularExpression? {
         func make() -> NSRegularExpression? { try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) }
         guard cached else { return make() }
         return lock.withLock { if let known = patterns[pattern] { return known }; let new = make(); patterns[pattern] = new; return new }
     }
 
     /// `new` gets the match and a way to read its parts, nil for all of it. Nil leaves the match as it is.
-    private static func replace(_ regex: NSRegularExpression, in text: String, _ new: (NSTextCheckingResult, (NSTextCheckingResult, String?) -> String?) -> String?) -> String {
+    /// `near`: looks only around the places where this is found. The names are a long list, and dictations can be hours long.
+    private static func replace(_ regex: NSRegularExpression, in text: String, near: NSRegularExpression? = nil, _ new: (NSTextCheckingResult, (NSTextCheckingResult, String?) -> String?) -> String?) -> String {
         var out = text
         func part(_ m: NSTextCheckingResult, _ name: String?) -> String? {
             var range = name.map { m.range(withName: $0) } ?? m.range
             if name == "name", range.location == NSNotFound, regex.pattern.contains("?<second>") { range = m.range(withName: "second") }
             return Range(range, in: text).map { String(text[$0]) }
         }
-        for m in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).reversed() { if let word = new(m, part), let range = Range(m.range, in: text) { out.replaceSubrange(range, with: word) } }
+        let whole = NSRange(text.startIndex..., in: text)
+        var places = [whole]
+        if let near {
+            places = near.matches(in: text, range: whole).reduce(into: []) { all, m in
+                let from = max(0, m.range.location - 80), to = min(whole.length, m.range.upperBound + 80)
+                if let last = all.last, last.upperBound >= from { all[all.count - 1] = NSRange(location: last.location, length: to - last.location) } else { all.append(NSRange(location: from, length: to - from)) }
+            }
+        }
+        // The edges of such a place are not the edges of the text.
+        for m in places.flatMap({ regex.matches(in: text, options: [.withTransparentBounds, .withoutAnchoringBounds], range: $0) }).reversed() { if let word = new(m, part), let range = Range(m.range, in: text) { out.replaceSubrange(range, with: word) } }
         return out
     }
 }

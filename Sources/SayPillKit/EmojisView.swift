@@ -39,7 +39,7 @@ extension SpokenEmoji {
         let code = names[Translation.base(language)] == nil ? "en" : Translation.base(language), known = Dictionary(grouping: entries(code), by: \.emoji), english = Dictionary(grouping: entries("en"), by: \.emoji)
         var short: [Entry] = [], long: [Entry] = []
         for emoji in all {
-            guard let names = known[emoji] ?? english[emoji] else { continue }
+            guard let names = (known[emoji] ?? english[emoji])?.filter({ !$0.isMisheard }) else { continue }
             func shown(_ list: [String]) -> [String] { list.sorted { $0.count < $1.count }.prefix(2).enumerated().map { $0 == 0 ? $1.prefix(1).uppercased() + $1.dropFirst() : $1 } }
             let laugh = emoji == "😂" ? laughs[code] ?? "haha" : emoji == "🤣" ? "LOL" : nil
             let alone = [laugh].compactMap { $0 } + names.filter { $0.isClear || $0.isAlone || !needsWord.contains(emoji) }.map(\.name)

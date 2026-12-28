@@ -18,15 +18,16 @@ struct SpokenEmojiTests {
     func normalSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said, "\(said)") }
 
     /// Every name in every language, by itself and with the word "emoji".
-    @Test func everyName() {
+    @Test(arguments: SpokenEmoji.names.keys.sorted()) func everyName(_ code: String) {
         let word = ["ja": "の絵文字", "ko": " 이모지", "zh": "表情", "ru": "-эмодзи", "uk": "-емодзі", "bg": " емоджи", "el": " emoji", "ar": " إيموجي"]
-        for code in SpokenEmoji.names.keys.sorted() {
-            #expect(Set(SpokenEmoji.entries(code).map(\.emoji)).isSubset(of: Set(SpokenEmoji.all)), "\(code)")
-            for (emoji, name, isClear, _) in SpokenEmoji.entries(code) {
-                #expect(SpokenEmoji.apply(to: name + (word[code] ?? " emoji"), languages: [code]) == emoji, "\(code): \(name) with the word")
-                if isClear { let text = SpokenEmoji.apply(to: "Xyz \(name) xyz", languages: [code]); #expect(text.contains(emoji), "\(code): \(name) is clear") }
-            }
+        #expect(Set(SpokenEmoji.entries(code).map(\.emoji)).isSubset(of: Set(SpokenEmoji.all)), "\(code)")
+        for (emoji, name, isClear, _, _) in SpokenEmoji.entries(code) {
+            #expect(SpokenEmoji.apply(to: name + (word[code] ?? " emoji"), languages: [code]) == emoji, "\(code): \(name) with the word")
+            if isClear { let text = SpokenEmoji.apply(to: "Xyz \(name) xyz", languages: [code]); #expect(text.contains(emoji), "\(code): \(name) is clear") }
         }
+    }
+    @Test func theLists() {
+        #expect(SpokenEmoji.all.count == 156 && SpokenEmoji.needsWord.isSubset(of: Set(SpokenEmoji.all)) && SpokenEmoji.onlyBefore.isSubset(of: SpokenEmoji.needsWord))
         #expect(Set(SpokenEmoji.names.keys) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && SpokenEmoji.all.count == Set(SpokenEmoji.all).count)
     }
     @Test func heartsEverywhere() {
@@ -54,9 +55,23 @@ struct SpokenEmojiTests {
     func faces(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == written) }
     @Test(arguments: ["She had a sad face.", "I like smileys.", "Ich mag den Smiley auf dem Bild.", "What a party.", "That's cool.", "Cool.", "Party.", "Er macht ein trauriges Gesicht.", "The party is at eight, and it's cool."])
     func facesInSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said) }
+    /// The robot, the wine glass and the others that came later.
+    @Test(arguments: ["Robot emoji.": "🤖", "I love my new robot emoji.": "I love my new 🤖.", "See you tonight, wine glass.": "See you tonight 🍷", "See you tonight. Wine glass emoji.": "See you tonight. 🍷", "Wine emoji.": "🍷", "Cheers emoji.": "🥂", "Thank you, blue heart.": "Thank you 💙", "Thank you, blue heart emoji.": "Thank you 💙", "Send me a white heart emoji.": "Send me a 🤍.",
+                      "Thank you, heart hands.": "Thank you 🫶", "Wow, exploding head.": "Wow 🤯", "Merry Christmas, Christmas tree emoji.": "Merry Christmas 🎄", "Check your email emoji.": "Check your 📧.", "Heart on fire.": "❤️‍🔥", "Good job, robot emoji, rocket emoji.": "Good job 🤖🚀", "Skull emoji": "💀", "Melting face.": "🫠",
+                      "Bis heute Abend, Weinglas.": "Bis heute Abend 🍷", "Bis heute Abend, Weinglas-Emoji.": "Bis heute Abend 🍷", "Roboter-Emoji.": "🤖", "Emoji Roboter": "🤖", "Danke, blaues Herz.": "Danke 💙", "Danke, Herzhände.": "Danke 🫶", "Verliebter Smiley.": "🥰", "Sekt-Emoji.": "🥂", "Schick mir ein Weihnachtsbaum-Emoji.": "Schick mir ein 🎄."])
+    func theNewOnes(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == written, "\(said)") }
+    /// Everyday words, and things that are called after emojis.
+    @Test(arguments: ["My robot cleans the house.", "Robot.", "Wine.", "Red wine.", "A glass of wine, please.", "What do you want to drink? Wine.", "Cheers.", "Call me.", "Peace.", "Money.", "Baby.", "I am in love.", "It is hot.", "Send me the emoji link.", "There is an emoji bug.", "Open the emoji calendar.", "She gave a nervous laugh and left.", "He has a blue heart on his shirt.", "We need tools, wine, money.",
+                      "Roboter.", "Wein.", "Prost!", "Schick mir den Emoji-Link.", "Der Emoji-Kalender ist schön.", "Mein Kopf explodiert gleich.", "Ruf mich an.", "Ich brauche ein Weinglas für heute Abend.", "Das Haus hat ein rotes Dach.", "Mir ist kalt.", "Das Baby schläft, und das Handy ist aus."])
+    func theNewOnesInSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said, "\(said)") }
+    /// Speech models join words, and often write something else for the word "emoji".
+    @Test(arguments: ["See you tomorrow, wineglass emoji.": "See you tomorrow 🍷", "See you tomorrow, Blueheart emoji.": "See you tomorrow 💙", "See you tomorrow, Music Notes MOG.": "See you tomorrow 🎶", "See you tomorrow, NerdMOG.": "See you tomorrow 🤓", "See you tomorrow. Cheers, emoji.": "See you tomorrow. 🥂", "See you tomorrow, hard hands emoji.": "See you tomorrow 🫶",
+                      "Bis morgen, Raupe Emoje.": "Bis morgen 🐛", "Bis morgen, Totenkopf-Emolier.": "Bis morgen 💀", "Bis morgen, blaues Herz Emollier.": "Bis morgen 💙", "Bis morgen, Finger nach rechts, Emoji.": "Bis morgen 👉",
+                      "Hard hands.": "Hard hands.", "The MOG team is here.": "The MOG team is here.", "I like the sun, emoji are fun.": "I like the sun, emoji are fun.", "She works for robot MOG.": "She works for robot MOG."])
+    func asHeard(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == written, "\(said)") }
     /// The page with all emojis promises only what works.
-    @Test func thePageTellsTheTruth() {
-        for code in SpokenEmoji.names.keys.sorted() {
+    @Test(arguments: SpokenEmoji.names.keys.sorted()) func thePageTellsTheTruth(_ code: String) {
+        do {
             let guide = SpokenEmoji.guide(code)
             #expect(guide.short.count + guide.long.count == SpokenEmoji.all.count, "\(code)")
             for one in guide.short { for name in one.names { #expect(SpokenEmoji.apply(to: "Abc def. " + name + ".", languages: [code]) == "Abc def. " + one.emoji, "\(code) \(name)") } }
