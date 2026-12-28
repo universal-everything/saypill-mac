@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Det gick inte att byta här. Klicka i ett textfält och klistra in:";
 "Couldn’t translate this. Here are your own words." = "Det gick inte att översätta. Här är dina egna ord.";
 "Couldn’t type here. Click a text field and paste:" = "Gick inte att skriva här. Klicka i ett textfält och klistra in:";
+"Text didn’t arrive? Click a text field and paste:" = "Kom texten inte fram? Klicka i ett textfält och klistra in:";
 "Delete All" = "Radera alla";
 "Device Control and Data Access" = "Enhetskontroll och dataåtkomst";
 "Dictation" = "Diktering";

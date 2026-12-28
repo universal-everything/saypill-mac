@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Tady se to vyměnit nepovedlo. Klikněte do textového pole a vložte:";
 "Couldn’t translate this. Here are your own words." = "Přeložit se to nepovedlo. Tady jsou vaše vlastní slova.";
 "Couldn’t type here. Click a text field and paste:" = "Sem se nepodařilo psát. Klikněte do textového pole a vložte:";
+"Text didn’t arrive? Click a text field and paste:" = "Text se neobjevil? Klikněte do textového pole a vložte:";
 "Delete All" = "Smazat vše";
 "Device Control and Data Access" = "Ovládání zařízení a přístup k datům";
 "Dictation" = "Diktování";

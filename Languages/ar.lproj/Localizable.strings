@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "تعذّر الاستبدال هنا. انقر على حقل نص والصق:";
 "Couldn’t translate this. Here are your own words." = "تعذّرت الترجمة. إليك كلماتك كما قلتها.";
 "Couldn’t type here. Click a text field and paste:" = "تعذّرت الكتابة هنا. انقر على حقل نص والصق:";
+"Text didn’t arrive? Click a text field and paste:" = "ألم يصل النص؟ انقر على حقل نص والصق:";
 "Delete All" = "حذف الكل";
 "Device Control and Data Access" = "التحكم في الأجهزة والوصول إلى البيانات";
 "Dictation" = "الإملاء";

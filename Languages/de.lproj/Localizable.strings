@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Das Tauschen ging hier nicht. Textfeld anklicken und Text einsetzen:";
 "Couldn’t translate this. Here are your own words." = "Das ließ sich nicht übersetzen. Hier sind deine eigenen Worte.";
 "Couldn’t type here. Click a text field and paste:" = "Das ging hier nicht. Textfeld anklicken und Text einsetzen:";
+"Text didn’t arrive? Click a text field and paste:" = "Text nicht angekommen? Textfeld anklicken und einsetzen:";
 "Delete All" = "Alle löschen";
 "Device Control and Data Access" = "Gerätesteuerung und Datenzugriff";
 "Dictation" = "Diktieren";

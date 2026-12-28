@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Η αλλαγή δεν έγινε εδώ. Κάντε κλικ σε ένα πεδίο κειμένου και επικολλήστε:";
 "Couldn’t translate this. Here are your own words." = "Η μετάφραση δεν έγινε. Ορίστε τα δικά σας λόγια.";
 "Couldn’t type here. Click a text field and paste:" = "Δεν γράφτηκε εδώ. Κάντε κλικ σε πεδίο και επικολλήστε:";
+"Text didn’t arrive? Click a text field and paste:" = "Δεν εμφανίστηκε; Κάντε κλικ σε πεδίο και επικολλήστε:";
 "Delete All" = "Διαγραφή όλων";
 "Device Control and Data Access" = "Έλεγχος συσκευής και πρόσβαση σε δεδομένα";
 "Dictation" = "Υπαγόρευση";

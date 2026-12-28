@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Siin ei õnnestunud vahetada. Klõpsa tekstiväljal ja kleebi:";
 "Couldn’t translate this. Here are your own words." = "Tõlkimine ei õnnestunud. Siin on sinu enda sõnad.";
 "Couldn’t type here. Click a text field and paste:" = "Siia ei saanud kirjutada. Klõpsa tekstiväljal ja kleebi:";
+"Text didn’t arrive? Click a text field and paste:" = "Tekst ei jõudnud kohale? Klõpsa tekstiväljal ja kleebi:";
 "Delete All" = "Kustuta kõik";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Dikteerimine";

@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "ここでは置き換えできませんでした。入力欄をクリックしてペースト：";
 "Couldn’t translate this. Here are your own words." = "翻訳できませんでした。話したままの言葉を入力しました。";
 "Couldn’t type here. Click a text field and paste:" = "入力できませんでした。入力欄をクリックしてペースト：";
+"Text didn’t arrive? Click a text field and paste:" = "入力されていませんか？入力欄をクリックしてペースト：";
 "Delete All" = "すべて削除";
 "Device Control and Data Access" = "デバイスの制御とデータへのアクセス";
 "Dictation" = "音声入力";

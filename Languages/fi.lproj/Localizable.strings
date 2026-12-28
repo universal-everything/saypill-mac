@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Vaihto ei onnistunut tässä. Klikkaa tekstikenttää ja sijoita:";
 "Couldn’t translate this. Here are your own words." = "Kääntäminen ei onnistunut. Tässä ovat omat sanasi.";
 "Couldn’t type here. Click a text field and paste:" = "Tähän ei voi kirjoittaa. Klikkaa tekstikenttää ja liitä:";
+"Text didn’t arrive? Click a text field and paste:" = "Eikö teksti tullut perille? Klikkaa tekstikenttää ja liitä:";
 "Delete All" = "Poista kaikki";
 "Device Control and Data Access" = "Laitehallinta ja tietojen käyttö";
 "Dictation" = "Sanelu";

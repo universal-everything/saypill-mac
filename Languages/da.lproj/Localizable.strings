@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Det kunne ikke byttes her. Klik i et tekstfelt, og sæt ind:";
 "Couldn’t translate this. Here are your own words." = "Det kunne ikke oversættes. Her er dine egne ord.";
 "Couldn’t type here. Click a text field and paste:" = "Kunne ikke skrive her. Klik i et tekstfelt, og indsæt:";
+"Text didn’t arrive? Click a text field and paste:" = "Kom teksten ikke frem? Klik i et tekstfelt, og indsæt:";
 "Delete All" = "Slet alle";
 "Device Control and Data Access" = "Styring af enhed og adgang til data";
 "Dictation" = "Diktering";

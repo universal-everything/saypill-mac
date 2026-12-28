@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Không đổi được ở đây. Hãy bấm vào một ô văn bản và dán:";
 "Couldn’t translate this. Here are your own words." = "Không dịch được. Đây là lời gốc của bạn.";
 "Couldn’t type here. Click a text field and paste:" = "Không nhập được ở đây. Bấm vào một ô văn bản rồi dán:";
+"Text didn’t arrive? Click a text field and paste:" = "Không thấy văn bản? Bấm vào một ô văn bản rồi dán:";
 "Delete All" = "Xóa tất cả";
 "Device Control and Data Access" = "Điều khiển thiết bị và truy cập dữ liệu";
 "Dictation" = "Đọc chính tả";

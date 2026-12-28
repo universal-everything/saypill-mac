@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Impossibile sostituire qui. Fai clic in un campo e incolla:";
 "Couldn’t translate this. Here are your own words." = "Impossibile tradurre. Ecco le tue parole.";
 "Couldn’t type here. Click a text field and paste:" = "Qui non riesco a scrivere. Fai clic in un campo e incolla:";
+"Text didn’t arrive? Click a text field and paste:" = "Il testo non è arrivato? Fai clic in un campo e incolla:";
 "Delete All" = "Elimina tutti";
 "Device Control and Data Access" = "Controllo del dispositivo e accesso ai dati";
 "Dictation" = "Dettatura";

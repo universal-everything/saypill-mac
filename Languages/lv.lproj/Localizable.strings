@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Šeit neizdevās apmainīt. Noklikšķiniet teksta laukā un ielīmējiet:";
 "Couldn’t translate this. Here are your own words." = "Neizdevās iztulkot. Šeit ir jūsu pašu vārdi.";
 "Couldn’t type here. Click a text field and paste:" = "Šeit nevar rakstīt. Noklikšķiniet teksta laukā un ielīmējiet:";
+"Text didn’t arrive? Click a text field and paste:" = "Teksts neparādījās? Noklikšķiniet teksta laukā un ielīmējiet:";
 "Delete All" = "Dzēst visu";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Diktēšana";

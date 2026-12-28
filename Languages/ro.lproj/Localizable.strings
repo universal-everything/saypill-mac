@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Nu s-a putut înlocui aici. Faceți clic într-un câmp de text și lipiți:";
 "Couldn’t translate this. Here are your own words." = "Nu s-a putut traduce. Iată propriile dumneavoastră cuvinte.";
 "Couldn’t type here. Click a text field and paste:" = "Nu s-a putut scrie aici. Faceți clic într-un câmp și lipiți:";
+"Text didn’t arrive? Click a text field and paste:" = "Textul nu a apărut? Faceți clic într-un câmp și lipiți:";
 "Delete All" = "Ștergeți tot";
 "Device Control and Data Access" = "Control al dispozitivului și acces la date";
 "Dictation" = "Dictare";

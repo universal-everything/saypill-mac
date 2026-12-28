@@ -791,7 +791,7 @@ public final class DictationController: ObservableObject {
             log.info("emoji: \(String(describing: outcome), privacy: .public)")
             if outcome == .inserted { return }
             // Nothing covers the pill while it listens. So the emoji waits, and the note comes at the end.
-            if let one, one === session, outcome != .unsure { one.hasPlaced = false; _ = one.words.mark(emoji, at: one.recorder.position); output.waiting = one.words.marks.map(\.emoji); return }
+            if let one, one === session, outcome != .unsure, outcome != .perhapsLost { one.hasPlaced = false; _ = one.words.mark(emoji, at: one.recorder.position); output.waiting = one.words.marks.map(\.emoji); return }
             tell(outcome, emoji)
         }
     }
@@ -856,6 +856,9 @@ public final class DictationController: ObservableObject {
         switch outcome {
         case .inserted: break
         case .unsure: ClipboardLoan.keep(text)
+        case .perhapsLost:
+            ClipboardLoan.keep(text)
+            show(.pasteYourself(String(localized: "Text didn’t arrive? Click a text field and paste:")), seconds: Self.pasteNoteSeconds)
         case .passwordField:
             ClipboardLoan.keep(text)  // some apps say they are a password field all the time
             show(String(localized: "SayPill doesn’t type into password fields"))

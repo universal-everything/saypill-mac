@@ -266,6 +266,17 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     @Test func aCursorThatDoesntMoveProvesNothing() {
         #expect(InputSource.hasMoved(from: 0, to: 5)); #expect(!InputSource.hasMoved(from: 3, to: 3) && !InputSource.hasMoved(from: nil, to: nil) && !InputSource.hasMoved(from: 0, to: nil))
     }
+    @Test func saysSoWhenTheTextMayBeLost() {
+        func result(_ o: Inserter.Outcome, _ f: Focus, _ role: String?, _ app: String, noField: Bool = false) -> Inserter.Outcome { Inserter.unproven(o, f, role: role, app: app, noField: noField) }
+        #expect(result(.perhapsLost, .unknown, "AXGroup", "com.apple.Safari", noField: true) == .nowhereToPaste, "Safari took Command V, but no field was connected")
+        #expect(result(.perhapsLost, .unknown, "AXGroup", "com.apple.Safari") == .perhapsLost, "SayPill Input didn't answer, so nothing is certain")
+        #expect(result(.unsure, .unknown, "AXWebArea", "com.google.Chrome") == .nowhereToPaste)
+        #expect(result(.perhapsLost, .unknown, "AXGroup", "com.1password.1password") == .perhapsLost)
+        // No note where the text most likely arrived.
+        #expect(result(.perhapsLost, .text, "AXTextArea", "com.apple.Safari", noField: true) == .inserted)
+        #expect(result(.unsure, .unknown, "AXGroup", "com.google.Chrome") == .unsure, "Google Docs: a cursor that never moves")
+        #expect(result(.unsure, .unknown, nil, "com.readdle.SparkDesktop.appstore", noField: true) == .unsure && result(.perhapsLost, .unknown, nil, "com.googlecode.iterm2") == .unsure)
+    }
     @Test func leavesNewerCopiesAlone() {
         let board = NSPasteboard.withUniqueName(); defer { board.releaseGlobally() }
         let loan = ClipboardLoan("new", on: board)

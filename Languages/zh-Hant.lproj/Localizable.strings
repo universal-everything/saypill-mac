@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "無法在此處替換。請按一下文字欄位並貼上：";
 "Couldn’t translate this. Here are your own words." = "無法翻譯。這是你的原話。";
 "Couldn’t type here. Click a text field and paste:" = "無法在這裡輸入。請按一下文字欄位並貼上：";
+"Text didn’t arrive? Click a text field and paste:" = "文字沒有出現？請按一下文字欄位並貼上：";
 "Delete All" = "全部刪除";
 "Device Control and Data Access" = "裝置控制和資料取用";
 "Dictation" = "聽寫";

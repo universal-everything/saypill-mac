@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Ma setax jinbidel hawn. Ikklikkja f’kaxxa tat-test u ppejstja:";
 "Couldn’t translate this. Here are your own words." = "Ma setax jiġi tradott. Dawn huma kliemek stess.";
 "Couldn’t type here. Click a text field and paste:" = "Ma stajtx nikteb hawn. Ikklikkja kaxxa tat-test u waħħal:";
+"Text didn’t arrive? Click a text field and paste:" = "It-test ma wasalx? Ikklikkja kaxxa tat-test u waħħal:";
 "Delete All" = "Ħassar kollox";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Dettatura";

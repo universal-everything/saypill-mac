@@ -12,6 +12,7 @@
 - Times in English get a colon: “at 6:15” instead of “at 6.15”.
 - Music on your AirPods plays on while you dictate or listen.
 - No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
+- If your text finds no text field, SayPill now says so in more apps, for example in Safari and 1Password. Click a text field and press Command + V.
 - A new setup with short films shows what each key does.
 - When SayPill needs a moment to get ready, for example at the first start, the pill says so, also if you have already dictated something.
 - SayPill speaks 32 languages.

@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Verwisselen lukte hier niet. Klik in een tekstveld en plak:";
 "Couldn’t translate this. Here are your own words." = "Vertalen lukte niet. Hier zijn je eigen woorden.";
 "Couldn’t type here. Click a text field and paste:" = "Typen lukte hier niet. Klik in een tekstveld en plak:";
+"Text didn’t arrive? Click a text field and paste:" = "Tekst niet aangekomen? Klik in een tekstveld en plak:";
 "Delete All" = "Verwijder alles";
 "Device Control and Data Access" = "Apparaatbeheer en gegevenstoegang";
 "Dictation" = "Dicteren";

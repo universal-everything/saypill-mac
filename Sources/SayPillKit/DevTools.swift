@@ -768,7 +768,7 @@ public enum DevTools {
         for v in [0.1, 0.3, 0.7, 0.9, 0.5, 0.2, 0.4, 0.8, 1, 0.6, 0.3, 0.5, 0.2, 0.1] as [Float] { controller.meter.push(v) }
         let phases: [(String, DictationController.Phase)] = [("idle", .idle), ("hold", .recording(handsFree: false)), ("handsfree", .recording(handsFree: true)),
             ("working", .working), ("preparing", .preparing), ("message", .message(String(localized: "SayPill doesn’t type into password fields"))),
-            ("missing", .message(String(localized: "Missing language: \(Translation.name("tr")). Download it in Settings."))), ("paste", .pasteYourself(String(localized: "Couldn’t type here. Click a text field and paste:"))), ("allow", .pasteYourself(String(localized: "SayPill can’t type yet. Paste it yourself:"))),
+            ("missing", .message(String(localized: "Missing language: \(Translation.name("tr")). Download it in Settings."))), ("paste", .pasteYourself(String(localized: "Couldn’t type here. Click a text field and paste:"))), ("perhaps", .pasteYourself(String(localized: "Text didn’t arrive? Click a text field and paste:"))), ("allow", .pasteYourself(String(localized: "SayPill can’t type yet. Paste it yourself:"))),
             ("read1", .reading(.preparing)), ("read2", .reading(.reading)), ("paused", .reading(.paused)), ("read3", .reading(.waitingForScroll))]
         NSApplication.shared.appearance = NSAppearance(named: .aqua)
         let sheet = VStack(spacing: 14) {

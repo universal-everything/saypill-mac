@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Tu sa to vymeniť nepodarilo. Kliknite do textového poľa a vložte:";
 "Couldn’t translate this. Here are your own words." = "Preložiť sa to nepodarilo. Tu sú vaše vlastné slová.";
 "Couldn’t type here. Click a text field and paste:" = "Sem sa nepodarilo písať. Kliknite do textového poľa a vložte:";
+"Text didn’t arrive? Click a text field and paste:" = "Text sa neobjavil? Kliknite do textového poľa a vložte:";
 "Delete All" = "Vymazať všetko";
 "Device Control and Data Access" = "Ovládanie zariadenia a prístup k dátam";
 "Dictation" = "Diktovanie";

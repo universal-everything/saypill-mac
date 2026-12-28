@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Замяната тук не стана. Щракнете в текстово поле и поставете:";
 "Couldn’t translate this. Here are your own words." = "Преводът не стана. Ето вашите собствени думи.";
 "Couldn’t type here. Click a text field and paste:" = "Тук не се получи. Щракнете в текстово поле и поставете:";
+"Text didn’t arrive? Click a text field and paste:" = "Текстът не се появи? Щракнете в текстово поле и поставете:";
 "Delete All" = "Изтрий всички";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Диктовка";

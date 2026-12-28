@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Itt nem sikerült kicserélni. Kattintson egy szövegmezőbe, és illessze be:";
 "Couldn’t translate this. Here are your own words." = "Nem sikerült lefordítani. Itt vannak a saját szavai.";
 "Couldn’t type here. Click a text field and paste:" = "Ide nem sikerült írni. Kattintson egy mezőbe, és illessze be:";
+"Text didn’t arrive? Click a text field and paste:" = "Nem jelent meg a szöveg? Kattintson egy mezőbe, és illessze be:";
 "Delete All" = "Összes törlése";
 "Device Control and Data Access" = "Eszközvezérlés és adathozzáférés";
 "Dictation" = "Diktálás";

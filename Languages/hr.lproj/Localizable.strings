@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Zamjena ovdje nije uspjela. Kliknite tekstno polje i zalijepite:";
 "Couldn’t translate this. Here are your own words." = "Prijevod nije uspio. Evo vaših riječi.";
 "Couldn’t type here. Click a text field and paste:" = "Ovdje nije uspjelo. Kliknite polje za tekst i zalijepite:";
+"Text didn’t arrive? Click a text field and paste:" = "Tekst nije stigao? Kliknite polje za tekst i zalijepite:";
 "Delete All" = "Obriši sve";
 "Device Control and Data Access" = "Upravljanje uređajem i pristup podacima";
 "Dictation" = "Diktiranje";

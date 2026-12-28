@@ -8,8 +8,8 @@ import os
 @MainActor
 enum Inserter {
     private static let log = Logger(subsystem: "io.universaleverything.saypill", category: "insert")
-    /// `unsure`: the app took the text, but nothing shows that it arrived.
-    enum Outcome: Equatable { case inserted, unsure, passwordField, notAllowed, nowhereToPaste }
+    /// `unsure`: the app took the text, but nothing shows that it arrived. `perhapsLost`: and there was no sign of a cursor either.
+    enum Outcome: Equatable { case inserted, unsure, perhapsLost, passwordField, notAllowed, nowhereToPaste }
 
     /// What was around the cursor at the last dictation. Only until the next one.
     private(set) static var around: Around?
@@ -25,13 +25,18 @@ enum Inserter {
         }
         // What a terminal shows before the cursor is no sentence.
         let fits = !Place.isTerminal(app.bundleIdentifier ?? "")
+        var noField = false
         if InputSource.isAdded {
             if fits { around = await InputSource.look() }
             let fitted = Fit.apply(text, rule, into: around)
             log.info("around the cursor: \(around == nil ? "unknown" : "known", privacy: .public), changed: \(fitted != text)")
             let outcome = await InputSource.insert(fitted, space: Spacing.needsSpace(after: fitted.last, beforeRest: around?.after.first))
-            if outcome == .unsure, Permissions.allApps { return focus(of: app).map(kind) ?? .unknown == .text ? .inserted : isPage(focus(of: app)) ? .nowhereToPaste : .unsure }
-            if outcome == .inserted || outcome == .unsure || !Permissions.allApps { return outcome ?? .nowhereToPaste }
+            if let outcome, outcome == .unsure || outcome == .perhapsLost {
+                let focus = Permissions.allApps ? focus(of: app) : nil
+                return unproven(outcome, focus.map(kind) ?? .unknown, role: focus.flatMap(role), app: app.bundleIdentifier)
+            }
+            if outcome == .inserted || !Permissions.allApps { return outcome ?? .nowhereToPaste }
+            noField = outcome == .nowhereToPaste
         }
         guard Permissions.allApps else { return .notAllowed }
         let focus = focus(of: app)
@@ -47,7 +52,11 @@ enum Inserter {
         // Nobody asked for the text within 1.2 s: there was no place to paste it.
         guard loan.wasRead else { return .nowhereToPaste }
         // Asked for, but perhaps not by a text field.
-        guard what == .text else { return .unsure }
+        guard what == .text else {
+            let role = focus.flatMap(role)
+            // Spark tells nothing about its fields, but the text arrives there.
+            return unproven(role == nil ? .unsure : .perhapsLost, what ?? .unknown, role: role, app: app.bundleIdentifier, noField: noField)
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { loan.giveBack() }
         return .inserted
     }
@@ -77,8 +86,16 @@ enum Inserter {
         AXUIElementSetMessagingTimeout(target, 0.25)
         return element(target, kAXFocusedUIElementAttribute)
     }
-    /// A web page itself has the focus, and no field in it.
-    private static func isPage(_ focus: AXUIElement?) -> Bool { focus.flatMap { attribute($0, kAXRoleAttribute) as? String } == "AXWebArea" }
+    private static func role(_ element: AXUIElement) -> String? { attribute(element, kAXRoleAttribute) as? String }
+    /// The app took the text, but nothing shows that it arrived. What else tells whether there was a text field?
+    /// `noField`: SayPill Input answered that no field is connected.
+    static func unproven(_ outcome: Outcome, _ focus: Focus, role: String?, app: String?, noField: Bool = false) -> Outcome {
+        if focus == .text { return .inserted }
+        // A web page itself has the focus, and no field in it. Safari also connects every field with SayPill Input.
+        if role == "AXWebArea" || noField && app?.hasPrefix("com.apple.Safari") == true { return .nowhereToPaste }
+        // Terminals take every text and tell little about it.
+        return outcome == .perhapsLost && Place.isTerminal(app ?? "") ? .unsure : outcome
+    }
     private static func kind(_ element: AXUIElement) -> Focus {
         var settable = DarwinBoolean(false)
         let known = AXUIElementIsAttributeSettable(element, kAXSelectedTextAttribute as CFString, &settable) == .success

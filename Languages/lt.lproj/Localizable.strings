@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Čia pakeisti nepavyko. Spustelėkite teksto lauką ir įklijuokite:";
 "Couldn’t translate this. Here are your own words." = "Išversti nepavyko. Štai jūsų pačių žodžiai.";
 "Couldn’t type here. Click a text field and paste:" = "Čia įrašyti nepavyko. Spustelėkite teksto lauką ir įklijuokite:";
+"Text didn’t arrive? Click a text field and paste:" = "Tekstas neatsirado? Spustelėkite teksto lauką ir įklijuokite:";
 "Delete All" = "Ištrinti viską";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Diktavimas";

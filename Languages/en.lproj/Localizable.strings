@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Couldn’t swap it here. Click a text field and paste:";
 "Couldn’t translate this. Here are your own words." = "Couldn’t translate this. Here are your own words.";
 "Couldn’t type here. Click a text field and paste:" = "Couldn’t type here. Click a text field and paste:";
+"Text didn’t arrive? Click a text field and paste:" = "Text didn’t arrive? Click a text field and paste:";
 "Delete All" = "Delete All";
 "Device Control and Data Access" = "Device Control and Data Access";
 "Dictation" = "Dictation";

@@ -79,6 +79,7 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Тут не вдалося замінити. Клацніть текстове поле і вставте:";
 "Couldn’t translate this. Here are your own words." = "Не вдалося перекласти. Ось ваші власні слова.";
 "Couldn’t type here. Click a text field and paste:" = "Тут не вийшло. Клацніть текстове поле і вставте:";
+"Text didn’t arrive? Click a text field and paste:" = "Текст не з’явився? Клацніть текстове поле і вставте:";
 "Delete All" = "Видалити всі";
 "Device Control and Data Access" = "Керування пристроєм і доступ до даних";
 "Dictation" = "Диктування";

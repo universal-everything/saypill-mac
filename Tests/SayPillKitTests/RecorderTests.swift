@@ -346,6 +346,12 @@ private actor Broken {
         d.pick("👍"); await until { d.output.waiting == ["👍"] }; #expect(d.output.waiting == ["👍"])
         d.finish(); await until { if case .pasteYourself = d.phase { true } else { false } }
         #expect({ if case .pasteYourself = d.phase { true } else { false } }()); d.dismissNotice()
+        // Perhaps written, perhaps not: the note comes, and it doesn't wait, or it could be there twice.
+        for (outcome, noted) in [(Inserter.Outcome.perhapsLost, true), (.unsure, false)] {
+            var tries = 0; d.insert = { _, _ in tries += 1; return outcome }
+            d.pick("🚀"); await until { tries == 1 }; try await Task.sleep(for: .milliseconds(100))
+            #expect((d.phase != .idle) == noted && tries == 1, "\(outcome): \(d.phase)"); d.dismissNotice()
+        }
     }
     @Test func thePillSaysThatThereIsNoSound() async throws {
         let room = Room(); room.states = [Room.own: .silence, Room.headphones: .silence]
