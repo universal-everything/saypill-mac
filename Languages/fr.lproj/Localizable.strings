@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Pointez n’importe quel texte, et SayPill vous le lit. C’est un petit plus. Vous pouvez aussi l’activer plus tard dans Réglages.";
 "Point at it, then press `%@` and `%@`" = "Pointez-le, puis appuyez sur `%@` et `%@`";
 "Practice text" = "Texte d’essai";
-"Preparing the speech model…" = "Préparation du modèle vocal…";
+"SayPill is getting ready. This can take a minute." = "SayPill se prépare. Cela peut prendre une minute.";
 "Press `%@` and `%@`" = "Appuyez sur `%@` et `%@`";
 "Press `Esc`" = "Appuyez sur `Esc`";
 "Press `←` or `→` while it reads" = "Appuyez sur `←` ou `→` pendant la lecture";

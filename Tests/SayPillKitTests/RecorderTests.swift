@@ -356,6 +356,23 @@ private actor Broken {
         room.states = [:]; for _ in 0..<100 where c.output.isDeaf { await room.talk(0.1, real: true) }
         #expect(!c.output.isDeaf); c.cancelClicked()
     }
+    /// The first start can take up to 40 seconds. The pill says so, also to someone who has dictated meanwhile.
+    @Test func aSlowStartSaysSo() async throws {
+        struct Silent: SpeechEngine { func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String { "" } }
+        let name = "saypill-start-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let c = DictationController(settings: Settings(store: store, folder: folder)), (goes, go) = AsyncStream.makeStream(of: Void.self)
+        if c.settings.model.isInstalled { try await c.prepare(c.settings.model) }  // the real one, if there is one here
+        let slow = SpeechModel(id: "slow", name: "Slow", note: "", repo: "", revision: "", subfolder: "", contents: [], megabytes: 0, load: { _ in for await _ in goes { break }; return Silent() })
+        let start = Task { try await c.prepare(slow) }
+        try await Task.sleep(for: .milliseconds(200)); #expect(c.phase == .idle, "a quick start says nothing")
+        for _ in 0..<500 where c.phase == .idle { try await Task.sleep(for: .milliseconds(20)) }; #expect(c.phase == .preparing)
+        c.phase = .working; let second = Task { try await c.prepare(slow) }  // someone has dictated
+        for _ in 0..<500 where c.phase == .working { try await Task.sleep(for: .milliseconds(20)) }; #expect(c.phase == .patience(BarView.preparing))
+        go.yield(); try await start.value; try await second.value; #expect(c.phase == .working, "it is ready, and the words are being written")
+        c.phase = .idle; try await c.prepare(slow); try await Task.sleep(for: .milliseconds(1300)); #expect(c.phase == .idle, "nothing is left over")
+    }
     @Test func longTranslationsSaySo() {
         func note(_ letters: Int) -> String? { DictationController.patience(String(repeating: "a", count: letters)) }
         #expect(note(300) == nil && note(1_900) == nil, "nobody has to read anything for a few seconds")

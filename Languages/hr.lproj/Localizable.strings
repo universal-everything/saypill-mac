@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Pokažite mišem na bilo koji tekst i SayPill će vam ga pročitati. Ovo je dodatak. Možete ga uključiti i kasnije u Postavkama.";
 "Point at it, then press `%@` and `%@`" = "Pokažite na njega i pritisnite `%@` i `%@`";
 "Practice text" = "Tekst za vježbu";
-"Preparing the speech model…" = "Priprema govornog modela…";
+"SayPill is getting ready. This can take a minute." = "SayPill se priprema. To može potrajati minutu.";
 "Press `%@` and `%@`" = "Pritisnite `%@` i `%@`";
 "Press `Esc`" = "Pritisnite `Esc`";
 "Press `←` or `→` while it reads" = "Pritisnite `←` ili `→` tijekom čitanja";

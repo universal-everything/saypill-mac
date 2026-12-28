@@ -7,11 +7,13 @@
 - **A clearer pill:** the X on the left stops, the white button on the right does what you want most: insert your text, or pause the reading.
 - **Emojis while you talk:** below the pill are the emojis you used last, and all others behind the three dots. Click one while you talk, and it comes right where you were in the sentence. If you say nothing, it goes straight to your cursor. The emojis hide after a few seconds. Move the mouse over the pill, and they’re back.
 - **Numbers, dates and email addresses** come out the way people write them: 200K, 2.3 million, the 3rd of January, and “Daniel at example.com” becomes daniel@example.com. Exact numbers stay exact. You can turn the short numbers off in the settings.
+- Email addresses are also written right next to other sentences, for companies of several words, and in many more languages. Version numbers like 2.1 keep their dots.
 - Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. All of them with their names are under Emojis, in the menu at the top of the screen and in the settings. “5 plus 3” becomes 5 + 3.
 - Times in English get a colon: “at 6:15” instead of “at 6.15”.
 - Music on your AirPods plays on while you dictate or listen.
 - No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
 - A new setup with short films shows what each key does.
+- When SayPill needs a moment to get ready, for example at the first start, the pill says so, also if you have already dictated something.
 - SayPill speaks 32 languages.
 - Translation can be more natural now: under Models, you can download “Better translation”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
 - More natural voices for Read Screen: under Read Screen in the settings, you can download them for English, Spanish and French, for Japanese, and for Chinese. Most languages have several voices to choose from. All other languages keep the voices you know. Needs macOS 15 and a Mac with Apple silicon.

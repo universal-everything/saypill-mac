@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "指向任何文字，SayPill 就會唸給你聽。這是一項附加功能，你也可以稍後在「設定」中開啟。";
 "Point at it, then press `%@` and `%@`" = "指向文字，然後按 `%@` 和 `%@`";
 "Practice text" = "練習文字";
-"Preparing the speech model…" = "正在準備語音模型…";
+"SayPill is getting ready. This can take a minute." = "SayPill 正在準備，可能需要一分鐘。";
 "Press `%@` and `%@`" = "按 `%@` 和 `%@`";
 "Press `Esc`" = "按 `Esc`";
 "Press `←` or `→` while it reads" = "朗讀時按 `←` 或 `→`";

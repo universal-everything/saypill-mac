@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Trỏ vào văn bản bất kỳ, SayPill sẽ đọc cho bạn nghe. Đây là tính năng thêm. Bạn cũng có thể bật sau trong Cài đặt.";
 "Point at it, then press `%@` and `%@`" = "Trỏ vào đó, rồi nhấn `%@` và `%@`";
 "Practice text" = "Văn bản thử";
-"Preparing the speech model…" = "Đang chuẩn bị mô hình giọng nói…";
+"SayPill is getting ready. This can take a minute." = "SayPill đang chuẩn bị. Có thể mất một phút.";
 "Press `%@` and `%@`" = "Nhấn `%@` và `%@`";
 "Press `Esc`" = "Nhấn `Esc`";
 "Press `←` or `→` while it reads" = "Nhấn `←` hoặc `→` khi đang đọc";

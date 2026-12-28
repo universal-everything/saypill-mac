@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Osuta mis tahes tekstile ja SayPill loeb selle sulle ette. See on lisavõimalus. Saad selle ka hiljem seadetes sisse lülitada.";
 "Point at it, then press `%@` and `%@`" = "Osuta sellele ja vajuta `%@` ja `%@`";
 "Practice text" = "Harjutustekst";
-"Preparing the speech model…" = "Valmistan kõnemudelit ette…";
+"SayPill is getting ready. This can take a minute." = "SayPill valmistub. See võib võtta minuti.";
 "Press `%@` and `%@`" = "Vajuta `%@` ja `%@`";
 "Press `Esc`" = "Vajuta `Esc`";
 "Press `←` or `→` while it reads" = "Vajuta ettelugemise ajal `←` või `→`";

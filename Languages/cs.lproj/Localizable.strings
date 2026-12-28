@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Ukažte na jakýkoli text a SayPill vám ho přečte. Je to něco navíc. Zapnout to můžete i později v Nastavení.";
 "Point at it, then press `%@` and `%@`" = "Ukažte na něj a stiskněte `%@` a `%@`";
 "Practice text" = "Zkušební text";
-"Preparing the speech model…" = "Připravuje se řečový model…";
+"SayPill is getting ready. This can take a minute." = "SayPill se připravuje. Může to trvat minutu.";
 "Press `%@` and `%@`" = "Stiskněte `%@` a `%@`";
 "Press `Esc`" = "Stiskněte `Esc`";
 "Press `←` or `→` while it reads" = "Při čtení stiskněte `←` nebo `→`";

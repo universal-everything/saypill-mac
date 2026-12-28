@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Ipponta lejn kwalunkwe test, u SayPill taqrahulek. Din mhix obbligatorja. Tista’ wkoll tixgħelha aktar tard fil-Preferenzi.";
 "Point at it, then press `%@` and `%@`" = "Ipponta lejh, imbagħad agħfas `%@` u `%@`";
 "Practice text" = "Test ta’ prova";
-"Preparing the speech model…" = "Qed inħejju l-mudell tad-diskors…";
+"SayPill is getting ready. This can take a minute." = "SayPill qed jipprepara ruħu. Dan jista’ jieħu minuta.";
 "Press `%@` and `%@`" = "Agħfas `%@` u `%@`";
 "Press `Esc`" = "Agħfas `Esc`";
 "Press `←` or `→` while it reads" = "Agħfas `←` jew `→` waqt il-qari";

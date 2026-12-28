@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "テキストにマウスを合わせると、SayPillが読み上げます。これは追加の機能で、あとから「設定」でオンにすることもできます。";
 "Point at it, then press `%@` and `%@`" = "文章を指して `%@` と `%@` を押す";
 "Practice text" = "練習用テキスト";
-"Preparing the speech model…" = "音声モデルを準備中…";
+"SayPill is getting ready. This can take a minute." = "SayPillを準備中です。1分ほどかかることがあります。";
 "Press `%@` and `%@`" = "`%@` と `%@` を押す";
 "Press `Esc`" = "`Esc`を押す";
 "Press `←` or `→` while it reads" = "読み上げ中に`←`または`→`を押す";

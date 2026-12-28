@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Peg på en tekst, så læser SayPill den op for dig. Det er en ekstra funktion. Du kan også slå den til senere i Indstillinger.";
 "Point at it, then press `%@` and `%@`" = "Peg på den, og tryk på `%@` og `%@`";
 "Practice text" = "Øvetekst";
-"Preparing the speech model…" = "Gør talemodellen klar…";
+"SayPill is getting ready. This can take a minute." = "SayPill gør sig klar. Det kan tage et minut.";
 "Press `%@` and `%@`" = "Tryk på `%@` og `%@`";
 "Press `Esc`" = "Tryk på `Esc`";
 "Press `←` or `→` while it reads" = "Tryk på `←` eller `→`, mens den læser op";

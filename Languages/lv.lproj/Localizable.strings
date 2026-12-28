@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Norādiet uz jebkuru tekstu, un SayPill to nolasīs jums priekšā. Tā ir papildu iespēja. To varat ieslēgt arī vēlāk iestatījumos.";
 "Point at it, then press `%@` and `%@`" = "Norādiet uz to un nospiediet `%@` un `%@`";
 "Practice text" = "Izmēģinājuma teksts";
-"Preparing the speech model…" = "Sagatavo runas modeli…";
+"SayPill is getting ready. This can take a minute." = "SayPill gatavojas. Tas var ilgt minūti.";
 "Press `%@` and `%@`" = "Nospiediet `%@` un `%@`";
 "Press `Esc`" = "Nospiediet `Esc`";
 "Press `←` or `→` while it reads" = "Lasīšanas laikā nospiediet `←` vai `→`";

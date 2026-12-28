@@ -178,14 +178,25 @@ public final class DictationController: ObservableObject {
 
     private func warmUp(_ model: SpeechModel) {
         guard model.isInstalled else { return }
-        Task {
-            // The very first load of a model compiles it for the Neural Engine, which can take 15-40 s.
-            let notice = Task { try await Task.sleep(for: .seconds(1)); if phase == .idle { phase = .preparing } }
-            do { try await host.prepare(model) } catch { show(String(localized: "Couldn’t load \(model.name)")) }
-            notice.cancel()
-            if phase == .preparing { phase = .idle }
-        }
+        Task { do { try await prepare(model) } catch { show(String(localized: "Couldn’t load \(model.name)")) } }
     }
+    /// The very first load of a model compiles it for the Neural Engine, which can take 15-40 s. After a second, the pill says so, also to someone who has dictated meanwhile.
+    func prepare(_ model: SpeechModel) async throws {
+        let id = UUID()
+        let notice = Task {
+            try await Task.sleep(for: .seconds(1)); try Task.checkCancellation()
+            starting.insert(id)
+            if phase == .idle { phase = .preparing } else if phase == .working { phase = waiting }
+        }
+        defer {
+            notice.cancel(); starting.remove(id)
+            if starting.isEmpty { if phase == .preparing { phase = .idle } else if phase == .patience(BarView.preparing) { phase = .working } }
+        }
+        try await host.prepare(model)
+    }
+    private var starting: Set<UUID> = []
+    /// While a dictation is being written.
+    private var waiting: Phase { starting.isEmpty ? .working : .patience(BarView.preparing) }
 
     let translatorUse = TranslatorUse()
     /// With the better translator, no language is missing.
@@ -658,7 +669,7 @@ public final class DictationController: ObservableObject {
         new.recorder.onInterrupted = { [weak self, weak new] in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, let new, self.session === new { self.hotkey?.reset(); self.finish() } } }
         }
-        Task { [host] in _ = try? await host.prepare(model) }  // loads while you are still talking
+        Task { try? await prepare(model) }  // loads while you are still talking
         Task {
             do { try await new.recorder.start() } catch {
                 guard session === new else { return }
@@ -679,7 +690,7 @@ public final class DictationController: ObservableObject {
         guard let done = session else { return }
         done.output = output
         endSession()
-        phase = .working
+        phase = waiting
         if settings.sounds { NSSound(named: "Pop")?.play() }
         Task {
             try? await Task.sleep(for: .milliseconds(150))  // people let go of the key on the last syllable
@@ -728,8 +739,8 @@ public final class DictationController: ObservableObject {
     func tryAgain() {
         guard session == nil, !unwritten.isEmpty else { return }
         let all = unwritten
-        unwritten = []; phase = .working
-        Task { for one in all { if session == nil { phase = .working }; await write(one) } }
+        unwritten = []; phase = waiting
+        Task { for one in all { if session == nil { phase = waiting }; await write(one) } }
     }
     func giveUpUnwritten() { unwritten.forEach { $0.words.cancel(); settings.forgetUnfinished($0.id) }; unwritten = []; phase = .idle }
 

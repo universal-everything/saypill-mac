@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Osoita mitä tahansa tekstiä, niin SayPill lukee sen sinulle. Tämä on lisätoiminto. Voit ottaa sen käyttöön myös myöhemmin asetuksissa.";
 "Point at it, then press `%@` and `%@`" = "Osoita sitä ja paina `%@` ja `%@`";
 "Practice text" = "Harjoitusteksti";
-"Preparing the speech model…" = "Valmistellaan puhemallia…";
+"SayPill is getting ready. This can take a minute." = "SayPill valmistautuu. Tämä voi kestää minuutin.";
 "Press `%@` and `%@`" = "Paina `%@` ja `%@`";
 "Press `Esc`" = "Paina `Esc`";
 "Press `←` or `→` while it reads" = "Paina `←` tai `→` lukemisen aikana";

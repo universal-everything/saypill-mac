@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Wijs een tekst aan en SayPill leest hem voor. Dit is een extraatje. Je kunt het ook later aanzetten in Instellingen.";
 "Point at it, then press `%@` and `%@`" = "Wijs de tekst aan en druk op `%@` en `%@`";
 "Practice text" = "Oefentekst";
-"Preparing the speech model…" = "Spraakmodel voorbereiden…";
+"SayPill is getting ready. This can take a minute." = "SayPill wordt voorbereid. Dit kan een minuut duren.";
 "Press `%@` and `%@`" = "Druk op `%@` en `%@`";
 "Press `Esc`" = "Druk op `Esc`";
 "Press `←` or `→` while it reads" = "Druk op `←` of `→` tijdens het voorlezen";

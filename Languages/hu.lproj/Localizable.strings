@@ -192,7 +192,7 @@
 "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings." = "Mutasson bármilyen szövegre, és a SayPill felolvassa Önnek. Ez egy kiegészítő funkció. Később is bekapcsolhatja a beállításokban.";
 "Point at it, then press `%@` and `%@`" = "Mutasson rá, majd nyomja meg: `%@` és `%@`";
 "Practice text" = "Gyakorlószöveg";
-"Preparing the speech model…" = "A beszédmodell előkészítése…";
+"SayPill is getting ready. This can take a minute." = "A SayPill előkészül. Ez egy percig is eltarthat.";
 "Press `%@` and `%@`" = "Nyomja meg: `%@` és `%@`";
 "Press `Esc`" = "`Esc` megnyomása";
 "Press `←` or `→` while it reads" = "`←` vagy `→` felolvasás közben";
