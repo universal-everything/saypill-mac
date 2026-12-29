@@ -11,7 +11,7 @@ void tinyspeech_free(TinySpeech *_Nullable speech);
 
 typedef struct TinyEar TinyEar;
 TinyEar *_Nullable tinyspeech_ear_load(const char *_Nonnull ear, const char *_Nonnull voice);
-char *_Nullable tinyspeech_language(const TinyEar *_Nonnull ear, const float *_Nullable samples, size_t count, const char *_Nonnull languages);
+char *_Nullable tinyspeech_language(const TinyEar *_Nonnull ear, const float *_Nullable samples, size_t count, const char *_Nonnull languages, const char *_Nonnull others, float lead);
 void tinyspeech_ear_free(TinyEar *_Nullable ear);
 
 void tinyspeech_free_text(char *_Nullable text);

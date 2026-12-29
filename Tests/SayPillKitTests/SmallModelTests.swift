@@ -93,6 +93,22 @@ import Testing
         try Data([0x1f, 0x8b, 8]).write(to: file); #expect(throws: (any Error).self) { try SmallModels.unpack(file) }
     }
 
+    /// People can speak a language they didn't choose, and it comes out in that one. SMALL_EAR=<folder with silero_vad.onnx and tinylid.bin> LANGUAGE_CLIPS=<folder/language/*.f32>
+    nonisolated static let ear = ProcessInfo.processInfo.environment["SMALL_EAR"], others = ProcessInfo.processInfo.environment["LANGUAGE_CLIPS"]
+    @Test(.enabled(if: ear != nil && others != nil)) func hearsLanguagesNobodyChose() throws {
+        let folder = URL(fileURLWithPath: Self.ear!), nano = SpeechModel.with(id: "nano").languages, parakeet = SpeechModel.with(id: "parakeet-ultra-coreml").languages
+        func sounds(_ name: String) throws -> [[Float]] {
+            try FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: Self.others!).appendingPathComponent(name).resolvingSymlinksInPath(), includingPropertiesForKeys: nil).filter { $0.pathExtension == "f32" }.sorted { $0.path < $1.path }.prefix(8)
+                .map { try Data(contentsOf: $0).withUnsafeBytes { Array($0.bindMemory(to: Float.self)) } }
+        }
+        func hear(_ sound: [Float], _ spoken: [SpokenLanguage], _ main: some Sequence<SpokenLanguage>) -> SpokenLanguage? { SmallModels.language(of: sound, among: spoken, or: main.filter { !spoken.contains($0) }, in: folder) }
+        for (name, language) in [("en_us", SpokenLanguage.en), ("de_de", .de)] {
+            for sound in try sounds(name) { for chosen in [SpokenLanguage.tr, .hi, .fa, .lv] { #expect(hear(sound, [chosen], nano) == language && hear(sound, [chosen], parakeet) == language, "\(name), only \(chosen) chosen") } }
+        }
+        for (name, language) in [("tr_tr", SpokenLanguage.tr), ("nb_no", .nb), ("sr_rs", .sr), ("hi_in", .hi), ("id_id", .id_), ("fa_ir", .fa), ("th_th", .th), ("lt_lt", .lt), ("et_ee", .et), ("bg_bg", .bg)] {
+            for sound in try sounds(name) { #expect(hear(sound, [language], nano) == language && hear(sound, [language, .en], parakeet) == language, "\(name) stays") }
+        }
+    }
     /// With real downloads and recordings: SMALL_MODELS=<folder with the .tzf files, silero_vad.onnx and tinylid.bin> SMALL_CLIPS=<folder/language/*.f32>
     nonisolated static let models = ProcessInfo.processInfo.environment["SMALL_MODELS"], clips = ProcessInfo.processInfo.environment["SMALL_CLIPS"]
     @Test(.enabled(if: models != nil && clips != nil), arguments: [("tr-az", "tr_tr", SpokenLanguage.tr), ("fa", "fa_ir", .fa), ("th-lo", "th_th", .th), ("nl-sv-no-da-is-af", "nb_no", .nb), ("bg-sr-hr-bs-sl-mk", "sr_rs", .sr), ("hi-mr-ur", "hi_in", .hi), ("id-ms", "id_id", .id_), ("hu-fi-et", "et_ee", .et), ("lt-lv", "lt_lt", .lt)])
