@@ -40,6 +40,10 @@ public final class Settings: ObservableObject {
             if !model.languages.contains(language) { language = .auto }
         }
     }
+    /// Small speech models the person doesn't want, because they chose a big one for that language.
+    var smallOff: Set<String> { get { Set(store.stringArray(forKey: "smallOff") ?? []) } set { store.set(newValue.sorted(), forKey: "smallOff") } }
+    /// Older versions had no small ones. Whoever speaks one of their languages gets it once by itself.
+    var knowsSmall: Bool { get { store.bool(forKey: "knowsSmall") } set { store.set(newValue, forKey: "knowsSmall") } }
     @Published public var showBar: Bool { didSet { store.set(showBar, forKey: "showBar") } }
     /// Paragraphs, greeting and sign-off on their own lines.
     /// "Heart emoji" becomes an emoji.

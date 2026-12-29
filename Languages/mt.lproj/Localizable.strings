@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Għad-dettatura u għal “Aqra l-iskrin”.";
 "For special characters, use the left one." = "Għal karattri speċjali, uża dik tax-xellug.";
 "MacBooks don’t have this key." = "Il-MacBooks m’għandhomx din il-buttuna.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Għal lingwi li t-tnejn l-oħra ma jafux jew jifhmu inqas tajjeb. Kull wieħed huwa download żgħir.";
+"By Telegram, Apache 2.0." = "Minn Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Minn Telegram. Mudelli żgħar tad-diskors għal xi lingwi, u l-kodiċi li jħaddimhom. SayPill tniżżel dawk li għandhom bżonn il-lingwi tiegħek. Jużaw Silero VAD (MIT) biex jindunaw meta xi ħadd ikun qed jitkellem.";

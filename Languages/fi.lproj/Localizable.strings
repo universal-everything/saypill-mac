@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Saneluun ja ääneenlukuun.";
 "For special characters, use the left one." = "Käytä erikoismerkkeihin vasenta.";
 "MacBooks don’t have this key." = "MacBookeissa ei ole tätä näppäintä.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Kielille, joita kaksi muuta eivät osaa tai ymmärtävät huonommin. Jokainen on pieni lataus.";
+"By Telegram, Apache 2.0." = "Tekijä: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Tekijä: Telegram. Pieniä puhemalleja joillekin kielille sekä koodi, joka suorittaa niitä. SayPill lataa ne, joita kielesi tarvitsevat. Ne huomaavat Silero VAD:n (MIT) avulla, milloin joku puhuu.";

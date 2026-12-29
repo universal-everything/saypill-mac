@@ -28,7 +28,7 @@ struct SpokenEmojiTests {
     }
     @Test func theLists() {
         #expect(SpokenEmoji.all.count == 156 && SpokenEmoji.needsWord.isSubset(of: Set(SpokenEmoji.all)) && SpokenEmoji.onlyBefore.isSubset(of: SpokenEmoji.needsWord))
-        #expect(Set(SpokenEmoji.names.keys) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && SpokenEmoji.all.count == Set(SpokenEmoji.all).count)
+        #expect(Set(SpokenEmoji.names.keys) == Set(SpokenLanguage.allCases.filter { !SmallModels.onlyWritten.contains($0) }.map(\.rawValue)).subtracting(["auto"]) && SpokenEmoji.all.count == Set(SpokenEmoji.all).count)
     }
     @Test func heartsEverywhere() {
         for code in SpokenEmoji.names.keys.sorted() {

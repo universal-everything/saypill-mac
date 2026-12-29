@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Diktáláshoz és felolvasáshoz.";
 "For special characters, use the left one." = "Különleges karakterekhez használja a balt.";
 "MacBooks don’t have this key." = "A MacBookokon nincs ilyen billentyű.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Olyan nyelvekhez, amelyeket a másik kettő nem ismer vagy kevésbé jól ért. Mindegyik csak egy kis letöltés.";
+"By Telegram, Apache 2.0." = "Készítette: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Készítette: Telegram. Kis beszédmodellek néhány nyelvhez, és a kód, amely futtatja őket. A SayPill azokat tölti le, amelyekre a nyelveihez szükség van. A Silero VAD (MIT) segítségével veszik észre, mikor beszél valaki.";

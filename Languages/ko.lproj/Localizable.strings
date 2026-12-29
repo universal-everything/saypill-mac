@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "받아쓰기와 ‘읽어주기’에 사용합니다.";
 "For special characters, use the left one." = "특수 문자는 왼쪽 키로 입력하세요.";
 "MacBooks don’t have this key." = "MacBook에는 이 키가 없습니다.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "다른 두 모델이 모르거나 덜 잘 이해하는 언어용입니다. 각각 다운로드 크기가 작습니다.";
+"By Telegram, Apache 2.0." = "Telegram 제공, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Telegram 제공. 일부 언어용 소형 음성 모델과 이를 실행하는 코드입니다. SayPill은 내 언어에 필요한 모델만 다운로드합니다. 누군가 말하는 것을 알아차리기 위해 Silero VAD(MIT)를 사용합니다.";

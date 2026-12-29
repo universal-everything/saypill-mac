@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Để đọc chính tả và cho “Đọc màn hình”.";
 "For special characters, use the left one." = "Để gõ ký tự đặc biệt, hãy dùng phím bên trái.";
 "MacBooks don’t have this key." = "MacBook không có phím này.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Dành cho những ngôn ngữ mà hai mô hình kia không biết hoặc hiểu kém hơn. Mỗi mô hình là một bản tải nhỏ.";
+"By Telegram, Apache 2.0." = "Của Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Của Telegram. Các mô hình giọng nói nhỏ cho một số ngôn ngữ và mã chạy chúng. SayPill tải những mô hình mà ngôn ngữ của bạn cần. Chúng dùng Silero VAD (MIT) để nhận biết khi có người nói.";

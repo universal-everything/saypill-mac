@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Za narekovanje in Glasno branje.";
 "For special characters, use the left one." = "Za posebne znake uporabite levo.";
 "MacBooks don’t have this key." = "MacBooki te tipke nimajo.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Za jezike, ki jih druga dva ne poznata ali jih slabše razumeta. Vsak je majhen prenos.";
+"By Telegram, Apache 2.0." = "Avtor: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Avtor: Telegram. Majhni govorni modeli za nekatere jezike in koda, ki jih izvaja. SayPill prenese tiste, ki jih potrebujejo vaši jeziki. Uporabljajo Silero VAD (MIT), da opazijo, kdaj nekdo govori.";

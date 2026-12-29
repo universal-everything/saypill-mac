@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Diktēšanai un lasīšanai priekšā.";
 "For special characters, use the left one." = "Speciālajām rakstzīmēm izmantojiet kreiso.";
 "MacBooks don’t have this key." = "MacBook datoriem šī taustiņa nav.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Valodām, kuras abi pārējie nezina vai saprot sliktāk. Katrs ir neliela lejupielāde.";
+"By Telegram, Apache 2.0." = "Autors: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Autors: Telegram. Mazi runas modeļi dažām valodām un kods, kas tos darbina. SayPill lejupielādē tos, kas vajadzīgi jūsu valodām. Tie izmanto Silero VAD (MIT), lai pamanītu, kad kāds runā.";

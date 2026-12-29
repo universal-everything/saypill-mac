@@ -15,6 +15,9 @@ import Testing
         return box.string
     }
     /// Arabic has its own comma, semicolon and question mark.
+    @Test func turkishLetters() {
+        #expect(Fit.apply("İyi misin?", before: "Merhaba, ", after: "", language: "tr") == "iyi misin?" && Fit.apply("Işık yok.", before: "Burada ", after: "", language: "tr") == "ışık yok.")
+    }
     @Test(arguments: [("مساء الجمعة.", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة؟", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "، ثم نأكل.", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "؛ ثم نأكل.", "", "مساء الجمعة"),
                       ("مساء الجمعة.", "شكرًا، ", "", "غدًا", "مساء الجمعة"), ("هل أنت هنا؟", "", "", "", "هل أنت هنا؟"), ("هل نلتقي؟ مساء الجمعة.", "شكرًا، ", "", "غدًا", "هل نلتقي؟ مساء الجمعة."), ("مساء الجمعة؟", "نلتقي ", "", "غدًا؟", "مساء الجمعة؟")])
     func inArabic(_ said: String, _ before: String, _ after: String, _ selected: String, _ written: String) { #expect(Fit.apply(said, before: before, after: after, selected: selected, language: "ar") == written, "\(before)[\(selected)]\(after)") }

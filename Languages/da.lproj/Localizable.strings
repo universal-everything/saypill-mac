@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Til diktering og til ”Oplæsning”.";
 "For special characters, use the left one." = "Brug den venstre til specialtegn.";
 "MacBooks don’t have this key." = "MacBooks har ikke denne tast.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Til sprog, som de to andre ikke kender eller forstår dårligere. Hver er en lille overførsel.";
+"By Telegram, Apache 2.0." = "Af Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Af Telegram. Små talemodeller til nogle sprog og koden, der kører dem. SayPill henter dem, som dine sprog har brug for. De bruger Silero VAD (MIT) til at mærke, hvornår nogen taler.";

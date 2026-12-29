@@ -22,6 +22,8 @@ struct Credit: Identifiable {
                source: URL(string: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano")!, licenseURL: apache),
         Credit(name: "Parakeet Ultra", use: "By Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA. A speech model. SayPill downloads it if your languages need it. FluidInference converted it for Macs (Core ML).", license: "CC BY 4.0",
                source: URL(string: "https://huggingface.co/moondream/parakeet-ultra")!, licenseURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!),
+        Credit(name: "TinyASR", use: "By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks.", license: "Apache 2.0", file: "Apache-2.0",
+               source: URL(string: "https://github.com/dkaraush/tinyasr")!, licenseURL: apache),
         Credit(name: "Supertonic 3", use: "By Supertone. The voices that read your screen to you. SayPill downloads them while Read Screen is on. The licence forbids some uses, such as deceiving or harming people. FluidInference converted it for Macs (Core ML).", license: "OpenRAIL-M", file: "OpenRAIL-M",
                source: URL(string: "https://huggingface.co/Supertone/supertonic-3")!, licenseURL: URL(string: "https://huggingface.co/FluidInference/supertonic-3-coreml/blob/main/LICENSE")!),
         Credit(name: "Kokoro", use: "By hexgrad. More natural voices for some languages. SayPill downloads them if they fit your languages, or if you choose them. FluidInference converted it for Macs (Core ML).", license: "Apache 2.0, MIT, BSD", file: "Kokoro",

@@ -16,16 +16,16 @@ import Testing
 
     @Test func everyLanguageOfTheModelsIsThere() {
         #expect(Self.all.count == 32)
-        for language in SpokenLanguage.allCases where language != .auto { #expect(Self.all.contains { $0.hasPrefix(language.rawValue) }, "\(language)") }
+        for language in SpokenLanguage.allCases where language != .auto && !SmallModels.onlyWritten.contains(language) { #expect(Self.all.contains { $0.hasPrefix(language.rawValue) }, "\(language)") }
     }
     @Test func theModelsKnowTheLanguageOrSaySo() {
         for model in SpeechModel.all { #expect([14, 25].contains(model.languages.count)) }
         func first(_ own: String..., installed: [String] = []) -> String { SpeechModel.first(for: own, installed: installed).id }
-        #expect(first("de-DE") == "nano" && first("ja") == "nano" && first("tr-TR") == "nano" && first() == "nano" && first("fil-PH") == "nano")
+        #expect(first("de-DE") == "nano" && first("ja") == "nano" && first("tr-TR") == "tinyasr-tr-az" && first() == "nano" && first("fil-PH") == "nano")
         #expect(first("ru-RU") == "parakeet-ultra-coreml" && first("en-US", "hu-HU") == "parakeet-ultra-coreml", "one model for everything someone speaks")
-        #expect(first("ja-JP", "hu-HU") == "nano" && first("hu-HU", "ja-JP") == "parakeet-ultra-coreml" && first("tr-TR", "fi-FI") == "parakeet-ultra-coreml", "no model knows both, so the first one counts")
+        #expect(first("ja-JP", "hu-HU") == "nano" && first("hu-HU", "ja-JP") == "parakeet-ultra-coreml" && first("tr-TR", "fi-FI") == "parakeet-ultra-coreml", "no big model knows both, so the first one counts")
         #expect(first("ru-RU", installed: ["nano"]) == "nano" && first("en-US", installed: ["parakeet-ultra-coreml"]) == "parakeet-ultra-coreml", "nobody loses the model they have")
-        #expect(SpeechModel.allLanguages.count == 30)
+        #expect(SpeechModel.allLanguages.count == 37)
         let nano = SpeechModel.all[0], parakeet = SpeechModel.all[1]
         #expect(String(localized: nano.about(in: "bg")).contains("14 other") && String(localized: parakeet.about(in: "ja")).contains("25 other"))
         #expect(String(localized: nano.about(in: "zh-Hans")) == String(localized: nano.note) && String(localized: parakeet.about(in: "bg")) == String(localized: parakeet.note))

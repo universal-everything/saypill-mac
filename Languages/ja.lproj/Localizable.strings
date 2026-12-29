@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "音声入力と「読み上げ」で使います。";
 "For special characters, use the left one." = "特殊文字の入力には左のキーを使ってください。";
 "MacBooks don’t have this key." = "MacBookにはこのキーがありません。";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "ほかの2つが対応していない、または認識が苦手な言語用です。それぞれ小さなダウンロードです。";
+"By Telegram, Apache 2.0." = "提供：Telegram、Apache 2.0。";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "提供：Telegram。一部の言語用の小さな音声モデルと、それを動かすコードです。SayPillは、あなたの言語に必要なものだけをダウンロードします。誰かが話していることを検知するためにSilero VAD（MIT）を使います。";

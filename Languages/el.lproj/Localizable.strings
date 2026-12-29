@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Για υπαγόρευση και για την «Ανάγνωση».";
 "For special characters, use the left one." = "Για ειδικούς χαρακτήρες, χρησιμοποιήστε το αριστερό.";
 "MacBooks don’t have this key." = "Τα MacBook δεν έχουν αυτό το πλήκτρο.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Για γλώσσες που τα άλλα δύο δεν γνωρίζουν ή καταλαβαίνουν λιγότερο καλά. Το καθένα είναι μια μικρή λήψη.";
+"By Telegram, Apache 2.0." = "Από την Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Από την Telegram. Μικρά μοντέλα ομιλίας για ορισμένες γλώσσες και ο κώδικας που τα εκτελεί. Το SayPill κατεβάζει όσα χρειάζονται οι γλώσσες σας. Χρησιμοποιούν το Silero VAD (MIT) για να καταλαβαίνουν πότε μιλά κάποιος.";

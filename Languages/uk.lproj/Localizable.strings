@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Для диктування та функції «Читати вголос».";
 "For special characters, use the left one." = "Для спеціальних символів використовуйте ліву.";
 "MacBooks don’t have this key." = "На MacBook цієї клавіші немає.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Для мов, яких дві інші не знають або розуміють гірше. Кожна — невелике завантаження.";
+"By Telegram, Apache 2.0." = "Від Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Від Telegram. Невеликі мовні моделі для деяких мов і код, який їх запускає. SayPill завантажує ті, що потрібні для ваших мов. За допомогою Silero VAD (MIT) вони помічають, коли хтось говорить.";

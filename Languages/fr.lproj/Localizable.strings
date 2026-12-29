@@ -478,3 +478,6 @@
 "For dictating and for Read Screen." = "Pour dicter et pour « Lire l’écran ».";
 "For special characters, use the left one." = "Pour les caractères spéciaux, utilisez celle de gauche.";
 "MacBooks don’t have this key." = "Les MacBook n’ont pas cette touche.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Pour les langues que les deux autres ne connaissent pas ou comprennent moins bien. Chacun est un petit téléchargement.";
+"By Telegram, Apache 2.0." = "Par Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Par Telegram. De petits modèles vocaux pour certaines langues, et le code qui les exécute. SayPill télécharge ceux dont vos langues ont besoin. Ils utilisent Silero VAD (MIT) pour savoir quand quelqu’un parle.";

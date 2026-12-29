@@ -5,6 +5,8 @@ import Foundation
 public enum SpokenLanguage: String, CaseIterable, Identifiable, Sendable {
     case auto, en, de, fr, es, it, pt, nl, pl, el, ar, ja, zh, vi, ko
     case bg, hr, cs, da, et, fi, hu, lv, lt, mt, ro, ru, sk, sl, sv, uk
+    /// Only TinyASR knows these.
+    case fa, hi, id_ = "id", nb, sr, th, tr
     public var id: String { rawValue }
     /// In the language SayPill is shown in, with a capital letter even where names of languages have none.
     public var label: String {
@@ -36,6 +38,7 @@ public struct SpeechModel: Identifiable, Sendable {
     var finish: @Sendable (URL) throws -> Void = { _ in }
     let load: @Sendable (URL) async throws -> SpeechEngine
 
+    /// The big ones, for many languages. The small ones are in SmallModels.swift.
     public static let all: [SpeechModel] = [
         SpeechModel(id: "nano", name: "Cohere Transcribe 2.0 Nano", note: "Best for most people. Leaves out “um” and “uh”. 14 languages.",
                     repo: "FluidInference/cohere-transcribe-2.0-nano-coreml", revision: "e7abe35295a4d6e7cea3d8c81655f7223f10b31f", subfolder: "q8/", contents: ModelFile.nano,
@@ -50,11 +53,10 @@ public struct SpeechModel: Identifiable, Sendable {
     /// The one to start with: the first that knows every language of this person that any model knows, or else at least their first one. Whoever has a model keeps it.
     static func first(for own: [String] = Translation.ownLanguages, installed: [String] = all.filter(\.isInstalled).map(\.id)) -> SpeechModel {
         if let here = all.first(where: { installed.contains($0.id) }) { return here }
-        let mine = own.compactMap { SpokenLanguage(rawValue: Translation.base($0)) }
-        return all.first { model in mine.allSatisfy(model.languages.contains) } ?? all.first { $0.languages.contains(mine[0]) } ?? all[0]
+        return LanguagePlan.main(LanguagePlan.speech(for: LanguagePlan.spoken(own: own)))
     }
     /// Everything that can be dictated, whichever model it needs.
-    static var allLanguages: [SpokenLanguage] { sorted(SpokenLanguage.allCases.filter { l in all.contains { $0.languages.contains(l) } }) }
+    static var allLanguages: [SpokenLanguage] { sorted(SpokenLanguage.allCases.filter { l in everything.contains { $0.languages.contains(l) } }) }
     /// "Arabic, Chinese, Dutch …"
     var languageNames: String { languages.map(\.label).formatted(.list(type: .and, width: .narrow).locale(Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en"))) }
     /// What to know before choosing it. Someone whose language is missing has to see that first.
@@ -62,11 +64,12 @@ public struct SpeechModel: Identifiable, Sendable {
         guard let mine = SpokenLanguage(rawValue: String(language.prefix(2))), !languages.contains(mine) else { return note }
         return languages.count == 14 ? "Doesn’t know your language. 14 other languages." : "Doesn’t know your language. 25 other languages."
     }
-    public static func with(id: String) -> SpeechModel { all.first { $0.id == id } ?? all[0] }
+    static var everything: [SpeechModel] { all + SmallModels.all }
+    public static func with(id: String) -> SpeechModel { everything.first { $0.id == id } ?? all[0] }
 
     public static var root: URL { AppFolder.url.appendingPathComponent("Models", isDirectory: true) }
     public var folder: URL { Self.root.appendingPathComponent(id, isDirectory: true) }
-    var files: Set<String> { Set(contents.filter { !$0.isTemporary }.map { String($0.path.prefix { $0 != "/" }) }) }
+    var files: Set<String> { Set(contents.filter { !$0.isTemporary }.map { String(($0.path.hasSuffix(".gz") ? $0.path.dropLast(3) : $0.path[...]).prefix { $0 != "/" }) }) }
     public var isInstalled: Bool { files.allSatisfy { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) } }
 }
 

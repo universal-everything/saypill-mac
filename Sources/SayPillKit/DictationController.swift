@@ -43,6 +43,9 @@ public final class DictationController: ObservableObject {
     @Published private(set) var pace: [String: DownloadPace] = [:]
     /// Has the first of two speech models, for people whose languages no single one knows. See TwoEars.
     private let secondHost = EngineHost()
+    /// Has a small speech model next to the big one.
+    private let smallHost = EngineHost()
+    private var listening: Listening { Listening(settings.model, settings.language, settings.spoken, off: settings.smallOff, isHere: isHere) }
     var isHere: (SpeechModel) -> Bool = { $0.isInstalled }
     /// Allow was clicked for the dictation key since SayPill started.
     @Published var askedForKeys = false
@@ -129,12 +132,12 @@ public final class DictationController: ObservableObject {
 
     public init(settings: Settings) {
         self.settings = settings
-        recognizer = { [host, secondHost] model, language in
-            let ears = language == .auto && model.id == TwoEars.second.id ? TwoEars(settings.spoken) : nil
+        recognizer = { [host, secondHost, smallHost] model, language in
+            let listening = Listening(model, language, settings.spoken, off: settings.smallOff)
             return { audio, fresh in
-                if fresh { await host.startAgain(); await secondHost.startAgain() }
+                if fresh { await host.startAgain(); await secondHost.startAgain(); await smallHost.startAgain() }
                 // A piece usually takes less than a second, but loading the model can take a while.
-                guard let text = try await within(120, { try await Self.hear(audio, model, language, ears, host, secondHost) }) else { throw CocoaError(.userCancelled) }
+                guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost) }) else { throw CocoaError(.userCancelled) }
                 return text
             }
         }
@@ -146,9 +149,14 @@ public final class DictationController: ObservableObject {
         }.store(in: &bag)
     }
 
+    /// A small model writes the languages it is there for. If it fails and the big one knows the language too, that one writes.
     /// With `ears`, both models listen, and the one that understands it writes it. If the first one fails, the second still writes: no dictation gets lost.
-    nonisolated static func hear(_ audio: [Float], _ model: SpeechModel, _ language: SpokenLanguage, _ ears: TwoEars?, _ host: EngineHost, _ second: EngineHost) async throws -> String {
-        guard let ears else { return try await host.transcribe(audio, with: model, language: language) }
+    nonisolated static func hear(_ audio: [Float], _ listening: Listening, _ host: EngineHost, _ second: EngineHost, _ small: EngineHost) async throws -> String {
+        let model = listening.model, language = listening.language
+        if let (pack, said) = listening.small(for: audio) {
+            do { return try await (pack.id == model.id ? host : small).transcribe(audio, with: pack, language: said) } catch { guard model.languages.contains(said), !model.isSmall else { throw error } }
+        }
+        guard let ears = listening.ears else { return try await host.transcribe(audio, with: model, language: language) }
         async let early = try? second.transcribe(Array(audio.prefix(TwoEars.seconds * 16_000)), with: TwoEars.first, language: .auto)
         let whole = try await host.transcribe(audio, with: model, language: .auto)
         guard let start = await early, ears.isFirst(start, whole), let text = try? await second.transcribe(audio, with: TwoEars.first, language: ears.language), !text.isEmpty else { return whole }
@@ -184,7 +192,7 @@ public final class DictationController: ObservableObject {
         settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
         $output.map(\.takesKeys).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
-        settings.$idleMinutes.sink { [host, secondHost] m in Task { for one in [host, secondHost] { await one.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } } }.store(in: &bag)
+        settings.$idleMinutes.sink { [host, secondHost, smallHost] m in Task { for one in [host, secondHost, smallHost] { await one.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } } }.store(in: &bag)
         network.start(queue: .main)
         isOnPhone = { [network] in network.currentPath.isExpensive || network.currentPath.isConstrained }
         isActive = true
@@ -244,7 +252,9 @@ public final class DictationController: ObservableObject {
             if starting.isEmpty { if phase == .preparing { phase = .idle } else if phase == .patience(BarView.preparing) { phase = .working } }
         }
         try await host.prepare(model)
-        if model.id == TwoEars.second.id, TwoEars(settings.spoken) != nil { _ = try? await secondHost.prepare(TwoEars.first) }
+        let listening = listening
+        if listening.ears != nil { _ = try? await secondHost.prepare(TwoEars.first) }
+        if let pack = listening.small.values.first(where: { $0.id != model.id }) { _ = try? await smallHost.prepare(pack) }
     }
     private var starting: Set<UUID> = []
     /// While a dictation is being written.
@@ -598,9 +608,9 @@ public final class DictationController: ObservableObject {
         _ = one.recorder.take { start = $0.count >= Int(Self.looks[one.looks] * 16_000) ? $0 : []; return nil }
         guard !start.isEmpty else { return }
         one.looks += 1
-        let model = settings.model, available = Set(languages.writable.map(Translation.base))
-        Task { [host, secondHost] in
-            guard let text = try? await Self.hear(start, model, one.language, one.language == .auto && model.id == TwoEars.second.id ? TwoEars(settings.spoken) : nil, host, secondHost), one === session,
+        let listening = Listening(settings.model, one.language, settings.spoken, off: settings.smallOff), available = Set(languages.writable.map(Translation.base))
+        Task { [host, secondHost, smallHost] in
+            guard let text = try? await Self.hear(start, listening, host, secondHost, smallHost), one === session,
                   let command = SpokenCommand.find(in: text, available: available, isBeginning: true), output.isOn, !output.isOffByHand else { return }
             one.said = command.target
             output.say(command.target); nameForAMoment()
@@ -865,7 +875,7 @@ public final class DictationController: ObservableObject {
         }
         let raw = done.words.text
         let own = settings.dictionary + settings.corrections.map(\.heard)
-        let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers))
+        let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers, spoken: settings.spoken.map(\.rawValue)))
         let words = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
         // After the dictionary, so that the name of a company is right already.
         let said = SpokenEmail.apply(to: words, keep: ownWords)
@@ -1069,16 +1079,16 @@ public final class DictationController: ObservableObject {
     /// The person says which languages they speak, and the models follow. Whoever speaks Hungarian shouldn't have to know which model does.
     func speak(_ languages: [SpokenLanguage]) {
         let new = languages.filter { !settings.spoken.contains($0) }
-        settings.spoken = languages
+        settings.spoken = languages; settings.smallOff = []
         downloadProblem = nil
         settle()
         if settings.readAloud, settings.setup != .new { loadNatural(for: new.map(\.rawValue)) }  // one that was removed stays away
     }
     /// Uses the right model for the languages, and gets what is missing. Until that is here, everything stays as it was.
     func settle() {
-        let spoken = settings.spoken, needed = LanguagePlan.speech(for: spoken, now: isHere(settings.model) ? settings.model : nil), here = needed.filter(isHere)
-        for model in SpeechModel.all where downloads[model.id] != nil && !byHand.contains(model.id) && !needed.contains(where: { $0.id == model.id }) { stopLoading(model) }
-        let main = here.count == needed.count ? (needed.count > 1 ? TwoEars.second : needed[0]) : here.first ?? (isHere(settings.model) ? nil : needed[0])
+        let spoken = settings.spoken, needed = neededSpeech, here = needed.filter(isHere), big = needed.filter { !$0.isSmall }
+        for model in SpeechModel.everything where downloads[model.id] != nil && !byHand.contains(model.id) && !needed.contains(where: { $0.id == model.id }) { stopLoading(model) }
+        let main = big.count > 1 && big.allSatisfy(isHere) ? TwoEars.second : here.first { !$0.isSmall } ?? here.first ?? (isHere(settings.model) ? nil : needed[0])
         if let main, main.id != settings.modelID { settings.modelID = main.id }
         // One language alone counts only if the person said so.
         if settings.language != .auto, spoken != [settings.language] { settings.language = .auto }
@@ -1091,13 +1101,15 @@ public final class DictationController: ObservableObject {
     /// For the menu of the pill: only this language from now on, or all of them again.
     func listen(for language: SpokenLanguage) {
         guard language != .auto else { settings.language = .auto; return settle() }
+        if listening.small[language] != nil { settings.language = language; return }  // the big one stays for the others
         guard let model = settings.model.languages.contains(language) ? settings.model : SpeechModel.all.first(where: { isHere($0) && $0.languages.contains(language) }) else { return }
         if model.id != settings.modelID { settings.modelID = model.id }
         settings.language = language
     }
     /// SayPill was closed before everything was here.
     func goOnWaiting() {
-        if settings.waitsForSpeech { settle() }
+        if settings.waitsForSpeech || !settings.knowsSmall && !SmallModels.packs(for: settings.spoken).isEmpty { settle() }
+        settings.knowsSmall = true
         waitsForBig = settings.waitsForBig
         if waitsForBig != nil, isHere(BetterTranslation.model) { Task { await bigArrived() } }
         loadNext()
@@ -1105,11 +1117,15 @@ public final class DictationController: ObservableObject {
         Task.detached(priority: .utility) { ModelDownloader.removeOldUnfinished(except: used) }
     }
     func modelArrived(_ model: SpeechModel) {
-        if settings.waitsForSpeech, SpeechModel.all.contains(where: { $0.id == model.id }) { settle() }
-        if settings.modelID == model.id || TwoEars(settings.spoken) != nil { warmUp(settings.model) }
+        if settings.waitsForSpeech, SpeechModel.everything.contains(where: { $0.id == model.id }) { settle() }
+        if settings.modelID == model.id || model.isSmall || listening.ears != nil { warmUp(settings.model) }
     }
     /// The speech models that are still on their way.
-    var missingSpeech: [SpeechModel] { LanguagePlan.speech(for: settings.spoken, now: isHere(settings.model) ? settings.model : nil).filter { !isHere($0) } }
+    var missingSpeech: [SpeechModel] { neededSpeech.filter { !isHere($0) } }
+    private var neededSpeech: [SpeechModel] {
+        let now = settings.model.isSmall ? SpeechModel.all.first(where: isHere) : isHere(settings.model) ? settings.model : nil
+        return LanguagePlan.speech(for: settings.spoken, now: now, off: settings.smallOff)
+    }
 
     /// What someone would translate from. They speak it, but not the target.
     private func source(for target: String) -> String? { (settings.spoken.map(\.rawValue) + [home()].compactMap { $0 }).first { $0 != target } }
@@ -1139,10 +1155,15 @@ public final class DictationController: ObservableObject {
     func getSpeech(_ model: SpeechModel) { byHand.insert(model.id); loads?(model, true) }
     /// Two of them can be in use at the same time.
     func isInUse(_ model: SpeechModel) -> Bool {
-        settings.modelID == model.id || settings.modelID == TwoEars.second.id && model.id == TwoEars.first.id && settings.language == .auto && TwoEars(settings.spoken, isHere: isHere) != nil
+        settings.modelID == model.id || model.id == TwoEars.first.id && listening.ears != nil || model.isSmall && listening.small.values.contains { $0.id == model.id }
     }
     /// Chosen by hand. It stays until the person changes their languages.
-    func use(_ model: SpeechModel) { settings.waitsForSpeech = false; settings.modelID = model.id }
+    func use(_ model: SpeechModel) {
+        settings.waitsForSpeech = false
+        if model.isSmall { settings.smallOff.remove(model.id); return settle() }
+        settings.smallOff.formUnion(SmallModels.packs(for: settings.spoken.filter(model.languages.contains)).map(\.id))
+        settings.modelID = model.id
+    }
     func removeSpeech(_ model: SpeechModel) {
         guard !isInUse(model) else { return }
         try? FileManager.default.removeItem(at: model.folder)
