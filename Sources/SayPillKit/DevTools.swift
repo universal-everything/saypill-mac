@@ -641,6 +641,58 @@ public enum DevTools {
     @MainActor private static func place(_ web: WKWebView) async -> Double { (try? await web.evaluateJavaScript("window.scrollY")) as? Double ?? 0 }
     private static func cpu() -> Double { var r = rusage(); getrusage(RUSAGE_SELF, &r); return Double(r.ru_utime.tv_sec + r.ru_stime.tv_sec) + Double(r.ru_utime.tv_usec + r.ru_stime.tv_usec) / 1e6 }
     @available(macOS 15, *) private final class Filming: NSObject, SCRecordingOutputDelegate { func recordingOutput(_ output: SCRecordingOutput, didFailWithError error: any Error) { print("film:", error.localizedDescription) } }
+    /// Pictures of the first two seconds of reading, 30 in a second, from a window outside the screen. DARK=1, STILL=1 for less motion.
+    @MainActor public static func readingStart(_ folder: URL) async throws {
+        NSApplication.shared.setActivationPolicy(.accessory)
+        let environment = ProcessInfo.processInfo.environment, isDark = environment["DARK"] != nil
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 300), styleMask: [.borderless], backing: .buffered, defer: false), text = NSTextView(frame: NSRect(x: 0, y: 0, width: 560, height: 300))
+        text.string = "The library opens at nine on Monday. You can bring your books back to any desk, or put them in the box outside. If you need more time, call us before the last day.\n\nOn Thursday there is a reading for children in the big hall. It starts at four, and everybody is welcome."
+        text.font = .systemFont(ofSize: 20); text.textContainerInset = NSSize(width: 24, height: 24); text.backgroundColor = isDark ? .black : .white; text.textColor = isDark ? .white : .black
+        window.isReleasedWhenClosed = false; window.contentView = text; window.ignoresMouseEvents = true
+        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        if let screen = NSScreen.main { window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - 298)) }
+        window.orderBack(nil)
+        try await Task.sleep(for: .milliseconds(500))
+        func picture(of view: NSView) -> NSBitmapImageRep {
+            let image = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1120, pixelsHigh: 600, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+            image.size = NSSize(width: 560, height: 300); view.cacheDisplay(in: view.bounds, to: image); return image
+        }
+        struct Page: FollowedSource {
+            let id: CGWindowID, picture: CGImage
+            func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) { (picture, CGSize(width: 560, height: 300)) }
+            func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine] { try await WindowText.lines(in: picture, size: size) }
+            func look() async throws -> (lines: [ScreenLine], height: CGFloat) { let (picture, size) = try await capture(sharp: true); return (try await lines(in: picture, size: size), size.height) }
+            func scroll(by points: CGFloat, until stopped: () -> Bool) async -> Bool { false }
+        }
+        let host = voiceHost; _ = try await host.prepare()
+        await WindowText.prepare()
+        let page = picture(of: text).cgImage!
+        let before = Date(); print("lines:", try await WindowText.lines(in: page, size: CGSize(width: 560, height: 300)).count, "in", Date().timeIntervalSince(before))
+        try NSBitmapImageRep(cgImage: page).representation(using: .png, properties: [:])!.write(to: folder.deletingLastPathComponent().appendingPathComponent("page.png"))
+        let reader = ReadAloud(host: host, play: { samples, _ in try await Task.sleep(for: .seconds(Double(samples.count) / VoiceHost.sampleRate)) })
+        var heard: Date?
+        reader.onChange = { print("state:", $0); if $0 == .reading { heard = Date() } }
+        reader.onPiece = { print("piece:", $0.text.prefix(40)) }
+        reader.line.time = { heard.map { Date().timeIntervalSince($0) } ?? 0 }
+        reader.onProblem = { print("problem:", $0) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let began = Date()
+        reader.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: CGPoint(x: 260, y: 90), voice: .f1, speed: 1.05)
+        if environment["STILL"] != nil { reader.line.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: CGPoint(x: 260, y: 90), reduceMotion: true) }
+        print("panel after \(Int(Date().timeIntervalSince(began) * 1000)) ms, visible \(reader.line.panel?.isVisible == true)")
+        var shots: [(Int, CGImage)] = [], end = began.addingTimeInterval(8)
+        while Date() < end {
+            if let heard { end = min(end, heard.addingTimeInterval(1.2)) }
+            if let layer = reader.line.panel?.contentView?.layer, let context = CGContext(data: nil, width: 1120, height: 600, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+                context.draw(page, in: CGRect(x: 0, y: 0, width: 1120, height: 600)); context.scaleBy(x: 2, y: 2); layer.render(in: context)
+                shots.append((Int(Date().timeIntervalSince(began) * 1000), context.makeImage()!))
+            }
+            try await Task.sleep(for: .milliseconds(30))
+        }
+        print("voice after \(heard.map { Int($0.timeIntervalSince(began) * 1000) } ?? -1) ms, longest gap \(zip(shots, shots.dropFirst()).map { $1.0 - $0.0 }.max() ?? 0) ms, \(shots.count) pictures")
+        reader.stop(); window.close()
+        for (time, shot) in shots { try NSBitmapImageRep(cgImage: shot).representation(using: .png, properties: [:])!.write(to: folder.appendingPathComponent(String(format: "%05d.png", time))) }
+    }
     @MainActor private struct TestWindow: FollowedSource {
         let web: WKWebView, id: CGWindowID, camera: WindowCamera
         var place: () async -> Double = { 0 }

@@ -15,6 +15,8 @@ if args[1] == "render" {
 } else if args[1] == "page" {  // page <folder> <general, emojis, …>: one page of the settings
     NSApplication.shared.setActivationPolicy(.prohibited)
     try Screenshots.page(args[3], in: folder)
+} else if args[1] == "start" {  // start <folder>: how reading begins, picture by picture
+    try await DevTools.readingStart(folder)
 } else if args[1] == "repair" {  // repair <any folder>: empties its own cache like macOS sometimes does, and reads again
     try await DevTools.repair()
 } else if args[1] == "waveforms" {
@@ -68,7 +70,7 @@ if args[1] == "render" {
     try await DevTools.compare(folder, voice: args[3])
 } else if args[1] == "start" {  // start <web page>
     NSApplication.shared.setActivationPolicy(.prohibited)
-    try await DevTools.start(folder)
+    try await DevTools.readingStart(folder)
 } else if args[1] == "chats" {  // chats all
     _ = NSApplication.shared
     try await DevTools.chats()
