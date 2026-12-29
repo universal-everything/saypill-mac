@@ -19,7 +19,7 @@
 - **Numbers, dates and email addresses** come out the way people write them: 200K, 2.3 million, the 3rd of January, and “Daniel at example.com” becomes daniel@example.com. Exact numbers stay exact. You can turn the short numbers off in the settings.
 - Email addresses are also written right next to other sentences, for companies of several words, and in many more languages. Version numbers like 2.1 keep their dots.
 - **99 more emojis by voice**, 156 in all: robot, wine glass, colored hearts and many more. “See you tonight, wine glass” becomes “See you tonight 🍷”.
-- Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. All of them with their names are under Emojis, in the menu at the top of the screen and in the settings. “5 plus 3” becomes 5 + 3.
+- Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. You can say “emoji” after every name, as in “haha emoji”. All of them with their names are under Emojis, in the menu at the top of the screen and in the settings. “5 plus 3” becomes 5 + 3.
 - Times in English get a colon: “at 6:15” instead of “at 6.15”.
 - Music on your AirPods plays on while you dictate or listen.
 - No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
