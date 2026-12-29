@@ -14,9 +14,11 @@ enum SpokenEmoji {
     static let onlyBefore: Set<String> = ["💻", "📱", "📅", "📧", "🔗", "🐛", "🎮", "🎵", "🎶", "📸", "🌍", "📌", "🛠️", "🎯"], nameFirst: Set<String> = ["en", "de", "nl", "da", "sv", "fi", "et", "hu", "ja", "zh", "ko"]
     /// The word itself. "Emojis" stays: "these are cool emojis" isn't about one of them.
     /// Speech models write the Arabic one in many ways: "إي موجي", "أي موج", "إيموجينار". "يموج" is a verb.
-    private static let word = "(?:[eé]moji(?:n|t|d|a|en|et|ul|le)?|(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодз[ие]|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|[إأا]ي ?موجي|[إأا]ي ?موج(?!\\p{L})|絵文字|이모지|이모티콘|表情(?:符号|符號)?|biểu tượng cảm xúc"
+    /// German joins it to the name: "Herzemoji". And speech models spell it in many ways: "Emochi", "E-Moji", "Emotji", "Emoje".
+    private static let itself = "(?:(?:[eé]-?mo(?:ji|j[eé]|[iy]e|uje|lje|ch[iy]|[dt]ji|[dt]sch[iy]|tchi|dzi)|e moji|imoji)(?:e|n|t|d|a|en|et|ul|le)?(?![\\p{L}\\p{N}])|絵文字|이모지|이모티콘|表情(?:符号|符號)?)"
+    private static let word = "\(itself)|(?:(?:smiley|smilie|emoticon|emotikon|emotikón|smajl|smaidiņ|smaili|hymiö|šypsen|buźk|faccin|эмодз[ие]|емоджи|емодзі|смайл|εμότζι|φατσούλ)(?!s(?!\\p{L}))\\p{L}{0,4}(?:[ -]faces?)?)(?![\\p{L}\\p{N}])|[إأا]ي ?موجي|[إأا]ي ?موج(?!\\p{L})|biểu tượng cảm xúc"
     /// What speech models write when they don't recognize the word "emoji". Many of these mean something else, so they only count right after a name that starts a new part of the sentence, and only at its end: "See you tomorrow, wine glass MOG."
-    private static let heard = ["en": "i?m[ol]g", "de": "[eé]-?mo(?:j[eé]|ll?i(?:e|er|ert|é)?|[iy]e|uje|lje)", "nl": "emotie"]
+    private static let heard = ["en": "i?m[ol]g", "de": "[eé]-?mo(?:ll?i(?:e|er|ert|é)?|tie)", "nl": "emotie"]
     private static let links = "(?:mit|von|with|of|a|de|du|del|de la|la|el|le|un|una|une|con|di|do|da|com|met|van|z|ze|s|se|sa|с|со|з|із|på|med|av|af|cu|cu o|hình|ir|su|με|της|του|مع)"
     /// Laughing is written in many ways.
     private static let laughing: [(String, String)] = [("😂", "ha(?:[ -]?ha)+h*|(?:ja){2,}ja|ха(?:[ -]?ха)+|χα(?:[ -]?χα)+|ها(?: ?ها)+|ه{3,}"), ("🤣", "lol|l-o-l|l\\.o\\.l\\.|rofl")]
@@ -33,11 +35,15 @@ enum SpokenEmoji {
             for book in books { if let n = book.number(of: found) { return mark(n, base) } }
             return nil
         }
+        // "Haha emoji": some names don't need the word, but many people say it all the same.
+        func withoutExtra(_ text: String) -> String { replace(extra, in: text) { m, part in part(m, nil).map { String($0.unicodeScalars.first!) } } }
+        out = replace(laugh, in: out) { m, part in part(m, "lol") != nil ? mark(all.firstIndex(of: "🤣")!, alone) : mark(all.firstIndex(of: "😂")!, alone) }
+        out = withoutExtra(out)
         // In the middle of a sentence, and then those that can't be anything else.
         for book in books { guard let named = book.named else { continue }; out = replace(named, in: out, near: anyWord) { m, part in part(m, "name").flatMap { book.number(of: $0) }.map { mark($0, inline) } } }
         for book in books { guard let ending = book.ending else { continue }; out = replace(ending, in: out, near: Self.ending(book.code)) { m, part in part(m, "name").flatMap { book.number(of: $0) }.map { mark($0, inline) } } }
         for book in books { guard let clear = book.clear else { continue }; out = replace(clear, in: out) { m, part in part(m, "name").flatMap { put($0, alone) } } }
-        out = replace(laugh, in: out) { m, part in part(m, "lol") != nil ? mark(all.firstIndex(of: "🤣")!, alone) : mark(all.firstIndex(of: "😂")!, alone) }
+        out = withoutExtra(out)
         // By themselves, up to the end of the sentence.
         let item = "(?:" + (["[\u{E000}-\u{E1FF}]"] + books.compactMap(\.single)).joined(separator: "|") + ")"
         if let run = regex("(?<=^|[.!?…:;。！？؟؛\\n]\\s{0,3}|(?<comma>[,，、،])\\s{0,3})\(item)(?:(?:\\s*[,，、،.。]\\s*|\\s+)\(item))*(?=\\s*(?:[.!…。！\\n]|$))"), let one = regex(item) {
@@ -72,7 +78,7 @@ enum SpokenEmoji {
     /// Nobody writes a comma before an emoji or a full stop after it.
     private static func tidy(_ text: String) -> String {
         let M = "[\u{E000}-\u{E0FF}]", A = "[\u{E100}-\u{E1FF}]"
-        var out = replace(regex("(?<=^|[.!?…。！？؟,，、،]\\s{0,3})\(A)(?=\\s*(?:[.,，、،。!！]|$))", cached: true)!, in: text) { m, part in part(m, nil).map { String(UnicodeScalar($0.unicodeScalars.first!.value - 0x100)!) } }
+        var out = replace(regex("(?<=^|[.!?…。！？؟,，、،\u{E000}-\u{E0FF}]\\s{0,3})\(A)(?=\\s*(?:[.,，、،。!！]|$))", cached: true)!, in: text) { m, part in part(m, nil).map { String(UnicodeScalar($0.unicodeScalars.first!.value - 0x100)!) } }
         for (pattern, new) in [("(\(M))(?:\\s*[,，、،.。]\\s*|\\s+)(?=\(M))", "$1"), ("(?<=[\\p{L}\\p{N}]\\p{M}{0,3})\\s*[,，、،]\\s*(\(M))", " $1"), ("[,，、،]\\s*(\(M))", "$1"), ("(^|[.!?…。！？؟]\\s*)(\(M)+)[!！]", "$1$2"), ("(\(M))\\s*[,，、،.。]+", "$1")] {
             let r = regex(pattern, cached: true)!
             out = r.stringByReplacingMatches(in: out, range: NSRange(out.startIndex..., in: out), withTemplate: new)
@@ -163,7 +169,8 @@ enum SpokenEmoji {
     private static func plain(_ name: String) -> String {
         name.lowercased().replacingOccurrences(of: "[\\s-]+", with: " ", options: .regularExpression).replacingOccurrences(of: "[’ʼ]", with: "'", options: .regularExpression).replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "œ", with: "oe")
     }
-    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughing[0].1))|(?<lol>\(laughing[1].1)))(?![\\p{L}\\p{N}])|(?:\(laughsInAsia))")!
+    private static let laugh = regex("(?<![\\p{L}\\p{N}])(?:(?:\(laughing[0].1))|(?<lol>\(laughing[1].1)))(?:(?![\\p{L}\\p{N}])|(?=\(itself)))|(?:\(laughsInAsia))")!
+    private static let extra = regex("[\u{E000}-\u{E0FF}](?:[\\s-]*(?:の|的)?|\\s*[,，、،]\\s*(?=\(itself)\\s*(?:[.!?…。！？]|$)))\(itself)")!
     private static let anyWord = regex(word)!
     /// The word "emoji" at the end of a part of the sentence, also as `heard`.
     private static func ending(_ code: String) -> NSRegularExpression { regex("(?:\(word)\(heard[code].map { "|(?:\($0))(?![\\p{L}\\p{N}])" } ?? ""))(?=\\s*(?:[.,!?…]|$))", cached: true)! }
