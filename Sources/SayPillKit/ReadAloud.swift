@@ -81,6 +81,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         let place = jump ?? (isSaying ? line.time() - current.seconds : arriving), to = place + seconds
         log.info("jumps by \(Int(seconds)) s")
         onSkip(seconds)
+        line.leap(back: seconds < 0)
         if jump == nil, isSaying, let sound = current.sound {
             let new = to + current.seconds
             if new < current.seconds - current.pause - 0.4, new >= 0 || heard.count == 1 {
