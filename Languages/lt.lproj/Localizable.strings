@@ -202,7 +202,7 @@
 "Same as this Mac" = "Kaip šiame „Mac“";
 "Say something" = "Pasakykite ką nors";
 "Say “emoji” as well" = "Pasakykite ir „emoji“";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Pasakykite „širdis emoji“ arba sakinio gale tiesiog „širdis“.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Pasakykite „širdis emoji“ ir SayPill parašys ❤️. Sakinio gale užtenka „širdis“.";
 "Say “in Spanish” first" = "Pirmiausia pasakykite „ispaniškai“";
 "Say “my email”, for example, and SayPill writes your email address." = "Pavyzdžiui, pasakykite „mano paštas“, ir SayPill parašys jūsų el. pašto adresą.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill gali skaityti tik tai, kas matoma ekrane. Kad ilgesniuose tekstuose slinktų pati, jai reikia išplėstinės prieigos. Be jos slenkate jūs, o SayPill skaito toliau.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kai pradedate diktuoti, SayPill pažiūri į žinutes lange, kuriame rašote. Jei kalba neaiški, ji neverčia.";
 "Where your text goes" = "Kur patenka jūsų tekstas";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Be jos niekas nedingsta: SayPill nukopijuoja jūsų tekstą, o `⌘V` paspaudžiate jūs.";
-"Write emojis" = "Rašyti jaustukus";
+"Emojis by voice" = "Jaustukai balsu";
 "Writing…" = "Rašoma…";
 "Yes, I’ll be there at eight." = "Taip, būsiu aštuntą.";
 "You can continue while it downloads." = "Galite tęsti, kol atsisiunčiama.";

@@ -202,7 +202,7 @@
 "Same as this Mac" = "Mint ezen a Macen";
 "Say something" = "Mondjon valamit";
 "Say “emoji” as well" = "Mondja azt is: „emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Mondja azt, hogy „szív emoji”, vagy a mondat végén csak azt, hogy „szív”.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Mondja azt, hogy „szív emoji”, és a SayPill ❤️ jelet ír. A mondat végén elég annyi, hogy „szív”.";
 "Say “in Spanish” first" = "Először mondja: „spanyolul”";
 "Say “my email”, for example, and SayPill writes your email address." = "Mondja például azt, hogy „e-mail-címem”, és a SayPill beírja az e-mail-címét.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "A SayPill csak azt tudja felolvasni, ami a képernyőn látszik. Hosszabb szövegekben a magától görgetéshez kiterjesztett hozzáférés kell. Enélkül Ön görget, a SayPill pedig tovább olvas.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Amikor diktálni kezd, a SayPill megnézi az üzeneteket abban az ablakban, amelybe ír. Ha nem biztos a nyelvben, nem fordít.";
 "Where your text goes" = "Hová kerül a szövege?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Enélkül sem vész el semmi: a SayPill kimásolja a szövegét, a `⌘V` billentyűket pedig Ön nyomja meg.";
-"Write emojis" = "Emojik írása";
+"Emojis by voice" = "Emojik hanggal";
 "Writing…" = "Írás…";
 "Yes, I’ll be there at eight." = "Igen, nyolckor ott leszek.";
 "You can continue while it downloads." = "A letöltés közben továbbléphet.";

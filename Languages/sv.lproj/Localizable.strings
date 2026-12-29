@@ -202,7 +202,7 @@
 "Same as this Mac" = "Samma som på denna Mac";
 "Say something" = "Säg något";
 "Say “emoji” as well" = "Säg också ”emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Säg ”hjärta-emoji” eller bara ”hjärta” i slutet av en mening.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Säg ”hjärta-emoji” så skriver SayPill ❤️. I slutet av en mening räcker ”hjärta”.";
 "Say “in Spanish” first" = "Säg först ”på spanska”";
 "Say “my email”, for example, and SayPill writes your email address." = "Säg till exempel ”min mejl” så skriver SayPill din e-postadress.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan bara läsa det som syns på skärmen. För att själv rulla i längre texter behöver appen utökad åtkomst. Utan den rullar du och SayPill läser vidare.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "När du börjar diktera tittar SayPill på meddelandena i fönstret du skriver i. Om språket är osäkert översätts inget.";
 "Where your text goes" = "Vart din text tar vägen";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Utan den går inget förlorat: SayPill kopierar din text och du trycker själv på `⌘V`.";
-"Write emojis" = "Skriv emojier";
+"Emojis by voice" = "Emojier med rösten";
 "Writing…" = "Skriver…";
 "Yes, I’ll be there at eight." = "Ja, jag är där klockan åtta.";
 "You can continue while it downloads." = "Du kan fortsätta medan den hämtas.";

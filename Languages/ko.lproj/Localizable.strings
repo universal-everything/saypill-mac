@@ -202,7 +202,7 @@
 "Same as this Mac" = "이 Mac과 동일";
 "Say something" = "아무 말이나 해 보세요";
 "Say “emoji” as well" = "“이모지”도 함께 말하세요";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "“하트 이모지”라고 말하거나 문장 끝에 “하트”라고만 말하세요.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "“하트 이모지”라고 말하면 SayPill이 ❤️를 씁니다. 문장 끝에서는 “하트”만 말해도 됩니다.";
 "Say “in Spanish” first" = "먼저 “스페인어로”라고 말하기";
 "Say “my email”, for example, and SayPill writes your email address." = "예를 들어 “내 이메일”이라고 말하면 SayPill이 이메일 주소를 적습니다.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill은 화면에 보이는 것만 읽을 수 있습니다. 긴 텍스트에서 알아서 스크롤하려면 확장 접근이 필요합니다. 없어도 직접 스크롤하면 SayPill이 이어서 읽습니다.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "받아쓰기를 시작하면 SayPill이 입력 중인 윈도우의 메시지를 봅니다. 언어가 확실하지 않으면 번역하지 않습니다.";
 "Where your text goes" = "텍스트가 들어가는 곳";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "없어도 잃어버리는 것은 없습니다. SayPill이 텍스트를 복사하고, 사용자가 직접 `⌘V`를 누르면 됩니다.";
-"Write emojis" = "이모지 쓰기";
+"Emojis by voice" = "음성으로 이모지 입력";
 "Writing…" = "받아쓰는 중…";
 "Yes, I’ll be there at eight." = "응, 여덟 시에 갈게.";
 "You can continue while it downloads." = "다운로드하는 동안 계속 진행해도 됩니다.";

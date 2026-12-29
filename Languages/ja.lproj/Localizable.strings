@@ -202,7 +202,7 @@
 "Same as this Mac" = "このMacと同じ";
 "Say something" = "何か話してください";
 "Say “emoji” as well" = "「絵文字」も付けて言う";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "「ハートの絵文字」と言うか、文の最後に「ハート」とだけ言ってください。";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "「ハートの絵文字」と言うと、SayPillが❤️と書きます。文の最後なら「ハート」だけで十分です。";
 "Say “in Spanish” first" = "最初に「スペイン語で」と言う";
 "Say “my email”, for example, and SayPill writes your email address." = "たとえば「私のメール」と言うと、SayPillがメールアドレスを入力します。";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPillが読めるのは、画面に見えているものだけです。長いテキストで自動スクロールするには、拡張アクセスが必要です。なくても、自分でスクロールすればSayPillが続きを読みます。";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "音声入力を始めると、SayPillは入力中のウインドウにあるメッセージを見ます。言語がはっきりしないときは翻訳しません。";
 "Where your text goes" = "テキストの入力先";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "なくても、何も失われません。SayPillがテキストをコピーするので、自分で`⌘V`を押します。";
-"Write emojis" = "絵文字を書く";
+"Emojis by voice" = "声で絵文字を入力";
 "Writing…" = "文字起こし中…";
 "Yes, I’ll be there at eight." = "うん、8時に行くね。";
 "You can continue while it downloads." = "ダウンロード中も先に進めます。";

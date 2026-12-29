@@ -202,7 +202,7 @@
 "Same as this Mac" = "Isti kao na ovom Macu";
 "Say something" = "Recite nešto";
 "Say “emoji” as well" = "Recite i „emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Recite „emoji srce” ili samo „srce” na kraju rečenice.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Recite „emoji srce” i SayPill piše ❤️. Na kraju rečenice dovoljno je „srce”.";
 "Say “in Spanish” first" = "Prvo recite „na španjolskom”";
 "Say “my email”, for example, and SayPill writes your email address." = "Recite, na primjer, „moj e-mail”, a SayPill će napisati vašu e-mail adresu.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill može čitati samo ono što je na zaslonu. Da bi sam listao dulje tekstove, treba prošireni pristup. Bez njega vi listate, a SayPill čita dalje.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kad počnete diktirati, SayPill pogleda poruke u prozoru u koji pišete. Ako nije siguran u jezik, ne prevodi.";
 "Where your text goes" = "Kamo ide vaš tekst";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez njega se ništa ne gubi: SayPill kopira vaš tekst, a vi sami pritisnete `⌘V`.";
-"Write emojis" = "Piši emojije";
+"Emojis by voice" = "Emojiji glasom";
 "Writing…" = "Pišem…";
 "Yes, I’ll be there at eight." = "Da, stižem u osam.";
 "You can continue while it downloads." = "Možete nastaviti dok se preuzima.";

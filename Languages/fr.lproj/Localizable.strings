@@ -202,7 +202,7 @@
 "Same as this Mac" = "Comme sur ce Mac";
 "Say something" = "Dites quelque chose";
 "Say “emoji” as well" = "Dites aussi « emoji »";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Dites « emoji cœur », ou simplement « cœur » à la fin d’une phrase.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Dites « emoji cœur » et SayPill écrit ❤️. À la fin d’une phrase, « cœur » suffit.";
 "Say “in Spanish” first" = "Dites d’abord « en espagnol »";
 "Say “my email”, for example, and SayPill writes your email address." = "Dites par exemple « mon e-mail », et SayPill écrit votre adresse e-mail.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill ne peut lire que ce qui est affiché à l’écran. Pour faire défiler tout seul les textes plus longs, il a besoin de l’accès étendu. Sans cela, vous faites défiler et SayPill continue de lire.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Quand vous commencez à dicter, SayPill regarde les messages dans la fenêtre où vous écrivez. S’il n’est pas sûr de la langue, il ne traduit pas.";
 "Where your text goes" = "Où va votre texte";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Sans lui, rien n’est perdu : SayPill copie votre texte, et vous appuyez vous-même sur `⌘V`.";
-"Write emojis" = "Écrire des emojis";
+"Emojis by voice" = "Emojis à la voix";
 "Writing…" = "Écriture…";
 "Yes, I’ll be there at eight." = "Oui, j’arrive à huit heures.";
 "You can continue while it downloads." = "Vous pouvez continuer pendant le téléchargement.";

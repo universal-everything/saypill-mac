@@ -202,7 +202,7 @@
 "Same as this Mac" = "Ίδια με αυτό το Mac";
 "Say something" = "Πείτε κάτι";
 "Say “emoji” as well" = "Πείτε και «emoji»";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Πείτε «emoji καρδιά» ή απλώς «καρδιά» στο τέλος μιας πρότασης.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Πείτε «emoji καρδιά» και το SayPill γράφει ❤️. Στο τέλος μιας πρότασης αρκεί «καρδιά».";
 "Say “in Spanish” first" = "Πείτε πρώτα «στα ισπανικά»";
 "Say “my email”, for example, and SayPill writes your email address." = "Πείτε, για παράδειγμα, «το email μου» και το SayPill γράφει τη διεύθυνση email σας.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "Το SayPill διαβάζει μόνο ό,τι φαίνεται στην οθόνη. Για να κάνει κύλιση μόνο του σε μεγαλύτερα κείμενα, χρειάζεται εκτεταμένη πρόσβαση. Χωρίς αυτήν, κάνετε εσείς κύλιση και το SayPill συνεχίζει να διαβάζει.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Όταν αρχίζετε να υπαγορεύετε, το SayPill κοιτάζει τα μηνύματα στο παράθυρο στο οποίο γράφετε. Αν δεν είναι σίγουρο για τη γλώσσα, δεν μεταφράζει.";
 "Where your text goes" = "Πού πηγαίνει το κείμενό σας";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Χωρίς αυτήν δεν χάνεται τίποτα: το SayPill αντιγράφει το κείμενό σας και πατάτε εσείς `⌘V`.";
-"Write emojis" = "Γραφή emoji";
+"Emojis by voice" = "Emoji με τη φωνή";
 "Writing…" = "Γράφει…";
 "Yes, I’ll be there at eight." = "Ναι, θα είμαι εκεί στις οκτώ.";
 "You can continue while it downloads." = "Μπορείτε να συνεχίσετε όσο γίνεται η λήψη.";

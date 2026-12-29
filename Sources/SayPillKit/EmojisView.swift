@@ -9,8 +9,8 @@ struct EmojisView: View {
         Form {
             Section {
                 Toggle(isOn: $settings.writesEmojis) {
-                    Text("Write emojis")
-                    Text("Say “heart emoji”, or just “heart” at the end of a sentence.")
+                    Text("Emojis by voice")
+                    Text("Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough.")
                 }
             }
             Section("The name is enough") { list(guide.short) }

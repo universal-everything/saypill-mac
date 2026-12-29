@@ -202,7 +202,7 @@
 "Same as this Mac" = "Giống máy Mac này";
 "Say something" = "Hãy nói gì đó";
 "Say “emoji” as well" = "Nói thêm “emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Nói “emoji trái tim”, hoặc chỉ “trái tim” ở cuối câu.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Nói “emoji trái tim” và SayPill viết ❤️. Ở cuối câu, chỉ cần “trái tim”.";
 "Say “in Spanish” first" = "Trước tiên hãy nói “bằng tiếng Tây Ban Nha”";
 "Say “my email”, for example, and SayPill writes your email address." = "Ví dụ, khi bạn nói “email của tôi”, SayPill sẽ viết địa chỉ email của bạn.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill chỉ đọc được những gì có trên màn hình. Để tự cuộn trong văn bản dài hơn, SayPill cần quyền truy cập mở rộng. Nếu không có quyền này, bạn cuộn và SayPill đọc tiếp.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Khi bạn bắt đầu đọc chính tả, SayPill xem các tin nhắn trong cửa sổ bạn đang viết. Nếu không chắc về ngôn ngữ, SayPill sẽ không dịch.";
 "Where your text goes" = "Văn bản của bạn đi đâu";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Nếu không có quyền này, không có gì bị mất: SayPill sao chép văn bản, còn bạn tự nhấn `⌘V`.";
-"Write emojis" = "Viết emoji";
+"Emojis by voice" = "Emoji bằng giọng nói";
 "Writing…" = "Đang viết…";
 "Yes, I’ll be there at eight." = "Có, tám giờ mình đến.";
 "You can continue while it downloads." = "Bạn có thể tiếp tục trong lúc tải về.";

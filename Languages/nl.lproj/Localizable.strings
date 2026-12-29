@@ -202,7 +202,7 @@
 "Same as this Mac" = "Zoals op deze Mac";
 "Say something" = "Zeg iets";
 "Say “emoji” as well" = "Zeg ook ‘emoji’";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Zeg ‘hartje emoji’, of alleen ‘hartje’ aan het eind van een zin.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Zeg ‘hartje emoji’ en SayPill schrijft ❤️. Aan het eind van een zin is ‘hartje’ genoeg.";
 "Say “in Spanish” first" = "Zeg eerst ‘in het Spaans’";
 "Say “my email”, for example, and SayPill writes your email address." = "Zeg bijvoorbeeld ‘mijn mail’ en SayPill schrijft je e-mailadres.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan alleen lezen wat op het scherm staat. Om in langere teksten zelf te scrollen, heeft het uitgebreide toegang nodig. Zonder die toegang scrol jij en leest SayPill verder.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Als je begint te dicteren, kijkt SayPill naar de berichten in het venster waarin je schrijft. Is de taal niet duidelijk, dan vertaalt het niet.";
 "Where your text goes" = "Waar je tekst terechtkomt";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ook zonder gaat er niets verloren: SayPill kopieert je tekst en je drukt zelf op `⌘V`.";
-"Write emojis" = "Emoji’s schrijven";
+"Emojis by voice" = "Emoji’s met je stem";
 "Writing…" = "Schrijven…";
 "Yes, I’ll be there at eight." = "Ja, ik ben er om acht uur.";
 "You can continue while it downloads." = "Je kunt doorgaan tijdens het downloaden.";

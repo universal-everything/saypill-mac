@@ -202,7 +202,7 @@
 "Same as this Mac" = "نفس لغة جهاز Mac هذا";
 "Say something" = "قل شيئًا";
 "Say “emoji” as well" = "قل «إيموجي» أيضًا";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "قل «إيموجي قلب»، أو «قلب» فقط في نهاية الجملة.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "قل «إيموجي قلب» فيكتب SayPill ❤️. في نهاية الجملة تكفي كلمة «قلب».";
 "Say “in Spanish” first" = "قل أولًا «بالإسبانية»";
 "Say “my email”, for example, and SayPill writes your email address." = "قل مثلاً «بريدي»، فيكتب SayPill عنوان بريدك الإلكتروني.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "لا يستطيع SayPill أن يقرأ إلا ما يظهر على الشاشة. وللتمرير من تلقاء نفسه في النصوص الأطول، يحتاج إلى الوصول الموسّع. ومن دونه، تمرّر أنت ويواصل SayPill القراءة.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "عندما تبدأ الإملاء، ينظر SayPill إلى الرسائل في النافذة التي تكتب فيها. وإذا لم يكن متأكدًا من اللغة، فلا يترجم.";
 "Where your text goes" = "أين يذهب نصك";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "من دونه، لا يضيع شيء: ينسخ SayPill نصك، وتضغط أنت على `⌘V`.";
-"Write emojis" = "كتابة الإيموجي";
+"Emojis by voice" = "الإيموجي بالصوت";
 "Writing…" = "جارٍ الكتابة…";
 "Yes, I’ll be there at eight." = "نعم، سأصل في الثامنة.";
 "You can continue while it downloads." = "يمكنك المتابعة أثناء التنزيل.";

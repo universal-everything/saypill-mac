@@ -202,7 +202,7 @@
 "Same as this Mac" = "Sama kuin tässä Macissa";
 "Say something" = "Sano jotain";
 "Say “emoji” as well" = "Sano myös ”emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Sano ”sydän-emoji” tai pelkkä ”sydän” lauseen lopussa.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Sano ”sydän-emoji”, niin SayPill kirjoittaa ❤️. Lauseen lopussa riittää ”sydän”.";
 "Say “in Spanish” first" = "Sano ensin ”espanjaksi”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sano vaikka ”sähköpostini”, niin SayPill kirjoittaa sähköpostiosoitteesi.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill voi lukea vain sen, mikä näkyy näytöllä. Jotta se voi itse vierittää pidempiä tekstejä, se tarvitsee laajan käyttöoikeuden. Ilman sitä sinä vierität ja SayPill jatkaa lukemista.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kun aloitat sanelun, SayPill katsoo viestejä ikkunassa, johon kirjoitat. Jos kieli on epävarma, se ei käännä.";
 "Where your text goes" = "Minne tekstisi menee";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilman sitä mitään ei katoa: SayPill kopioi tekstisi, ja sinä painat itse `⌘V`.";
-"Write emojis" = "Kirjoita emojit";
+"Emojis by voice" = "Emojit puhumalla";
 "Writing…" = "Kirjoitetaan…";
 "Yes, I’ll be there at eight." = "Joo, tulen kahdeksalta.";
 "You can continue while it downloads." = "Voit jatkaa latauksen aikana.";

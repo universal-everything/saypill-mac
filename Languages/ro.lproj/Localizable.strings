@@ -202,7 +202,7 @@
 "Same as this Mac" = "La fel ca pe acest Mac";
 "Say something" = "Spuneți ceva";
 "Say “emoji” as well" = "Spuneți și „emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Spuneți „emoji inimă” sau doar „inimă” la sfârșitul unei propoziții.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Spuneți „emoji inimă” și SayPill scrie ❤️. La sfârșitul unei propoziții ajunge „inimă”.";
 "Say “in Spanish” first" = "Spuneți mai întâi „în spaniolă”";
 "Say “my email”, for example, and SayPill writes your email address." = "Spuneți, de exemplu, „e-mailul meu”, iar SayPill scrie adresa de e-mail.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill poate citi doar ce este pe ecran. Ca să deruleze singur textele mai lungi, are nevoie de acces extins. Fără el, dumneavoastră derulați, iar SayPill citește mai departe.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Când începeți să dictați, SayPill se uită la mesajele din fereastra în care scrieți. Dacă nu este sigur de limbă, nu traduce.";
 "Where your text goes" = "Unde ajunge textul";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Fără el nu se pierde nimic: SayPill copiază textul, iar dumneavoastră apăsați `⌘V`.";
-"Write emojis" = "Scrie emoji";
+"Emojis by voice" = "Emoji prin voce";
 "Writing…" = "Se scrie…";
 "Yes, I’ll be there at eight." = "Da, ajung la opt.";
 "You can continue while it downloads." = "Puteți continua în timpul descărcării.";

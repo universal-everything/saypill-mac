@@ -202,7 +202,7 @@
 "Same as this Mac" = "Same as this Mac";
 "Say something" = "Say something";
 "Say “emoji” as well" = "Say “emoji” as well";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Say “heart emoji”, or just “heart” at the end of a sentence.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough.";
 "Say “in Spanish” first" = "Say “in Spanish” first";
 "Say “my email”, for example, and SayPill writes your email address." = "Say “my email”, for example, and SayPill writes your email address.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate.";
 "Where your text goes" = "Where your text goes";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself.";
-"Write emojis" = "Write emojis";
+"Emojis by voice" = "Emojis by voice";
 "Writing…" = "Writing…";
 "Yes, I’ll be there at eight." = "Yes, I’ll be there at eight.";
 "You can continue while it downloads." = "You can continue while it downloads.";

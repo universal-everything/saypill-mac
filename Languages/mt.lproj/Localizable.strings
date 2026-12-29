@@ -202,7 +202,7 @@
 "Same as this Mac" = "L-istess bħal dan il-Mac";
 "Say something" = "Għid xi ħaġa";
 "Say “emoji” as well" = "Għid ukoll “emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Għid “qalb emoji”, jew sempliċiment “qalb” fi tmiem sentenza.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Għid “qalb emoji” u SayPill jikteb ❤️. Fi tmiem sentenza, “qalb” biss hija biżżejjed.";
 "Say “in Spanish” first" = "L-ewwel għid “bl-Ispanjol”";
 "Say “my email”, for example, and SayPill writes your email address." = "Għid, pereżempju, “l-email tiegħi”, u SayPill tikteb l-indirizz tal-email tiegħek.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill tista’ taqra biss dak li jidher fuq l-iskrin. Biex tiskrollja waħedha f’testi itwal, teħtieġ l-aċċess estiż. Mingħajru, int tiskrollja u SayPill tkompli taqra.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Meta tibda tiddetta, SayPill tħares lejn il-messaġġi fit-tieqa li qed tikteb fiha. Jekk ma tkunx ċerta mil-lingwa, ma tittraduċix.";
 "Where your text goes" = "Fejn imur it-test tiegħek";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Mingħajru, xejn ma jintilef: SayPill tikkopja t-test tiegħek, u int tagħfas `⌘V`.";
-"Write emojis" = "Ikteb emojis";
+"Emojis by voice" = "Emojis bil-vuċi";
 "Writing…" = "Qed nikteb…";
 "Yes, I’ll be there at eight." = "Iva, inkun hemm fit-tmienja.";
 "You can continue while it downloads." = "Tista’ tkompli waqt li jitniżżel.";

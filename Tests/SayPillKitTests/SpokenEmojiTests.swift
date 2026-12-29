@@ -100,7 +100,7 @@ struct SpokenEmojiTests {
             let texts = NSDictionary(contentsOf: one.appendingPathComponent("Localizable.strings")) as! [String: String], code = one.deletingPathExtension().lastPathComponent
             let marks = try! NSRegularExpression(pattern: "[\\u201E\\u201C\\u201D\\u00AB\\u00BB\\u2018\\u300C][\\s\\u00A0]?([^\\u201E\\u201C\\u201D\\u00AB\\u00BB\\u2018\\u2019\\u300C\\u300D]+?)[\\s\\u00A0]?[\\u201C\\u201D\\u00AB\\u00BB\\u2019\\u300D]")
             func quoted(_ key: String) -> [String] { let t = texts[key]!; return marks.matches(in: t, range: NSRange(t.startIndex..., in: t)).map { String(t[Range($0.range(at: 1), in: t)!]) } }
-            let first = quoted("Say “in Spanish” first"), hearts = quoted("Say “heart emoji”, or just “heart” at the end of a sentence.")
+            let first = quoted("Say “in Spanish” first"), hearts = quoted("Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough.")
             #expect(first.count == 1 && ["es", "en"].contains(SpokenCommand.find(in: first[0] + ", abc def", available: Set(SpokenCommand.targets))?.target), "\(code): \(first)")
             #expect(hearts.count == 2 && hearts.allSatisfy { SpokenEmoji.apply(to: "Abc def. " + $0 + ".", languages: [code]) == "Abc def. ❤️" }, "\(code): \(hearts)")
         }

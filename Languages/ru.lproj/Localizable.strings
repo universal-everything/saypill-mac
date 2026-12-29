@@ -202,7 +202,7 @@
 "Same as this Mac" = "Как на этом Mac";
 "Say something" = "Скажите что-нибудь";
 "Say “emoji” as well" = "Скажите также «эмодзи»";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Скажите «сердце эмодзи» или просто «сердце» в конце предложения.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Скажите «сердце эмодзи», и SayPill напишет ❤️. В конце предложения достаточно «сердце».";
 "Say “in Spanish” first" = "Сначала скажите «на испанском»";
 "Say “my email”, for example, and SayPill writes your email address." = "Скажите, например, «моя почта», и SayPill напишет ваш адрес электронной почты.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill может читать только то, что видно на экране. Чтобы самому прокручивать длинные тексты, ему нужен расширенный доступ. Без него прокручиваете вы, а SayPill читает дальше.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Когда вы начинаете диктовать, SayPill смотрит на сообщения в окне, в котором вы пишете. Если язык определить не удалось, перевода не будет.";
 "Where your text goes" = "Куда попадает ваш текст";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без него ничего не пропадёт: SayPill скопирует ваш текст, а вы сами нажмёте `⌘V`.";
-"Write emojis" = "Писать эмодзи";
+"Emojis by voice" = "Эмодзи голосом";
 "Writing…" = "Пишу…";
 "Yes, I’ll be there at eight." = "Да, буду в восемь.";
 "You can continue while it downloads." = "Можно продолжать, пока идёт загрузка.";

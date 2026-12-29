@@ -202,7 +202,7 @@
 "Same as this Mac" = "Sama mis selles Macis";
 "Say something" = "Ütle midagi";
 "Say “emoji” as well" = "Ütle ka „emoji“";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Ütle „süda emoji“ või lause lõpus lihtsalt „süda“.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Ütle „süda emoji“ ja SayPill kirjutab ❤️. Lause lõpus piisab sõnast „süda“.";
 "Say “in Spanish” first" = "Ütle kõigepealt „hispaania keeles“";
 "Say “my email”, for example, and SayPill writes your email address." = "Ütle näiteks „minu e-post“ ja SayPill kirjutab su e-posti aadressi.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill saab lugeda ainult seda, mis on ekraanil. Et pikemates tekstides ise kerida, vajab see laiendatud juurdepääsu. Ilma selleta kerid sina ja SayPill loeb edasi.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kui hakkad dikteerima, vaatab SayPill sõnumeid aknas, kuhu kirjutad. Kui keel pole kindel, siis ta ei tõlgi.";
 "Where your text goes" = "Kuhu su tekst läheb";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilma selleta ei lähe midagi kaotsi: SayPill kopeerib su teksti ja sina vajutad ise `⌘V`.";
-"Write emojis" = "Kirjuta emojisid";
+"Emojis by voice" = "Emojid häälega";
 "Writing…" = "Kirjutan…";
 "Yes, I’ll be there at eight." = "Jah, olen kell kaheksa kohal.";
 "You can continue while it downloads." = "Võid allalaadimise ajal jätkata.";

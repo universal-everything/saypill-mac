@@ -202,7 +202,7 @@
 "Same as this Mac" = "Samme som på denne Mac";
 "Say something" = "Sig noget";
 "Say “emoji” as well" = "Sig også “emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Sig “hjerte-emoji” eller bare “hjerte” i slutningen af en sætning.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Sig “hjerte-emoji”, og SayPill skriver ❤️. I slutningen af en sætning er “hjerte” nok.";
 "Say “in Spanish” first" = "Sig først “på spansk”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sig for eksempel ”min mail”, så skriver SayPill din mailadresse.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill kan kun læse det, der er på skærmen. For selv at rulle i længere tekster skal den have udvidet adgang. Uden den ruller du, og SayPill læser videre.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Når du begynder at diktere, ser SayPill på beskederne i det vindue, du skriver i. Hvis sproget ikke er sikkert, oversættes der ikke.";
 "Where your text goes" = "Hvor din tekst havner";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Uden den går intet tabt: SayPill kopierer din tekst, og du trykker selv på `⌘V`.";
-"Write emojis" = "Skriv emojier";
+"Emojis by voice" = "Emojier med stemmen";
 "Writing…" = "Skriver…";
 "Yes, I’ll be there at eight." = "Ja, jeg er der klokken otte.";
 "You can continue while it downloads." = "Du kan fortsætte, mens den hentes.";

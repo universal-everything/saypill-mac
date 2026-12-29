@@ -202,7 +202,7 @@
 "Same as this Mac" = "與這台 Mac 相同";
 "Say something" = "說點什麼";
 "Say “emoji” as well" = "還要說「表情」";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "說「愛心表情」，或在句尾只說「愛心」。";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "說「愛心表情」，SayPill 就會寫 ❤️。在句尾只說「愛心」就夠了。";
 "Say “in Spanish” first" = "先說「用西班牙語」";
 "Say “my email”, for example, and SayPill writes your email address." = "例如，說「我的信箱」，SayPill 就會寫出你的電子郵件地址。";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill 只能朗讀螢幕上顯示的內容。要在較長的文字中自動捲動，它需要擴充權限。沒有此權限時，你來捲動，SayPill 會接著讀。";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "你開始聽寫時，SayPill 會查看你正在輸入的視窗中的訊息。如果不確定是哪種語言，就不會翻譯。";
 "Where your text goes" = "文字輸入到哪裡";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "沒有它也不會遺失任何內容：SayPill 會拷貝你的文字，由你自己按下 `⌘V`。";
-"Write emojis" = "輸入表情符號";
+"Emojis by voice" = "語音輸入表情符號";
 "Writing…" = "正在轉成文字…";
 "Yes, I’ll be there at eight." = "來，我八點到。";
 "You can continue while it downloads." = "下載期間，你可以繼續下一步。";

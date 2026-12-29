@@ -202,7 +202,7 @@
 "Same as this Mac" = "Tāda pati kā šajā Mac";
 "Say something" = "Pasakiet kaut ko";
 "Say “emoji” as well" = "Sakiet arī “emoji”";
-"Say “heart emoji”, or just “heart” at the end of a sentence." = "Sakiet “sirds emoji” vai teikuma beigās vienkārši “sirds”.";
+"Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough." = "Sakiet “sirds emoji”, un SayPill uzrakstīs ❤️. Teikuma beigās pietiek ar “sirds”.";
 "Say “in Spanish” first" = "Vispirms sakiet “spāņu valodā”";
 "Say “my email”, for example, and SayPill writes your email address." = "Sakiet, piemēram, “mans e-pasts”, un SayPill uzrakstīs jūsu e-pasta adresi.";
 "SayPill can only read what’s on the screen. To scroll by itself in longer texts, it needs extended access. Without it, you scroll and SayPill keeps reading." = "SayPill var lasīt tikai to, kas redzams ekrānā. Lai garākos tekstos ritinātu pats, tam vajadzīga paplašināta piekļuve. Bez tās ritināt jūs, un SayPill turpina lasīt.";
@@ -337,7 +337,7 @@
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kad sākat diktēt, SayPill paskatās uz ziņām logā, kurā rakstāt. Ja valoda nav skaidra, tas netulko.";
 "Where your text goes" = "Kur nonāk jūsu teksts";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez tās nekas nezūd: SayPill nokopē jūsu tekstu, un `⌘V` nospiežat jūs.";
-"Write emojis" = "Rakstīt emocijzīmes";
+"Emojis by voice" = "Emocijzīmes ar balsi";
 "Writing…" = "Raksta…";
 "Yes, I’ll be there at eight." = "Jā, būšu astoņos.";
 "You can continue while it downloads." = "Varat turpināt, kamēr notiek lejupielāde.";
