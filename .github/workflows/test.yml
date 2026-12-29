@@ -19,6 +19,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      # The libraries and their history, about 600 MB. They only change with these two files, so not every run has to download them.
+      # Swift checks the downloaded parts against the checksums in the code every time. The speech models and voices are never downloaded here.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/Library/Caches/org.swift.swiftpm
+          key: libraries-${{ hashFiles('Package.swift', 'Package.resolved') }}
       - run: swift build --build-tests
         id: build
       # The pill's tests take the longest and use real time, so they run apart from the others.

@@ -33,9 +33,10 @@ private final class Room: @unchecked Sendable {
         try await recorder.start()
         for _ in 0..<200 where lock.withLock({ !open.contains { $0.fake.id == id } }) { try await Task.sleep(for: .milliseconds(5)) }
     }
-    /// `real`: as slowly as in reality, for everything that watches the clock.
+    /// `real`: as slowly as in reality, for everything that watches the clock. It keeps to the clock, because on a slow Mac every short pause takes much longer.
     func talk(_ seconds: Double, real: Bool = false) async {
-        for _ in 0..<Int((seconds / step).rounded()) {
+        let clock = ContinuousClock(), began = clock.now
+        for i in 1...max(1, Int((seconds / step).rounded())) where seconds >= step {
             for (fake, sound) in lock.withLock({ open }) {
                 let id = fake.id
                 let state = states[id] ?? .sound
@@ -48,7 +49,7 @@ private final class Room: @unchecked Sendable {
                 sound(buffer)
             }
             steps += 1
-            if real { try? await Task.sleep(for: .seconds(step)) }
+            if real { try? await clock.sleep(until: began + .seconds(Double(i) * step), tolerance: .zero) }
         }
         await settle()
     }
