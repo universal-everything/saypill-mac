@@ -135,6 +135,7 @@ extension BarTests {
     /// The real bar: real clicks, the arrow keys, and how it goes away.
     @Test func onlyEmojis() async throws {
         let name = "saypill-only-emojis-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        store.removePersistentDomain(forName: name)  // a run that was stopped leaves its emojis here
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
         let controller = DictationController(settings: Settings(store: store, folder: folder)), bar = BarPanel(controller: controller, openSettings: {})
