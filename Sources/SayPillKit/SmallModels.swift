@@ -39,16 +39,19 @@ enum SmallModels {
         }.reduce(into: []) { list, model in if !list.contains(where: { $0.id == model.id }) { list.append(model) } }
     }
 
-    /// Which of these languages someone speaks. Nil if nobody does. Takes about 50 ms for a dictation of 30 seconds.
-    static func language(of samples: [Float], among languages: [SpokenLanguage], in folder: URL) -> SpokenLanguage? {
+    /// Which language someone speaks. Nil if nobody does. Takes about 50 ms for a dictation of 30 seconds.
+    /// People can also speak one they didn't choose. `others`: those the big model knows. Because close languages are easy to mix up, one of them has to be much more likely.
+    /// Measured in December 2026 with 304 recordings in 19 languages: 10 times costs the chosen languages nothing, and only 2 % of the others went to a small model instead of 20 %. With less than 4 seconds that takes 100 times.
+    static func language(of samples: [Float], among languages: [SpokenLanguage], or others: [SpokenLanguage] = [], in folder: URL) -> SpokenLanguage? {
         guard let model = tinyspeech_ear_load(folder.appendingPathComponent(ear).path, folder.appendingPathComponent(voice).path) else { return nil }
         defer { tinyspeech_ear_free(model) }
         // It doesn't know Maltese. That sounds like Arabic and Italian to it.
         let codes = languages.filter { $0 != .mt }.map(code) + (languages.contains(.mt) ? ["ar", "it"].filter { !languages.map(\.rawValue).contains($0) } : [])
-        guard let found = tinyspeech_language(model, samples, samples.count, codes.joined(separator: ",")) else { return nil }
+        let lead: Float = samples.count < Listening.enough ? 100 : 10
+        guard let found = tinyspeech_language(model, samples, samples.count, codes.joined(separator: ","), others.filter { $0 != .mt }.map(code).joined(separator: ","), lead) else { return nil }
         defer { tinyspeech_free_text(found) }
         let language = String(cString: found)
-        return languages.first { code($0) == language } ?? (languages.contains(.mt) ? .mt : nil)
+        return (languages + others).first { code($0) == language } ?? (languages.contains(.mt) ? .mt : nil)
     }
     private static func code(_ language: SpokenLanguage) -> String { language == .nb ? "no" : language.rawValue }
 
@@ -102,12 +105,15 @@ struct Listening: Sendable {
     /// The person's languages with a small model on this Mac.
     let small: [SpokenLanguage: SpeechModel]
     let spoken: [SpokenLanguage]
+    /// What else the big model could write.
+    let others: [SpokenLanguage]
     /// The end of a dictation can be too short to tell. Then it is in the language of what came before.
     let before = OSAllocatedUnfairLock<SpokenLanguage?>(initialState: nil)
     static let enough = 4 * 16_000
 
     init(_ model: SpeechModel, _ language: SpokenLanguage, _ spoken: [SpokenLanguage], off: Set<String> = [], isHere: (SpeechModel) -> Bool = \.isInstalled) {
         self.model = model; self.language = language; self.spoken = spoken
+        others = !model.isSmall && isHere(model) ? model.languages.filter { !spoken.contains($0) } : []
         let packs = SmallModels.packs(for: spoken + (language == .auto ? [] : [language]), off: off).filter(isHere)
         small = Dictionary(uniqueKeysWithValues: Set(spoken + [language]).compactMap { one in packs.first { $0.languages.contains(one) }.map { (one, $0) } })
         let rest = spoken.filter { [small] in small[$0] == nil }
@@ -117,9 +123,9 @@ struct Listening: Sendable {
     func small(for audio: [Float]) -> (SpeechModel, SpokenLanguage)? {
         guard let any = small.values.first else { return nil }
         if language != .auto { return small[language].map { ($0, language) } }
-        guard spoken.count > 1 else { return small[spoken[0]].map { ($0, spoken[0]) } }
+        guard spoken.count > 1 || !others.isEmpty else { return small[spoken[0]].map { ($0, spoken[0]) } }
         let short = audio.count < Self.enough ? before.withLock { $0 } : nil
-        let said = short ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, in: any.folder)
+        let said = short ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, or: others, in: any.folder) ?? (spoken.count == 1 ? spoken[0] : nil)
         if let said, audio.count >= Self.enough { before.withLock { $0 = said } }
         if let said, let pack = small[said] { return (pack, said) }
         // The big model for this language is still on its way, so the small one has to do.

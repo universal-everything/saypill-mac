@@ -3,7 +3,7 @@ use crate::{Speech, level, text};
 use std::ffi::{CStr, CString, c_char};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::ptr::{null_mut, slice_from_raw_parts};
-use tinyasr::lid::Model;
+use tinyasr::lid::{Mode, Model};
 
 fn safely<T>(work: impl FnOnce() -> Option<T>) -> Option<T> { catch_unwind(AssertUnwindSafe(work)).ok().flatten() }
 unsafe fn string<'a>(text: *const c_char) -> Option<&'a str> { if text.is_null() { None } else { unsafe { CStr::from_ptr(text) }.to_str().ok() } }
@@ -45,14 +45,20 @@ pub unsafe extern "C" fn tinyspeech_ear_load(ear: *const c_char, voice: *const c
         Some(Box::into_raw(Box::new(model)))
     }).unwrap_or(null_mut())
 }
-/// One of `languages` ("en,tr"), or null if nobody speaks. Free it with `tinyspeech_free_text`.
+/// One of `languages` ("en,tr"), or null if nobody speaks. Also one of `others`, if it is more than `lead` times as likely. Free it with `tinyspeech_free_text`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn tinyspeech_language(ear: *const Model, samples: *const f32, count: usize, languages: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn tinyspeech_language(ear: *const Model, samples: *const f32, count: usize, languages: *const c_char, others: *const c_char, lead: f32) -> *mut c_char {
     safely(|| unsafe {
-        let all: Vec<&str> = string(languages)?.split(',').collect();
+        let (model, own, others) = (ear.as_ref()?, string(languages)?.split(',').collect::<Vec<_>>(), string(others)?);
         let sound = sound(samples, count)?;
-        let (language, _) = ear.as_ref()?.detect(&level(&sound[..sound.len().min(30 * crate::RATE)]), &all)?;
-        give(&language)
+        let louder = level(&sound[..sound.len().min(30 * crate::RATE)]);
+        let speech = model.speech(&louder).unwrap_or(louder);
+        if speech.is_empty() { return None; }
+        let all = model.predict_parallel(&speech, Mode::Fast);
+        let best = |some: &[f32], codes: &[&str]| codes.iter().filter_map(|c| Some((c.to_string(), some[model.languages().iter().position(|l| l == c)?]))).max_by(|a, b| a.1.total_cmp(&b.1));
+        let (_, sure) = best(&all, &own)?;
+        if let Some((other, p)) = best(&all, &others.split(',').collect::<Vec<_>>()) { if p > lead * sure { return give(&other); } }
+        give(&best(&model.restrict(&all, &own), &own)?.0)
     }).unwrap_or(null_mut())
 }
 #[unsafe(no_mangle)]
