@@ -609,7 +609,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     }
     /// The setup is only for new people. Everyone else finds the old permission in the settings.
     @Test func modelFilesAreComplete() {
-        for model in SpeechModel.all + [Voice.model] + KokoroPack.allCases.map(\.model) {
+        for model in SpeechModel.everything + [Voice.model] + KokoroPack.allCases.map(\.model) {
             #expect(!model.contents.isEmpty && Set(model.contents.map { ModelDownloader.assetName(model.id, $0.path) }).count == model.contents.count)
             #expect(model.contents.allSatisfy { $0.sha256.count == 64 && $0.size > 0 && !$0.path.split(separator: "/").contains("..") })
             #expect(Int((Double(model.contents.reduce(0) { $0 + $1.size }) / 1_000_000).rounded()) == model.megabytes, "\(model.name)")
@@ -657,7 +657,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
 @Suite struct CreditTests {
     /// Every speech model and every package SayPill uses must be credited on the About page.
     @Test func everythingIsCredited() throws {
-        for model in SpeechModel.all + [Voice.model] + KokoroPack.allCases.map(\.model) { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
+        for model in SpeechModel.everything + [Voice.model] + KokoroPack.allCases.map(\.model) { #expect(Credit.all.contains { $0.name == model.name }, "\(model.name)") }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let package = try String(contentsOf: root.appendingPathComponent("Package.swift"), encoding: .utf8)
         #expect(package.components(separatedBy: ".package(").count - 1 == 2, "a new package needs a credit")

@@ -71,6 +71,14 @@ import Testing
         try await ModelDownloader.download(m) { if seen.value == nil { seen.value = $0 } }
         #expect(m.isInstalled && (seen.value ?? 0) >= Double(before) / Double(big.size) - 0.001, "not from the beginning")
     }
+    /// A small speech model, with its last step. About 37 MB.
+    @Test func smallModelsAreUnpacked() async throws {
+        let real = SpeechModel.with(id: "tinyasr-tr-az"), m = SpeechModel(id: "test-\(UUID())", name: "Test", note: "", repo: real.repo, revision: real.revision, subfolder: real.subfolder, contents: real.contents, megabytes: 0, hasCopy: false, finish: real.finish, load: real.load)
+        defer { try? FileManager.default.removeItem(at: m.folder) }
+        try await ModelDownloader.download(m) { _ in }
+        let names = Set(try FileManager.default.contentsOfDirectory(atPath: m.folder.path)); #expect(m.isInstalled && names == m.files)
+        let text = try await m.load(m.folder).transcribe([Float](repeating: 0, count: 32_000), language: .tr); #expect(text.isEmpty)
+    }
     @Test func missingFilesLeaveNothingBehind() async {
         let m = model([missing])
         await #expect(throws: (any Error).self) { try await ModelDownloader.download(m) { _ in } }

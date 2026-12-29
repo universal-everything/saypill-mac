@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "`%@`を押したまま、目的の絵文字まで `⇥ Tab` を押し、離す";
 "Just an emoji" = "絵文字だけ";
 "Let go of `%@`" = "`%@`を離す";
+"New in SayPill %@…" = "SayPill %@の新機能…";
 "Opens the bar too" = "これでもバーが開きます";
 "Shows the emojis you used last" = "最近使った絵文字を表示します";
 "Tap `%@` three times" = "`%@`を3回押す";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "SayPillが確認するもの";
 "What SayPill saves" = "SayPillが保存するもの";
 "What this means" = "これが意味すること";
+"What’s New" = "新機能";
+"What’s New…" = "新機能…";
 "When SayPill goes online" = "SayPillが通信するとき";
 "When a text is longer than the window, SayPill scrolls on by itself." = "テキストがウインドウに収まらないときは、SayPillが自動でスクロールします。";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "音声入力を始めると、SayPillは入力中のウインドウにあるメッセージを見ます。言語がはっきりしないときは翻訳しません。";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "入力した内容がここに表示されます。";
 "Your keyboard" = "キーボード";
 "Your screen, when it reads to you" = "読み上げるときの画面";
+"Your version" = "お使いのバージョン";
 "Your voice and your text never leave it." = "音声もテキストも、外に出ることは決してありません。";
 "Your voice is never saved" = "音声は決して保存されません";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "音声はこのMacの中でテキストに変換されます。SayPillには、アカウントもトラッキングも広告もありません。";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "音声入力と「読み上げ」で使います。";
 "For special characters, use the left one." = "特殊文字の入力には左のキーを使ってください。";
 "MacBooks don’t have this key." = "MacBookにはこのキーがありません。";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "ほかの2つが対応していない、または認識が苦手な言語用です。それぞれ小さなダウンロードです。";
+"By Telegram, Apache 2.0." = "提供：Telegram、Apache 2.0。";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "提供：Telegram。一部の言語用の小さな音声モデルと、それを動かすコードです。SayPillは、あなたの言語に必要なものだけをダウンロードします。誰かが話していることを検知するためにSilero VAD（MIT）を使います。";

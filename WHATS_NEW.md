@@ -1,0 +1,72 @@
+## 2.2.2
+- **Seven more languages to dictate in:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish.
+- **Fewer mistakes** in Bulgarian, Estonian, Latvian, Lithuanian and Slovenian.
+- SayPill gets a small download for each of these languages by itself, if you speak it.
+- **What’s new:** see what changed in each version, right here. You find it in the settings under General and About. After an update, the menu shows it once.
+
+## 2.2.0
+- **Just an emoji:** hold Fn and tap Tab until you have the right one, then let go. It’s written at your cursor.
+- If you let go right after the first Tab, the bar stays open. Choose with Tab or the arrow keys and press Return, or click one.
+- Three quick taps on your main key open it too, and so does the new keyboard button below the pill.
+
+## 2.1.6
+- **SayPill asks for your languages** and gets what it needs for them by itself.
+- **A new setup** where you can try everything right away, and **new settings** with small films that show what to press.
+- **Another key instead of Fn:** choose the right Command, Option or Control key.
+- **Search your history,** and translate a dictation later with the small button next to it.
+- **11 more languages to translate into,** from Bulgarian to Slovenian.
+- **99 more emojis by voice,** such as robot, wine glass and colored hearts. You can say “emoji” after every name.
+- The space bar pauses Read Screen and goes on.
+- All models are on one page, where you can download, switch off or delete them.
+- “Halb vier” is now translated as 3:30, not 4:30.
+- Downloads go on where they stopped.
+
+## 2.0.10
+- Choose the language you speak, and SayPill takes care of the right speech model.
+- If your text finds no text field, SayPill says so in more apps, for example in Safari and 1Password.
+
+## 2.0.8
+- Email addresses are written right in many more languages, and next to other sentences.
+- The pill tells you when SayPill needs a moment to get ready.
+- SayPill offers the Chinese voice when you need it.
+
+## 2.0.6
+- **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It can also translate it.
+- **Dictate in another language:** talk in your language, and your words come out in the one you choose.
+- **Your words fit into the sentence:** capital letters, spaces and full stops come out right.
+- **Emojis** with a click below the pill, or by voice.
+- **Numbers, dates and email addresses** come out the way people write them.
+- A clearer pill, more natural voices, and a more natural translation to download.
+- Choose your microphone.
+- Music on your AirPods plays on while you dictate.
+- If another device takes over your headphones, your Mac’s own microphone goes on.
+- SayPill speaks 32 languages.
+
+## 0.2.9
+- Dictation with AirPods and other Bluetooth headphones starts right away.
+
+## 0.2.7
+- SayPill opens by itself when you log in. You can turn this off.
+
+## 0.2.6
+- SayPill has a new home: saypill.com.
+
+## 0.2.4
+- The setup shows how to add SayPill to Input Monitoring if it’s missing there.
+- If a speech model can’t be downloaded from Hugging Face, SayPill gets it from GitHub.
+
+## 0.2.3
+- **Extended access** for apps that don’t let SayPill type. It’s optional.
+- Numbers follow the format of your Mac’s region.
+- The sound wave also moves when your microphone is quiet.
+
+## 0.2
+- SayPill needs fewer permissions, and the setup is shorter.
+- **Dictionary:** add a name or word once, and SayPill writes it your way.
+- Longer dictations are split into short paragraphs in every app.
+
+## 0.1.2
+- SayPill looks for updates once a day.
+
+## 0.1
+- The first public version: hold Fn, talk, let go, and the text appears at your cursor.

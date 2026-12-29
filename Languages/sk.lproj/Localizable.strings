@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Podržte `%@`, stláčajte `⇥ Tab`, kým nemáte to pravé, a pustite";
 "Just an emoji" = "Len emoji";
 "Let go of `%@`" = "Pustite `%@`";
+"New in SayPill %@…" = "Čo je nové v SayPill %@…";
 "Opens the bar too" = "Tiež otvorí lištu";
 "Shows the emojis you used last" = "Ukáže naposledy použité emoji";
 "Tap `%@` three times" = "Trikrát stlačte `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "Na čo sa SayPill pozerá";
 "What SayPill saves" = "Čo SayPill ukladá";
 "What this means" = "Čo to znamená";
+"What’s New" = "Čo je nové";
+"What’s New…" = "Čo je nové…";
 "When SayPill goes online" = "Kedy sa SayPill pripája na internet";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Keď sa text nezmestí do okna, SayPill sám roluje ďalej.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Keď začnete diktovať, SayPill sa pozrie na správy v okne, do ktorého píšete. Keď si jazykom nie je istý, neprekladá.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Tu sa zobrazia vaše diktáty.";
 "Your keyboard" = "Vaša klávesnica";
 "Your screen, when it reads to you" = "Vaša obrazovka, keď vám predčíta";
+"Your version" = "Vaša verzia";
 "Your voice and your text never leave it." = "Váš hlas a text ho nikdy neopustia.";
 "Your voice is never saved" = "Váš hlas sa nikdy neukladá";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Váš hlas sa mení na text priamo tu. SayPill nemá žiadne účty, sledovanie ani reklamy.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Na diktovanie a pre Predčítanie.";
 "For special characters, use the left one." = "Na špeciálne znaky použite ľavý.";
 "MacBooks don’t have this key." = "MacBooky tento kláves nemajú.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Pre jazyky, ktoré ostatné dva nepoznajú alebo im rozumejú horšie. Každý je len malé stiahnutie.";
+"By Telegram, Apache 2.0." = "Od Telegramu, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Od Telegramu. Malé rečové modely pre niektoré jazyky a kód, ktorý ich spúšťa. SayPill stiahne tie, ktoré vaše jazyky potrebujú. Pomocou Silero VAD (MIT) zistia, kedy niekto hovorí.";

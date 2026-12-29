@@ -3,6 +3,8 @@ import SwiftUI
 /// Which settings page is open, so the menu can go straight to one.
 @MainActor final class SettingsPlace: ObservableObject {
     @Published var page: SettingsView.Page
+    /// The list with what changed in each version, over the page.
+    @Published var showsNews = false
     init(_ page: SettingsView.Page = .general) { self.page = page }
 }
 
@@ -67,6 +69,7 @@ public struct SettingsView: View {
         .downloadsLanguages(languages, target: settings.translateTo)
         .onAppear { controller.watching = true; controller.refreshPermissions(); permissionsFirst = !controller.allAllowed && !isPicture }
         .onDisappear { controller.watching = false }
+        .sheet(isPresented: $place.showsNews) { WhatsNew(all: VersionNews.all, current: VersionNews.current ?? "") { place.showsNews = false }.onAppear { settings.seenNews = VersionNews.current } }
     }
 
     // MARK: Sidebar
@@ -134,7 +137,7 @@ public struct SettingsView: View {
             case .models: form { ModelsPage(controller: controller) }
             case .permissions: form { PermissionsPage(controller: controller) }
             case .privacy: PrivacyView()
-            case .about: AboutView()
+            case .about: AboutView(showNews: VersionNews.all.isEmpty ? nil : { place.showsNews = true })
             }
         }
     }
@@ -164,7 +167,10 @@ public struct SettingsView: View {
                         Text("Check for updates once a day")
                         Text("SayPill tells you when there’s a new version. You decide when to install it.")
                     }
-                    Button(updates.menuTitle ?? "", action: updates.check)
+                    HStack {
+                        Button(updates.menuTitle ?? "", action: updates.check)
+                        if !VersionNews.all.isEmpty { Button("What’s New…") { place.showsNews = true } }
+                    }
                 }
             }
             Section { LabeledContent { Button("Show Setup Again…", action: showSetup) } label: { Text("Go through all steps once more") } }

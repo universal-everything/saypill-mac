@@ -33,6 +33,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let settings = controller.settings
         let ready = controller.allAllowed && settings.model.isInstalled
         settings.setup = Self.stateAtLaunch(settings.setup, ready: ready)
+        if settings.setup != .done { settings.seenNews = VersionNews.current }  // everything is new to them
         settings.openAtLoginOnce(isNew: settings.setup != .done)
         let left = settings.comeBack()
         if settings.setup != .done || settings.setupStep != nil { openSetup() }
@@ -67,9 +68,19 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
             let update = NSMenuItem(title: title, action: #selector(Updates.check), keyEquivalent: "")
             update.target = updates
             update.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
+            if updates.waiting == nil, let news = Self.newsItem(VersionNews.current, settings: controller.settings, all: VersionNews.all) { news.target = self; menu.insertItem(news, at: 0); menu.insertItem(.separator(), at: 1) }
             if updates.waiting != nil { menu.insertItem(update, at: 0); menu.insertItem(.separator(), at: 1) } else { menu.addItem(update) }
         }
     }
+
+    /// Only once after an update, until someone has looked.
+    static func newsItem(_ version: String?, settings: Settings, all: [VersionNews]) -> NSMenuItem? {
+        guard let version, VersionNews.isUnread(version, seen: settings.seenNews, setup: settings.setup, all: all) else { return nil }
+        let item = NSMenuItem(title: String(localized: "New in SayPill \(version)…"), action: #selector(openNews), keyEquivalent: "")
+        item.image = NSImage(systemSymbolName: "sparkles", accessibilityDescription: nil)
+        return item
+    }
+    @objc private func openNews() { place.page = .general; place.showsNews = true; openSettings() }
 
     /// The pages have the same icons here as in the settings.
     static func menuItems(hasHistory: Bool, microphones: NSMenu = NSMenu()) -> [NSMenuItem] {

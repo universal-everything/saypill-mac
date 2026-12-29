@@ -20,9 +20,8 @@ enum Fit {
         if selected.last == ".", after.first != ".", !needsStop(selected), isOneWord(text), text.last!.isLetter || text.last!.isNumber { text += "." }
         if hasSuperfluousStop(text, goesOn: goesOn, after: after, selected: selected) { text = String(text.dropLast()) }
         guard goesOn, let word = firstWord(of: text), !names.contains(where: { $0 == word || $0.hasPrefix(word + " ") }) else { return text }
-        let small = lowered(word)
         let line = String(before.suffix(160).split(whereSeparator: { ".!?…\n".contains($0) }).last ?? ""), rest = String(text.dropFirst(word.count) + (text.last?.isWhitespace == false && after.first?.isLetter == true ? " " : "") + after.prefix(80).prefix { !".!?…\n".contains($0) })
-        let language = Translation.base(language ?? ChatLanguage.spoken(line + " " + word + rest, chosen: .auto) ?? "en")
+        let language = Translation.base(language ?? ChatLanguage.spoken(line + " " + word + rest, chosen: .auto) ?? "en"), small = lowered(word, language)
         return keepsCapital(word, small: small, line: line, rest: rest, selected: selected, language: language, words: words) ? text : small + text.dropFirst(word.count)
     }
 
@@ -70,7 +69,8 @@ enum Fit {
         guard stem.dropFirst().allSatisfy({ !$0.isUppercase }) || stem.hasPrefix("IJ"), text.dropFirst(word.count).first.map({ !$0.isNumber && ($0 != "." || word.count > 1 || text.count == 2) }) ?? true else { return nil }
         return String(word)
     }
-    private static func lowered(_ word: String) -> String {
+    private static func lowered(_ word: String, _ language: String) -> String {
+        if language == "tr" { return word.prefix(1).lowercased(with: Locale(identifier: "tr")) + word.dropFirst() }  // İ and i, I and ı
         let n = word.hasPrefix("IJ") ? 2 : 1
         return word.prefix(n).lowercased() + word.dropFirst(n)
     }
@@ -116,7 +116,9 @@ enum Fit {
         static let system = Words(knows: { word, language in
             let all = NSSpellChecker.shared.availableLanguages
             guard let id = all.first(where: { $0 == language }) ?? all.first(where: { $0.hasPrefix(language + "_") }) else { return nil }
-            return NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: id, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound
+            func isRight(_ word: String) -> Bool { NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: id, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound }
+            // On a new Mac, the Turkish dictionary can be in the list before it's there. Then not even "one" is a word.
+            return language == "tr" && !isRight("bir") ? nil : isRight(word)
         }, kind: { sentence, offset, language in
             switch tag(sentence, offset, .lexicalClass, language) { case .noun?: .noun; case .verb?: .verb; case .adjective?: .adjective; case nil, .otherWord?: .none; default: .other }
         }, isName: { sentence, offset, language in

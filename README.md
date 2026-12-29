@@ -20,7 +20,7 @@ Hold **Fn** while you talk, or tap it twice to talk with your hands free. **Esc*
 - **Emojis:** click one below the pill while you talk, or say “heart emoji”. Just an emoji? Hold **Fn**, tap **Tab** until you have the right one, and let go.
 - **Your words:** a dictionary for names and special words, and shortcuts such as “my email”.
 - **Nothing gets lost:** without a text field, your words wait on the clipboard. You can search your last 200 dictations in the history and translate them later, only on your Mac. You can turn it off.
-- **30 languages:** tell SayPill which ones you speak, and it gets the right speech model: Cohere Transcribe 2.0 Nano (454 MB, 14 languages), Parakeet Ultra (632 MB, 25 languages), or both. They leave memory when they aren’t used.
+- **37 languages:** tell SayPill which ones you speak, and it gets the right speech models: Cohere Transcribe 2.0 Nano (454 MB, 14 languages), Parakeet Ultra (632 MB, 25 languages), or both. For Bulgarian, Estonian, Hindi, Indonesian, Latvian, Lithuanian, Norwegian, Persian, Serbian, Slovenian, Thai and Turkish, there are small TinyASR models of about 40 MB each. If you speak several languages, SayPill hears which one it is. The models leave memory when they aren’t used.
 
 ## You point, it reads
 Point at a text and press **Control + Fn**. SayPill reads from that sentence on.

@@ -26,8 +26,8 @@ enum Numbers {
         return RegionNumbers.apply(to: out, from: language == .german ? .german : .english, locale: locale, skip: keep.filter { !$0.isEmpty }.flatMap { out.ranges(of: $0, options: .caseInsensitive) })
     }
     /// All steps for numbers and dates, in the order they need.
-    static func written(_ text: String, keep: [String] = [], locale: Locale = .current, short: Bool = true) -> String {
-        var out = Signs.apply(to: apply(to: text, keep: keep, locale: locale))
+    static func written(_ text: String, keep: [String] = [], locale: Locale = .current, short: Bool = true, spoken: [String] = []) -> String {
+        var out = Signs.apply(to: apply(to: MoreNumbers.apply(to: text, keep: keep, locale: locale, spoken: spoken), keep: keep, locale: locale))
         if short, let group = locale.groupingSeparator, let decimal = locale.decimalSeparator { out = Amounts.apply(to: out, group: group, decimal: decimal, keep: keep) }
         return SpokenDates.apply(to: out, locale: locale, keep: keep)
     }
@@ -230,7 +230,7 @@ enum Numbers {
     }
 }
 
-private extension String {
+extension String {
     func ranges(of part: String, options: CompareOptions) -> [Range<Index>] {
         var found: [Range<Index>] = [], from = startIndex
         while let range = range(of: part, options: options, range: from..<endIndex) { found.append(range); from = range.upperBound }

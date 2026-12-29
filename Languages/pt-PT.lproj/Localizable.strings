@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Com `%@` premida, prima `⇥ Tab` até chegar ao emoji certo e solte";
 "Just an emoji" = "Só um emoji";
 "Let go of `%@`" = "Solte `%@`";
+"New in SayPill %@…" = "Novidades do SayPill %@…";
 "Opens the bar too" = "Também abre a barra";
 "Shows the emojis you used last" = "Mostra os últimos emojis usados";
 "Tap `%@` three times" = "Prima `%@` três vezes";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "O que o SayPill consulta";
 "What SayPill saves" = "O que o SayPill guarda";
 "What this means" = "O que isto significa";
+"What’s New" = "Novidades";
+"What’s New…" = "Novidades…";
 "When SayPill goes online" = "Quando o SayPill se liga à internet";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Quando um texto não cabe na janela, o SayPill avança sozinho.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Quando começa a ditar, o SayPill olha para as mensagens na janela em que escreve. Se não tiver a certeza do idioma, não traduz.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Os seus ditados vão aparecer aqui.";
 "Your keyboard" = "O seu teclado";
 "Your screen, when it reads to you" = "O seu ecrã, quando lê para si";
+"Your version" = "A sua versão";
 "Your voice and your text never leave it." = "A sua voz e o seu texto nunca saem dele.";
 "Your voice is never saved" = "A sua voz nunca é guardada";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "A sua voz é convertida em texto aqui mesmo. O SayPill não tem contas, rastreio nem anúncios.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Para ditar e para “Ler o ecrã”.";
 "For special characters, use the left one." = "Para caracteres especiais, use a esquerda.";
 "MacBooks don’t have this key." = "Os MacBooks não têm esta tecla.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Para línguas que os outros dois não conhecem ou compreendem pior. Cada um é uma descarga pequena.";
+"By Telegram, Apache 2.0." = "Da Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Da Telegram. Modelos de voz pequenos para algumas línguas e o código que os executa. O SayPill descarrega aqueles de que as suas línguas precisam. Usam o Silero VAD (MIT) para perceber quando alguém fala.";

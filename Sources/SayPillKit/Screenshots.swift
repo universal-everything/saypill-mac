@@ -86,12 +86,17 @@ public enum Screenshots {
         let store = UserDefaults(suiteName: "saypill-page")!, temp = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-page")
         defer { store.removePersistentDomain(forName: "saypill-page"); try? FileManager.default.removeItem(at: temp) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        if name == "setup" {  // the page with the languages, as someone new sees it
+            let settings = Settings(store: store, folder: temp), c = DictationController(settings: settings); c.isHere = { _ in false }; c.loads = { model, _ in c.downloads[model.id] = 0.45 }
+            settings.spoken = (ProcessInfo.processInfo.environment["SPOKEN"] ?? "de,en").split(separator: ",").compactMap { SpokenLanguage(rawValue: String($0)) }
+            return try save(backdrop { picture(window("Set Up SayPill", size: SetupView.size) { SetupView(setup: SetupModel(controller: c, from: .languages)) }) }, folder.appendingPathComponent("setup.png"))
+        }
         guard let page = SettingsView.Page.allCases.first(where: { "\($0)" == name }) else { print("pages: \(SettingsView.Page.allCases)"); return }
         let settings = Settings(store: store, folder: temp), language = Bundle.main.preferredLocalizations.first ?? "en"
         // As on a Mac where everything is allowed, and as on a new one.
         InputSource.isAvailable = true
         for (state, isNew) in [("", false), ("-new", true)] {
-            settings.readAloud = true; settings.spoken = [.de, .en]; settings.writesIn = ["es"]
+            settings.readAloud = true; settings.spoken = [.de, .en]; settings.writesIn = ["es"]; if name == "models", let more = ProcessInfo.processInfo.environment["SPOKEN"] { settings.spoken = more.split(separator: ",").compactMap { SpokenLanguage(rawValue: String($0)) } }
             func shot(_ size: CGSize) -> NSImage {
                 let c = DictationController(settings: settings); c.isHere = { $0.id == SpeechModel.all[0].id || !isNew && $0.id == Voice.model.id }
                 if isNew { c.downloads[Voice.model.id] = 0.45 }

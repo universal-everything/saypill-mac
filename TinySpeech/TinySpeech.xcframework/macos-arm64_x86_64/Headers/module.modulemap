@@ -1,0 +1,4 @@
+module TinySpeech {
+    header "tinyspeech.h"
+    export *
+}

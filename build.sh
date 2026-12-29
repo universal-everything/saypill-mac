@@ -15,7 +15,7 @@ fi
 program() { if [[ -n "$UNIVERSAL" ]]; then lipo -create ".build/release/$1" ".build-intel/release/$1" -output "$2"; else cp ".build/release/$1" "$2"; fi; strip -S "$2" 2>/dev/null }
 [[ "$1" == universal ]] && UNIVERSAL=1
 program SayPill "$A/MacOS/SayPill"
-cp Icon.icns "$A/Resources/"
+cp Icon.icns WHATS_NEW.md "$A/Resources/"
 rm -rf "$A/Resources/"*.lproj(N); cp -R Languages/*.lproj "$A/Resources/"
 # Sparkle installs updates. Its two XPC services are only for sandboxed apps.
 F="$A/Frameworks/Sparkle.framework"; rm -rf "$A/Frameworks"; mkdir -p "$A/Frameworks"
@@ -31,7 +31,7 @@ cat > "$A/Info.plist" <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>SayPill</string><key>CFBundleIdentifier</key><string>io.universaleverything.saypill</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleName</key><string>SayPill</string><key>CFBundleIconFile</key><string>Icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>2.2.0</string><key>CFBundleVersion</key><string>80</string>
+<key>CFBundleShortVersionString</key><string>2.2.2</string><key>CFBundleVersion</key><string>82</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>© 2026 Universal Everything GmbH</string>
 <key>NSMicrophoneUsageDescription</key><string>SayPill turns your speech into text on this Mac. Audio is never saved or sent anywhere.</string>

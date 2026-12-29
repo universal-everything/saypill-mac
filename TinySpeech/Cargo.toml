@@ -1,0 +1,20 @@
+# TinyASR for SayPill. build.sh makes TinySpeech.xcframework from it, for the Mac, iPhone and iPad.
+[package]
+name = "tinyspeech"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+# The source is in this folder, see tinyasr/VERSION.txt.
+tinyasr = { path = "tinyasr" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind" # an error in here must never close SayPill, see interface.rs
+strip = "debuginfo"
