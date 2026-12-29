@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Leiab aknast teksti, ettelugemiseks ja vestluse keele tuvastamiseks.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Aitab pikki dikteeringuid lõikudeks jagada, kui see on sisse lülitatud.";
 "More languages: %@" = "Veel keeli: %@";
+"Press `Space` while it reads" = "Vajuta ettelugemise ajal `tühikut`";
+"Pauses, and again to go on" = "Peatab, uuesti vajutades jätkab";
+"Right ⌃ Control" = "Parem ⌃ Control";
+"Main key" = "Põhiklahv";
+"For dictating and for Read Screen." = "Dikteerimiseks ja ettelugemiseks.";
+"For special characters, use the left one." = "Erimärkide jaoks kasuta vasakut.";
+"MacBooks don’t have this key." = "MacBookidel seda klahvi pole.";

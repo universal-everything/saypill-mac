@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Намира текста в прозореца, за „Гласно четене“ и за да се види езикът на чата.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Помага дългите диктовки да се разделят на абзаци, ако е включено.";
 "More languages: %@" = "Още езици: %@";
+"Press `Space` while it reads" = "Натиснете `Интервал` по време на четенето";
+"Pauses, and again to go on" = "Пауза, и още веднъж за продължаване";
+"Right ⌃ Control" = "Десен ⌃ Control";
+"Main key" = "Основен клавиш";
+"For dictating and for Read Screen." = "За диктуване и за „Гласно четене“.";
+"For special characters, use the left one." = "За специални знаци използвайте левия.";
+"MacBooks don’t have this key." = "MacBook няма такъв клавиш.";

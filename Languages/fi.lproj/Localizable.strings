@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Löytää ikkunan tekstin ääneenlukua varten ja chatin kielen tunnistamiseen.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Auttaa jakamaan pitkät sanelut kappaleisiin, jos se on päällä.";
 "More languages: %@" = "Lisää kieliä: %@";
+"Press `Space` while it reads" = "Paina `välilyöntiä` lukemisen aikana";
+"Pauses, and again to go on" = "Keskeyttää, ja uudelleen painettaessa jatkaa";
+"Right ⌃ Control" = "Oikea ⌃ Control";
+"Main key" = "Päänäppäin";
+"For dictating and for Read Screen." = "Saneluun ja ääneenlukuun.";
+"For special characters, use the left one." = "Käytä erikoismerkkeihin vasenta.";
+"MacBooks don’t have this key." = "MacBookeissa ei ole tätä näppäintä.";

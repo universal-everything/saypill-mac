@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Randa tekstą lange, skaitymui ir pokalbio kalbai nustatyti.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Padeda ilgus diktavimus skirstyti pastraipomis, jei yra įjungta.";
 "More languages: %@" = "Daugiau kalbų: %@";
+"Press `Space` while it reads" = "Skaitymo metu paspauskite `tarpą`";
+"Pauses, and again to go on" = "Pristabdo, o paspaudus dar kartą tęsia";
+"Right ⌃ Control" = "Dešinysis ⌃ Control";
+"Main key" = "Pagrindinis klavišas";
+"For dictating and for Read Screen." = "Diktavimui ir skaitymui.";
+"For special characters, use the left one." = "Specialiesiems simboliams naudokite kairįjį.";
+"MacBooks don’t have this key." = "„MacBook“ šio klavišo neturi.";

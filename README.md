@@ -12,7 +12,7 @@
 - **Public code:** everything is here, so anyone can check it.
 
 ## You talk, it types
-Hold **Fn** while you talk, or tap it twice to talk with your hands free. **Esc** throws a recording away. You can also choose another key.
+Hold **Fn** while you talk, or tap it twice to talk with your hands free. **Esc** throws a recording away. No Fn key on your keyboard? Choose the right Command, Option or Control key instead, for dictating and for reading.
 
 - **Tidy text:** no “um” and “uh”, short paragraphs, and email greetings and sign-offs on their own lines (in English and German).
 - **Fits into your sentence:** select a word and say a new one, or add something in the middle. Capital letters, spaces and full stops come out right.
@@ -28,7 +28,7 @@ Point at a text and press **Control + Fn**. SayPill reads from that sentence on.
 ![SayPill reads a Spanish page in English, with a line under the words it is at](pictures/reading.jpg)
 
 - **In every app:** it reads the text in the window under your mouse, also in PDFs and pictures.
-- **Easy to follow:** a line shows where it is. The arrow keys **←** and **→** jump back or ahead 10 seconds.
+- **Easy to follow:** a line shows where it is. The **space bar** pauses and goes on, and the arrow keys **←** and **→** jump back or ahead 10 seconds.
 - **Long texts:** you scroll and it keeps reading, or it scrolls by itself if you allow that.
 - **Ten voices for 31 languages** (219 MB). For English, Spanish, French, Japanese and Chinese, there are voices that sound more natural.
 

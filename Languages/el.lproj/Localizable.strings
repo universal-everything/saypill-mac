@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Βρίσκει το κείμενο σε ένα παράθυρο, για την «Ανάγνωση» και για να φαίνεται η γλώσσα μιας συνομιλίας.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Βοηθά στον χωρισμό μεγάλων υπαγορεύσεων σε παραγράφους, αν είναι ενεργό.";
 "More languages: %@" = "Περισσότερες γλώσσες: %@";
+"Press `Space` while it reads" = "Πατήστε `Διάστημα` κατά την ανάγνωση";
+"Pauses, and again to go on" = "Παύση, και ξανά για συνέχεια";
+"Right ⌃ Control" = "Δεξιό ⌃ Control";
+"Main key" = "Κύριο πλήκτρο";
+"For dictating and for Read Screen." = "Για υπαγόρευση και για την «Ανάγνωση».";
+"For special characters, use the left one." = "Για ειδικούς χαρακτήρες, χρησιμοποιήστε το αριστερό.";
+"MacBooks don’t have this key." = "Τα MacBook δεν έχουν αυτό το πλήκτρο.";

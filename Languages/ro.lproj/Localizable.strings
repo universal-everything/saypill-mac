@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Găsește textul dintr-o fereastră, pentru „Citire ecran” și pentru a recunoaște limba unui chat.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Ajută la împărțirea dictărilor lungi în paragrafe, dacă este activat.";
 "More languages: %@" = "Mai multe limbi: %@";
+"Press `Space` while it reads" = "Apăsați `Spațiu` în timpul citirii";
+"Pauses, and again to go on" = "Pune pauză, iar la o nouă apăsare continuă";
+"Right ⌃ Control" = "⌃ Control dreapta";
+"Main key" = "Tasta principală";
+"For dictating and for Read Screen." = "Pentru dictare și pentru „Citire ecran”.";
+"For special characters, use the left one." = "Pentru caractere speciale, folosiți-o pe cea din stânga.";
+"MacBooks don’t have this key." = "MacBook-urile nu au această tastă.";

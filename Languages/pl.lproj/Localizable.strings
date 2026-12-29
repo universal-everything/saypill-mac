@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Znajduje tekst w oknie, dla funkcji „Lektor” i żeby rozpoznać język czatu.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Pomaga dzielić długie teksty na akapity, jeśli jest włączone.";
 "More languages: %@" = "Więcej języków: %@";
+"Press `Space` while it reads" = "Naciśnij `spację` podczas czytania";
+"Pauses, and again to go on" = "Wstrzymuje, a ponownie wznawia czytanie";
+"Right ⌃ Control" = "Prawy ⌃ Control";
+"Main key" = "Główny klawisz";
+"For dictating and for Read Screen." = "Do dyktowania i dla funkcji „Lektor”.";
+"For special characters, use the left one." = "Do znaków specjalnych użyj lewego.";
+"MacBooks don’t have this key." = "MacBooki nie mają tego klawisza.";

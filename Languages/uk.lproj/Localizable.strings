@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Знаходить текст у вікні — для функції «Читати вголос» і щоб визначити мову чату.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Допомагає ділити довгі диктування на абзаци, якщо ввімкнено.";
 "More languages: %@" = "Інші мови: %@";
+"Press `Space` while it reads" = "Натисніть `Пробіл` під час читання";
+"Pauses, and again to go on" = "Ставить на паузу, ще раз — продовжує";
+"Right ⌃ Control" = "Права ⌃ Control";
+"Main key" = "Основна клавіша";
+"For dictating and for Read Screen." = "Для диктування та функції «Читати вголос».";
+"For special characters, use the left one." = "Для спеціальних символів використовуйте ліву.";
+"MacBooks don’t have this key." = "На MacBook цієї клавіші немає.";

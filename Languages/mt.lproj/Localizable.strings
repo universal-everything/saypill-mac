@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Isib it-test f’tieqa, għal “Aqra l-iskrin” u biex tidher il-lingwa ta’ chat.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Jgħin biex dettaturi twal jinqasmu f’paragrafi, jekk ikun mixgħul.";
 "More languages: %@" = "Aktar lingwi: %@";
+"Press `Space` while it reads" = "Agħfas `Spazju` waqt il-qari";
+"Pauses, and again to go on" = "Iwaqqaf għal ftit, u erġa’ biex ikompli";
+"Right ⌃ Control" = "⌃ Control tal-lemin";
+"Main key" = "Il-buttuna ewlenija";
+"For dictating and for Read Screen." = "Għad-dettatura u għal “Aqra l-iskrin”.";
+"For special characters, use the left one." = "Għal karattri speċjali, uża dik tax-xellug.";
+"MacBooks don’t have this key." = "Il-MacBooks m’għandhomx din il-buttuna.";

@@ -36,16 +36,23 @@ struct KeyChoice<Key: Hashable>: View {
     /// A key that always goes with it.
     var with: String?
     var body: some View {
-        LabeledContent {
-            HStack(spacing: 6) {
-                ForEach(keys, id: \.key) { item in
-                    let on = item.key == chosen
-                    Button { chosen = item.key } label: { cap(item.name).foregroundStyle(on ? .white : .primary).background(on ? Color.accentColor : .primary.opacity(0.07), in: shape).overlay(shape.strokeBorder(.primary.opacity(on ? 0 : 0.18))) }
-                        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
-                }
-                if let with { Text(verbatim: "+").foregroundStyle(.secondary); cap(with).foregroundStyle(.white).background(Color.accentColor, in: shape) }
-            }.environment(\.layoutDirection, .leftToRight)
-        } label: { Text(title) }
+        LabeledContent { KeyCaps(keys: keys, chosen: $chosen, with: with) } label: { Text(title) }
+    }
+}
+
+struct KeyCaps<Key: Hashable>: View {
+    let keys: [(key: Key, name: String)]
+    @Binding var chosen: Key
+    var with: String?
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(keys, id: \.key) { item in
+                let on = item.key == chosen
+                Button { chosen = item.key } label: { cap(item.name).foregroundStyle(on ? .white : .primary).background(on ? Color.accentColor : .primary.opacity(0.07), in: shape).overlay(shape.strokeBorder(.primary.opacity(on ? 0 : 0.18))) }
+                    .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
+            }
+            if let with { Text(verbatim: "+").foregroundStyle(.secondary); cap(with).foregroundStyle(.white).background(Color.accentColor, in: shape) }
+        }.environment(\.layoutDirection, .leftToRight)
     }
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 6, style: .continuous) }
     private func cap(_ name: String) -> some View { Text(verbatim: name).font(.system(size: 12, weight: .medium)).lineLimit(1).fixedSize().padding(.horizontal, 8).frame(minWidth: 28, minHeight: 24).contentShape(Rectangle()) }

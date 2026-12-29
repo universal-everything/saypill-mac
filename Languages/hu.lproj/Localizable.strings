@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Megtalálja a szöveget az ablakban, a felolvasáshoz és a csevegés nyelvének felismeréséhez.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Segít bekezdésekre osztani a hosszú diktálásokat, ha be van kapcsolva.";
 "More languages: %@" = "További nyelvek: %@";
+"Press `Space` while it reads" = "`Szóköz` felolvasás közben";
+"Pauses, and again to go on" = "Szünetet tart, újra megnyomva folytatja";
+"Right ⌃ Control" = "Jobb ⌃ Control";
+"Main key" = "Fő billentyű";
+"For dictating and for Read Screen." = "Diktáláshoz és felolvasáshoz.";
+"For special characters, use the left one." = "Különleges karakterekhez használja a balt.";
+"MacBooks don’t have this key." = "A MacBookokon nincs ilyen billentyű.";

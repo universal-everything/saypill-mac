@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "윈도우에서 텍스트를 찾습니다. ‘읽어주기’와 채팅 언어 확인에 사용합니다.";
 "Helps to split long dictations into paragraphs, if it’s on." = "켜져 있으면 긴 받아쓰기의 문단 나누기를 돕습니다.";
 "More languages: %@" = "다른 언어: %@";
+"Press `Space` while it reads" = "읽는 동안 `스페이스` 누르기";
+"Pauses, and again to go on" = "일시 정지하고, 다시 누르면 이어서 읽습니다";
+"Right ⌃ Control" = "우측 ⌃ Control";
+"Main key" = "기본 키";
+"For dictating and for Read Screen." = "받아쓰기와 ‘읽어주기’에 사용합니다.";
+"For special characters, use the left one." = "특수 문자는 왼쪽 키로 입력하세요.";
+"MacBooks don’t have this key." = "MacBook에는 이 키가 없습니다.";

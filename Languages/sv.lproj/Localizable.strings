@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Hittar texten i ett fönster, för ”Uppläsning” och för att se språket i en chatt.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Hjälper till att dela upp långa dikteringar i stycken, om det är på.";
 "More languages: %@" = "Fler språk: %@";
+"Press `Space` while it reads" = "Tryck på `mellanslag` under uppläsningen";
+"Pauses, and again to go on" = "Pausar, och fortsätter vid nästa tryck";
+"Right ⌃ Control" = "Höger ⌃ Control";
+"Main key" = "Huvudtangent";
+"For dictating and for Read Screen." = "För diktering och ”Uppläsning”.";
+"For special characters, use the left one." = "Använd den vänstra för specialtecken.";
+"MacBooks don’t have this key." = "MacBook-datorer har inte den här tangenten.";

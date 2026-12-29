@@ -86,15 +86,15 @@ struct FilmScene: View {
 
     /// What to do, in words, and when each part begins.
     private var steps: [(from: Double, text: LocalizedStringResource)] {
-        let other = Translation.name(Self.other), third = Translation.name(Self.third), fn = TriggerKey.fn.label
+        let other = Translation.name(Self.other), third = Translation.name(Self.third)
         switch clip {
         case .hold: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk"), (4.0, "Let go")]
         case .handsFree: return [(0.3, "Tap `\(talkKey)` twice"), (1.8, "Talk"), (4.4, "Tap `\(talkKey)` once")]
         case .translate: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk in your language"), (4.0, "It comes out in \(other)")]
         case .shift: return [(0.3, "SayPill translates"), (1.5, "Tap `⇧ Shift`: off"), (3.6, "Tap it again: on")]
         case .pick: return [(0.3, "Tap `⇧ Shift`"), (1.9, "Tap `⇥ Tab`, `←` or `→`"), (5.6, "It comes out in \(third)")]
-        case .read: return [(0.1, "Point at a text"), (1.4, "Press `\(readKey)` and `\(fn)`"), (2.4, "Just listen")]
-        case .readTranslated: return [(0.1, "Point at a text"), (1.4, "Press `\(readKey)` and `\(fn)`"), (2.4, "Listen in your language")]
+        case .read: return [(0.1, "Point at a text"), (1.4, "Press `\(readKey)` and `\(talkKey)`"), (2.4, "Just listen")]
+        case .readTranslated: return [(0.1, "Point at a text"), (1.4, "Press `\(readKey)` and `\(talkKey)`"), (2.4, "Listen in your language")]
         }
     }
 
@@ -163,7 +163,7 @@ struct FilmScene: View {
         case .handsFree: [Key(id: talkKey, presses: [(0.7, 0.86), (1.05, 1.21), (4.6, 4.8)])]
         case .shift: [Key(id: Self.shift, presses: [(1.6, 1.82), (3.7, 3.92)])]
         case .pick: [Key(id: Self.shift, presses: [(0.9, 1.12)]), Key(id: Self.tab, presses: [(2.2, 2.42)]), Key(id: "←", presses: [(3.3, 3.52)]), Key(id: "→", presses: [(4.3, 4.52)])]
-        case .read, .readTranslated: [Key(id: readKey, presses: [(1.6, 2.2)]), Key(id: TriggerKey.fn.label, presses: [(1.7, 2.2)])]
+        case .read, .readTranslated: [Key(id: readKey, presses: [(1.6, 2.2)]), Key(id: talkKey, presses: [(1.7, 2.2)])]
         }
     }
     /// As the texts call them: Umschalt, Maj, Vaihto.
@@ -172,6 +172,8 @@ struct FilmScene: View {
     @ViewBuilder private var keys: some View {
         if clip == .pick {
             VStack(alignment: .leading, spacing: 11) { key(shownKeys[0], isSmall: true); HStack(spacing: 9) { ForEach(shownKeys.dropFirst()) { key($0, isSmall: true) } } }
+        } else if clip.isReading, talkKey != TriggerKey.fn.label {  // two long names
+            VStack(alignment: .leading, spacing: 11) { ForEach(shownKeys) { key($0, isSmall: true) } }
         } else { HStack(spacing: 10) { ForEach(shownKeys) { key($0) } } }
     }
     private func key(_ key: Key, isSmall: Bool = false) -> some View {

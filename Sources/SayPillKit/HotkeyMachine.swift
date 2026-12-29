@@ -113,6 +113,7 @@ public struct HotkeyMachine {
     mutating func ignore(down: Bool) { triggerIsDown = down; lastTap = nil }
     /// This key was used up when it went down, so its release stays hidden too.
     mutating func swallow(_ code: UInt16) { swallowed.insert(code) }
+    func isSwallowed(_ code: UInt16) -> Bool { swallowed.contains(code) }
 
     /// The recording ended for another reason.
     public mutating func reset() { state = .idle; lastTap = nil }

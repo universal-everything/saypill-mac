@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Najde besedilo v oknu, za Glasno branje in za prepoznavanje jezika klepeta.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Pomaga deliti dolge nareke na odstavke, če je vklopljeno.";
 "More languages: %@" = "Več jezikov: %@";
+"Press `Space` while it reads" = "Med branjem pritisnite `preslednico`";
+"Pauses, and again to go on" = "Začasno ustavi, ob ponovnem pritisku nadaljuje";
+"Right ⌃ Control" = "Desni ⌃ Control";
+"Main key" = "Glavna tipka";
+"For dictating and for Read Screen." = "Za narekovanje in Glasno branje.";
+"For special characters, use the left one." = "Za posebne znake uporabite levo.";
+"MacBooks don’t have this key." = "MacBooki te tipke nimajo.";

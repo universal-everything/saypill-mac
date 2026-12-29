@@ -124,7 +124,7 @@ struct DictationPage: View {
             PracticeBox(controller: controller, hint: "Try it here: hold `\(settings.trigger.label)` and say something", height: 70)
         }
         Section("Keys") {
-            KeyChoice(title: "Dictation key", keys: TriggerKey.allCases.map { ($0, $0.label) }, chosen: $settings.trigger)
+            MainKeyChoice(settings: settings)
             if controller.fnClashes { FnHint(controller: controller) }
             KeyRow(keys: "Hold `\(settings.trigger.label)`", does: "Records until you let go")
             KeyRow(keys: "Tap `\(settings.trigger.label)` twice", does: "Records until you tap it again")
@@ -167,7 +167,7 @@ struct TranslationPage: View {
                     card(.listen, "speaker.wave.2.fill", "When you listen", "SayPill reads foreign texts to you in your language.")
                 }.fixedSize(horizontal: false, vertical: true)
                 if way == .write { StagePlayer(clips: Clip.translation, clip: $clip, talkKey: settings.trigger.label) }
-                else { StagePlayer(clips: [.readTranslated], clip: .constant(.readTranslated), readKey: settings.readKey.label) }
+                else { StagePlayer(clips: [.readTranslated], clip: .constant(.readTranslated), talkKey: settings.trigger.label, readKey: settings.readWith.label) }
             }
             if way == .write { DictationTranslation(controller: controller) } else { listen }
             Section {

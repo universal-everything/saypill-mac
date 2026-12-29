@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Vindt de tekst in een venster, voor ‘Voorlezen’ en om de taal van een chat te zien.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Helpt om lange dictaten in alinea’s te verdelen, als het aanstaat.";
 "More languages: %@" = "Meer talen: %@";
+"Press `Space` while it reads" = "Druk op `spatie` tijdens het voorlezen";
+"Pauses, and again to go on" = "Pauzeert, en nog een keer om verder te lezen";
+"Right ⌃ Control" = "Rechter ⌃ Control";
+"Main key" = "Hoofdtoets";
+"For dictating and for Read Screen." = "Voor dicteren en voor ‘Voorlezen’.";
+"For special characters, use the left one." = "Gebruik voor speciale tekens de linker.";
+"MacBooks don’t have this key." = "MacBooks hebben deze toets niet.";

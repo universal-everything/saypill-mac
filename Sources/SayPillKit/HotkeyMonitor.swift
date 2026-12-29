@@ -3,22 +3,37 @@ import Carbon.HIToolbox
 import CoreGraphics
 
 public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
-    case fn, rightOption, rightCommand
+    case fn, rightCommand, rightOption, rightControl
     public var id: String { rawValue }
     public var label: String {
         switch self {
         case .fn: return "Fn 🌐︎"
         case .rightOption: return String(localized: "Right ⌥ Option")
         case .rightCommand: return String(localized: "Right ⌘ Command")
+        case .rightControl: return String(localized: "Right ⌃ Control")
         }
     }
-    var keyCode: Int64 { switch self { case .fn: return 63; case .rightOption: return 61; case .rightCommand: return 54 } }
+    /// What to know before choosing it.
+    var hint: LocalizedStringResource? {
+        switch self { case .fn, .rightCommand: nil; case .rightOption: "For special characters, use the left one."; case .rightControl: "MacBooks don’t have this key." }
+    }
+    var keyCode: Int64 { switch self { case .fn: return 63; case .rightOption: return 61; case .rightCommand: return 54; case .rightControl: return 62 } }
     /// Flag bit for this physical key: the right-hand ones have their own bit.
     var flagBit: UInt64 {
         switch self {
         case .fn: return CGEventFlags.maskSecondaryFn.rawValue
         case .rightOption: return 0x40
         case .rightCommand: return 0x10
+        case .rightControl: return 0x2000
+        }
+    }
+    /// The same for both sides.
+    var modifier: UInt64 {
+        switch self {
+        case .fn: return CGEventFlags.maskSecondaryFn.rawValue
+        case .rightOption: return CGEventFlags.maskAlternate.rawValue
+        case .rightCommand: return CGEventFlags.maskCommand.rawValue
+        case .rightControl: return CGEventFlags.maskControl.rawValue
         }
     }
 }
@@ -28,7 +43,7 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
 /// With access to all apps, it also keeps Fn from macOS: two taps would otherwise open Apple's dictation if that is switched on.
 final class HotkeyMonitor {
     var onAction: (@MainActor (HotkeyMachine.Action) -> Void)?
-    enum Read { case toggle, stop, translate, back, forward }
+    enum Read { case toggle, stop, pause, translate, back, forward }
     var onRead: (@MainActor (Read) -> Void)?
 
     private let lock = NSLock()
@@ -38,6 +53,8 @@ final class HotkeyMonitor {
     private var canRead = false, isReading = false
     /// The arrow keys jump. Not in a pause: someone may write something meanwhile.
     private var skips = false, skipsElsewhere = false, skipKeys: Set<Int64> = []
+    /// The space bar pauses and goes on. Also in the pause it belongs to SayPill: whoever needs it stops the reading.
+    private var pauses = false, pausesElsewhere = false
     /// Shift turns the translation on or off.
     private var canTranslate = false
     /// What is being read is translated, and Shift by itself turns that off and on. When it went down, unless anything else was pressed since.
@@ -51,7 +68,7 @@ final class HotkeyMonitor {
     private var loop: CFRunLoop?
     private var full = false
 
-    init(trigger: TriggerKey) { self.trigger = trigger }
+    init(trigger: TriggerKey) { self.trigger = trigger; chord.main = trigger }
 
     /// macOS switches the listener off when the permission goes away.
     var isRunning: Bool { lock.withLock { tap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false } }
@@ -100,8 +117,8 @@ final class HotkeyMonitor {
         }
     }
     var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading }
-    func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key) }; updateOthers() }
-    func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key) }; updateOthers() }
+    func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key, main: trigger) }; updateOthers() }
+    func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key, main: trigger) }; updateOthers() }
     func setReading(active: Bool) { lock.withLock { isReading = active; machine.isReading = active }; updateOthers() }
     @MainActor func setReading(skips on: Bool) { wantsSkips = on; updateSkips() }
     /// While the row of languages is open, the arrow keys belong to it.
@@ -110,13 +127,24 @@ final class HotkeyMonitor {
         guard on != before else { return }
         if on, !full {
             skipArrows.onStep = { [weak self] in self?.onRead?($0 < 0 ? .back : .forward) }
-            setSkips(true, elsewhere: skipArrows.start(modifiers: 0, onlyArrows: true))
+            setSkips(true, elsewhere: skipArrows.start(modifiers: 0, only: ArrowKeys.leftAndRight))
         } else { skipArrows.stop(); setSkips(on, elsewhere: false) }
     }
     @MainActor private var wantsSkips = false
     /// `elsewhere`: macOS already gives the arrow keys to SayPill in another way.
     func setSkips(_ on: Bool, elsewhere: Bool) { lock.withLock { skips = on; skipsElsewhere = elsewhere; if !on { skipKeys = [] } } }
     @MainActor lazy var skipArrows = ArrowKeys()
+    @MainActor func setReading(pauses on: Bool) {
+        let (full, before) = lock.withLock { (self.full, pauses) }
+        guard on != before else { return }
+        if on, !full {
+            pauseKey.onStep = { [weak self] _ in self?.onRead?(.pause) }
+            setPauses(true, elsewhere: pauseKey.start(modifiers: 0, only: [kVK_Space]))
+        } else { pauseKey.stop(); setPauses(on, elsewhere: false) }
+    }
+    /// `elsewhere`: as for the arrow keys.
+    func setPauses(_ on: Bool, elsewhere: Bool) { lock.withLock { pauses = on; pausesElsewhere = elsewhere } }
+    @MainActor lazy var pauseKey = ArrowKeys()
 
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
@@ -128,7 +156,7 @@ final class HotkeyMonitor {
         defer { if !on { updateSkips() } }
         if on, !full {
             arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : $0 > 0 ? .nextLanguage : .takeLanguage) }
-            let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : 0)
+            let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : trigger == .rightControl ? controlKey : 0)
             lock.withLock { machine.arrowsElsewhere = works }
         } else { arrows.stop(); lock.withLock { machine.arrowsElsewhere = false } }
         lock.withLock { machine.isChoosing = on }
@@ -137,7 +165,7 @@ final class HotkeyMonitor {
     @MainActor lazy var arrows = ArrowKeys()
     /// Without taking the real arrow keys away from anybody.
     func choosesForTests(_ on: Bool) { lock.withLock { machine.isChoosing = on } }
-    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }
+    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; chord = ReadChord(key: chord.key, main: key); machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }
     func click() { send(lock.withLock { machine.click() }) }
     func reset() { lock.withLock { machine.reset() }; updateOthers() }
 
@@ -147,16 +175,9 @@ final class HotkeyMonitor {
     private func checkStillHeld() {
         let flags = CGEventSource.flagsState(.hidSystemState).rawValue
         send(lock.withLock {
-            guard machine.triggerIsDown, flags & trigger.flagBit == 0, flags & generalFlag == 0 else { return [] }
+            guard machine.triggerIsDown, flags & trigger.flagBit == 0, flags & trigger.modifier == 0 else { return [] }
             return machine.trigger(down: false, at: ProcessInfo.processInfo.systemUptime)
         })
-    }
-    private var generalFlag: UInt64 {
-        switch trigger {
-        case .fn: return CGEventFlags.maskSecondaryFn.rawValue
-        case .rightOption: return CGEventFlags.maskAlternate.rawValue
-        case .rightCommand: return CGEventFlags.maskCommand.rawValue
-        }
     }
 
     private func handle(_ type: CGEventType, _ event: CGEvent) -> Bool {
@@ -184,7 +205,7 @@ final class HotkeyMonitor {
                 let isTrigger = code == trigger.keyCode, down = flags & trigger.flagBit != 0
                 if canRead {
                     let wasPending = chord.isPending, (pressed, fired) = chord.flags(flags, at: now)
-                    if pressed {  // Fn came first and has already started a dictation, or it comes now and must not start one
+                    if pressed {  // the main key came first and has already started a dictation, or it comes now and must not start one
                         let started = machine.state != .idle
                         if machine.isBusy(at: now) { chord.otherKey() } else {
                             machine.reset()
@@ -214,13 +235,17 @@ final class HotkeyMonitor {
                 chord.otherKey(); shiftDown = nil
                 if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
             }
+            let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskShift]).rawValue
+            if type == .keyDown, code == Int64(HotkeyMachine.space), pauses, !pausesElsewhere, isReading, machine.state == .idle, flags & modifiers == 0, !machine.isSwallowed(HotkeyMachine.space) {
+                machine.swallow(HotkeyMachine.space)  // held down, it counts once, and nothing of it reaches the app
+                return ([], true, .pause)
+            }
             if code == Int64(kVK_LeftArrow) || code == Int64(kVK_RightArrow), !skipsElsewhere {
-                let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskShift]).rawValue
                 if type == .keyDown, skipKeys.contains(code) { return ([], true, nil) }  // held down
                 if type == .keyDown, skips, isReading, !machine.isChoosing, machine.state == .idle, flags & modifiers == 0 { skipKeys.insert(code); return ([], true, code == Int64(kVK_LeftArrow) ? .back : .forward) }
                 if type == .keyUp, skipKeys.remove(code) != nil { return ([], true, nil) }
             }
-            let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : [])
+            let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : trigger == .rightControl ? .maskControl : [])
             let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)
             return (result.actions, result.swallow, nil)
         }

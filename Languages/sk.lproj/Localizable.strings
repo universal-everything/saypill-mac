@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Nájde text v okne, pre Predčítanie a na zistenie jazyka chatu.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Pomáha deliť dlhé diktáty na odseky, ak je zapnuté.";
 "More languages: %@" = "Ďalšie jazyky: %@";
+"Press `Space` while it reads" = "Pri čítaní stlačte `medzerník`";
+"Pauses, and again to go on" = "Pozastaví čítanie, ďalším stlačením pokračuje";
+"Right ⌃ Control" = "Pravý ⌃ Control";
+"Main key" = "Hlavný kláves";
+"For dictating and for Read Screen." = "Na diktovanie a pre Predčítanie.";
+"For special characters, use the left one." = "Na špeciálne znaky použite ľavý.";
+"MacBooks don’t have this key." = "MacBooky tento kláves nemajú.";

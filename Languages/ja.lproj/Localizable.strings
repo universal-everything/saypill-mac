@@ -471,3 +471,10 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "ウインドウの中のテキストを見つけます。「読み上げ」と、チャットの言語の判別に使います。";
 "Helps to split long dictations into paragraphs, if it’s on." = "オンになっている場合、長い入力の段落分けを手伝います。";
 "More languages: %@" = "その他の言語：%@";
+"Press `Space` while it reads" = "読み上げ中に`スペース`を押す";
+"Pauses, and again to go on" = "一時停止し、もう一度押すと再開します";
+"Right ⌃ Control" = "右 ⌃ Control";
+"Main key" = "メインキー";
+"For dictating and for Read Screen." = "音声入力と「読み上げ」で使います。";
+"For special characters, use the left one." = "特殊文字の入力には左のキーを使ってください。";
+"MacBooks don’t have this key." = "MacBookにはこのキーがありません。";

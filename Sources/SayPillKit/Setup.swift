@@ -173,7 +173,7 @@ public struct SetupView: View {
                 .padding(.top, 14).frame(maxWidth: .infinity).frame(height: 300).background(StageBackground())
         case .practice: Film(clips: Clip.dictation, clip: clips(Clip.dictation), talkKey: settings.trigger.label)
         case .translation: Film(clips: Clip.translation, clip: clips(Clip.translation), talkKey: settings.trigger.label)
-        case .reading: Film(clips: Clip.reading(translates: translates), clip: clips(Clip.reading(translates: translates)), readKey: settings.readKey.label)
+        case .reading: Film(clips: Clip.reading(translates: translates), clip: clips(Clip.reading(translates: translates)), talkKey: settings.trigger.label, readKey: settings.readWith.label)
         case .ready: ReadyStage()
         }
     }
@@ -299,7 +299,7 @@ public struct SetupView: View {
         page {
             sentence("mic.fill", "Hold `\(settings.trigger.label)`, talk, then let go", "Your words appear where your cursor is.")
             if translates, settings.translatesDictation { sentence("character.bubble.fill", "Tap `⇧ Shift` while you talk", "Your words come out in another language.") }
-            if settings.readAloud { sentence("speaker.wave.2.fill", "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", "SayPill reads it to you.") }
+            if settings.readAloud { sentence("speaker.wave.2.fill", "Point at a text and press `\(settings.readWith.label)` + `\(settings.trigger.label)`", "SayPill reads it to you.") }
             card {
                 VStack(alignment: .leading, spacing: 10) {
                     Toggle("Open SayPill when my Mac starts", isOn: Binding(get: { settings.openAtLogin }, set: { settings.openAtLogin = $0 }))
@@ -341,7 +341,8 @@ public struct SetupView: View {
             cards(Clip.dictation).padding(.horizontal, -24)
             if !controller.isHere(settings.model), controller.downloads[settings.model.id] == nil { MissingModel(controller: controller) }
             if controller.fnClashes { FnHint(controller: controller) }
-            PracticeBox(controller: controller, hint: "Hold `\(settings.trigger.label)` and say something", height: 140, isFirst: true)
+            PracticeBox(controller: controller, hint: "Hold `\(settings.trigger.label)` and say something", height: 120, isFirst: true)
+            MainKeyMenu(settings: settings)
         }.padding(.horizontal, 24)
     }
     private func note(_ text: LocalizedStringResource) -> some View {
