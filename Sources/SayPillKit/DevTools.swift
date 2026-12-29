@@ -896,6 +896,14 @@ public enum DevTools {
         controller.allowedAfterRestart = []
         settings.history = [("A holnapi vonat hatkor indul Budapestre.", "Der Zug morgen fährt um sechs nach Budapest."), ("Can you book the train to Budapest for Friday?", nil), ("Thanks, see you tonight 🍷", nil), ("The café opens at nine.", nil)].map { HistoryEntry(date: .now, text: $0.0, original: $0.1) }
         for (name, search) in [("", ""), ("-found", "budapest"), ("-nothing", "xyz")] { try save(SettingsView(controller: controller, updates: updates, page: .history, isPicture: true, search: search), folder.appendingPathComponent("history\(name).png")) }
+        // Translated later, on its way, a missing language, a big download, and one that didn't work.
+        let usualLanguages = controller.languages; controller.languages = Languages(translator: Waiting())
+        settings.history = [("Der Zug morgen fährt um sechs nach Budapest.", nil, "hu", "A holnapi vonat hatkor indul Budapestre."), ("A holnapi vonat hatkor indul Budapestre.", "Der Zug morgen fährt um sechs nach Budapest.", "en", "The train tomorrow leaves for Budapest at six."),
+            ("Thanks, see you tonight 🍷", nil, "", ""), ("Can you book the train to Budapest for Friday?", nil, "", ""), ("The café opens at nine.", nil, "", ""), ("The new office is on the third floor.", nil, "", "")].map { HistoryEntry(date: .now, text: $0.0, original: $0.1, language: $0.1 == nil ? nil : "hu", later: $0.3.isEmpty ? nil : .init(language: $0.2, text: $0.3)) }
+        for (n, language) in [(2, "de"), (3, "ja"), (4, "el"), (5, "fr")] { controller.later.translate(settings.history[n], into: language) }
+        try save(SettingsView(controller: controller, updates: updates, page: .history, isPicture: true), folder.appendingPathComponent("history-translated.png"))
+        for entry in settings.history { controller.later.stop(entry.id) }
+        controller.languages = usualLanguages; settings.recentLanguages = []
         settings.history = []
         // As in a build that needs access to all apps, and in dark.
         InputSource.isAvailable = false; try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)), folder.appendingPathComponent("setup-access.png")); InputSource.isAvailable = true
@@ -941,6 +949,13 @@ public enum DevTools {
         settings.translateTo = here; controller.languages = Languages(translator: Pretend(missing: []))
         try save(SetupView(setup: SetupModel(controller: controller, from: .reading)), folder.appendingPathComponent("setup-5-translate.png"))
         try save(icon, folder.appendingPathComponent("icon.png"))
+    }
+
+    /// Every language is in another state.
+    private struct Waiting: Translator {
+        func targets() async -> Set<String> { ["de", "en", "fr", "ja"] }
+        func state(from: String, to: String) async -> LanguageState { ["ja": .missing, "el": .big, "fr": .impossible][to] ?? .ready }
+        func translate(_ text: String, from: String, to: String) async throws -> String { try await Task.sleep(for: .seconds(60)); return text }
     }
 
     @MainActor private static func save(_ view: some View, _ url: URL) throws {

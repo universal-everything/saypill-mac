@@ -5,6 +5,11 @@ public struct HistoryEntry: Codable, Identifiable, Sendable {
     public var id = UUID(); public var date: Date; public var text: String
     /// The words as they were spoken, if `text` is a translation.
     public var original: String?
+    /// The language of `text`, if it is a translation.
+    public var language: String?
+    /// Translated later, in the history.
+    public var later: Later?
+    public struct Later: Codable, Equatable, Sendable { public var language: String, text: String }
 }
 
 @MainActor
@@ -173,9 +178,14 @@ public final class Settings: ObservableObject {
     public var model: SpeechModel { SpeechModel.with(id: modelID) }
     var idleLimit: Duration? { idleMinutes == 0 ? nil : .seconds(idleMinutes * 60) }
 
-    func remember(_ text: String, original: String? = nil) {
+    func remember(_ text: String, original: String? = nil, language: String? = nil) {
         guard keepHistory else { return }
-        history = Array(([HistoryEntry(date: Date(), text: text, original: original)] + history).prefix(200))
+        history = Array(([HistoryEntry(date: Date(), text: text, original: original, language: language)] + history).prefix(200))
+    }
+
+    /// A translation from the history. Nothing happens if the dictation was deleted meanwhile.
+    func keep(_ translation: String, in language: String, for id: UUID) {
+        if let place = history.firstIndex(where: { $0.id == id }) { history[place].later = .init(language: Translation.base(language), text: translation) }
     }
 
     /// The words of a dictation that isn't finished yet. If SayPill or the Mac stops in the middle, they are in the history afterwards.

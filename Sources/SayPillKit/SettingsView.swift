@@ -235,20 +235,10 @@ public struct SettingsView: View {
                 Section {
                     if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
                     else if found.isEmpty { Text("Nothing found").foregroundStyle(.secondary) }
-                    ForEach(found) { entry in
-                        HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(words.marked(entry.text)).textSelection(.enabled)
-                                if let original = entry.original { Text(words.marked(original)).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
-                                Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
-                        }
-                    }
+                    ForEach(found) { HistoryRow(entry: $0, search: words, controller: controller) }
                 }
             }.formStyle(.grouped)
-        }
+        }.task { await languages.refresh(target: settings.translateTo) }
     }
 }
 
