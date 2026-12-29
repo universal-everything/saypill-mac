@@ -473,3 +473,8 @@
 "More languages: %@" = "Aktar lingwi: %@";
 "Press `Space` while it reads" = "Agħfas `Spazju` waqt il-qari";
 "Pauses, and again to go on" = "Iwaqqaf għal ftit, u erġa’ biex ikompli";
+"Right ⌃ Control" = "⌃ Control tal-lemin";
+"Main key" = "Il-buttuna ewlenija";
+"For dictating and for Read Screen." = "Għad-dettatura u għal “Aqra l-iskrin”.";
+"For special characters, use the left one." = "Għal karattri speċjali, uża dik tax-xellug.";
+"MacBooks don’t have this key." = "Il-MacBooks m’għandhomx din il-buttuna.";

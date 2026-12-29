@@ -473,3 +473,8 @@
 "More languages: %@" = "更多語言：%@";
 "Press `Space` while it reads" = "朗讀時按 `空白鍵`";
 "Pauses, and again to go on" = "暫停，再按一次繼續";
+"Right ⌃ Control" = "右 ⌃ Control";
+"Main key" = "主按鍵";
+"For dictating and for Read Screen." = "用於聽寫和「朗讀」。";
+"For special characters, use the left one." = "輸入特殊字元請用左邊的鍵。";
+"MacBooks don’t have this key." = "MacBook 沒有這個鍵。";

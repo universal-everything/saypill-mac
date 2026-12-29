@@ -67,6 +67,8 @@ public final class Settings: ObservableObject {
     @Published public var scrolls: Bool { didSet { store.set(scrolls, forKey: "scrolls") } }
     /// Reading the screen. The setup turns it on when people get to that page, and there they can turn it off again. Before that, it's off.
     @Published public var readAloud: Bool { didSet { store.set(readAloud, forKey: "readAloud") } }
+    /// What goes with the main key. The choice stays stored, for people who go back to another main key.
+    var readWith: ReadKey { readKey.fitting(trigger) }
     @Published public var readKey: ReadKey { didSet { store.set(readKey.rawValue, forKey: "readKey") } }
     @Published public var voice: Voice { didSet { store.set(voice.rawValue, forKey: "voice") } }
     /// The language that Read Screen translates into, such as "de". Nil means it reads everything in the original.

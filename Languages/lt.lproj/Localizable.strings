@@ -473,3 +473,8 @@
 "More languages: %@" = "Daugiau kalbų: %@";
 "Press `Space` while it reads" = "Skaitymo metu paspauskite `tarpą`";
 "Pauses, and again to go on" = "Pristabdo, o paspaudus dar kartą tęsia";
+"Right ⌃ Control" = "Dešinysis ⌃ Control";
+"Main key" = "Pagrindinis klavišas";
+"For dictating and for Read Screen." = "Diktavimui ir skaitymui.";
+"For special characters, use the left one." = "Specialiesiems simboliams naudokite kairįjį.";
+"MacBooks don’t have this key." = "„MacBook“ šio klavišo neturi.";

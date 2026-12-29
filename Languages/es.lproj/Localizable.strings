@@ -473,3 +473,8 @@
 "More languages: %@" = "Más idiomas: %@";
 "Press `Space` while it reads" = "Pulsa `Espacio` mientras lee";
 "Pauses, and again to go on" = "Pausa, y otra vez para seguir";
+"Right ⌃ Control" = "⌃ Control derecha";
+"Main key" = "Tecla principal";
+"For dictating and for Read Screen." = "Para dictar y para “Leer pantalla”.";
+"For special characters, use the left one." = "Para caracteres especiales, usa la izquierda.";
+"MacBooks don’t have this key." = "Los MacBook no tienen esta tecla.";

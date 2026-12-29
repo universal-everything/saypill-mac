@@ -473,3 +473,8 @@
 "More languages: %@" = "Weitere Sprachen: %@";
 "Press `Space` while it reads" = "`Leertaste` beim Vorlesen drücken";
 "Pauses, and again to go on" = "Macht Pause, noch mal drücken liest weiter";
+"Right ⌃ Control" = "Rechte ⌃ Control";
+"Main key" = "Haupttaste";
+"For dictating and for Read Screen." = "Zum Diktieren und für „Vorlesen“.";
+"For special characters, use the left one." = "Für Sonderzeichen nimmst du die linke.";
+"MacBooks don’t have this key." = "MacBooks haben diese Taste nicht.";

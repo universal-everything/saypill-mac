@@ -924,6 +924,14 @@ public enum DevTools {
         try save(SettingsView(controller: controller, updates: updates, page: .reading), folder.appendingPathComponent("reading-on.png"))
         // The whole page, with what is below the edge of the window, and the rules for the voices.
         try save(Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).frame(width: 640, height: 1250), folder.appendingPathComponent("reading-all.png"))
+        // Another main key, and the longest pair.
+        for key in [TriggerKey.rightCommand, .rightOption, .rightControl] {
+            settings.trigger = key
+            try save(Form { DictationPage(controller: controller) { _ in } }.formStyle(.grouped).frame(width: 640, height: 760), folder.appendingPathComponent("key-\(key.rawValue)-dictation.png"))
+            try save(Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).frame(width: 640, height: 760), folder.appendingPathComponent("key-\(key.rawValue)-reading.png"))
+            for step in [SetupModel.Step.practice, .reading] { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("key-\(key.rawValue)-setup-\(step.rawValue + 1).png")) }
+        }
+        settings.trigger = .fn
         // A new Mac: the voices are on their way, the permission is missing, and then the download fails.
         controller.screenAllowed = false; controller.downloads[Voice.model.id] = 0.45
         try save(SettingsView(controller: controller, updates: updates, page: .reading).onAppear { controller.screenAllowed = false }, folder.appendingPathComponent("reading-new.png"))

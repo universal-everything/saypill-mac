@@ -473,3 +473,8 @@
 "More languages: %@" = "További nyelvek: %@";
 "Press `Space` while it reads" = "`Szóköz` felolvasás közben";
 "Pauses, and again to go on" = "Szünetet tart, újra megnyomva folytatja";
+"Right ⌃ Control" = "Jobb ⌃ Control";
+"Main key" = "Fő billentyű";
+"For dictating and for Read Screen." = "Diktáláshoz és felolvasáshoz.";
+"For special characters, use the left one." = "Különleges karakterekhez használja a balt.";
+"MacBooks don’t have this key." = "A MacBookokon nincs ilyen billentyű.";

@@ -473,3 +473,8 @@
 "More languages: %@" = "More languages: %@";
 "Press `Space` while it reads" = "Press `Space` while it reads";
 "Pauses, and again to go on" = "Pauses, and again to go on";
+"Right ⌃ Control" = "Right ⌃ Control";
+"Main key" = "Main key";
+"For dictating and for Read Screen." = "For dictating and for Read Screen.";
+"For special characters, use the left one." = "For special characters, use the left one.";
+"MacBooks don’t have this key." = "MacBooks don’t have this key.";

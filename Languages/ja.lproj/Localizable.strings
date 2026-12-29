@@ -473,3 +473,8 @@
 "More languages: %@" = "その他の言語：%@";
 "Press `Space` while it reads" = "読み上げ中に`スペース`を押す";
 "Pauses, and again to go on" = "一時停止し、もう一度押すと再開します";
+"Right ⌃ Control" = "右 ⌃ Control";
+"Main key" = "メインキー";
+"For dictating and for Read Screen." = "音声入力と「読み上げ」で使います。";
+"For special characters, use the left one." = "特殊文字の入力には左のキーを使ってください。";
+"MacBooks don’t have this key." = "MacBookにはこのキーがありません。";

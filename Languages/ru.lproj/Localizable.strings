@@ -473,3 +473,8 @@
 "More languages: %@" = "Другие языки: %@";
 "Press `Space` while it reads" = "Нажмите `Пробел` во время чтения";
 "Pauses, and again to go on" = "Ставит на паузу, ещё раз — продолжает";
+"Right ⌃ Control" = "Правая ⌃ Control";
+"Main key" = "Основная клавиша";
+"For dictating and for Read Screen." = "Для диктовки и функции «Чтение вслух».";
+"For special characters, use the left one." = "Для специальных символов используйте левую.";
+"MacBooks don’t have this key." = "На MacBook этой клавиши нет.";

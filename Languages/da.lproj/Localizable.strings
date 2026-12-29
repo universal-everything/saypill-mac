@@ -473,3 +473,8 @@
 "More languages: %@" = "Flere sprog: %@";
 "Press `Space` while it reads" = "Tryk på `mellemrum`, mens den læser op";
 "Pauses, and again to go on" = "Holder pause, og fortsætter ved næste tryk";
+"Right ⌃ Control" = "Højre ⌃ Control";
+"Main key" = "Hovedtast";
+"For dictating and for Read Screen." = "Til diktering og til ”Oplæsning”.";
+"For special characters, use the left one." = "Brug den venstre til specialtegn.";
+"MacBooks don’t have this key." = "MacBooks har ikke denne tast.";

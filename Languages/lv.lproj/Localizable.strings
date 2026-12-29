@@ -473,3 +473,8 @@
 "More languages: %@" = "Citas valodas: %@";
 "Press `Space` while it reads" = "Lasīšanas laikā nospiediet `atstarpi`";
 "Pauses, and again to go on" = "Pauzē, un nospiežot vēlreiz turpina";
+"Right ⌃ Control" = "Labais ⌃ Control";
+"Main key" = "Galvenais taustiņš";
+"For dictating and for Read Screen." = "Diktēšanai un lasīšanai priekšā.";
+"For special characters, use the left one." = "Speciālajām rakstzīmēm izmantojiet kreiso.";
+"MacBooks don’t have this key." = "MacBook datoriem šī taustiņa nav.";

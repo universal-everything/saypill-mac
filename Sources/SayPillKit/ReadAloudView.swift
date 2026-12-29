@@ -14,7 +14,7 @@ struct ReadAloudSections: View {
     var body: some View {
         if settings.readAloud, settings.translateTo != nil { MissingLanguages(languages: controller.languages) }
         if settings.readAloud, needsFirst { needs }
-        Section { StagePlayer(clips: [.read], clip: $clip, readKey: settings.readKey.label) }
+        Section { StagePlayer(clips: [.read], clip: $clip, talkKey: settings.trigger.label, readKey: settings.readWith.label) }
         Section {
             Toggle(isOn: $settings.readAloud) {
                 Text("Read my screen")
@@ -36,8 +36,9 @@ struct ReadAloudSections: View {
 
     @ViewBuilder private var usage: some View {
         Section("How it works") {
-            KeyChoice(title: "Keys", keys: ReadKey.allCases.map { ($0, $0.label) }, chosen: $settings.readKey, with: TriggerKey.fn.label)
-            KeyRow(keys: "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", does: "Reads from that sentence on")
+            MainKeyChoice(settings: settings)
+            KeyChoice(title: "Keys", keys: ReadKey.all(with: settings.trigger).map { ($0, $0.label) }, chosen: Binding { settings.readWith } set: { settings.readKey = $0 }, with: settings.trigger.label)
+            KeyRow(keys: "Point at a text and press `\(settings.readWith.label)` + `\(settings.trigger.label)`", does: "Reads from that sentence on")
             KeyRow(keys: "Press them again, or `Esc`", does: "Stops reading")
             KeyRow(keys: "Press `Space` while it reads", does: "Pauses, and again to go on")
             KeyRow(keys: "Press `←` or `→` while it reads", does: "Jumps back or ahead 10 seconds")

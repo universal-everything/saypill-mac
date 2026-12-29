@@ -162,7 +162,7 @@ struct ClipCards: View {
         case .translate: settings.recognizesChat ? "Turns on by itself in chats in other languages" : "First turn on “\(String(localized: "Recognize the language of the chat"))”"
         case .shift: "Tap `⇧ Shift` while you talk"
         case .pick: "Tap `⇧ Shift`, then press `⇥ Tab`, `←` or `→`"
-        case .read: "Point at it, then press `\(settings.readKey.label)` and `\(TriggerKey.fn.label)`"
+        case .read: "Point at it, then press `\(settings.readWith.label)` and `\(settings.trigger.label)`"
         case .readTranslated: "SayPill translates it while it reads"
         }
     }
@@ -263,7 +263,7 @@ struct ReadingPractice: View {
             Group { if isForeign { Text(verbatim: Self.foreign[foreign]!) } else { Text("Good morning! The market opens at eight today. You will find fresh bread, fruit and flowers there.") } }
                 .font(.system(size: 17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true).padding(14).frame(maxWidth: .infinity, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color(nsColor: .textBackgroundColor))).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.secondary.opacity(0.3)))
-            keyText("Point at this text, then press `\(settings.readKey.label)` and `\(TriggerKey.fn.label)`", size: 12).font(.callout).foregroundStyle(.secondary)
+            keyText("Point at this text, then press `\(settings.readWith.label)` and `\(settings.trigger.label)`", size: 12).font(.callout).foregroundStyle(.secondary)
         }
     }
 }

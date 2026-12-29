@@ -473,3 +473,8 @@
 "More languages: %@" = "Više jezika: %@";
 "Press `Space` while it reads" = "Pritisnite `razmaknicu` tijekom čitanja";
 "Pauses, and again to go on" = "Pauzira, a ponovnim pritiskom nastavlja";
+"Right ⌃ Control" = "Desna ⌃ Control";
+"Main key" = "Glavna tipka";
+"For dictating and for Read Screen." = "Za diktiranje i za „Čitaj naglas”.";
+"For special characters, use the left one." = "Za posebne znakove koristite lijevu.";
+"MacBooks don’t have this key." = "MacBook nema ovu tipku.";

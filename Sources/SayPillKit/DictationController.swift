@@ -170,7 +170,7 @@ public final class DictationController: ObservableObject {
         hotkey = monitor
         followReader()
         settings.$readAloud.sink { [weak self] on in self?.hotkey?.setReading(allowed: on); if on { self?.warmUpVoice(); self?.loadVoices(natural: self?.isActive == true); if let self { Task { await self.languages.refresh(target: self.settings.translateTo) } } } else { self?.reader.stop(); self?.dropNatural(); self?.unloadVoice(); self?.stopLoading(Voice.model) } }.store(in: &bag)
-        settings.$readKey.sink { [weak self] in self?.hotkey?.setReading(key: $0) }.store(in: &bag)
+        settings.$readKey.combineLatest(settings.$trigger).sink { [weak self] in self?.hotkey?.setReading(key: $0.fitting($1)) }.store(in: &bag)
         settings.$translatesDictation.combineLatest(settings.$recognizesChat).sink { [weak self] on, looks in
             guard let self else { return }
             let on = on && self.languages.translator != nil

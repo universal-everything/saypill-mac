@@ -473,3 +473,8 @@
 "More languages: %@" = "Ngôn ngữ khác: %@";
 "Press `Space` while it reads" = "Nhấn `phím cách` khi đang đọc";
 "Pauses, and again to go on" = "Tạm dừng, nhấn lần nữa để đọc tiếp";
+"Right ⌃ Control" = "⌃ Control phải";
+"Main key" = "Phím chính";
+"For dictating and for Read Screen." = "Để đọc chính tả và cho “Đọc màn hình”.";
+"For special characters, use the left one." = "Để gõ ký tự đặc biệt, hãy dùng phím bên trái.";
+"MacBooks don’t have this key." = "MacBook không có phím này.";

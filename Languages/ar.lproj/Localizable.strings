@@ -473,3 +473,8 @@
 "More languages: %@" = "لغات أخرى: %@";
 "Press `Space` while it reads" = "اضغط على `مفتاح المسافة` أثناء القراءة";
 "Pauses, and again to go on" = "إيقاف مؤقت، ومرة أخرى للمتابعة";
+"Right ⌃ Control" = "⌃ Control الأيمن";
+"Main key" = "المفتاح الرئيسي";
+"For dictating and for Read Screen." = "للإملاء ولـ«قراءة الشاشة».";
+"For special characters, use the left one." = "للرموز الخاصة، استخدم المفتاح الأيسر.";
+"MacBooks don’t have this key." = "لا يوجد هذا المفتاح في أجهزة MacBook.";

@@ -3,22 +3,51 @@ import CoreGraphics
 import Testing
 @testable import SayPillKit
 
-/// Control + Fn, and what must not happen to dictation because of it.
+/// The main key with one more, and what must not happen to dictation because of it.
 @Suite struct ReadChordTests {
     private let fn = CGEventFlags.maskSecondaryFn.rawValue, control = CGEventFlags.maskControl.rawValue
     private func monitor(_ trigger: TriggerKey = .fn, on: Bool = true) -> HotkeyMonitor { let m = HotkeyMonitor(trigger: trigger); m.setReading(allowed: on); return m }
 
-    @Test(arguments: [TriggerKey.fn, .rightOption], [true, false]) func readsWhicheverKeyComesFirst(trigger: TriggerKey, controlFirst: Bool) {
-        let m = monitor(trigger)
-        let codes: [Int64] = controlFirst ? [59, 63] : [63, 59], flags = [controlFirst ? control : fn, control | fn]
+    static let pairs = TriggerKey.allCases.flatMap { main in ReadKey.all(with: main).map { (main, $0) } }
+    private static let left: [ReadKey: Int64] = [.control: 59, .option: 58, .command: 55]
+    /// Every main key with every key that goes with it, whichever comes first and whichever is let go first.
+    @Test(arguments: pairs, [(true, true), (true, false), (false, true), (false, false)]) func readsWithEveryPair(pair: (TriggerKey, ReadKey), order: (mainFirst: Bool, mainUpFirst: Bool)) {
+        let (main, key) = pair, m = monitor(main); m.setReading(key: key)
+        let a = (code: main.keyCode, flags: main.modifier | main.flagBit), b = (code: Self.left[key]!, flags: key.flag), first = order.mainFirst ? a : b, second = order.mainFirst ? b : a
         var actions: [HotkeyMachine.Action] = []
-        for n in 0...1 { let r = m.process(.flagsChanged, code: codes[n], flags: flags[n], at: 1 + Double(n) / 10); actions += r.actions; #expect(r.read == nil) }
+        for (n, r) in [m.process(.flagsChanged, code: first.code, flags: first.flags, at: 1), m.process(.flagsChanged, code: second.code, flags: a.flags | b.flags, at: 1.1)].enumerated() { actions += r.actions; #expect(r.read == nil, "\(n)") }
         #expect(m.listensToOthers, "another key would make it a normal shortcut")
-        #expect(actions == (trigger == .fn && !controlFirst ? [.begin, .cancel] : []), "nothing may stay recording")
-        #expect(m.process(.flagsChanged, code: 63, flags: control, at: 1.3).read == .toggle)
-        let last = m.process(.flagsChanged, code: 59, flags: 0, at: 1.4)
-        #expect(last.read == nil && last.actions.isEmpty && !m.listensToOthers)
-        if trigger == .fn { #expect(m.process(.flagsChanged, code: 63, flags: fn, at: 1.5).actions == [.begin], "no double tap, and dictation still works") }
+        #expect(actions == (order.mainFirst ? [.begin, .cancel] : []), "nothing may stay recording")
+        let up = order.mainUpFirst ? a : b, last = order.mainUpFirst ? b : a
+        #expect(m.process(.flagsChanged, code: up.code, flags: last.flags, at: 1.3).read == .toggle)
+        let end = m.process(.flagsChanged, code: last.code, flags: 0, at: 1.4)
+        #expect(end.read == nil && end.actions.isEmpty && !m.listensToOthers)
+        #expect(m.process(.flagsChanged, code: a.code, flags: a.flags, at: 1.5).actions == [.begin], "no double tap, and dictation still works")
+    }
+    @Test func theMainKeyIsOnTheRight() {
+        for main in TriggerKey.allCases where main != .fn {
+            let key = ReadKey.all(with: main)[0], m = monitor(main); m.setReading(key: key); #expect(ReadKey.all(with: main).count == 2 && !ReadKey.all(with: main).contains { $0.flag == main.modifier })
+            _ = m.process(.flagsChanged, code: Self.left[key]!, flags: key.flag, at: 1); let twin = m.process(.flagsChanged, code: 0, flags: key.flag | main.modifier, at: 1.1)
+            #expect(twin.actions.isEmpty && !m.listensToOthers, "its twin on the left does nothing")
+            #expect(m.process(.flagsChanged, code: 0, flags: key.flag, at: 1.2).read == nil)
+            _ = m.process(.flagsChanged, code: main.keyCode, flags: key.flag | main.modifier | main.flagBit, at: 2); _ = m.process(.keyDown, code: 12, flags: key.flag | main.modifier | main.flagBit, at: 2.1)
+            #expect(m.process(.flagsChanged, code: main.keyCode, flags: key.flag, at: 2.2).read == nil, "a normal shortcut such as Control + Command + Q")
+        }
+    }
+    /// Someone who had Command + Fn and now takes Right Command as the main key, and goes back later.
+    @MainActor @Test func thePairAlwaysFits() {
+        let name = "saypill-tests-keys-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let s = Settings(store: store, folder: folder); #expect(s.trigger == .fn && s.readWith == .control)
+        s.readKey = .command; s.trigger = .rightCommand; #expect(s.readWith == .control)
+        s.trigger = .rightControl; #expect(s.readWith == .command); s.readKey = .control; #expect(s.readWith == .option)
+        s.readKey = .command; s.trigger = .fn; #expect(s.readWith == .command); s.trigger = .rightControl
+        #expect(Settings(store: store, folder: folder).trigger == .rightControl)
+    }
+    @Test func aNewMainKeyCountsAtOnce() {
+        let m = monitor(); m.setTrigger(.rightCommand); let main = TriggerKey.rightCommand, flags = main.modifier | main.flagBit
+        _ = m.process(.flagsChanged, code: 59, flags: control, at: 1); _ = m.process(.flagsChanged, code: 63, flags: control | fn, at: 1.1); #expect(m.process(.flagsChanged, code: 63, flags: control, at: 1.2).read == nil, "no longer Fn")
+        _ = m.process(.flagsChanged, code: main.keyCode, flags: control | flags, at: 2); #expect(m.process(.flagsChanged, code: main.keyCode, flags: control, at: 2.2).read == .toggle)
     }
     @Test func windowShortcutsStayMacOSs() {
         let m = monitor()
@@ -41,9 +70,9 @@ import Testing
         #expect(m.process(.flagsChanged, code: 59, flags: fn, at: 4.1).read == nil)
         #expect(m.process(.flagsChanged, code: 63, flags: 0, at: 6).actions == [.finish])
     }
-    @Test(arguments: [ReadKey.option, .command], TriggerKey.allCases) func otherKeysCanBeChosen(key: ReadKey, trigger: TriggerKey) {
-        let m = monitor(trigger); m.setReading(key: key)
-        let right: Int64 = key == .option ? 61 : 54, flag = key.flag | (key == .option ? 0x40 : 0x10)  // the right-hand one, which may also be the dictation key
+    @Test(arguments: [ReadKey.option, .command]) func otherKeysCanBeChosen(key: ReadKey) {
+        let m = monitor(); m.setReading(key: key)
+        let right: Int64 = key == .option ? 61 : 54, flag = key.flag | (key == .option ? 0x40 : 0x10)  // the right-hand one
         var actions = m.process(.flagsChanged, code: right, flags: flag, at: 1).actions
         actions += m.process(.flagsChanged, code: 63, flags: flag | fn, at: 1.1).actions
         #expect(actions.isEmpty || actions == [.begin, .cancel], "nothing may stay recording")

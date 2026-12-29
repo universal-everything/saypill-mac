@@ -473,3 +473,8 @@
 "More languages: %@" = "Ďalšie jazyky: %@";
 "Press `Space` while it reads" = "Pri čítaní stlačte `medzerník`";
 "Pauses, and again to go on" = "Pozastaví čítanie, ďalším stlačením pokračuje";
+"Right ⌃ Control" = "Pravý ⌃ Control";
+"Main key" = "Hlavný kláves";
+"For dictating and for Read Screen." = "Na diktovanie a pre Predčítanie.";
+"For special characters, use the left one." = "Na špeciálne znaky použite ľavý.";
+"MacBooks don’t have this key." = "MacBooky tento kláves nemajú.";
