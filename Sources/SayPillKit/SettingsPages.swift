@@ -28,7 +28,7 @@ struct LanguagesPage: View {
     enum Works: Equatable { case yes, loading, download, no }
     static func writes(_ language: String, _ controller: DictationController) -> Works {
         guard let one = SpokenLanguage(rawValue: language) else { return .no }
-        let models = SpeechModel.all.filter { $0.languages.contains(one) }
+        let models = SpeechModel.everything.filter { $0.languages.contains(one) }
         return models.contains(where: controller.isHere) ? .yes : models.contains { controller.downloads[$0.id] != nil } ? .loading : .download
     }
     static func reads(_ language: String, _ controller: DictationController) -> Works {
@@ -79,7 +79,8 @@ struct OnlyThisLanguage: View {
     @ObservedObject var settings: Settings
     init(controller: DictationController) { self.controller = controller; settings = controller.settings }
     var body: some View {
-        if settings.spoken.count == 1, let one = settings.spoken.first {
+        // A small model is told the language anyway.
+        if settings.spoken.count == 1, let one = settings.spoken.first, !settings.model.isSmall {
             Toggle(isOn: Binding { settings.language == one } set: { controller.speakOnly($0) }) {
                 Text("I only speak \(one.label)")
                 Text("SayPill then understands short sentences better.")
@@ -92,7 +93,7 @@ struct OnlyThisLanguage: View {
 struct Loading: View {
     @ObservedObject var controller: DictationController
     static func names(_ controller: DictationController) -> [(id: String, name: String)] {
-        (SpeechModel.all.map { ($0.id, String(localized: "Speech recognition")) } + [(Voice.model.id, String(localized: "Voices"))] + KokoroPack.allCases.map { ($0.id, String(localized: "More natural voices")) } + [(BetterTranslation.model.id, String(localized: "More languages"))])
+        (SpeechModel.everything.map { ($0.id, String(localized: "Speech recognition")) } + [(Voice.model.id, String(localized: "Voices"))] + KokoroPack.allCases.map { ($0.id, String(localized: "More natural voices")) } + [(BetterTranslation.model.id, String(localized: "More languages"))])
             .filter { controller.downloads[$0.0] != nil }.map { (id: $0.0, name: $0.1) }
     }
     var body: some View {

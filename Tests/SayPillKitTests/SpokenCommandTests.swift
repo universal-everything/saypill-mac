@@ -64,7 +64,7 @@ struct SpokenCommandTests {
             #expect(find(said + comma + "Xyz abc def")?.target == target && find(said + ": xyz abc def")?.rest == "Xyz abc def", "\(code): \(said)")
             #expect(find(said) == nil && find(said, isBeginning: true)?.target == target, "\(code): \(said)")
         }
-        #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
+        #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.filter { !SmallModels.onlyWritten.contains($0) }.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
     }
 
     /// The names macOS uses, in languages where they stand unchanged after "in". None may be taken for another language.

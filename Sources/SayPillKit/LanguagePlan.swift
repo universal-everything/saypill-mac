@@ -3,7 +3,16 @@ import Foundation
 /// What someone's languages need. People only say which languages they speak and want to translate into, and never have to know that there are models.
 enum LanguagePlan {
     /// The speech models for these languages: the one in use if it knows them all, or the first that does, or both together. The first one is for the language that was named first.
-    static func speech(for spoken: [SpokenLanguage], now: SpeechModel? = nil) -> [SpeechModel] {
+    /// For some languages, a small one is better or the only one. `off`: small ones the person doesn't want.
+    static func speech(for spoken: [SpokenLanguage], now: SpeechModel? = nil, off: Set<String> = []) -> [SpeechModel] {
+        let small = SmallModels.packs(for: spoken, off: off), rest = spoken.filter { one in !small.contains { $0.languages.contains(one) } }
+        guard !small.isEmpty else { return big(for: spoken, now: now) }
+        if rest.isEmpty { return small }
+        return small.contains { $0.languages.contains(spoken[0]) } ? small + big(for: rest, now: now) : big(for: rest, now: now) + small
+    }
+    /// The one of these that is chosen in the settings. The others come along where they are needed.
+    static func main(_ models: [SpeechModel]) -> SpeechModel { let big = models.filter { !$0.isSmall }; return big.count > 1 ? big[0] : big.first ?? models[0] }
+    private static func big(for spoken: [SpokenLanguage], now: SpeechModel?) -> [SpeechModel] {
         let all = SpeechModel.all
         func knows(_ model: SpeechModel) -> Bool { spoken.allSatisfy(model.languages.contains) }
         if let now, knows(now) { return [now] }
@@ -17,7 +26,7 @@ enum LanguagePlan {
     }
     /// The languages of this Mac that can be dictated. Shown until the person has chosen their own.
     static func spoken(own: [String] = Translation.ownLanguages) -> [SpokenLanguage] {
-        own.compactMap { SpokenLanguage(rawValue: Translation.base($0)) }.reduce(into: []) { if $1 != .auto, !$0.contains($1) { $0.append($1) } }
+        own.compactMap { let base = Translation.base($0); return SpokenLanguage(rawValue: ["no", "nn"].contains(base) ? "nb" : base) }.reduce(into: []) { if $1 != .auto, !$0.contains($1) { $0.append($1) } }
     }
     /// Enough space for a download, and for the Mac to go on working. Nil if there is, or else how many bytes are missing.
     static func missingSpace(for megabytes: Int, already: Int64 = 0, free: Int64? = (try? AppFolder.url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage) -> Int64? {

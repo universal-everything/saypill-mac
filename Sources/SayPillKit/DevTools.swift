@@ -873,7 +873,9 @@ public enum DevTools {
         InputSource.isAvailable = true
         controller.micAllowed = true; controller.keysAllowed = false; controller.inputAdded = false; controller.fullAccess = false
         let updates = Updates(info: ["SUFeedURL": "", "SUPublicEDKey": ""], start: false)
+        VersionNews.all = VersionNews.read((try? String(contentsOfFile: "WHATS_NEW.md", encoding: .utf8)) ?? "")
         for page in SettingsView.Page.allCases { try save(SettingsView(controller: controller, updates: updates, page: page), folder.appendingPathComponent("settings-\(page.rawValue).png")) }
+        try save(WhatsNewList(all: VersionNews.all, current: VersionNews.all.first?.version ?? "").padding(24).frame(width: 520), folder.appendingPathComponent("whats-new.png"))
         // The languages: one, two with a model on its way, and a failed download.
         try save(VStack(spacing: 0) {
             ForEach(0..<3) { n in

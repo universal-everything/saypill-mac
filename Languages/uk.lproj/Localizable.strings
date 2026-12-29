@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Утримуйте `%@`, натискайте `⇥ Tab`, доки не дійдете до потрібного, і відпустіть";
 "Just an emoji" = "Лише емодзі";
 "Let go of `%@`" = "Відпустіть `%@`";
+"New in SayPill %@…" = "Що нового в SayPill %@…";
 "Opens the bar too" = "Теж відкриває панель";
 "Shows the emojis you used last" = "Показує нещодавні емодзі";
 "Tap `%@` three times" = "Тричі натисніть `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "На що дивиться SayPill";
 "What SayPill saves" = "Що зберігає SayPill";
 "What this means" = "Що це означає";
+"What’s New" = "Що нового";
+"What’s New…" = "Що нового…";
 "When SayPill goes online" = "Коли SayPill виходить в інтернет";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Якщо текст не вміщується у вікно, SayPill сам прокручує його далі.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Коли ви починаєте диктувати, SayPill дивиться на повідомлення у вікні, у якому ви пишете. Якщо мову визначити не вдалося, перекладу не буде.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Тут з’являться ваші диктування.";
 "Your keyboard" = "Ваша клавіатура";
 "Your screen, when it reads to you" = "Ваш екран під час читання вголос";
+"Your version" = "Ваша версія";
 "Your voice and your text never leave it." = "Ваш голос і ваш текст ніколи його не залишають.";
 "Your voice is never saved" = "Ваш голос ніколи не зберігається";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Ваш голос перетворюється на текст просто тут. У SayPill немає облікових записів, стеження та реклами.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Для диктування та функції «Читати вголос».";
 "For special characters, use the left one." = "Для спеціальних символів використовуйте ліву.";
 "MacBooks don’t have this key." = "На MacBook цієї клавіші немає.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Для мов, яких дві інші не знають або розуміють гірше. Кожна — невелике завантаження.";
+"By Telegram, Apache 2.0." = "Від Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Від Telegram. Невеликі мовні моделі для деяких мов і код, який їх запускає. SayPill завантажує ті, що потрібні для ваших мов. За допомогою Silero VAD (MIT) вони помічають, коли хтось говорить.";

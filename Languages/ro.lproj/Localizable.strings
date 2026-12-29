@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Țineți apăsat `%@`, apăsați `⇥ Tab` până ajungeți la cel dorit, apoi eliberați";
 "Just an emoji" = "Doar un emoji";
 "Let go of `%@`" = "Eliberați `%@`";
+"New in SayPill %@…" = "Noutăți în SayPill %@…";
 "Opens the bar too" = "Deschide și ea bara";
 "Shows the emojis you used last" = "Arată ultimele emojiuri folosite";
 "Tap `%@` three times" = "Apăsați de trei ori `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "La ce se uită SayPill";
 "What SayPill saves" = "Ce salvează SayPill";
 "What this means" = "Ce înseamnă asta";
+"What’s New" = "Noutăți";
+"What’s New…" = "Noutăți…";
 "When SayPill goes online" = "Când intră SayPill online";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Când un text este mai lung decât fereastra, SayPill derulează singur.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Când începeți să dictați, SayPill se uită la mesajele din fereastra în care scrieți. Dacă nu este sigur de limbă, nu traduce.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Dictările vor apărea aici.";
 "Your keyboard" = "Tastatura";
 "Your screen, when it reads to you" = "Ecranul, când vă citește";
+"Your version" = "Versiunea dvs.";
 "Your voice and your text never leave it." = "Vocea și textul nu îl părăsesc niciodată.";
 "Your voice is never saved" = "Vocea nu este salvată niciodată";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Vocea este transformată în text chiar aici. SayPill nu are conturi, urmărire sau reclame.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Pentru dictare și pentru „Citire ecran”.";
 "For special characters, use the left one." = "Pentru caractere speciale, folosiți-o pe cea din stânga.";
 "MacBooks don’t have this key." = "MacBook-urile nu au această tastă.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Pentru limbile pe care celelalte două nu le cunosc sau le înțeleg mai puțin bine. Fiecare este o descărcare mică.";
+"By Telegram, Apache 2.0." = "De Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "De Telegram. Modele de vorbire mici pentru unele limbi și codul care le rulează. SayPill le descarcă pe cele de care au nevoie limbile dumneavoastră. Folosesc Silero VAD (MIT) ca să observe când vorbește cineva.";

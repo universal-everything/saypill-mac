@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Laikykite `%@`, spauskite `⇥ Tab`, kol pasirinksite tinkamą, tada atleiskite";
 "Just an emoji" = "Tik jaustukas";
 "Let go of `%@`" = "Atleiskite `%@`";
+"New in SayPill %@…" = "Kas naujo „SayPill“ %@…";
 "Opens the bar too" = "Taip pat atveria juostą";
 "Shows the emojis you used last" = "Rodo paskutinius naudotus jaustukus";
 "Tap `%@` three times" = "Triskart paspauskite `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "Ką SayPill peržiūri";
 "What SayPill saves" = "Ką SayPill išsaugo";
 "What this means" = "Ką tai reiškia";
+"What’s New" = "Kas naujo";
+"What’s New…" = "Kas naujo…";
 "When SayPill goes online" = "Kada SayPill naudoja internetą";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kai tekstas ilgesnis už langą, SayPill pati slenka toliau.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kai pradedate diktuoti, SayPill pažiūri į žinutes lange, kuriame rašote. Jei kalba neaiški, ji neverčia.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Čia atsiras jūsų diktavimai.";
 "Your keyboard" = "Jūsų klaviatūra";
 "Your screen, when it reads to you" = "Jūsų ekranas, kai SayPill jums skaito";
+"Your version" = "Jūsų versija";
 "Your voice and your text never leave it." = "Jūsų balsas ir tekstas niekada jo nepalieka.";
 "Your voice is never saved" = "Jūsų balsas niekada neišsaugomas";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Jūsų balsas tekstu virsta čia pat. SayPill neturi nei paskyrų, nei sekimo, nei reklamų.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Diktavimui ir skaitymui.";
 "For special characters, use the left one." = "Specialiesiems simboliams naudokite kairįjį.";
 "MacBooks don’t have this key." = "„MacBook“ šio klavišo neturi.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Kalboms, kurių kiti du nemoka arba supranta prasčiau. Kiekvienas yra nedidelis atsisiuntimas.";
+"By Telegram, Apache 2.0." = "Sukūrė „Telegram“, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Sukūrė „Telegram“. Maži kalbos modeliai kai kurioms kalboms ir juos vykdantis kodas. SayPill atsisiunčia tuos, kurių reikia jūsų kalboms. Jie naudoja „Silero VAD“ (MIT), kad pastebėtų, kada kas nors kalba.";

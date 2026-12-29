@@ -12,6 +12,9 @@ The parts below belong to their authors and keep their own licences.
   Downloaded by the app, not part of this code. An unchanged copy is in the models-1 release, and the parts only SayPill for iPhone and iPad uses are in models-2. https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 - Parakeet Ultra, by Moondream, based on Parakeet TDT 0.6B v3 by NVIDIA, converted to Core ML by FluidInference. CC BY 4.0.
   Downloaded by the app, not part of this code. An unchanged copy is in the models-1 release. https://huggingface.co/moondream/parakeet-ultra
+- TinyASR, by Telegram. Apache License 2.0. Its code is in TinySpeech/tinyasr, unchanged, and SayPill’s own part around it is in TinySpeech/src. https://github.com/dkaraush/tinyasr
+  The speech models for each language are downloaded by the app if someone speaks one of them, not part of this code. They were trained with YODAS v3 (CC BY 3.0). https://huggingface.co/TelegramMessenger/TinyASR
+  The download contains Silero VAD, by the Silero Team. MIT License. https://github.com/snakers4/silero-vad
 - Nemotron 3 Diarization, by NVIDIA, converted to Core ML by FluidInference. OpenMDW License Agreement 1.1, see Licenses/OpenMDW-1.1.txt.
   Only in SayPill for iPhone and iPad (from version 2.0), to tell speakers apart. Downloaded by the app only if someone chooses it, not part of this code. An unchanged copy is in the models-2 release. https://huggingface.co/nvidia/Nemotron-3-Diarization
 - Supertonic 3, by Supertone, converted to Core ML by FluidInference. BigScience Open RAIL-M License with use restrictions, see Licenses/OpenRAIL-M.txt.

@@ -27,6 +27,7 @@ struct ModelsPage: View {
                     }
                 }
             }
+            small
             Picker(selection: $settings.idleMinutes) {
                 Text("1 minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("Never").tag(0)
             } label: {
@@ -34,6 +35,26 @@ struct ModelsPage: View {
                 Text("SayPill uses about 600 MB of memory while it’s ready to listen. If you don’t dictate for a while, it frees that memory. It gets ready again when you start your next dictation.")
             }
         } header: { ModelsHeader(title: "Speech recognition", about: "Writes down what you say.", more: "SayPill chooses the speech model that fits your languages. You can also do that yourself.") }
+    }
+
+    /// The ones for the person's own languages come first. Nobody needs the others unless they say that they speak these languages.
+    @ViewBuilder private var small: some View {
+        let mine = SmallModels.packs(for: settings.spoken), others = SmallModels.all.filter { one in !mine.contains { $0.id == one.id } }
+        LabeledContent { EmptyView() } label: {
+            Text(verbatim: SmallModels.all[0].name)
+            Text("For languages that the other two don’t know or understand less well. Each one is a small download.")
+            Text(SmallModels.all[0].credit).font(.caption)
+        }
+        ForEach(mine, content: small)
+        Disclosure("More languages") { ForEach(others, content: small) }
+    }
+    private func small(_ model: SpeechModel) -> some View {
+        ModelRow(controller: controller, model: model, title: Self.list(model.languages.map(\.label)), about: [], isPart: true, canStop: !controller.missingSpeech.contains { $0.id == model.id }) { controller.getSpeech(model) } here: {
+            if controller.isInUse(model) { Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green) } else {
+                Trash(name: model.languages.map(\.label).joined(separator: ", ")) { controller.removeSpeech(model) }
+                if model.languages.contains(where: settings.spoken.contains) { Button("Use") { controller.use(model) } }
+            }
+        }
     }
 
     // MARK: Translating
@@ -121,6 +142,8 @@ private struct ModelRow<Here: View>: View {
     let model: SpeechModel
     var title: String?
     let about: [LocalizedStringResource]
+    /// One of several under the same name, which has the credit.
+    var isPart = false
     var canStop = true, stop: (() -> Void)?
     let load: () -> Void
     @ViewBuilder let here: Here
@@ -137,9 +160,9 @@ private struct ModelRow<Here: View>: View {
                 else { here }
             }.fixedSize()
         } label: {
-            Text(verbatim: title ?? model.name)
+            Text(verbatim: title ?? model.name).padding(.leading, isPart ? 14 : 0)
             ForEach(Array(about.enumerated()), id: \.offset) { Text($1) }
-            if model.id == Voice.model.id { VoiceRules() }  // their licence asks for it wherever they can be downloaded
+            if isPart {} else if model.id == Voice.model.id { VoiceRules() }  // their licence asks for it wherever they can be downloaded
             else if controller.isHere(model) { (Text(model.credit) + Text(verbatim: " " + Self.size(model))).font(.caption) } else { Text(model.credit).font(.caption) }
         }
     }

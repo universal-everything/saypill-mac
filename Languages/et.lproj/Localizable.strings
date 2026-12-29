@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Hoia all `%@`, vajuta `⇥ Tab`, kuni õige on valitud, ja lase lahti";
 "Just an emoji" = "Ainult emoji";
 "Let go of `%@`" = "Lase `%@` lahti";
+"New in SayPill %@…" = "Uut SayPilli versioonis %@…";
 "Opens the bar too" = "Avab samuti riba";
 "Shows the emojis you used last" = "Näitab viimati kasutatud emojisid";
 "Tap `%@` three times" = "Vajuta `%@` kolm korda";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "Mida SayPill vaatab";
 "What SayPill saves" = "Mida SayPill salvestab";
 "What this means" = "Mida see tähendab";
+"What’s New" = "Mis on uut";
+"What’s New…" = "Mis on uut…";
 "When SayPill goes online" = "Millal SayPill võrku läheb";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Kui tekst on aknast pikem, kerib SayPill ise edasi.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Kui hakkad dikteerima, vaatab SayPill sõnumeid aknas, kuhu kirjutad. Kui keel pole kindel, siis ta ei tõlgi.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Siia ilmuvad su dikteeringud.";
 "Your keyboard" = "Sinu klaviatuur";
 "Your screen, when it reads to you" = "Sinu ekraan, kui SayPill sulle ette loeb";
+"Your version" = "Sinu versioon";
 "Your voice and your text never leave it." = "Sinu hääl ja tekst ei lahku siit kunagi.";
 "Your voice is never saved" = "Sinu häält ei salvestata kunagi";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Sinu hääl muutub tekstiks siinsamas. SayPillis pole kontosid, jälgimist ega reklaame.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Dikteerimiseks ja ettelugemiseks.";
 "For special characters, use the left one." = "Erimärkide jaoks kasuta vasakut.";
 "MacBooks don’t have this key." = "MacBookidel seda klahvi pole.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Keeltele, mida ülejäänud kaks ei oska või mõistavad halvemini. Igaüks on väike allalaadimine.";
+"By Telegram, Apache 2.0." = "Autor: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Autor: Telegram. Väikesed kõnemudelid mõne keele jaoks ja kood, mis neid käitab. SayPill laadib alla need, mida sinu keeled vajavad. Need kasutavad Silero VAD-i (MIT), et märgata, millal keegi räägib.";

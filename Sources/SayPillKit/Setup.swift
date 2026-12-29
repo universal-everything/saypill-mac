@@ -34,7 +34,7 @@ public final class SetupModel: ObservableObject {
     /// What a page needs comes by itself. People only decide what nobody else can decide for them.
     private func arrived() {
         switch step {
-        case .languages: controller.loadSpeechModel()
+        case .languages: if !controller.missingSpeech.isEmpty { controller.settle() }  // also a small one next to a big one that is here
         case .reading:
             if !controller.settings.hasDecidedOnReading { controller.settings.readAloud = true }
             readInOwnLanguage()
@@ -71,7 +71,7 @@ public final class SetupModel: ObservableObject {
     }
     var canContinue: Bool {
         let model = controller.settings.model
-        return Self.canContinue(step, allowed: controller.allAllowed, installed: model.isInstalled, downloading: controller.downloads[model.id] != nil)
+        return Self.canContinue(step, allowed: controller.allAllowed, installed: controller.isHere(model), downloading: controller.downloads[model.id] != nil)
     }
 
     func next() {
@@ -573,7 +573,7 @@ struct ListenPicker: View {
     @ObservedObject var settings: Settings
     init(controller: DictationController) { self.controller = controller; settings = controller.settings }
     var body: some View {
-        let ready = settings.spoken.filter { one in SpeechModel.all.contains { controller.isHere($0) && $0.languages.contains(one) } }
+        let ready = settings.spoken.filter { one in SpeechModel.everything.contains { controller.isHere($0) && $0.languages.contains(one) } }
         if ready.count > 1 || settings.language != .auto {
             Picker("Spoken language", selection: Binding { settings.language } set: { controller.listen(for: $0) }) {
                 Text(SpokenLanguage.auto.label).tag(SpokenLanguage.auto)

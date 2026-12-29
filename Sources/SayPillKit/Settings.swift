@@ -40,6 +40,10 @@ public final class Settings: ObservableObject {
             if !model.languages.contains(language) { language = .auto }
         }
     }
+    /// Small speech models the person doesn't want, because they chose a big one for that language.
+    var smallOff: Set<String> { get { Set(store.stringArray(forKey: "smallOff") ?? []) } set { store.set(newValue.sorted(), forKey: "smallOff") } }
+    /// Older versions had no small ones. Whoever speaks one of their languages gets it once by itself.
+    var knowsSmall: Bool { get { store.bool(forKey: "knowsSmall") } set { store.set(newValue, forKey: "knowsSmall") } }
     @Published public var showBar: Bool { didSet { store.set(showBar, forKey: "showBar") } }
     /// Paragraphs, greeting and sign-off on their own lines.
     /// "Heart emoji" becomes an emoji.
@@ -121,6 +125,8 @@ public final class Settings: ObservableObject {
     }
     /// SayPill starts again from its settings, so they open again too.
     var openSettingsOnce: Bool { get { store.bool(forKey: "openSettingsOnce") } set { store.set(newValue, forKey: "openSettingsOnce") } }
+    /// The version whose news the menu no longer has to announce.
+    var seenNews: String? { get { store.string(forKey: "seenNews") } set { store.set(newValue, forKey: "seenNews") } }
     /// The settings opened once by themselves to show that the old access can go. It stays available there.
     var sawOldAccess: Bool { get { store.bool(forKey: "keptOldAccess") } set { store.set(newValue, forKey: "keptOldAccess") } }
 

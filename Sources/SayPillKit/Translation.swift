@@ -104,10 +104,10 @@ struct Translation: Sendable {
         if text.count < 60, isLatin(text), !rest.isEmpty, isLatin(rest), let found = find(text + " " + rest.prefix(300)) { return found }
         return find(text) ?? previous.flatMap { isLatin(text) == latin.contains(base($0)) ? $0 : nil } ?? "en"
     }
-    /// Apple's recognition doesn't know these languages and is sure that Estonian is Finnish. The translation would then be pure invention. Their letters give them away.
+    /// Apple's recognition doesn't know these languages and is sure that Estonian is Finnish and Serbian is Bulgarian. The translation would then be pure invention. Their letters give them away.
     static func unknownToApple(_ text: String) -> String? {
         let text = text.lowercased()
-        for (language, letters) in [("et", "õ"), ("lt", "ėįų"), ("lv", "ķļņģēī"), ("mt", "ħġċ")] {
+        for (language, letters) in [("et", "õ"), ("lt", "ėįų"), ("lv", "ķļņģēī"), ("mt", "ħġċ"), ("sr", "ђћ")] {
             let count = text.filter { letters.contains($0) }.count
             if language == "et" ? count > 0 && NLLanguageRecognizer.dominantLanguage(for: text) == .finnish : count > 1 { return language }  // Portuguese has õ too
         }

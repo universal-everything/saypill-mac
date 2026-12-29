@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Pridržite `%@`, pritiskajte `⇥ Tab`, dokler ni izbran pravi, in spustite";
 "Just an emoji" = "Samo emodži";
 "Let go of `%@`" = "Spustite `%@`";
+"New in SayPill %@…" = "Novo v SayPill %@…";
 "Opens the bar too" = "Tudi odpre vrstico";
 "Shows the emojis you used last" = "Pokaže nazadnje uporabljene emodžije";
 "Tap `%@` three times" = "Trikrat pritisnite `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "Kaj SayPill preverja";
 "What SayPill saves" = "Kaj SayPill shrani";
 "What this means" = "Kaj to pomeni";
+"What’s New" = "Kaj je novega";
+"What’s New…" = "Kaj je novega…";
 "When SayPill goes online" = "Kdaj se SayPill poveže z internetom";
 "When a text is longer than the window, SayPill scrolls on by itself." = "Ko je besedilo daljše od okna, se SayPill sam pomakne naprej.";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "Ko začnete narekovati, SayPill pogleda sporočila v oknu, v katero pišete. Če jezik ni zanesljiv, ne prevaja.";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "Tu se bodo prikazali vaši nareki.";
 "Your keyboard" = "Vaša tipkovnica";
 "Your screen, when it reads to you" = "Vaš zaslon, ko vam bere";
+"Your version" = "Vaša različica";
 "Your voice and your text never leave it." = "Vaš glas in besedilo ga nikoli ne zapustita.";
 "Your voice is never saved" = "Vaš glas se nikoli ne shrani";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "Vaš glas se pretvori v besedilo kar tukaj. SayPill nima računov, sledenja in oglasov.";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "Za narekovanje in Glasno branje.";
 "For special characters, use the left one." = "Za posebne znake uporabite levo.";
 "MacBooks don’t have this key." = "MacBooki te tipke nimajo.";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "Za jezike, ki jih druga dva ne poznata ali jih slabše razumeta. Vsak je majhen prenos.";
+"By Telegram, Apache 2.0." = "Avtor: Telegram, Apache 2.0.";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "Avtor: Telegram. Majhni govorni modeli za nekatere jezike in koda, ki jih izvaja. SayPill prenese tiste, ki jih potrebujejo vaši jeziki. Uporabljajo Silero VAD (MIT), da opazijo, kdaj nekdo govori.";

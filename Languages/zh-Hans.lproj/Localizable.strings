@@ -77,6 +77,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "按住 `%@`，连按 `⇥ Tab` 选到想要的，然后松开";
 "Just an emoji" = "只输入表情符号";
 "Let go of `%@`" = "松开 `%@`";
+"New in SayPill %@…" = "SayPill %@ 的新功能…";
 "Opens the bar too" = "也可以打开表情栏";
 "Shows the emojis you used last" = "显示最近使用的表情符号";
 "Tap `%@` three times" = "按三下 `%@`";
@@ -344,6 +345,8 @@
 "What SayPill looks at" = "SayPill 会查看什么";
 "What SayPill saves" = "SayPill 存储的内容";
 "What this means" = "这意味着什么";
+"What’s New" = "新功能";
+"What’s New…" = "新功能…";
 "When SayPill goes online" = "SayPill 何时联网";
 "When a text is longer than the window, SayPill scrolls on by itself." = "文字超出窗口时，SayPill 会自动向下滚动。";
 "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate." = "你开始听写时，SayPill 会查看你正在输入的窗口中的消息。如果不确定是哪种语言，就不会翻译。";
@@ -370,6 +373,7 @@
 "Your dictations will appear here." = "你的听写会显示在这里。";
 "Your keyboard" = "你的键盘";
 "Your screen, when it reads to you" = "朗读时的屏幕";
+"Your version" = "你的版本";
 "Your voice and your text never leave it." = "你的语音和文字绝不会离开这台 Mac。";
 "Your voice is never saved" = "绝不存储你的语音";
 "Your voice is turned into text right here. SayPill has no accounts, no tracking and no ads." = "你的语音就在这里转成文字。SayPill 没有账户、没有跟踪、没有广告。";
@@ -493,3 +497,6 @@
 "For dictating and for Read Screen." = "用于听写和“朗读”。";
 "For special characters, use the left one." = "输入特殊字符请用左边的键。";
 "MacBooks don’t have this key." = "MacBook 没有这个键。";
+"For languages that the other two don’t know or understand less well. Each one is a small download." = "适用于另外两个模型不支持或识别较差的语言。每个的下载都很小。";
+"By Telegram, Apache 2.0." = "由 Telegram 提供，Apache 2.0。";
+"By Telegram. Small speech models for some languages, and the code that runs them. SayPill downloads the ones your languages need. They use Silero VAD (MIT) to notice when someone speaks." = "由 Telegram 提供。适用于部分语言的小型语音模型，以及运行它们的代码。SayPill 只下载你的语言需要的模型。它们使用 Silero VAD（MIT）来判断是否有人在说话。";

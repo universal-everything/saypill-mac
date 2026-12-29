@@ -1,3 +1,6 @@
+- **Seven more languages to dictate in:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish. That makes 37. Say that you speak one of them, and SayPill gets what it needs, one small download each.
+- **Fewer mistakes in five languages:** Bulgarian, Estonian, Latvian, Lithuanian and Slovenian also get a small download of their own now, by itself.
+- **What’s new:** see what changed in each version, in the settings under General and About. After an update, the menu shows it once.
 - **Just an emoji:** hold Fn and tap Tab. Instead of the pill you see the 12 emojis you used last. Keep tapping Tab until you have the right one, then let go of Fn, and it’s written. If you let go right after the first Tab, the bar stays open: choose with Tab or the arrow keys and press Return, or click one. Three quick taps on your main key open it too, and so does the new keyboard button below the pill. If your main key is Command or Control, use the three taps.
 - **SayPill asks for your languages:** say which ones you speak and which ones you often translate into, and SayPill gets what it needs for them by itself. You can also mix languages that needed two different speech models before, such as Japanese and Swedish.
 - **A new setup:** big, clear steps, and you can try everything right there: dictating, answering in another language, and reading aloud.
