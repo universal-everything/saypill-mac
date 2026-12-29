@@ -81,6 +81,21 @@ struct SpokenEmojiTests {
         }
         #expect(SpokenEmoji.guide("mk").short.first?.names.first == SpokenEmoji.guide("en").short.first?.names.first)
     }
+    /// German joins the word to the name, speech models misspell it, and people also say it after names that don't need it.
+    @Test(arguments: [("de", "Bis morgen, Herzemoji.", "Bis morgen ❤️"), ("de", "Ich liebe dich Herzemoji bis später", "Ich liebe dich ❤️ bis später"), ("de", "Ich schicke dir ein Herzemoje.", "Ich schicke dir ein ❤️."), ("de", "Guten Morgen Sonnenemochi", "Guten Morgen ☀️"),
+                      ("de", "Danke dir, Kuss Emotji.", "Danke dir 😘"), ("de", "Oh nein, lach Emoji.", "Oh nein 😂"), ("de", "Heulemoji", "😭"), ("de", "Haha Emoji.", "😂"), ("de", "Haha, Emoji.", "😂"), ("de", "Haha Emoji Herz Emoji.", "😂❤️"), ("de", "LOL-Emoji", "🤣"),
+                      ("en", "See you, heartemoji.", "See you ❤️"), ("en", "haha emoji", "😂"), ("en", "lolemoji", "🤣"), ("ja", "ははは絵文字。", "😂"), ("ko", "ㅋㅋㅋ이모지。", "😂"), ("zh", "哈哈表情。", "😂"),
+                      ("de", "Haha, Emoji finde ich gut.", "😂 Emoji finde ich gut."), ("de", "Mein Lieblingsemoji ist neu.", "Mein Lieblingsemoji ist neu."), ("de", "Ich esse Mochi.", "Ich esse Mochi."), ("de", "Das Erz ist schwer.", "Das Erz ist schwer."), ("de", "Ich muss lachen.", "Ich muss lachen."), ("de", "Herz Emojis", "Herz Emojis")])
+    func theWordAfterAnyName(_ code: String, _ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: [code]) == written) }
+    /// Every name of every language, with the word after it, apart and joined. All in one text: one by one takes half a minute.
+    @Test(arguments: SpokenEmoji.names.keys.sorted()) func everyNameTakesTheWord(_ code: String) {
+        let words = ["ja": ["絵文字"], "zh": ["表情"], "ko": ["이모지"]][code] ?? [" Emoji", "emoji", "-Emoji"], names = SpokenEmoji.entries(code).filter { !$0.isMisheard }
+        for word in words {
+            let said = names.map { "Xyz \($0.name)\(word) xyz." }, written = SpokenEmoji.apply(to: said.joined(separator: "\n"), languages: [code]).components(separatedBy: "\n")
+            #expect(written.count == names.count)
+            for (one, line) in zip(names, written) { #expect(line == "Xyz \(one.emoji) xyz.", "\(code): \(one.name)\(word)") }
+        }
+    }
     @Test func theirOwnWordsWin() { #expect(SpokenEmoji.apply(to: "Bis morgen, Stern.", languages: ["de"], keep: ["Stern"]) == "Bis morgen, Stern.") }
     @Test func isFast() {
         let long = String(repeating: "Ich komme morgen etwas später, weil mein Zug ausfällt. ", count: 200); _ = SpokenEmoji.apply(to: long, languages: ["de", "fr"])
