@@ -84,7 +84,7 @@ struct ReadAloudSections: View {
             // Their own languages are in view, the others one click away.
             let mine = Set(settings.spoken.map(\.rawValue) + [settings.translateTo].compactMap { $0 }), others = own.filter { !mine.contains($0) }
             ForEach(own.filter(mine.contains), id: \.self, content: choice)
-            if !others.isEmpty { DisclosureGroup("More languages") { ForEach(others, id: \.self, content: choice) } }
+            if !others.isEmpty { Disclosure("More languages") { ForEach(others, id: \.self, content: choice) } }
             speed()
         }
     }

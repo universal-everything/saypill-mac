@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Απομένουν περίπου %@. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το SayPill.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Κυρίως στην καθημερινή γλώσσα. Χρησιμοποιεί περίπου 2,3 GB μνήμης όσο μεταφράζει.";
 "Add a language" = "Προσθήκη γλώσσας";
-"Advanced" = "Προηγμένα";
+"Language Models" = "Γλωσσικά μοντέλα";
 "By using them, you accept the [rules for their use](voices:rules)." = "Όταν τις χρησιμοποιείτε, αποδέχεστε τους [κανόνες χρήσης τους](voices:rules).";
 "Choose…" = "Επιλογή…";
 "Comes from Apple. Uses little memory." = "Από την Apple. Χρησιμοποιεί λίγη μνήμη.";

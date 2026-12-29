@@ -1,6 +1,6 @@
 - **SayPill asks for your languages:** say which ones you speak and which ones you often translate into, and SayPill gets what it needs for them by itself. You can also mix languages that needed two different speech models before, such as Japanese and Swedish.
 - **A new setup:** big, clear steps, and you can try everything right there: dictating, answering in another language, and reading aloud.
-- **New settings:** a page each for Languages, Dictation, Translation, Read Screen and Permissions, with small films that show what to press. If something is missing, it’s at the top.
+- **New settings:** a page each for Languages, Dictation, Translation, Read Screen, Language Models and Permissions, with small films that show what to press. If something is missing, it’s at the top.
 - **11 more languages to translate into:** Bulgarian, Croatian, Czech, Estonian, Greek, Hungarian, Latvian, Lithuanian, Romanian, Slovak and Slovenian. They need one download of 2.1 GB together, and SayPill only loads it when you choose one of them. Needs macOS 26 and a Mac with Apple silicon.
 - **Right times in translations:** “halb vier” is 3:30, not 4:30. That was wrong from German, Dutch, Swedish, Russian and many other languages.
 - Downloads go on where they stopped, also after a restart.

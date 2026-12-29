@@ -873,8 +873,8 @@ public enum DevTools {
         // The languages: one, two with a model on its way, and a failed download.
         try save(VStack(spacing: 0) {
             ForEach(0..<3) { n in
-                Form { LanguagesPage(controller: { let c = DictationController(settings: settings); c.isHere = { $0.id == "nano" }; if n > 0 { c.speak([.de, .hu]) }; if n == 1 { c.downloads[SpeechModel.all[1].id] = 0.4 }; if n == 2 { c.downloadProblem = String(localized: "The speech model is missing") }; return c }(), advanced: n == 0) }
-                    .formStyle(.grouped).frame(width: 580, height: n == 0 ? 1050 : 620)
+                Form { LanguagesPage(controller: { let c = DictationController(settings: settings); c.isHere = { $0.id == "nano" }; if n > 0 { c.speak([.de, .hu]) }; if n == 1 { c.downloads[SpeechModel.all[1].id] = 0.4 }; if n == 2 { c.downloadProblem = String(localized: "The speech model is missing") }; return c }()) }
+                    .formStyle(.grouped).frame(width: 580, height: 620)
             }
         }, folder.appendingPathComponent("spoken-language.png"))
         Film.standsStill = true

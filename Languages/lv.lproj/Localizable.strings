@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Atlikušas aptuveni %@. Varat turpināt lietot SayPill.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Īpaši ikdienas valodā. Tulkojot izmanto aptuveni 2,3 GB atmiņas.";
 "Add a language" = "Pievienot valodu";
-"Advanced" = "Papildu";
+"Language Models" = "Valodu modeļi";
 "By using them, you accept the [rules for their use](voices:rules)." = "Lietojot tās, jūs piekrītat [lietošanas noteikumiem](voices:rules).";
 "Choose…" = "Izvēlēties…";
 "Comes from Apple. Uses little memory." = "No Apple. Izmanto maz atmiņas.";

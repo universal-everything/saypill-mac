@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Còn khoảng %@. Bạn vẫn có thể dùng SayPill.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Nhất là với ngôn ngữ đời thường. Dùng khoảng 2,3 GB bộ nhớ trong khi dịch.";
 "Add a language" = "Thêm ngôn ngữ";
-"Advanced" = "Nâng cao";
+"Language Models" = "Mô hình ngôn ngữ";
 "By using them, you accept the [rules for their use](voices:rules)." = "Khi sử dụng, bạn chấp nhận [quy tắc sử dụng](voices:rules).";
 "Choose…" = "Chọn…";
 "Comes from Apple. Uses little memory." = "Của Apple. Dùng ít bộ nhớ.";

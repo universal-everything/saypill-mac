@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Ungefär %@ kvar. Du kan använda SayPill under tiden.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Särskilt i vardagligt språk. Använder ungefär 2,3 GB minne medan den översätter.";
 "Add a language" = "Lägg till ett språk";
-"Advanced" = "Avancerat";
+"Language Models" = "Språkmodeller";
 "By using them, you accept the [rules for their use](voices:rules)." = "När du använder dem godkänner du [reglerna för hur de får användas](voices:rules).";
 "Choose…" = "Välj…";
 "Comes from Apple. Uses little memory." = "Kommer från Apple. Använder lite minne.";

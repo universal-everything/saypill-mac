@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Zbývá asi %@. SayPill můžete používat dál.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Hlavně v běžné řeči. Při překladu využívá asi 2,3 GB paměti.";
 "Add a language" = "Přidat jazyk";
-"Advanced" = "Pokročilé";
+"Language Models" = "Jazykové modely";
 "By using them, you accept the [rules for their use](voices:rules)." = "Používáním přijímáte [pravidla jejich používání](voices:rules).";
 "Choose…" = "Vybrat…";
 "Comes from Apple. Uses little memory." = "Pochází od Applu. Využívá málo paměti.";

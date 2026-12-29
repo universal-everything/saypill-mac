@@ -5,8 +5,8 @@ struct LanguagesPage: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
     @ObservedObject var languages: Languages
-    @State private var advanced: Bool
-    init(controller: DictationController, advanced: Bool = false) { self.controller = controller; settings = controller.settings; languages = controller.languages; _advanced = State(initialValue: advanced) }
+    let open: (SettingsView.Page) -> Void
+    init(controller: DictationController, open: @escaping (SettingsView.Page) -> Void = { _ in }) { self.controller = controller; settings = controller.settings; languages = controller.languages; self.open = open }
 
     var body: some View {
         Section {
@@ -20,7 +20,7 @@ struct LanguagesPage: View {
             } header: { Text("Which languages do you want to translate into?") } footer: { note("Up to three. They come first when you choose a language in the pill. All others stay one click away.") }
         }
         Section { works; Loading(controller: controller) } header: { Text("What works in your languages") }
-        Section { DisclosureGroup("Advanced", isExpanded: $advanced) { models } }
+        Section { LabeledContent { Button(SettingsView.Page.models.label + "…") { open(.models) } } label: { Text("SayPill chooses the speech model that fits your languages. You can also do that yourself.") } }
     }
     private func note(_ text: LocalizedStringResource) -> some View { Text(text).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading) }
 
@@ -71,31 +71,40 @@ struct LanguagesPage: View {
         case .no: Text("Not yet").font(.caption).foregroundStyle(.secondary)
         }
     }
+}
 
-    // MARK: Advanced
-    @ViewBuilder private var models: some View {
-        Text("SayPill chooses the speech model that fits your languages. You can also do that yourself.").font(.callout).foregroundStyle(.secondary)
-        ForEach(SpeechModel.all) { model in
-            LabeledContent {
-                if let progress = controller.downloads[model.id] {
-                    ProgressView(value: progress).frame(width: 110)
-                } else if !controller.isHere(model) {
-                    Button("Download \(model.megabytes) MB") { controller.getSpeech(model) }
-                } else if controller.isInUse(model) {
-                    Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                } else {
-                    HStack {
-                        Button { controller.removeSpeech(model) } label: { Image(systemName: "trash") }.help("Remove").accessibilityLabel("Remove")
-                        Button("Use") { controller.use(model) }
+/// For people who want to choose the speech model themselves.
+struct ModelsPage: View {
+    @ObservedObject var controller: DictationController
+    @ObservedObject var settings: Settings
+    init(controller: DictationController) { self.controller = controller; settings = controller.settings }
+
+    var body: some View {
+        Section {
+            ForEach(SpeechModel.all) { model in
+                LabeledContent {
+                    if let progress = controller.downloads[model.id] {
+                        ProgressView(value: progress).frame(width: 110)
+                    } else if !controller.isHere(model) {
+                        Button("Download \(model.megabytes) MB") { controller.getSpeech(model) }
+                    } else if controller.isInUse(model) {
+                        Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    } else {
+                        HStack {
+                            Button { controller.removeSpeech(model) } label: { Image(systemName: "trash") }.help("Remove").accessibilityLabel("Remove")
+                            Button("Use") { controller.use(model) }
+                        }
                     }
-                }
-            } label: { Text(model.name); Text(model.about()); Text(model.languageNames); Text(model.credit).font(.caption).foregroundStyle(.secondary) }
+                } label: { Text(model.name); Text(model.about()); Text(model.languageNames); Text(model.credit).font(.caption).foregroundStyle(.secondary) }
+            }
         }
-        Picker(selection: $settings.idleMinutes) {
-            Text("1 minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("Never").tag(0)
-        } label: {
-            Text("Free up memory after")
-            Text("SayPill uses about 600 MB of memory while it’s ready to listen. If you don’t dictate for a while, it frees that memory. It gets ready again when you start your next dictation.")
+        Section {
+            Picker(selection: $settings.idleMinutes) {
+                Text("1 minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("Never").tag(0)
+            } label: {
+                Text("Free up memory after")
+                Text("SayPill uses about 600 MB of memory while it’s ready to listen. If you don’t dictate for a while, it frees that memory. It gets ready again when you start your next dictation.")
+            }
         }
     }
 }

@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Jäänud on umbes %@. Võid SayPilli edasi kasutada.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Eriti argikeeles. Kasutab tõlkimise ajal umbes 2,3 GB mälu.";
 "Add a language" = "Lisa keel";
-"Advanced" = "Täpsemad seaded";
+"Language Models" = "Keelemudelid";
 "By using them, you accept the [rules for their use](voices:rules)." = "Neid kasutades nõustud [kasutusreeglitega](voices:rules).";
 "Choose…" = "Vali…";
 "Comes from Apple. Uses little memory." = "Pärineb Apple’ilt. Kasutab vähe mälu.";

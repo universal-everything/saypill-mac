@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Noin %@ jäljellä. Voit jatkaa SayPillin käyttöä.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Etenkin arkikielessä. Käyttää kääntäessään noin 2,3 Gt muistia.";
 "Add a language" = "Lisää kieli";
-"Advanced" = "Lisäasetukset";
+"Language Models" = "Kielimallit";
 "By using them, you accept the [rules for their use](voices:rules)." = "Käyttämällä niitä hyväksyt niiden [käyttösäännöt](voices:rules).";
 "Choose…" = "Valitse…";
 "Comes from Apple. Uses little memory." = "Tulee Applelta. Käyttää vähän muistia.";

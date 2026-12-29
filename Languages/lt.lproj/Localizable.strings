@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Liko apie %@. SayPill galite naudoti toliau.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Ypač kasdienėje kalboje. Versdamas naudoja apie 2,3 GB atminties.";
 "Add a language" = "Pridėti kalbą";
-"Advanced" = "Papildoma";
+"Language Models" = "Kalbos modeliai";
 "By using them, you accept the [rules for their use](voices:rules)." = "Naudodami juos sutinkate su [naudojimo taisyklėmis](voices:rules).";
 "Choose…" = "Pasirinkti…";
 "Comes from Apple. Uses little memory." = "„Apple“ vertimas. Naudoja mažai atminties.";

@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "大约还剩 %@。你可以继续使用 SayPill。";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "尤其适合日常用语。翻译时约占用 2.3 GB 内存。";
 "Add a language" = "添加语言";
-"Advanced" = "高级";
+"Language Models" = "语言模型";
 "By using them, you accept the [rules for their use](voices:rules)." = "使用即表示你接受[使用规则](voices:rules)。";
 "Choose…" = "选择…";
 "Comes from Apple. Uses little memory." = "由 Apple 提供，占用内存少。";

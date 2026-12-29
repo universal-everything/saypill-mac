@@ -7,18 +7,18 @@ import SwiftUI
 }
 
 public struct SettingsView: View {
-    public enum Page: String, CaseIterable { case general = "General", languages = "Languages", dictation = "Dictation", translation = "Translation", reading = "Read Screen", dictionary = "Dictionary", emojis = "Emojis", history = "History", permissions = "Permissions", privacy = "Privacy", about = "About"
+    public enum Page: String, CaseIterable { case general = "General", languages = "Languages", dictation = "Dictation", translation = "Translation", reading = "Read Screen", dictionary = "Dictionary", emojis = "Emojis", history = "History", models = "Language Models", permissions = "Permissions", privacy = "Privacy", about = "About"
         var label: String {
             switch self {
             case .general: return String(localized: "General"); case .languages: return String(localized: "Languages"); case .dictation: return String(localized: "Dictation"); case .translation: return String(localized: "Translation")
             case .reading: return String(localized: "Read Screen"); case .dictionary: return String(localized: "Dictionary"); case .emojis: return String(localized: "Emojis"); case .history: return String(localized: "History")
-            case .permissions: return String(localized: "Permissions"); case .privacy: return String(localized: "Privacy"); case .about: return String(localized: "About")
+            case .models: return String(localized: "Language Models"); case .permissions: return String(localized: "Permissions"); case .privacy: return String(localized: "Privacy"); case .about: return String(localized: "About")
             }
         }
         var icon: String {
             switch self {
             case .general: return "gearshape"; case .languages: return "globe"; case .dictation: return "mic"; case .translation: return "character.bubble"; case .reading: return "speaker.wave.2"
-            case .dictionary: return "character.book.closed"; case .emojis: return "face.smiling"; case .history: return "clock"; case .permissions: return "checkmark.shield"; case .privacy: return "lock"; case .about: return "info.circle"
+            case .dictionary: return "character.book.closed"; case .emojis: return "face.smiling"; case .history: return "clock"; case .models: return "cpu"; case .permissions: return "checkmark.shield"; case .privacy: return "lock"; case .about: return "info.circle"
             }
         }
         /// One sentence below the title. Some pages explain themselves.
@@ -28,11 +28,12 @@ public struct SettingsView: View {
             case .dictation: "Talk instead of typing, in any app."
             case .translation: "SayPill translates in two ways, both on this Mac."
             case .reading: "Point at any text, and SayPill reads it aloud."
+            case .models: "SayPill chooses the speech model that fits your languages. You can also do that yourself."
             case .permissions: "Your Mac asks you once for each of these."
             default: nil
             }
         }
-        static let groups: [(title: String?, pages: [Page])] = [(nil, [.general, .languages]), (String(localized: "Use SayPill"), [.dictation, .translation, .reading]), (String(localized: "Your words"), [.dictionary, .emojis, .history]), ("SayPill", [.permissions, .privacy, .about])]
+        static let groups: [(title: String?, pages: [Page])] = [(nil, [.general, .languages]), (String(localized: "Use SayPill"), [.dictation, .translation, .reading]), (String(localized: "Your words"), [.dictionary, .emojis, .history]), ("SayPill", [.models, .permissions, .privacy, .about])]
     }
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
@@ -123,13 +124,14 @@ public struct SettingsView: View {
             }.padding(.horizontal, 22).padding(.top, 16).padding(.bottom, 2)
             switch place.page {
             case .general: general
-            case .languages: form { LanguagesPage(controller: controller) }
+            case .languages: form { LanguagesPage(controller: controller) { place.page = $0 } }
             case .dictation: form { if !controller.allAllowed { missing }; DictationPage(controller: controller) { place.page = $0 } }
             case .translation: form { TranslationPage(controller: controller) }
             case .reading: form { ReadAloudSections(controller: controller) { place.page = $0 } }
             case .dictionary: dictionary
             case .emojis: EmojisView(settings: settings)
             case .history: history
+            case .models: form { ModelsPage(controller: controller) }
             case .permissions: form { PermissionsPage(controller: controller) }
             case .privacy: PrivacyView()
             case .about: AboutView()

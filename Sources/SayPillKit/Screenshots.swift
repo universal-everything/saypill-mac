@@ -98,7 +98,7 @@ public enum Screenshots {
                 return window("SayPill", size: size, before: { c.micAllowed = true; c.keysAllowed = !isNew; c.inputAdded = !isNew; c.screenAllowed = !isNew; c.fullAccess = false; c.fnUse = .nothing }) { SettingsView(controller: c, page: page, height: size.height, isPicture: !isNew) }
             }
             try save(backdrop { picture(shot(SettingsView.size)) }, folder.appendingPathComponent("\(name)-\(language)\(state).png"))
-            if [.languages, .dictation, .translation, .reading, .permissions].contains(page) { try save(picture(shot(CGSize(width: SettingsView.size.width, height: 1500))), folder.appendingPathComponent("\(name)-\(language)\(state)-all.png")) }
+            if [.languages, .dictation, .translation, .reading, .models, .permissions].contains(page) { try save(picture(shot(CGSize(width: SettingsView.size.width, height: 1500))), folder.appendingPathComponent("\(name)-\(language)\(state)-all.png")) }
         }
         if page == .emojis { try save(picture(window("SayPill", size: CGSize(width: 640, height: 2500)) { EmojisView(settings: settings) }).padding(30).background(Color(white: 0.9)), folder.appendingPathComponent("\(name)-\(language)-all.png")) }
     }

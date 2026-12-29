@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "Még körülbelül %@. Közben is használhatja a SayPillt.";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Főleg hétköznapi nyelven. Fordítás közben körülbelül 2,3 GB memóriát használ.";
 "Add a language" = "Nyelv hozzáadása";
-"Advanced" = "Haladó";
+"Language Models" = "Nyelvi modellek";
 "By using them, you accept the [rules for their use](voices:rules)." = "A használatukkal elfogadja a [használati szabályokat](voices:rules).";
 "Choose…" = "Kiválasztás…";
 "Comes from Apple. Uses little memory." = "Az Apple-től származik. Kevés memóriát használ.";

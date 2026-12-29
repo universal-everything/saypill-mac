@@ -365,7 +365,7 @@
 "About %@ left. You can go on using SayPill." = "残り約%@。SayPillはそのまま使えます。";
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "特に日常的な言葉づかいに向いています。翻訳中は約2.3 GBのメモリを使います。";
 "Add a language" = "言語を追加";
-"Advanced" = "詳細";
+"Language Models" = "言語モデル";
 "By using them, you accept the [rules for their use](voices:rules)." = "使用すると、[使用ルール](voices:rules)に同意したことになります。";
 "Choose…" = "選択…";
 "Comes from Apple. Uses little memory." = "Appleの翻訳機能です。メモリはあまり使いません。";
