@@ -3,13 +3,16 @@ import SwiftUI
 import Translation
 
 /// Whether this Mac can translate from one language into another right now.
-enum LanguageState: Sendable { case ready, missing, impossible }
+/// `big`: only the bigger model can, and it isn't here yet.
+enum LanguageState: Sendable { case ready, missing, big, impossible }
 
 /// Translates on this Mac. Behind a protocol, so that another translator could take Apple's place, and for tests.
 protocol Translator: Sendable {
     /// Languages it can translate into, such as "de".
     func targets() async -> Set<String>
     func state(from: String, to: String) async -> LanguageState
+    /// Languages that only a bigger download brings.
+    func needsBig() async -> Set<String>
     func translate(_ text: String, from: String, to: String) async throws -> String
     /// Someone is about to translate, so get ready, and stay so until they let go.
     func hold(_ user: String) async
@@ -17,6 +20,7 @@ protocol Translator: Sendable {
 }
 extension Translator {
     func hold(_ user: String) async {}
+    func needsBig() async -> Set<String> { [] }
     func release(_ user: String) async {}
 }
 
@@ -62,7 +66,7 @@ enum ReadingPlan: Equatable {
         switch state {
         case .ready: return .translate(from: found)
         case .missing: return declined ? original : .missing(found)
-        case .impossible: return original
+        case .big, .impossible: return original
         }
     }
 }
@@ -137,6 +141,8 @@ struct Translation: Sendable {
     @Published private(set) var writable: [String] = []
     /// Not on this Mac yet.
     @Published private(set) var missing: [String] = []
+    /// Only the bigger model knows these, and it has to be downloaded first.
+    @Published private(set) var needsBig: Set<String> = []
     /// A text in one of these was waiting to be read.
     @Published private(set) var wanted: Set<String> = []
     /// The language that macOS is being asked to download.
@@ -153,6 +159,8 @@ struct Translation: Sendable {
         if targets != speakable { targets = speakable }
         let sorted = all.sorted(by: order)
         if writable != sorted { writable = sorted }
+        let big = await translator.needsBig()
+        if needsBig != big { needsBig = big }
         var absent: [String] = []
         if let target { for language in all where language != target { if await translator.state(from: language, to: target) == .missing { absent.append(language) } } }
         guard !Task.isCancelled else { return }
@@ -161,6 +169,12 @@ struct Translation: Sendable {
         wanted = wanted.filter { absent.contains(Translation.base($0)) }
     }
     func want(_ language: String) { wanted.insert(language); let code = Translation.base(language); if !missing.contains(code) { missing.append(code) } }
+    /// Someone just chose this language. macOS downloads one only after asking, so it asks right away for the one people need most: their own other language, or English. The others follow when a text needs them.
+    func askForUsual(target: String?, own: [String] = Translation.ownLanguages) async {
+        guard let target else { return }
+        await refresh(target: target)
+        if asking == nil { asking = (own.map(Translation.base) + ["en"]).first { $0 != target && missing.contains($0) } }
+    }
     /// The user's own languages first, because most people want one of them.
     func suggested(_ preferred: [String] = Translation.ownLanguages) -> [String] {
         preferred.map(Translation.base).reduce(into: []) { if targets.contains($1), !$0.contains($1) { $0.append($1) } }

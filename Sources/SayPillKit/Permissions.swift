@@ -10,12 +10,8 @@ import ScreenCaptureKit
 enum Permissions {
     /// Input Monitoring. Without it, macOS doesn't even report Fn.
     static var keys: Bool { IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted }
-    /// macOS asks only once. After that, its page in System Settings is the only way.
-    @MainActor static func askForKeys() {
-        let firstTime = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeUnknown
-        _ = CGRequestListenEventAccess()  // also puts SayPill in the list there
-        if !firstTime { openSystemSettings("com.apple.preference.security?Privacy_ListenEvent") }
-    }
+    /// macOS asks only once. After that, its page in System Settings is the only way (see Asking).
+    static func askForKeys() { _ = CGRequestListenEventAccess() }  // also puts SayPill in the list there
 
     /// Takes away one of SayPill's own permissions, by the names macOS uses. The Allow button can ask for it again.
     /// Returns whether macOS did it. A running app can keep a permission until it starts again.
@@ -43,14 +39,7 @@ enum Permissions {
         if one.domain == SCStreamErrorDomain, one.code == SCStreamError.userDeclined.rawValue { return ScreenNotAllowed() }
         return ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now"))
     }
-    /// macOS asks only once, like for the keys.
-    @MainActor static func askForScreen() {
-        // Still allowed as far as this running app knows, but someone turned it off meanwhile: macOS doesn't ask then either.
-        let asked = UserDefaults.standard.bool(forKey: "askedForScreen") || screen
-        UserDefaults.standard.set(true, forKey: "askedForScreen")
-        _ = CGRequestScreenCaptureAccess()
-        if asked { openSystemSettings("com.apple.preference.security?Privacy_ScreenCapture") }
-    }
+    static func askForScreen() { _ = CGRequestScreenCaptureAccess() }
 
     static var allApps: Bool { check(ask: false) }
     /// macOS shows its question. The answer arrives later, so this returns nothing.

@@ -13,6 +13,9 @@ enum BetterTranslation {
                                    megabytes: 2077, credit: "By the Index team of Bilibili, Apache 2.0.", languages: [], hasCopy: false,
                                    load: { _ in throw ModelDownloader.Failure(errorDescription: "This model can’t listen.") })
     static let key = "betterTranslation"
+    /// "2.1 GB", in the language SayPill is shown in.
+    static var size: String { Self.size() }
+    static func size(_ locale: Locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")) -> String { "\((Double(model.megabytes) / 1000).formatted(.number.precision(.fractionLength(1)).locale(locale))) GB" }
     /// Intel Macs are too slow for it.
     static var isPossible: Bool {
         #if arch(arm64)
@@ -21,6 +24,10 @@ enum BetterTranslation {
         false
         #endif
     }
+    /// Apple doesn't know these, but SayPill understands them and can say them. They need this model. (It knows even more, but nobody has tried those.)
+    static let extra: Set<String> = ["bg", "cs", "el", "et", "hr", "hu", "lt", "lv", "ro", "sk", "sl"]
+    static var isHere: Bool { isPossible && model.isInstalled }
+    /// For all languages, also those that Apple knows.
     static var isOn: Bool { isPossible && UserDefaults.standard.bool(forKey: key) && model.isInstalled }
 
     /// Its instructions are in Chinese, so the languages are too. A language that isn't here goes to Apple.
@@ -42,15 +49,25 @@ enum BetterTranslation {
     }
 }
 
-/// The better model where it can, Apple's otherwise and whenever something goes wrong. A dictation must never wait for a broken download.
+/// Apple's translator, and the bigger model for the languages that Apple doesn't know, or for all of them if the person wants that. Apple steps in whenever something goes wrong. A dictation must never wait for a broken download.
 struct ChosenTranslator: Translator {
     let apple: any Translator, better: any TranslationEngine
     var isOn: @Sendable () -> Bool = { BetterTranslation.isOn }
+    var isHere: @Sendable () -> Bool = { BetterTranslation.isHere }, isPossible = BetterTranslation.isPossible
 
-    func targets() async -> Set<String> { await apple.targets() }
-    func state(from: String, to: String) async -> LanguageState { isOn() && knows(from, to) ? .ready : await apple.state(from: from, to: to) }
+    func targets() async -> Set<String> { await apple.targets().union(isPossible ? BetterTranslation.extra : []) }
+    func needsBig() async -> Set<String> { isPossible && !isHere() ? BetterTranslation.extra.subtracting(await apple.targets()) : [] }
+    func state(from: String, to: String) async -> LanguageState {
+        if isOn(), knows(from, to) { return .ready }
+        let state = await apple.state(from: from, to: to)
+        guard state == .impossible, isPossible, knows(from, to), Translation.base(from) != Translation.base(to) else { return state }
+        return isHere() ? .ready : .big
+    }
+    /// The bigger model translates this.
+    private func isBig(_ from: String, _ to: String) async -> Bool { isOn() ? true : isHere() ? await apple.state(from: from, to: to) == .impossible : false }
     func translate(_ text: String, from: String, to: String) async throws -> String {
-        if isOn(), let source = BetterTranslation.name(from), let target = BetterTranslation.name(to) {
+        let text = SpokenTimes.digits(text, language: from)
+        if await isBig(from, to), let source = BetterTranslation.name(from), let target = BetterTranslation.name(to) {
             do { return try await better.translate(text, from: source, to: target) } catch {
                 try Task.checkCancellation()
                 Logger(subsystem: "io.universaleverything.saypill", category: "translation").error("better translation failed: \(String(describing: error), privacy: .public)")

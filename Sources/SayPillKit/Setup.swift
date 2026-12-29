@@ -3,15 +3,16 @@ import AVFoundation
 import os
 import SwiftUI
 
-/// First start: permissions, speech model, microphone, practice.
+/// First start: languages, permissions, microphone, and a try at everything.
 @MainActor
 public final class SetupModel: ObservableObject {
-    public enum Step: Int, CaseIterable { case welcome, permissions, model, microphone, practice, translation, reading }
+    public enum Step: Int, CaseIterable, Sendable { case welcome, languages, permissions, microphone, practice, translation, reading, ready }
     /// Translating needs macOS 26.
     static func steps(translates: Bool) -> [Step] { Step.allCases.filter { $0 != .translation || translates } }
     var steps: [Step] { Self.steps(translates: controller.languages.translator != nil) }
 
-    @Published public internal(set) var step: Step
+    /// Kept while the setup is open, because macOS starts SayPill again after some permissions. Then it goes on right there.
+    @Published public internal(set) var step: Step { didSet { controller.settings.setupStep = step } }
     /// The microphone picked up a voice.
     @Published var heard = false
     @Published var micProblem: String?
@@ -25,18 +26,47 @@ public final class SetupModel: ObservableObject {
     public init(controller: DictationController, from step: Step? = nil, onFinish: @escaping () -> Void = {}) {
         self.controller = controller; self.onFinish = onFinish
         self.step = step ?? Self.firstOpen(allowed: controller.allAllowed, installed: controller.settings.model.isInstalled, reading: controller.settings.readAloud, translating: controller.settings.recognizesChat && controller.languages.translator != nil)
+        controller.settings.setupStep = self.step
+        arrived()
+    }
+    /// Where the setup goes on after a restart in the middle of it.
+    static func goOn(at step: Step?, allowed: Bool) -> Step? { step.map { !allowed && $0.rawValue > Step.permissions.rawValue ? .permissions : $0 } }
+    /// What a page needs comes by itself. People only decide what nobody else can decide for them.
+    private func arrived() {
+        switch step {
+        case .languages: controller.loadSpeechModel()
+        case .reading:
+            if !controller.settings.hasDecidedOnReading { controller.settings.readAloud = true }
+            readInOwnLanguage()
+            controller.loadNatural()
+        default: break
+        }
+    }
+
+    /// Foreign texts are read in the first language someone speaks, unless they have chosen before, or it needs the big download.
+    private func readInOwnLanguage() {
+        let settings = controller.settings, languages = controller.languages
+        guard !settings.hasDecidedOnTarget, let own = settings.spoken.first?.rawValue ?? controller.home() else { return }
+        Task {
+            await languages.refresh(target: nil)
+            guard !settings.hasDecidedOnTarget, languages.targets.contains(own), !languages.needsBig.contains(own) else { return }
+            settings.readIn(own)
+            await languages.refresh(target: own)
+            // macOS asks before it downloads a language, so the page only offers the most useful one.
+            if own != "en", !settings.readInOriginal.contains("en"), languages.missing.contains("en") { languages.want("en") }
+        }
     }
 
     /// Someone who quit halfway continues where something is missing.
     /// Reading the screen is only on if they got to that step, and macOS restarted SayPill there.
-    static func firstOpen(allowed: Bool, installed: Bool, reading: Bool = false, translating: Bool = false) -> Step { !allowed ? .permissions : !installed ? .model : reading ? .reading : translating ? .translation : .microphone }
+    static func firstOpen(allowed: Bool, installed: Bool, reading: Bool = false, translating: Bool = false) -> Step { !installed ? .languages : !allowed ? .permissions : reading ? .reading : translating ? .translation : .microphone }
 
     /// The model may still be downloading while the microphone is tested.
     static func canContinue(_ step: Step, allowed: Bool, installed: Bool, downloading: Bool) -> Bool {
         switch step {
         case .permissions: return allowed
-        case .model: return installed || downloading
-        case .welcome, .microphone, .practice, .translation, .reading: return true
+        case .languages: return installed || downloading
+        case .welcome, .microphone, .practice, .translation, .reading, .ready: return true
         }
     }
     var canContinue: Bool {
@@ -46,9 +76,10 @@ public final class SetupModel: ObservableObject {
 
     func next() {
         guard canContinue else { return }
-        if let next = steps.first(where: { $0.rawValue > step.rawValue }) { step = next } else { onFinish() }
+        if step == .languages { controller.settings.spoken = controller.settings.spoken }  // they saw them and went on, so these are theirs
+        if let next = steps.first(where: { $0.rawValue > step.rawValue }) { step = next; arrived() } else { onFinish() }
     }
-    func back() { if let previous = steps.last(where: { $0.rawValue < step.rawValue }) { step = previous } }
+    func back() { if let previous = steps.last(where: { $0.rawValue < step.rawValue }) { step = previous; arrived() } }
 
     /// Single clicks and bumps don't count as a voice.
     func hear(_ level: Float) {
@@ -86,10 +117,8 @@ public struct SetupView: View {
     @ObservedObject var setup: SetupModel
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
-    @State private var practiceText = ""
     @State private var showPrivacy = false
     @State private var clip = Clip.hold
-    @FocusState private var typing: Bool
 
     public init(setup: SetupModel) { self.setup = setup; controller = setup.controller; settings = setup.controller.settings }
 
@@ -105,17 +134,12 @@ public struct SetupView: View {
                 switch setup.step {
                 case .welcome: Label("Free, and without an account", systemImage: "checkmark.seal.fill").font(.title3).foregroundStyle(.secondary).symbolRenderingMode(.multicolor).padding(.top, 14)
                 case .permissions: permissions
-                case .model: model
+                case .languages: spoken
                 case .microphone: microphone
                 case .practice: practice
-                case .translation: VStack(spacing: 0) {
-                    cards(Clip.translation)
-                    Form { DictationTranslation(controller: controller, showsKeys: false) }.formStyle(.grouped).scrollContentBackground(.hidden)
-                }
-                case .reading: VStack(spacing: 0) {
-                    if translates { cards(Clip.reading(translates: true)) }
-                    Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).scrollContentBackground(.hidden).downloadsLanguages(controller.languages, target: settings.translateTo)
-                }
+                case .translation: translation
+                case .reading: reading.downloadsLanguages(controller.languages, target: settings.translateTo)
+                case .ready: ready
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             HStack {
@@ -141,105 +165,111 @@ public struct SetupView: View {
         switch setup.step {
         case .welcome: WelcomeStage()
         case .permissions: PermissionStage(allowed: InputSource.isAvailable ? [("mic.fill", controller.micAllowed), ("keyboard.fill", controller.keysAllowed), ("character.cursor.ibeam", controller.inputAdded)] : [("mic.fill", controller.micAllowed), ("keyboard.fill", controller.fullAccess)])
-        case .model: ModelStage(progress: controller.downloads[settings.model.id], isInstalled: settings.model.isInstalled)
+        case .languages:
+            let model = controller.missingSpeech.first ?? settings.model
+            ModelStage(progress: controller.downloads[model.id], isInstalled: controller.isHere(model) && controller.downloads[model.id] == nil)
         case .microphone:
             Waveform(meter: setup.meter).scaleEffect(3).frame(width: 440, height: 124).background(Capsule().fill(.black.opacity(0.92)).shadow(color: LanguageTag.color.opacity(setup.heard ? 0.6 : 0.25), radius: 28, y: 10))
                 .padding(.top, 14).frame(maxWidth: .infinity).frame(height: 300).background(StageBackground())
         case .practice: Film(clips: Clip.dictation, clip: clips(Clip.dictation), talkKey: settings.trigger.label)
         case .translation: Film(clips: Clip.translation, clip: clips(Clip.translation), talkKey: settings.trigger.label)
         case .reading: Film(clips: Clip.reading(translates: translates), clip: clips(Clip.reading(translates: translates)), readKey: settings.readKey.label)
+        case .ready: ReadyStage()
         }
     }
     /// The page changes a moment before the clip does.
     private func clips(_ all: [Clip]) -> Binding<Clip> { Binding { all.contains(clip) ? clip : all[0] } set: { clip = $0 } }
-    private func cards(_ all: [Clip]) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            ForEach(all) { one in
-                let on = clips(all).wrappedValue == one, done = one == .hold ? controller.practiced.contains(.hold) : one == .handsFree ? controller.practiced.contains(.handsFree) : nil
-                Button { clip = one } label: {
-                    HStack(alignment: .top, spacing: 8) {
-                        if let done { Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? .green : .secondary).font(.title3) }
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(name(one)).font(.system(size: 13, weight: .semibold))
-                            keyText(how(one), size: 11.5).font(.system(size: 11.5)).foregroundStyle(.secondary)
-                        }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                    }.padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? LanguageTag.color.opacity(0.12) : .primary.opacity(0.05)))
-                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? LanguageTag.color : .primary.opacity(0.2), lineWidth: on ? 1.5 : 1)).contentShape(Rectangle())
-                }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityValue(done.map { $0 ? Text("Done") : Text("Not done yet") } ?? Text(verbatim: "")).accessibilityHint("Shows how it works")
-            }
-        }.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.top, 8)
-    }
-    private func name(_ clip: Clip) -> LocalizedStringResource {
-        switch clip {
-        case .hold: "Short messages"
-        case .handsFree: "Hands-free"
-        case .translate: "Answer in any language"
-        case .shift: "Turn translation on or off"
-        case .pick: "Choose another language"
-        case .read: "Listen to any text"
-        case .readTranslated: "Listen in your language"
-        }
-    }
-    private func how(_ clip: Clip) -> LocalizedStringResource {
-        switch clip {
-        case .hold: "Hold `\(settings.trigger.label)`, talk, then let go"
-        case .handsFree: "Tap `\(settings.trigger.label)` twice, talk, then tap once to stop"
-        case .translate: settings.recognizesChat ? "Turns on by itself in chats in other languages" : "First turn on “\(String(localized: "Recognize the language of the chat"))” below"
-        case .shift: "Tap `⇧ Shift` while you talk"
-        case .pick: "Tap `⇧ Shift`, then press `⇥ Tab`, `←` or `→`"
-        case .read: "Point at it, then press `\(settings.readKey.label)` and `\(TriggerKey.fn.label)`"
-        case .readTranslated: "SayPill translates it while it reads"
-        }
-    }
+    private func cards(_ all: [Clip]) -> some View { ClipCards(controller: controller, clips: all, clip: clips(all)).padding(.horizontal, 24).padding(.top, 8) }
 
     private var title: String {
         switch setup.step {
         case .welcome: return String(localized: "Welcome to SayPill")
         case .permissions: return String(localized: "Let SayPill listen and type")
-        case .model: return String(localized: "Download the speech model")
+        case .languages: return String(localized: "Your languages")
         case .microphone: return String(localized: "Say something")
         case .practice: return String(localized: "Try it")
         case .translation: return String(localized: "Should SayPill also translate for you?")
-        case .reading: return String(localized: "Should SayPill also read your screen?")
+        case .reading: return String(localized: "SayPill also reads to you")
+        case .ready: return String(localized: "You’re ready")
         }
     }
     private var subtitle: String {
         switch setup.step {
         case .welcome: return String(localized: "Talk, and SayPill types it into the app you’re using. Everything happens on this Mac. Your voice and your text never leave it.")
         case .permissions: return String(localized: "Your Mac asks you once for each of these.")
-        case .model: return String(localized: "SayPill needs it to turn your voice into text. You only download it once. After that, SayPill works without the internet.")
+        case .languages: return String(localized: "SayPill downloads what it needs for them, just once. After that, it works without the internet.")
         case .microphone: return String(localized: "The bars should move when you talk and stay flat when you’re quiet.")
         case .practice: return String(localized: "Click into the box and dictate something. It works the same way in all your other apps.")
         case .translation: return String(localized: "If a chat is in another language, your words can come out in that language. You can also change this later in Settings.")
-        case .reading: return String(localized: "Point at any text, and SayPill reads it to you. This is an extra. You can also turn it on later in Settings.")
+        case .reading: return String(localized: "Point at any text, and SayPill reads it aloud. If you don’t need this, turn it off here.")
+        case .ready: return String(localized: "SayPill waits at the bottom of your screen and works in all your apps.")
         }
     }
     private var nextLabel: String {
         switch setup.step {
         case .welcome: return String(localized: "Get Started")
         case .microphone: return setup.heard ? String(localized: "Continue") : String(localized: "Skip")
-        case .reading: return settings.readAloud ? String(localized: "Done") : String(localized: "Skip")
+        case .ready: return String(localized: "Done")
         default: return String(localized: "Continue")
         }
     }
 
+    /// Big cards that scroll if they don't fit.
+    private func page<V: View>(@ViewBuilder _ content: () -> V) -> some View {
+        ScrollView { VStack(alignment: .leading, spacing: 10, content: content).padding(.horizontal, 24).padding(.vertical, 10) }.scrollBounceBehavior(.basedOnSize)
+    }
     private var permissions: some View {
-        Form {
-            if MoveToApplications.isNeeded { Section { MoveToApplications() } }
-            Section {
-                PermissionRow(name: "Microphone", why: "Lets SayPill hear you while you dictate. Your voice is never saved.", ok: controller.micAllowed, ask: controller.askForMicrophone)
-                TypingPermission(controller: controller)
-            } footer: { if !InputSource.isAvailable { note("\(Self.accessHelp)") } }
-            if controller.fnClashes { Section { FnHint(controller: controller) } }
-            Section { Button("How SayPill Protects Your Privacy…") { showPrivacy = true } }
-        }.formStyle(.grouped).scrollContentBackground(.hidden)
+        let all = controller.neededPermissions, next = all.first { !$0.ok }?.id
+        return page {
+            if MoveToApplications.isNeeded { MoveToApplications().padding(.horizontal, 6) }
+            ForEach(all) { one in
+                PermissionCard(permission: one, isNext: one.id == next) {
+                    switch one.id {
+                    case .key: if controller.askedForKeys, !one.ok, !controller.allowedAfterRestart.contains(.keys) { MissingInList() }  // most Macs add SayPill by themselves
+                    case .typing: if !one.ok { TypingProblem(controller: controller) }
+                    case .allApps: if !one.ok { AccessSteps(controller: controller) }
+                    default: EmptyView()
+                    }
+                }
+            }
+            if !InputSource.isAvailable { note("\(Self.accessHelp)") }
+            if controller.fnClashes { FnHint(controller: controller).padding(.horizontal, 6) }
+            Button("How SayPill Protects Your Privacy…") { showPrivacy = true }.buttonStyle(.link).frame(maxWidth: .infinity).padding(.top, 4)
+        }
         .sheet(isPresented: $showPrivacy) {
             VStack(spacing: 0) {
                 PrivacyView()
                 Button("Done") { showPrivacy = false }.keyboardShortcut(.defaultAction).padding(14)
             }.frame(width: 500, height: 520)
+        }
+    }
+    private var translation: some View {
+        page {
+            SwitchCard(icon: "character.bubble.fill", title: "Recognize the language of the chat", why: "When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate.",
+                       isOn: Binding { settings.recognizesChat && settings.translatesDictation } set: { if $0 { settings.translatesDictation = true }; settings.recognizesChat = $0 })
+            if settings.recognizesChat, settings.translatesDictation { PermissionCard(permission: controller.screenPermission("Lets SayPill see the messages. It looks only once, when you start to dictate. The picture is never saved or sent."), isNext: true) }
+            if settings.translatesDictation {
+                if let pair = controller.missingPair { MissingPair(controller: controller, pair: pair).padding(.horizontal, 6) }
+                card { TranslationPractice(controller: controller) }
+            }
+            cards(Clip.translation).padding(.horizontal, -24)
+        }
+    }
+    private var reading: some View {
+        page {
+            SwitchCard(icon: "speaker.wave.2.fill", title: "Read my screen", why: "SayPill reads the text on your screen aloud, in any app.", isOn: $settings.readAloud)
+            if settings.readAloud {
+                PermissionCard(permission: controller.screenPermission("Lets SayPill see the text under your mouse. It looks only while it reads to you. The pictures are never saved or sent."), isNext: true)
+                VoicesCard(controller: controller)
+                if translates {
+                    card { ReadingPractice(settings: settings) }
+                    SetupCard(icon: "character.bubble.fill", title: Text("Translate to"), why: "SayPill reads texts in other languages to you in the language you choose. The translation happens on this Mac.", state: settings.translateTo == nil ? .later : .done) {
+                        TranslationPicker(controller: controller).labelsHidden().fixedSize().controlSize(.large)
+                    }
+                    MissingLanguages(languages: controller.languages)
+                }
+            }
+            if translates { cards(Clip.reading(translates: true)).padding(.horizontal, -24) }
         }
     }
     static var accessHelp: String {
@@ -249,25 +279,44 @@ public struct SetupView: View {
         return use
     }
 
-    private var model: some View {
-        Form {
-            Section {
-                LanguagePicker(controller: controller)
-            } header: { Text("Which language do you speak?") } footer: { note("Choose Automatic if you speak more than one language. If you only speak one, choose it here. SayPill then understands short sentences better.") }
-            Section {
-                LabeledContent {
-                    if let progress = controller.downloads[settings.model.id] {
-                        ProgressView(value: progress).frame(width: 130)
-                        Text(progress, format: .percent.precision(.fractionLength(0))).monospacedDigit().foregroundStyle(.secondary)
-                    } else if settings.model.isInstalled {
-                        Label("Ready", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                    } else if controller.downloadProblem == nil {
-                        Button("Download \(settings.model.megabytes) MB") { controller.download(settings.model) }
-                    }
-                } label: { Text(settings.model.name); Text(settings.model.about()) }
-                if controller.downloadProblem != nil, controller.wantedLanguage == nil { MissingModel(controller: controller) }
-            } footer: { if controller.downloads[settings.model.id] != nil { note("You can continue while it downloads.") } else { note("You can choose a different speech model later in Settings.") } }
-        }.formStyle(.grouped).scrollContentBackground(.hidden)
+    private var spoken: some View {
+        let missing = controller.missingSpeech, isLoading = missing.contains { controller.downloads[$0.id] != nil }, problem = isLoading || missing.isEmpty ? nil : controller.downloadProblem
+        return page {
+            SetupCard(icon: "bubble.left.fill", title: Text("Which languages do you speak?"), why: "SayPill listens for these and gets what it needs for them.", state: .next, control: { EmptyView() }, more: {
+                VStack(alignment: .leading, spacing: 10) { LanguageChips(controller: controller, kind: .speak); OnlyThisLanguage(controller: controller).toggleStyle(.switch) }.padding(.leading, 52)
+            })
+            if translates {
+                SetupCard(icon: "character.bubble.fill", title: Text("Which languages do you want to translate into?"), why: "Up to three, or none. You can always choose another one later.", state: .later, control: { EmptyView() }, more: {
+                    VStack(alignment: .leading, spacing: 10) { LanguageChips(controller: controller, kind: .write); BigDownload(controller: controller) }.padding(.leading, 52)
+                })
+            }
+            if let problem, let model = missing.first {
+                SetupCard(icon: "arrow.down", title: Text("The download didn’t work"), why: "\(problem)", state: .next) { Button("Try Again") { controller.download(model) }.buttonStyle(BigButton()) }
+            } else if isLoading { note("You can continue while it downloads.").padding(.horizontal, 6) }
+        }
+    }
+    private var ready: some View {
+        page {
+            sentence("mic.fill", "Hold `\(settings.trigger.label)`, talk, then let go", "Your words appear where your cursor is.")
+            if translates, settings.translatesDictation { sentence("character.bubble.fill", "Tap `⇧ Shift` while you talk", "Your words come out in another language.") }
+            if settings.readAloud { sentence("speaker.wave.2.fill", "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", "SayPill reads it to you.") }
+            card {
+                VStack(alignment: .leading, spacing: 10) {
+                    Toggle("Open SayPill when my Mac starts", isOn: Binding(get: { settings.openAtLogin }, set: { settings.openAtLogin = $0 }))
+                    Label("You find everything else, and this help, behind this symbol at the top of your screen.", systemImage: "waveform").foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+    private func sentence(_ icon: String, _ how: LocalizedStringResource, _ what: LocalizedStringResource) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(.white).frame(width: 38, height: 38).background(Circle().fill(LanguageTag.color)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) { keyText(how, size: 15).font(.system(size: 15, weight: .semibold)); Text(what).font(.system(size: 12)).foregroundStyle(.secondary) }.fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }.padding(14).background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.primary.opacity(0.05))).accessibilityElement(children: .combine)
+    }
+    private func card<V: View>(@ViewBuilder _ content: () -> V) -> some View {
+        content().padding(14).frame(maxWidth: .infinity, alignment: .leading).background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.primary.opacity(0.05)))
     }
 
     private var microphone: some View {
@@ -290,17 +339,10 @@ public struct SetupView: View {
     private var practice: some View {
         VStack(alignment: .leading, spacing: 12) {
             cards(Clip.dictation).padding(.horizontal, -24)
-            if let progress = controller.downloads[settings.model.id] {
-                HStack { Text("The speech model is still downloading"); ProgressView(value: progress).frame(width: 130) }.foregroundStyle(.secondary)
-            } else if !settings.model.isInstalled {
-                MissingModel(controller: controller)
-            }
-            TextEditor(text: $practiceText).font(.title3).scrollContentBackground(.hidden).padding(8).focused($typing)
-                .background(RoundedRectangle(cornerRadius: 12).fill(.background)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(typing ? LanguageTag.color : .secondary.opacity(0.3), lineWidth: typing ? 1.5 : 1))
-                .frame(height: 72).accessibilityLabel("Practice text")
+            if !controller.isHere(settings.model), controller.downloads[settings.model.id] == nil { MissingModel(controller: controller) }
             if controller.fnClashes { FnHint(controller: controller) }
-            Toggle("Open SayPill when my Mac starts", isOn: Binding(get: { settings.openAtLogin }, set: { settings.openAtLogin = $0 }))
-        }.padding(.horizontal, 24).onAppear { typing = true }
+            PracticeBox(controller: controller, hint: "Hold `\(settings.trigger.label)` and say something", height: 140, isFirst: true)
+        }.padding(.horizontal, 24)
     }
     private func note(_ text: LocalizedStringResource) -> some View {
         Text(text).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
@@ -324,6 +366,14 @@ struct PermissionStage: View {
     }
 }
 
+/// The end of the setup.
+struct ReadyStage: View {
+    var body: some View {
+        Image(systemName: "checkmark").font(.system(size: 50, weight: .bold)).foregroundStyle(.white).frame(width: 118, height: 118).background(Circle().fill(.green).shadow(color: .green.opacity(0.4), radius: 20, y: 8))
+            .padding(.top, 18).frame(maxWidth: .infinity).frame(height: 210).background(StageBackground()).environment(\.colorScheme, .light).accessibilityHidden(true)
+    }
+}
+
 /// The speech model comes to this Mac.
 struct ModelStage: View {
     let progress: Double?, isInstalled: Bool
@@ -332,7 +382,8 @@ struct ModelStage: View {
             Circle().fill(.white).shadow(color: .black.opacity(0.12), radius: 16, y: 7)
             Circle().stroke(LanguageTag.color.opacity(0.15), lineWidth: 9).padding(13)
             Circle().trim(from: 0, to: isInstalled ? 1 : progress ?? 0).stroke(isInstalled ? .green : LanguageTag.color, style: StrokeStyle(lineWidth: 9, lineCap: .round)).rotationEffect(.degrees(-90)).padding(13).animation(.easeOut(duration: 0.3), value: progress)
-            Image(systemName: isInstalled ? "checkmark" : "waveform").font(.system(size: 46, weight: .semibold)).foregroundStyle(isInstalled ? .green : LanguageTag.color).contentTransition(.symbolEffect(.replace))
+            if let progress, !isInstalled { Text(progress, format: .percent.precision(.fractionLength(0))).font(.system(size: 34, weight: .bold)).monospacedDigit().foregroundStyle(LanguageTag.color) }
+            else { Image(systemName: isInstalled ? "checkmark" : "waveform").font(.system(size: 46, weight: .semibold)).foregroundStyle(isInstalled ? .green : LanguageTag.color).contentTransition(.symbolEffect(.replace)) }
         }.frame(width: 164, height: 164).padding(.top, 14).frame(maxWidth: .infinity).frame(height: 260).background(StageBackground()).environment(\.colorScheme, .light).accessibilityHidden(true)
     }
 }
@@ -390,18 +441,21 @@ struct AccessStepList: View {
 struct TypingPermission: View {
     @ObservedObject var controller: DictationController
     /// In the settings, everything can also be turned off again.
-    var canStop = false
+    var canStop = false, onlyMissing = false
     var body: some View {
-        if InputSource.isAvailable {
-            PermissionRow(name: "Dictation key", why: "Lets SayPill notice when you press `\(controller.settings.trigger.label)`.", how: "Click `Allow…`. In the list that opens, turn on the switch next to SayPill. If your Mac offers to quit and reopen SayPill, accept it.", ok: controller.keysAllowed, ask: controller.askForKeys, stop: canStop ? { controller.stopKeys() } : nil)
-            if controller.askedForKeys, !controller.keysAllowed { MissingInList() }  // most Macs add SayPill by themselves
-            PermissionRow(name: "Typing into your apps", why: "Lets SayPill put your words where your cursor is.", how: "Click `Allow…`, then allow it again when your Mac asks. Your Mac warns that the developer could see what you type. It says that about every app of this kind. SayPill never saves or sends what you type.", ok: controller.inputAdded, ask: controller.askToType, stop: canStop ? { controller.stopTyping() } : nil)
-            if let problem = controller.inputProblem, !controller.inputAdded { Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
-            else if controller.askedInVain, !controller.inputAdded { Label { keyText("Did your Mac not ask? Some versions of macOS have a bug here. Update macOS in System Settings, under General, then click `Allow…` again.") } icon: { Image(systemName: "questionmark.circle") }.foregroundStyle(.orange) }
-        } else {
-            PermissionRow(name: "Access to all apps", why: "Lets SayPill notice the dictation key and paste your text into any app.", ok: controller.fullAccess, ask: controller.askForAppsOrOpenSettings, stop: canStop ? { controller.giveUpOldAccess() } : nil)
-            AccessSteps(controller: controller)
+        ForEach(controller.neededPermissions.filter { $0.id != .microphone && !(onlyMissing && $0.ok) }) { one in
+            PermissionRow(one, canStop: canStop)
+            if one.id == .key, controller.askedForKeys, !one.ok, !controller.allowedAfterRestart.contains(.keys) { MissingInList() }  // most Macs add SayPill by themselves
+            if one.id == .typing, !one.ok { TypingProblem(controller: controller) }
+            if one.id == .allApps { AccessSteps(controller: controller) }
         }
+    }
+}
+struct TypingProblem: View {
+    @ObservedObject var controller: DictationController
+    var body: some View {
+        if let problem = controller.inputProblem { Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
+        else if controller.askedInVain { Label { keyText("Did your Mac not ask? Some versions of macOS have a bug here. Update macOS in System Settings, under General, then click `Allow…` again.") } icon: { Image(systemName: "questionmark.circle") }.foregroundStyle(.orange) }
     }
 }
 
@@ -491,8 +545,11 @@ struct PermissionRow: View {
     let name: LocalizedStringResource, why: LocalizedStringResource
     /// What to do, shown only until it is allowed.
     var how: LocalizedStringResource?
-    let ok: Bool, ask: () -> Void
+    let ok: Bool, ask: () -> Void, button: LocalizedStringResource
     var stop: (() -> Void)?
+    init(_ permission: NeededPermission, canStop: Bool = true) {
+        name = permission.name; why = permission.why; how = permission.how; ok = permission.ok; ask = permission.ask; button = permission.button; stop = canStop ? permission.stop : nil
+    }
     var body: some View {
         LabeledContent {
             if ok {
@@ -500,7 +557,7 @@ struct PermissionRow: View {
                     Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     if let stop { Button("Turn Off", action: stop).accessibilityLabel("Turn off: \(String(localized: name))") }
                 }
-            } else { Button("Allow…", action: ask) }
+            } else { Button(action: ask) { Text(button) }.buttonStyle(.borderedProminent) }
         } label: {
             Text(name)
             keyText(why, size: 11)
@@ -509,40 +566,21 @@ struct PermissionRow: View {
     }
 }
 
-/// Every language that any model knows. The right model comes along by itself.
-struct LanguagePicker: View {
+/// In the menu of the pill: all of the person's languages, or only one of them for now.
+struct ListenPicker: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
-    /// Says below which languages "Automatic" recognizes.
-    var explains = true
-    /// The language needs a download first.
-    var needsMore = {}
-    init(controller: DictationController, explains: Bool = true, needsMore: @escaping () -> Void = {}) {
-        self.controller = controller; settings = controller.settings; self.explains = explains; self.needsMore = needsMore
-    }
+    init(controller: DictationController) { self.controller = controller; settings = controller.settings }
     var body: some View {
-        Picker(selection: Binding { controller.wantedLanguage ?? settings.language } set: { controller.speak($0); if controller.wantedLanguage != nil { needsMore() } }) {
-            Text(SpokenLanguage.auto.label).tag(SpokenLanguage.auto)
-            Divider()
-            ForEach(SpeechModel.allLanguages) { Text($0.label).tag($0) }
-        } label: {
-            Text("Spoken language")
-            if explains, settings.language == .auto, controller.wantedLanguage == nil { Text("Automatic recognizes these languages: \(settings.model.languageNames).") }
-        }
-        if explains, let language = controller.wantedLanguage, let model = controller.wantedModel {
-            LabeledContent {
-                if let progress = controller.downloads[model.id] {
-                    ProgressView(value: progress).frame(width: 110)
-                } else if controller.downloadProblem != nil {
-                    Button("Try Again") { controller.download(model) }
-                } else {
-                    Button("Download \(model.megabytes) MB") { controller.download(model) }
-                }
-            } label: {
-                Text("\(language.label) needs another speech model. Until it’s ready, nothing changes.")
-                if let problem = controller.downloadProblem { Text("The download didn’t work. \(problem)") }
+        let ready = settings.spoken.filter { one in SpeechModel.all.contains { controller.isHere($0) && $0.languages.contains(one) } }
+        if ready.count > 1 || settings.language != .auto {
+            Picker("Spoken language", selection: Binding { settings.language } set: { controller.listen(for: $0) }) {
+                Text(SpokenLanguage.auto.label).tag(SpokenLanguage.auto)
+                Divider()
+                ForEach(ready + (ready.contains(settings.language) || settings.language == .auto ? [] : [settings.language])) { Text($0.label).tag($0) }
             }
         }
+        Button(SettingsView.Page.languages.label + "…", action: controller.showLanguages)
     }
 }
 

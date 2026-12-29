@@ -7,101 +7,149 @@ import SwiftUI
 }
 
 public struct SettingsView: View {
-    public enum Page: String, CaseIterable { case general = "General", reading = "Read Screen", dictionary = "Dictionary", emojis = "Emojis", history = "History", models = "Models", privacy = "Privacy", about = "About"
+    public enum Page: String, CaseIterable { case general = "General", languages = "Languages", dictation = "Dictation", translation = "Translation", reading = "Read Screen", dictionary = "Dictionary", emojis = "Emojis", history = "History", models = "Language Models", permissions = "Permissions", privacy = "Privacy", about = "About"
         var label: String {
             switch self {
-            case .general: return String(localized: "General"); case .reading: return String(localized: "Read Screen"); case .dictionary: return String(localized: "Dictionary"); case .emojis: return String(localized: "Emojis"); case .history: return String(localized: "History")
-            case .models: return String(localized: "Models"); case .privacy: return String(localized: "Privacy"); case .about: return String(localized: "About")
+            case .general: return String(localized: "General"); case .languages: return String(localized: "Languages"); case .dictation: return String(localized: "Dictation"); case .translation: return String(localized: "Translation")
+            case .reading: return String(localized: "Read Screen"); case .dictionary: return String(localized: "Dictionary"); case .emojis: return String(localized: "Emojis"); case .history: return String(localized: "History")
+            case .models: return String(localized: "Language Models"); case .permissions: return String(localized: "Permissions"); case .privacy: return String(localized: "Privacy"); case .about: return String(localized: "About")
             }
         }
         var icon: String {
             switch self {
-            case .general: return "gearshape"; case .reading: return "speaker.wave.2"; case .dictionary: return "character.book.closed"; case .emojis: return "face.smiling"; case .history: return "clock"
-            case .models: return "cpu"; case .privacy: return "lock"; case .about: return "info.circle"
+            case .general: return "gearshape"; case .languages: return "globe"; case .dictation: return "mic"; case .translation: return "character.bubble"; case .reading: return "speaker.wave.2"
+            case .dictionary: return "character.book.closed"; case .emojis: return "face.smiling"; case .history: return "clock"; case .models: return "cpu"; case .permissions: return "checkmark.shield"; case .privacy: return "lock"; case .about: return "info.circle"
             }
         }
+        /// One sentence below the title. Some pages explain themselves.
+        var intro: LocalizedStringResource? {
+            switch self {
+            case .languages: "SayPill gets the right speech recognition and voices for your languages by itself."
+            case .dictation: "Talk instead of typing, in any app."
+            case .translation: "SayPill translates in two ways, both on this Mac."
+            case .reading: "Point at any text, and SayPill reads it aloud."
+            case .models: "SayPill chooses the speech model that fits your languages. You can also do that yourself."
+            case .permissions: "Your Mac asks you once for each of these."
+            default: nil
+            }
+        }
+        static let groups: [(title: String?, pages: [Page])] = [(nil, [.general, .languages]), (String(localized: "Use SayPill"), [.dictation, .translation, .reading]), (String(localized: "Your words"), [.dictionary, .emojis, .history]), ("SayPill", [.models, .permissions, .privacy, .about])]
     }
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
+    @ObservedObject var languages: Languages
     @ObservedObject var updates: Updates
     @State private var newWord = ""
+    @State private var search = ""
+    /// Permissions are at the very top while one is missing. That only changes when the window opens, never under the mouse.
+    @State private var permissionsFirst: Bool
     var showSetup: () -> Void
+    /// Higher in pictures that show a whole page.
+    let height: CGFloat
+    /// Drawn as on a Mac where everything is allowed.
+    let isPicture: Bool
     @ObservedObject var place: SettingsPlace
 
-    init(controller: DictationController, updates: Updates? = nil, page: Page = .general, place: SettingsPlace? = nil, showSetup: @escaping () -> Void = {}) {
+    init(controller: DictationController, updates: Updates? = nil, page: Page = .general, place: SettingsPlace? = nil, height: CGFloat = size.height, isPicture: Bool = false, search: String = "", showSetup: @escaping () -> Void = {}) {
         self.updates = updates ?? Updates(info: nil)
-        self.controller = controller; settings = controller.settings; self.place = place ?? SettingsPlace(page); self.showSetup = showSetup
+        self.controller = controller; settings = controller.settings; languages = controller.languages; self.place = place ?? SettingsPlace(page); self.showSetup = showSetup
+        self.height = height; _search = State(initialValue: search)
+        self.isPicture = isPicture; _permissionsFirst = State(initialValue: !controller.allAllowed && !isPicture)
     }
 
+    static let size = CGSize(width: 780, height: 640), sidebar: CGFloat = 200
     public var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 4) { ForEach(Page.allCases, id: \.self, content: tab) }.padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 8)
+        HStack(spacing: 0) {
+            side.frame(width: Self.sidebar)
             Divider()
-            switch place.page {
-            case .general: general
-            case .models: models
-            case .dictionary: dictionary
-            case .emojis: EmojisView(settings: settings)
-            case .history: history
-            case .reading: Form { ReadAloudSections(controller: controller, canStop: true) }.formStyle(.grouped).downloadsLanguages(controller.languages, target: settings.translateTo)
-            case .privacy: PrivacyView()
-            case .about: AboutView()
-            }
-            Divider()
-            // Closing the window doesn't quit SayPill, and not everyone looks for its icon in the menu bar.
-            HStack {
-                Text("SayPill keeps running when you close this window.").font(.callout).foregroundStyle(.secondary)
-                Spacer()
-                Button("Quit SayPill") { NSApp.terminate(nil) }
-            }.padding(.horizontal, 20).padding(.vertical, 12)
-        }.frame(width: 640, height: 610)
-        .onAppear { controller.watching = true; controller.refreshPermissions() }
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }.frame(width: Self.size.width, height: height)
+        .downloadsLanguages(languages, target: settings.translateTo)
+        .onAppear { controller.watching = true; controller.refreshPermissions(); permissionsFirst = !controller.allAllowed && !isPicture }
         .onDisappear { controller.watching = false }
     }
 
-    private func tab(_ page: Page) -> some View {
+    // MARK: Sidebar
+
+    private var side: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 2) {
+                    if permissionsFirst { row(.permissions) }
+                    ForEach(Page.groups.indices, id: \.self) { i in
+                        let group = Page.groups[i]
+                        if let title = group.title { Text(verbatim: title).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary).padding(.horizontal, 10).padding(.top, 14).padding(.bottom, 3).accessibilityAddTraits(.isHeader) }
+                        ForEach(group.pages.filter { $0 != .permissions || !permissionsFirst }, id: \.self, content: row)
+                    }
+                }.padding(10)
+            }.scrollBounceBehavior(.basedOnSize)
+            Divider()
+            // Closing the window doesn't quit SayPill, and not everyone looks for its icon in the menu bar.
+            VStack(alignment: .leading, spacing: 8) {
+                Text("SayPill keeps running when you close this window.").font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Button("Quit SayPill") { NSApp.terminate(nil) }.controlSize(.small)
+            }.padding(14)
+        }.background(.primary.opacity(0.03))
+    }
+    private func row(_ page: Page) -> some View {
         let open = place.page == page
         return Button { place.page = page } label: {
-            VStack(spacing: 3) {
-                Image(systemName: page.icon).font(.system(size: 17)).frame(height: 22)
-                Text(page.label).font(.caption).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 4)
-            }
-            .foregroundStyle(open ? Color.accentColor : .secondary)
-            .frame(maxWidth: .infinity).padding(.vertical, 6)
-            .background(open ? Color.primary.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 8))
-            .contentShape(Rectangle())
+            HStack(spacing: 9) {
+                Image(systemName: page.icon).font(.system(size: 13, weight: .medium)).foregroundStyle(open ? .white : LanguageTag.color).frame(width: 20)
+                Text(page.label).font(.system(size: 13)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(open ? .white : .primary)
+                Spacer(minLength: 0)
+                if needsSomething(page) { Circle().fill(.orange).frame(width: 8, height: 8).accessibilityLabel("Something is missing here") }
+            }.padding(.horizontal, 9).frame(height: 28).background(open ? LanguageTag.color : .clear, in: RoundedRectangle(cornerRadius: 7, style: .continuous)).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityAddTraits(open ? .isSelected : [])
+    }
+    /// An orange dot, so that people find what doesn't work yet.
+    func needsSomething(_ page: Page) -> Bool {
+        func isMissing(_ model: SpeechModel) -> Bool { !controller.isHere(model) && controller.downloads[model.id] == nil }
+        switch page {
+        case .permissions: return !controller.allAllowed
+        case .dictation: return !controller.allAllowed || isMissing(settings.model)
+        case .reading: return settings.readAloud && (!controller.screenAllowed || isMissing(Voice.model))
+        case .translation: return languages.translator != nil && settings.translatesDictation && (settings.recognizesChat && !controller.screenAllowed || controller.missingPair != nil)
+        default: return false
+        }
+    }
+
+    // MARK: Pages
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(place.page.label).font(.system(size: 21, weight: .bold)).accessibilityAddTraits(.isHeader)
+                if let intro = place.page.intro { Text(intro).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+            }.padding(.horizontal, 22).padding(.top, 16).padding(.bottom, 2)
+            switch place.page {
+            case .general: general
+            case .languages: form { LanguagesPage(controller: controller) { place.page = $0 } }
+            case .dictation: form { if !controller.allAllowed { missing }; DictationPage(controller: controller) { place.page = $0 } }
+            case .translation: form { TranslationPage(controller: controller) }
+            case .reading: form { ReadAloudSections(controller: controller) { place.page = $0 } }
+            case .dictionary: dictionary
+            case .emojis: EmojisView(settings: settings)
+            case .history: history
+            case .models: form { ModelsPage(controller: controller) }
+            case .permissions: form { PermissionsPage(controller: controller) }
+            case .privacy: PrivacyView()
+            case .about: AboutView()
+            }
+        }
+    }
+    private func form<V: View>(@ViewBuilder _ content: () -> V) -> some View { Form(content: content).formStyle(.grouped) }
+    /// Nothing works without these, so they come first where someone looks for the reason.
+    private var missing: some View {
+        Section("Needed first") {
+            if !controller.micAllowed { PermissionRow(controller.neededPermissions[0]) }
+            TypingPermission(controller: controller, onlyMissing: true)
+        }
     }
 
     private var general: some View {
-        Form {
+        form {
             Section {
-                LabeledContent { Button("Privacy…") { place.page = .privacy } } label: {
-                    Label("Runs entirely on this Mac", systemImage: "lock.fill")
-                    Text("Your voice and your text never leave it.")
-                }
-            }
-            // Something is missing: show it first, because nothing works without it.
-            if !controller.allAllowed { permissions }
-            Section("Dictation") {
-                KeyChoice(title: "Dictation key", keys: TriggerKey.allCases.map { ($0, $0.label) }, chosen: $settings.trigger)
-                KeyRow(keys: "Hold `\(settings.trigger.label)`", does: "Records until you let go")
-                KeyRow(keys: "Tap `\(settings.trigger.label)` twice", does: "Records until you tap it again")
-                KeyRow(keys: "Press `Esc`", does: "Cancels the recording")
-                MicrophonePicker(settings: settings)
-                LanguagePicker(controller: controller)
-                Toggle(isOn: $settings.formatting) {
-                    Text("Add paragraphs for me")
-                    Text("Splits longer dictations into short paragraphs. Your words stay the same. In English and German, greetings and sign-offs also get their own lines, and you can say “new paragraph” or “new line”.")
-                }
-                Toggle(isOn: $settings.shortNumbers) {
-                    Text("Shorten round numbers")
-                    Text("In English, “200,000” becomes “200K” and “2,300,000” becomes “2.3 million”. In German, only millions get shorter. Exact numbers stay as they are.")
-                }
-            }
-            DictationTranslation(controller: controller)
-            if controller.allAllowed { permissions }
-            Section("App") {
                 AppLanguagePicker(controller: controller)
                 Toggle(isOn: $settings.showBar) {
                     Text("Always show the pill")
@@ -109,77 +157,21 @@ public struct SettingsView: View {
                 }
                 Toggle("Play sounds when recording starts and stops", isOn: $settings.sounds)
                 Toggle("Open SayPill when my Mac starts", isOn: Binding(get: { settings.openAtLogin }, set: { settings.openAtLogin = $0 }))
-                if updates.isAvailable {
+            }
+            if updates.isAvailable {
+                Section("Updates") {
                     Toggle(isOn: Binding(get: { updates.automatic }, set: { updates.automatic = $0 })) {
                         Text("Check for updates once a day")
                         Text("SayPill tells you when there’s a new version. You decide when to install it.")
                     }
                     Button(updates.menuTitle ?? "", action: updates.check)
                 }
-                Button("Show Setup Again…", action: showSetup)
             }
-        }.formStyle(.grouped)
-    }
-
-    private var permissions: some View {
-        Section("Permissions") {
-            if MoveToApplications.isNeeded { MoveToApplications() }
-            PermissionRow(name: "Microphone", why: "Lets SayPill hear you while you dictate. Your voice is never saved.", ok: controller.micAllowed, ask: controller.askForMicrophone, stop: controller.stopMicrophone)
-            TypingPermission(controller: controller, canStop: true)
-            if controller.fnClashes { FnHint(controller: controller) }
-            if InputSource.isAvailable { ExtendedAccess(controller: controller) }
-        }
-    }
-
-    private var models: some View {
-        Form {
-            Section("Speech model") {
-                ForEach(SpeechModel.all) { model in
-                    LabeledContent {
-                        if let progress = controller.downloads[model.id] {
-                            ProgressView(value: progress).frame(width: 110)
-                        } else if !model.isInstalled {
-                            Button("Download \(model.megabytes) MB") { controller.download(model) }
-                        } else if settings.modelID == model.id {
-                            Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                        } else {
-                            Button("Use") { settings.modelID = model.id }
-                        }
-                    } label: { Text(model.name); Text(model.about()); Text(model.languageNames); Text(model.credit).font(.caption).foregroundStyle(.secondary) }
-                }
-            }
-            if controller.languages.translator != nil, BetterTranslation.isPossible { translators }
+            Section { LabeledContent { Button("Show Setup Again…", action: showSetup) } label: { Text("Go through all steps once more") } }
             Section {
-                Picker("Free up memory after", selection: $settings.idleMinutes) {
-                    Text("1 minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("Never").tag(0)
-                }
-            } footer: {
-                Text("SayPill uses about 600 MB of memory while it’s ready to listen. If you don’t dictate for a while, it frees that memory. It gets ready again when you start your next dictation.")
-                    .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                Label("Runs entirely on this Mac", systemImage: "lock.fill")
+                Text("Your voice and your text never leave it.").foregroundStyle(.secondary)
             }
-        }.formStyle(.grouped)
-    }
-
-    private var translators: some View {
-        let better = BetterTranslation.model, inUse = settings.betterTranslation && better.isInstalled
-        return Section("Translation") {
-            LabeledContent {
-                if inUse { Button("Use") { settings.betterTranslation = false } } else { Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
-            } label: { Text(verbatim: "Apple"); Text("Fast, and nothing extra to download.") }
-            LabeledContent {
-                if let progress = controller.downloads[better.id] {
-                    ProgressView(value: progress).frame(width: 110)
-                } else if !better.isInstalled {
-                    Button("Download \(better.megabytes) MB") { settings.betterTranslation = true; controller.download(better) }
-                } else if inUse {
-                    Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                } else {
-                    HStack {
-                        Button { controller.removeBetterTranslation() } label: { Image(systemName: "trash") }.help("Remove").accessibilityLabel("Remove")
-                        Button("Use") { settings.betterTranslation = true }
-                    }
-                }
-            } label: { Text("Better translation"); Text(better.note); Text(better.credit).font(.caption) }
         }
     }
 
@@ -226,29 +218,37 @@ public struct SettingsView: View {
     }
 
     private var history: some View {
-        Form {
-            Section {
-                Toggle("Keep the last 200 dictations on this Mac", isOn: $settings.keepHistory)
-                if !settings.history.isEmpty { Button("Delete All", role: .destructive) { settings.history = [] } }
-            } footer: {
-                Text("You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted.")
-                    .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Section {
-                if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
-                ForEach(settings.history) { entry in
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(entry.text).textSelection(.enabled)
-                            if let original = entry.original { Text(original).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
-                            Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
+        let words = HistorySearch(search), found = settings.history.filter(words.finds)
+        return VStack(spacing: 0) {
+            if !settings.history.isEmpty { SearchField(text: $search, prompt: "Search your dictations").padding(.horizontal, 20).padding(.top, 10) }
+            Form {
+                // While someone searches, the results come first.
+                if words.isEmpty {
+                    Section {
+                        Toggle("Keep the last 200 dictations on this Mac", isOn: $settings.keepHistory)
+                        if !settings.history.isEmpty { Button("Delete All", role: .destructive) { settings.history = [] } }
+                    } footer: {
+                        Text("You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted.")
+                            .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
-            }
-        }.formStyle(.grouped)
+                Section {
+                    if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
+                    else if found.isEmpty { Text("Nothing found").foregroundStyle(.secondary) }
+                    ForEach(found) { entry in
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(words.marked(entry.text)).textSelection(.enabled)
+                                if let original = entry.original { Text(words.marked(original)).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
+                                Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
+                        }
+                    }
+                }
+            }.formStyle(.grouped)
+        }
     }
 }
 

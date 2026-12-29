@@ -265,6 +265,30 @@ public enum DevTools {
         print("in use: \(memory()) MB")
     }
 
+    /// Two spoken languages can need two speech models. Says sentences in many languages and shows what each model makes of them, also of the first seconds alone.
+    /// The file has a language and a sentence in each line: "ja 明日の会議は…"
+    public static func ears(_ file: URL) async throws {
+        let voices = voiceHost, first = EngineHost(), second = EngineHost(), nano = SpeechModel.with(id: "nano"), parakeet = SpeechModel.with(id: "parakeet-ultra-coreml")
+        _ = try await voices.prepare(); try await first.prepare(nano); try await second.prepare(parakeet)
+        print("both loaded: \(memory()) MB")
+        var right = [0, 0]
+        for line in try String(contentsOf: file, encoding: .utf8).split(separator: "\n").map(String.init) {
+            let language = String(line.prefix(2)), text = String(line.dropFirst(3))
+            for voice in [Voice.f1, .m2] {
+                let sound = try await voices.speak(text, language: language, voice: voice), url = FileManager.default.temporaryDirectory.appendingPathComponent("ears.wav")
+                try VoicePlayer.wav(sound, rate: Int(VoiceHost.sampleRate)).write(to: url)
+                let audio = try AudioConverter().resampleAudioFile(url)
+                var t = Date(); let start = try await first.transcribe(Array(audio.prefix(6 * 16_000)), with: nano, language: .auto), a = Date().timeIntervalSince(t)
+                t = Date(); let other = try await second.transcribe(audio, with: parakeet, language: .auto), b = Date().timeIntervalSince(t)
+                // As for someone who speaks this language, Japanese and Swedish.
+                let choice = TwoEars([SpokenLanguage(rawValue: language)!, .ja, .sv])?.isFirst(start, other) ?? false, wanted = ["ar", "ja", "zh", "vi", "ko"].contains(language)
+                right[0] += choice == wanted ? 1 : 0; right[1] += 1
+                print(String(format: "%@ %@ %.1f s of sound, %.2f and %.2f s\n   %@\n   %@\n   %@", choice == wanted ? "✓" : "✗ WRONG", language, Double(audio.count) / 16_000, a, b, text, start, other))
+            }
+        }
+        print("right: \(right[0]) of \(right[1]), \(memory()) MB")
+    }
+
     /// Downloads one of the more natural voices if it isn't there, prepares it, and says each line of a file.
     public static func natural(to folder: URL, pack id: String, language: String, voice: String, _ file: URL) async throws {
         guard let pack = KokoroPack(rawValue: id) else { return }
@@ -405,7 +429,7 @@ public enum DevTools {
         for i in rows.indices {
             guard let text = rows[i]["text"] as? String, let from = (rows[i]["src"] as? String).flatMap(BetterTranslation.name), let to = (rows[i]["tgt"] as? String).flatMap(BetterTranslation.name) else { continue }
             let started = Date()
-            do { rows[i]["hyp"] = try await host.translate(text, from: from, to: to) } catch { rows[i]["hyp"] = ""; failed += 1; print("failed: \(error) with \(text.count) letters") }
+            do { rows[i]["hyp"] = try await host.translate(SpokenTimes.digits(text, language: rows[i]["src"] as? String ?? ""), from: from, to: to) } catch { rows[i]["hyp"] = ""; failed += 1; print("failed: \(error) with \(text.count) letters") }
             rows[i]["sec"] = Date().timeIntervalSince(started)
         }
         print("\(rows.count) texts, \(failed) failed: \(memory())")
@@ -699,7 +723,7 @@ public enum DevTools {
         let start = Date(); var n = 0
         while case let now = Date().timeIntervalSince(start), now < seconds {
             if step == .permissions { controller.micAllowed = now > 0.8; controller.keysAllowed = now > 1.6; controller.inputAdded = now > 2.4 }
-            if step == .model { controller.downloads = [controller.settings.model.id: min(1, now / seconds * 1.1)] }
+            if step == .languages { controller.downloads = [controller.settings.model.id: min(1, now / seconds * 1.1)] }
             if step == .microphone { setup.hear(now < 0.6 ? 0.02 : Float(0.25 + 0.7 * abs(sin(now * 7) * sin(now * 2.3)))) }
             if step == .practice { controller.practiced = [] }
             var buffer: CVPixelBuffer?
@@ -832,10 +856,10 @@ public enum DevTools {
         }
         // No voice here speaks the language of the text: the row, what it offers, and a language without any voice.
         var chinese = Output(reading: ReadingTranslation(from: "zh", to: "en", isOn: true, canStop: false), recent: [], usual: ["de", "pt"], available: ["en", "de", "pt"]); chinese.toggleRow()
-        let voices = [chinese] + [MissingVoice.download("zh"), .loading("zh"), .failed("zh"), .none("th")].map { var o = chinese; o.offer($0); return o }
+        let voices = [chinese] + [MissingVoice.download("zh"), .loading("zh"), .failed("zh"), .none("th"), .big("hu"), .loadingBig("hu"), .failedBig("hu")].map { var o = chinese; o.offer($0); return o }
         try save(VStack(spacing: 18) {
             ForEach(voices.indices, id: \.self) { n in
-                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); c.downloads[KokoroPack.chinese.id] = 0.45; return c }(), stage: BarStage(.reading(.reading), voices[n]), openSettings: {})
+                BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); controller.meter.levels.forEach(c.meter.push); c.downloads[KokoroPack.chinese.id] = 0.45; c.downloads[BetterTranslation.model.id] = 0.12; return c }(), stage: BarStage(.reading(.reading), voices[n]), openSettings: {})
             }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("voice-offer.png"))
         let idle = HStack(spacing: 0) {
@@ -846,11 +870,11 @@ public enum DevTools {
         controller.micAllowed = true; controller.keysAllowed = false; controller.inputAdded = false; controller.fullAccess = false
         let updates = Updates(info: ["SUFeedURL": "", "SUPublicEDKey": ""], start: false)
         for page in SettingsView.Page.allCases { try save(SettingsView(controller: controller, updates: updates, page: page), folder.appendingPathComponent("settings-\(page.rawValue).png")) }
-        // Automatic, a language whose model isn't here, its download, and a failed one.
+        // The languages: one, two with a model on its way, and a failed download.
         try save(VStack(spacing: 0) {
-            ForEach(0..<4) { n in
-                Form { LanguagePicker(controller: { let c = DictationController(settings: settings); c.isHere = { $0.id == "nano" }; if n > 0 { c.speak(.hu) }; if n == 2 { c.downloads[SpeechModel.all[1].id] = 0.4 }; if n == 3 { c.downloadProblem = String(localized: "The speech model is missing") }; return c }()) }
-                    .formStyle(.grouped).frame(width: 560, height: n == 0 ? 130 : 160)
+            ForEach(0..<3) { n in
+                Form { LanguagesPage(controller: { let c = DictationController(settings: settings); c.isHere = { $0.id == "nano" }; if n > 0 { c.speak([.de, .hu]) }; if n == 1 { c.downloads[SpeechModel.all[1].id] = 0.4 }; if n == 2 { c.downloadProblem = String(localized: "The speech model is missing") }; return c }()) }
+                    .formStyle(.grouped).frame(width: 580, height: 620)
             }
         }, folder.appendingPathComponent("spoken-language.png"))
         Film.standsStill = true
@@ -866,7 +890,13 @@ public enum DevTools {
             try save(SetupView(setup: setup), folder.appendingPathComponent("setup-\(step.rawValue + 1).png"))
         }
         controller.askedForKeys = true; controller.downloadProblem = "The Internet connection appears to be offline."
-        for step in [SetupModel.Step.permissions, .model, .practice] { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("setup-\(step.rawValue + 1)-problem.png")) }
+        for step in [SetupModel.Step.permissions, .languages, .practice] { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("setup-\(step.rawValue + 1)-problem.png")) }
+        controller.allowedAfterRestart = [.keys, .screen]; controller.keysAllowed = false
+        try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)).onAppear { controller.keysAllowed = false }, folder.appendingPathComponent("setup-3-reopen.png"))
+        controller.allowedAfterRestart = []
+        settings.history = [("A holnapi vonat hatkor indul Budapestre.", "Der Zug morgen fährt um sechs nach Budapest."), ("Can you book the train to Budapest for Friday?", nil), ("Thanks, see you tonight 🍷", nil), ("The café opens at nine.", nil)].map { HistoryEntry(date: .now, text: $0.0, original: $0.1) }
+        for (name, search) in [("", ""), ("-found", "budapest"), ("-nothing", "xyz")] { try save(SettingsView(controller: controller, updates: updates, page: .history, isPicture: true, search: search), folder.appendingPathComponent("history\(name).png")) }
+        settings.history = []
         // As in a build that needs access to all apps, and in dark.
         InputSource.isAvailable = false; try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)), folder.appendingPathComponent("setup-access.png")); InputSource.isAvailable = true
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
@@ -879,6 +909,13 @@ public enum DevTools {
         try save(SettingsView(controller: controller, updates: updates, page: .reading), folder.appendingPathComponent("reading-on.png"))
         // The whole page, with what is below the edge of the window, and the rules for the voices.
         try save(Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).frame(width: 640, height: 1250), folder.appendingPathComponent("reading-all.png"))
+        // A new Mac: the voices are on their way, the permission is missing, and then the download fails.
+        controller.screenAllowed = false; controller.downloads[Voice.model.id] = 0.45
+        try save(SettingsView(controller: controller, updates: updates, page: .reading).onAppear { controller.screenAllowed = false }, folder.appendingPathComponent("reading-new.png"))
+        try save(SetupView(setup: SetupModel(controller: controller, from: .reading)).onAppear { controller.screenAllowed = false }, folder.appendingPathComponent("setup-7-new.png"))
+        controller.downloads[settings.modelID] = 0.45; let problem = controller.downloadProblem; controller.downloadProblem = nil
+        try save(SetupView(setup: SetupModel(controller: controller, from: .languages)), folder.appendingPathComponent("setup-2-new.png"))
+        controller.downloads = [:]; controller.downloadProblem = problem
         try save(LicenceText(text: Credit.voiceRules) {}, folder.appendingPathComponent("voice-rules.png"))
         try save(Form { Section("App") { AppLanguagePicker(controller: controller) } }.formStyle(.grouped).frame(width: 560, height: 160), folder.appendingPathComponent("language.png"))
         try save(Form { Section { ExtendedAccess(controller: controller, open: true); MissingInList() } }.formStyle(.grouped).frame(width: 560, height: 900), folder.appendingPathComponent("access.png"))
@@ -898,7 +935,7 @@ public enum DevTools {
             settings.translateTo = target
             controller.languages = Languages(translator: translator)
             if name == "missing" { controller.languages.want("tr") }
-            let page = Form { ReadAloudSections(controller: controller, canStop: true) }.formStyle(.grouped).downloadsLanguages(controller.languages, target: target)
+            let page = Form { ReadAloudSections(controller: controller) }.formStyle(.grouped).downloadsLanguages(controller.languages, target: target)
             try save(page.frame(width: 560, height: 900), folder.appendingPathComponent("translate-\(name).png"))
         }
         settings.translateTo = here; controller.languages = Languages(translator: Pretend(missing: []))

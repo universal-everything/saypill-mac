@@ -422,7 +422,7 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     }
     @Test func continuesWhereSomethingIsMissing() {
         #expect(SetupModel.firstOpen(allowed: false, installed: true) == .permissions)
-        #expect(SetupModel.firstOpen(allowed: true, installed: false) == .model)
+        #expect(SetupModel.firstOpen(allowed: false, installed: false) == .languages, "the languages come first, so that the downloads run meanwhile")
         #expect(SetupModel.firstOpen(allowed: true, installed: true) == .microphone)
         #expect(SetupModel.firstOpen(allowed: true, installed: true, reading: true) == .reading)
         #expect(SetupModel.firstOpen(allowed: true, installed: true, translating: true) == .translation, "macOS restarted SayPill there")
@@ -431,28 +431,33 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
     @Test func blocksOnlyWhatIsRequired() {
         func can(_ s: SetupModel.Step, _ a: Bool, _ i: Bool, _ d: Bool) -> Bool { SetupModel.canContinue(s, allowed: a, installed: i, downloading: d) }
         #expect(!can(.permissions, false, true, false) && can(.permissions, true, false, false))
-        #expect(!can(.model, true, false, false) && can(.model, true, false, true) && can(.model, true, true, false))
+        #expect(!can(.languages, true, false, false) && can(.languages, true, false, true) && can(.languages, true, true, false))
         #expect(can(.microphone, true, false, true) && can(.practice, true, true, false))
     }
     @Test func walksThroughAndFinishes() throws {
         try fresh { settings, _, _ in
             let controller = DictationController(settings: settings)
             controller.micAllowed = false; controller.inputAdded = true; controller.keysAllowed = true; controller.fullAccess = false
-            var finished = false
+            var finished = false, loaded: [String] = []
+            controller.isHere = { _ in false }; controller.loads = { model, _ in loaded.append(model.id) }
             let setup = SetupModel(controller: controller, from: .welcome) { finished = true }
             #expect(setup.canContinue); setup.next(); setup.back(); #expect(setup.step == .welcome); setup.next()
+            #expect(setup.step == .languages && Set(loaded) == [settings.modelID], "the speech model comes without a click")
+            controller.downloads[settings.modelID] = 0.2; loaded = []
+            setup.next(); #expect(setup.step == .permissions)
             setup.next(); #expect(setup.step == .permissions, "needs every permission")
             controller.micAllowed = true; controller.keysAllowed = false
             setup.next(); #expect(setup.step == .permissions, "macOS wouldn't report Fn")
             controller.keysAllowed = true
-            setup.next(); #expect(setup.step == .model)
-            controller.downloads[settings.modelID] = 0.2
             setup.next(); #expect(setup.step == .microphone)
             setup.next(); #expect(setup.step == .practice && !finished)
             setup.back(); #expect(setup.step == .microphone)
             setup.next(); setup.next()
             if controller.languages.translator != nil { #expect(setup.step == .translation && !settings.recognizesChat); setup.next() }
-            #expect(setup.step == .reading && !finished && !settings.readAloud, "an extra that is off")
+            #expect(setup.step == .reading && !finished && settings.readAloud, "on, so that nobody has to find the switch")
+            settings.readAloud = false; setup.back(); setup.next()
+            #expect(setup.step == .reading && !settings.readAloud, "whoever turned it off, keeps it off")
+            setup.next(); #expect(setup.step == .ready && !finished)
             setup.next(); #expect(finished)
         }
     }
@@ -480,30 +485,68 @@ private let space: UInt16 = 49, esc: UInt16 = 53, leftArrow: UInt16 = 123
             settings.language = .de; settings.modelID = "nano"; #expect(settings.language == .de)
         }
     }
-    @Test func theModelFollowsTheLanguage() throws {
+    @Test func theModelsFollowTheLanguages() throws {
         try fresh { settings, _, _ in
-            let c = DictationController(settings: settings); var here: Set = ["nano"]; c.isHere = { here.contains($0.id) }
-            settings.modelID = "nano"; settings.language = .de
-            @MainActor func now() -> [String] { [settings.modelID, settings.language.rawValue, c.wantedLanguage?.rawValue ?? "-"] }
-            c.speak(.hu); #expect(now() == ["nano", "de", "hu"] && c.wantedModel?.id == "parakeet-ultra-coreml", "nothing changes before the download")
-            c.speak(.ja); #expect(now() == ["nano", "ja", "-"], "another choice drops the one that waits")
-            c.speak(.hu); settings.modelID = "nano"; c.speak(.auto); #expect(now() == ["nano", "auto", "-"])
-            c.speak(.hu); here.insert("parakeet-ultra-coreml"); c.modelArrived(SpeechModel.all[1]); #expect(now() == ["parakeet-ultra-coreml", "hu", "-"])
-            c.speak(.de); #expect(now() == ["parakeet-ultra-coreml", "de", "-"], "the model stays if it knows the language")
-            c.speak(.ja); #expect(now() == ["nano", "ja", "-"])
-            c.speak(.fi); c.speak(.auto); #expect(now() == ["parakeet-ultra-coreml", "auto", "-"], "Automatic keeps the model")
-            here = ["nano"]; c.speak(.ja); c.speak(.hu); c.speak(.ko); here.insert("parakeet-ultra-coreml"); c.modelArrived(SpeechModel.all[1])
-            #expect(now() == ["nano", "ko", "-"], "another choice during the download counts")
-            // In the setup there is no model yet.
-            here = []; c.speak(.ko); #expect(now() == ["nano", "ko", "-"]); c.speak(.sv); #expect(now() == ["parakeet-ultra-coreml", "sv", "-"])
-            c.speak(.ko); c.downloads["nano"] = 0.3; c.speak(.hu); #expect(now() == ["nano", "ko", "hu"], "the first download goes on, and the language waits behind it")
-            // SayPill was closed meanwhile: the choice still waits, or works if the model has arrived.
-            for done in [false, true] {
-                let next = DictationController(settings: settings); next.isHere = { $0.id == "nano" || done }; next.goOnWaiting()
-                #expect(next.wantedLanguage == (done ? nil : .hu) && settings.modelID == (done ? "parakeet-ultra-coreml" : "nano") && settings.waitingLanguage == next.wantedLanguage)
-            }
-            #expect(settings.language == .hu)
+            let c = DictationController(settings: settings), big = "parakeet-ultra-coreml"; var here: Set = ["nano"]; c.isHere = { here.contains($0.id) }
+            var loaded: [String] = []; c.loads = { model, _ in loaded.append(model.id); c.downloads[model.id] = 0 }
+            settings.modelID = "nano"
+            @MainActor func arrive(_ id: String) { here.insert(id); c.downloads[id] = nil; c.modelArrived(SpeechModel.with(id: id)) }
+            c.speak([.de]); #expect(settings.modelID == "nano" && settings.language == .auto && loaded.isEmpty)
+            c.speakOnly(true); #expect(settings.language == .de)
+            c.speak([.de, .hu]); #expect(settings.modelID == "nano" && settings.language == .auto && loaded == [big] && settings.waitsForSpeech, "German goes on working until the other model is here")
+            c.speak([.de]); #expect(c.downloads[big] == nil && !settings.waitsForSpeech, "nobody waits for a model they don't need any more")
+            c.speak([.de, .hu]); arrive(big); #expect(settings.modelID == big && !settings.waitsForSpeech)
+            c.speak([.de, .en]); #expect(settings.modelID == big, "the model stays if it knows the languages")
+            c.speak([.ja]); #expect(settings.modelID == "nano")
+            c.speak([.ja, .sv]); #expect(settings.modelID == big && settings.language == .auto, "both listen, see TwoEars")
+            // By hand, also after a restart.
+            c.speak([.de]); c.use(SpeechModel.with(id: "nano")); DictationController(settings: settings).goOnWaiting(); #expect(settings.modelID == "nano")
+            // From the menu of the pill, only among what is here.
+            c.speak([.de, .hu]); c.listen(for: .hu); #expect(settings.language == .hu && settings.modelID == big); c.listen(for: .auto); #expect(settings.language == .auto)
+            // Nothing is here, as in the setup.
+            here = []; loaded = []; c.speak([.sv]); #expect(settings.modelID == big && loaded == [big])
+            c.speak([.ja, .sv]); arrive(big); #expect(loaded.contains("nano") && settings.modelID == big, "the second one comes after the first")
+            // SayPill was closed meanwhile.
+            let next = DictationController(settings: settings); next.isHere = { here.contains($0.id) }; loaded = []; next.loads = { model, _ in loaded.append(model.id) }; next.goOnWaiting()
+            #expect(loaded == ["nano"], "the download goes on after a restart")
         }
+    }
+    @Test func languagesFromEarlierVersionsStay() throws {
+        try fresh { _, store, folder in
+            @MainActor func now() -> Settings { Settings(store: store, folder: folder) }
+            #expect(now().spoken == LanguagePlan.spoken() && !now().hasChosenLanguages, "the languages of this Mac")
+            store.set("de", forKey: "language"); #expect(now().spoken == [.de] && now().language == .de)
+            store.set("hu", forKey: "waitingLanguage"); store.removeObject(forKey: "spoken"); #expect(now().spoken == [.hu])
+            store.removeObject(forKey: "language"); #expect(now().spoken == [.hu] && now().hasChosenLanguages && now().waitsForSpeech, "also after the next start")
+        }
+        #expect(LanguagePlan.spoken(own: ["de-DE", "en-US", "de-AT", "he-IL"]) == [.de, .en] && LanguagePlan.spoken(own: ["he-IL"]).isEmpty)
+        #expect(LanguagePlan.speech(for: []).map(\.id) == ["nano"], "a Mac in a language nobody can dictate")
+    }
+    @Test func twoModelsOnlyWhenNoneKnowsAll() {
+        let all: (SpeechModel) -> Bool = { _ in true }
+        #expect(TwoEars([.de, .ja], isHere: all) == nil && TwoEars([.de, .hu], isHere: all) == nil && TwoEars([], isHere: all) == nil && TwoEars([.ja, .sv]) { $0.id == "nano" } == nil)
+        let ears = TwoEars([.ja, .sv, .de], isHere: all)!
+        #expect(ears.only == ["ja"] && ears.others == ["sv", "de"] && ears.language == .ja)
+        #expect(ears.isFirst("はい、わかりました。", "Hai, wakarimashita.") && !ears.isFirst("Ja, det är bra.", "Ja, det är bra.") && !ears.isFirst("", ""))
+        #expect(!ears.isFirst("今日は", "Vi ses imorgon klockan åtta vid stationen, och sedan äter vi middag tillsammans."), "a clear sentence of the other model counts more")
+    }
+    @Test func spaceAndTime() {
+        #expect(LanguagePlan.missingSpace(for: 2000, free: 100_000_000_000) == nil && LanguagePlan.missingSpace(for: 2000, free: 4_000_000_000) == 1_000_000_000 && LanguagePlan.missingSpace(for: 2000, free: nil) == nil)
+        var pace = DownloadPace(); let start = Date()
+        pace.note(0.1, at: start); pace.note(0.11, at: start + 1); #expect(pace.left == nil, "too early to tell")
+        pace.note(0.2, at: start + 60); #expect(abs((pace.left ?? 0) - 480) < 1 && DownloadPace.text(pace.left, locale: Locale(identifier: "en")) == "8 min")
+        #expect(DownloadPace.text(nil) == nil)
+    }
+    @Test func practiceNeedsALanguageTheyDontSpeakFirst() {
+        #expect(TranslationPractice.language(writes: ["hu", "fr"], spoken: ["de"], needsBig: ["hu"]) == "fr" && TranslationPractice.language(writes: [], spoken: ["de"], needsBig: []) == "en")
+        #expect(TranslationPractice.language(writes: [], spoken: ["en", "es"], needsBig: []) == "fr" && TranslationPractice.language(writes: [], spoken: ["en", "es", "fr"], needsBig: []) == "es")
+    }
+    @Test func unfinishedDownloadsLeaveAfterAWeek() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("saypill-unfinished-\(UUID())"), old = root.appendingPathComponent(".a-download"), model = root.appendingPathComponent("nano")
+        for one in [old, model] { try FileManager.default.createDirectory(at: one, withIntermediateDirectories: true) }
+        defer { try? FileManager.default.removeItem(at: root) }
+        ModelDownloader.removeOldUnfinished(in: root); #expect(FileManager.default.fileExists(atPath: old.path))
+        ModelDownloader.removeOldUnfinished(in: root, now: Date() + 8 * 86_400); #expect(!FileManager.default.fileExists(atPath: old.path) && FileManager.default.fileExists(atPath: model.path))
     }
 }
 

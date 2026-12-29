@@ -5,9 +5,7 @@ import Translation
 struct DictationTranslation: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
-    /// The setup shows the keys in another way.
-    var showsKeys = true
-    init(controller: DictationController, showsKeys: Bool = true) { self.controller = controller; settings = controller.settings; self.showsKeys = showsKeys }
+    init(controller: DictationController) { self.controller = controller; settings = controller.settings }
 
     var body: some View {
         Section {
@@ -20,28 +18,26 @@ struct DictationTranslation: View {
                     Text("The pill shows the language your words will come out in. The translation happens on this Mac.")
                 }
                 if settings.translatesDictation {
-                    if showsKeys {
                     KeyRow(keys: "Tap `⇧ Shift` while you talk", does: "Turns translation on or off")
                     KeyRow(keys: "Then press `⇥ Tab`, `←` or `→`", does: "Changes the language")
                     KeyRow(keys: "Press `↩ Return`", does: "Takes this language")
                     KeyRow(keys: "Say “in Spanish” first", does: "Translates what you say after it")
-                    }
                     Toggle(isOn: $settings.recognizesChat) {
                         Text("Recognize the language of the chat")
                         Text("When you start to dictate, SayPill looks at the messages in the window you’re writing in. If it isn’t sure about the language, it doesn’t translate.")
                     }
                     if settings.recognizesChat, !controller.screenAllowed {
-                        PermissionRow(name: "Screen Recording", why: "Lets SayPill see the messages. It looks only once, when you start to dictate. The picture is never saved or sent.",
-                                      how: "Click `Allow…`. In the list that opens, turn on the switch next to SayPill. If your Mac offers to quit and reopen SayPill, accept it.", ok: false, ask: controller.askForScreen)
+                        PermissionRow(controller.screenPermission("Lets SayPill see the messages. It looks only once, when you start to dictate. The picture is never saved or sent."))
                     }
                 }
             }
-        } header: { if showsKeys { Text("Translation") } }
+        } header: { Text("When you write") }
+        if controller.languages.translator != nil, settings.translatesDictation { Section("Try it") { TranslationPractice(controller: controller) } }
     }
 }
 
 /// A dictation wasn't translated because this Mac lacks a language. macOS asks before it downloads one.
-private struct MissingPair: View {
+struct MissingPair: View {
     @ObservedObject var controller: DictationController
     let pair: LanguagePair
     @State private var asking = false

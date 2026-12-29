@@ -278,8 +278,8 @@ import Testing
     }
     @MainActor @Test func everyMenuEntryHasAnIcon() {
         let items = AppDelegate.menuItems(hasHistory: true).filter { !$0.isSeparatorItem }
-        #expect(items.map(\.title) == ["Copy Last Dictation", "Microphone", "Read Screen…", "Dictionary…", "Emojis…", "History…", "Settings…", "Quit SayPill"])
-        #expect(items[4].action.map(NSStringFromSelector) == "openEmojis")
+        #expect(items.map(\.title) == ["Copy Last Dictation", "Microphone", "How to Use SayPill…", "Languages…", "Translation…", "Read Screen…", "Dictionary…", "Emojis…", "History…", "Settings…", "Quit SayPill"])
+        #expect(items[7].action.map(NSStringFromSelector) == "openEmojis")
         #expect(items.allSatisfy { $0.image != nil && ($0.action != nil || $0.submenu != nil) })
         #expect(SettingsView.Page.allCases.allSatisfy { NSImage(systemSymbolName: $0.icon, accessibilityDescription: nil) != nil })
         #expect(AppDelegate.menuItems(hasHistory: false)[0].action == nil)
@@ -368,6 +368,26 @@ import Testing
     @Test func soundFileIsComplete() {
         let data = VoicePlayer.wav([0, 1, -1], rate: 44_100)
         #expect(data.count == 50 && data.prefix(4) == Data("RIFF".utf8))
+    }
+    @MainActor @Test func voicesComeByThemselves() throws {
+        func needed(_ own: String..., natural: Bool = true) -> [String] { DictationController.voicesNeeded(own: own, natural: natural).map(\.id) }
+        #expect(needed("en-US") == ["supertonic-3"] && needed("ja-JP", "de-DE") == ["supertonic-3"], "one download is enough")
+        #expect(needed("de-DE", "zh-Hans-CN") == ["supertonic-3", "kokoro-zh"] && needed("zh-Hans", natural: false) == ["supertonic-3"], "the default voices don't speak Chinese")
+        let name = "saypill-voices-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        defer { store.removePersistentDomain(forName: name) }
+        let c = DictationController(settings: Settings(store: store, folder: folder)); var loaded: [String] = [], here = false
+        c.isHere = { $0.id != "supertonic-3" || here }; c.loads = { model, says in loaded.append(model.id + (says ? "!" : "")) }
+        c.loadVoices(); c.loadVoices(says: true); #expect(loaded == ["supertonic-3", "supertonic-3!"])
+        c.downloads["supertonic-3"] = 0.2; c.loadVoices(); here = true; c.downloads = [:]; c.loadVoices(); #expect(loaded.count == 2, "not twice, and not again")
+    }
+    @MainActor @Test func asksForTheUsualLanguageRightAway() async {
+        struct Pretend: Translator {
+            func targets() async -> Set<String> { ["de", "en", "fr", "ja"] }
+            func state(from: String, to: String) async -> LanguageState { from == "fr" ? .ready : .missing }
+            func translate(_ text: String, from: String, to: String) async throws -> String { text }
+        }
+        func asked(_ target: String?, _ own: String...) async -> String? { let l = Languages(translator: Pretend()); await l.askForUsual(target: target, own: own); return l.asking }
+        #expect(await asked("de", "de-DE") == "en"); #expect(await asked("de", "de-DE", "ja-JP") == "ja"); #expect(await asked("en", "en-US", "fr-FR") == nil); #expect(await asked(nil, "de-DE") == nil)
     }
     @MainActor @Test func isOffUntilTurnedOn() throws {
         let name = "saypill-voice-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)

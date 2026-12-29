@@ -1,3 +1,11 @@
+- **SayPill asks for your languages:** say which ones you speak and which ones you often translate into, and SayPill gets what it needs for them by itself. You can also mix languages that needed two different speech models before, such as Japanese and Swedish.
+- **A new setup:** big, clear steps, and you can try everything right there: dictating, answering in another language, and reading aloud.
+- **New settings:** a page each for Languages, Dictation, Translation, Read Screen, Language Models and Permissions, with small films that show what to press. If something is missing, it’s at the top.
+- **11 more languages to translate into:** Bulgarian, Croatian, Czech, Estonian, Greek, Hungarian, Latvian, Lithuanian, Romanian, Slovak and Slovenian. They need one download of 2.1 GB together, and SayPill only loads it when you choose one of them. Needs macOS 26 and a Mac with Apple silicon.
+- **Right times in translations:** “halb vier” is 3:30, not 4:30. That was wrong from German, Dutch, Swedish, Russian and many other languages.
+- Downloads go on where they stopped, also after a restart.
+- **Search your history:** type a word at the top of the History, and SayPill shows the dictations with it. It also finds what you said before a translation.
+- After you allow something in System Settings, SayPill comes back to the same page, also when your Mac opens it again.
 - **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads. The arrow keys jump back or ahead 10 seconds.
 - **Dictate in another language:** talk in your language, and your words come out in the one you choose. SayPill can recognize the language of a chat. Shift turns the translation off and on, Tab picks another language. Or just begin with “In Spanish, …”.
 - **Your words fit into the sentence:** select a word and say a new one, or dictate in the middle of a sentence. Capital letters, spaces and full stops come out right.
@@ -8,16 +16,15 @@
 - **Emojis while you talk:** below the pill are the emojis you used last, and all others behind the three dots. Click one while you talk, and it comes right where you were in the sentence. If you say nothing, it goes straight to your cursor. The emojis hide after a few seconds. Move the mouse over the pill, and they’re back.
 - **Numbers, dates and email addresses** come out the way people write them: 200K, 2.3 million, the 3rd of January, and “Daniel at example.com” becomes daniel@example.com. Exact numbers stay exact. You can turn the short numbers off in the settings.
 - Email addresses are also written right next to other sentences, for companies of several words, and in many more languages. Version numbers like 2.1 keep their dots.
+- **99 more emojis by voice**, 156 in all: robot, wine glass, colored hearts and many more. “See you tonight, wine glass” becomes “See you tonight 🍷”.
 - Say “heart emoji”, or just “heart” at the end of a sentence, and SayPill writes ❤️. “Smiley face” gives 😊. All of them with their names are under Emojis, in the menu at the top of the screen and in the settings. “5 plus 3” becomes 5 + 3.
 - Times in English get a colon: “at 6:15” instead of “at 6.15”.
 - Music on your AirPods plays on while you dictate or listen.
 - No lost dictations: if another device takes over your headphones, your Mac’s own microphone goes on.
 - If your text finds no text field, SayPill now says so in more apps, for example in Safari and 1Password. Click a text field and press Command + V.
-- Choose the language you speak from all 30, and SayPill takes care of the right speech model. If it has to be downloaded first, SayPill says so.
-- A new setup with short films shows what each key does.
 - When SayPill needs a moment to get ready, for example at the first start, the pill says so, also if you have already dictated something.
 - SayPill speaks 32 languages.
-- Translation can be more natural now: under Models, you can download “Better translation”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
-- More natural voices for Read Screen: under Read Screen in the settings, you can download them for English, Spanish and French, for Japanese, and for Chinese. Most languages have several voices to choose from. All other languages keep the voices you know. Needs macOS 15 and a Mac with Apple silicon.
+- Translation can be more natural: in the settings under Translation, you can download “More natural”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
+- More natural voices for Read Screen: for English, Spanish and French, for Japanese, and for Chinese. Most languages have several voices to choose from. All other languages keep the voices you know. Needs macOS 15 and a Mac with Apple silicon.
 - To hear a Chinese text in Chinese, choose “Don’t translate” while SayPill reads. If the Chinese voice is missing, SayPill offers the download right there and switches to it by itself.
-- Choose your microphone, in the settings under General or right in the menu at the top of the screen. “Automatic” is the one your Mac uses.
+- Choose your microphone, in the settings under Dictation or right in the menu at the top of the screen. “Automatic” is the one your Mac uses.

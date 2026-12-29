@@ -42,6 +42,8 @@ if args[1] == "render" {
     await DevTools.stopAndAllow()
 } else if args[1] == "say" {  // say <folder for the sound files> <voice> <text file, one passage per line>
     try await DevTools.say(to: folder, voice: args[3], URL(fileURLWithPath: args[4]))
+} else if args[1] == "ears" {  // ears <text file>: which of two speech models should write it
+    try await DevTools.ears(folder)
 } else if args[1] == "natural" {  // natural <folder for the sound files> <kokoro-en> <en> <F1> <text file>
     try await DevTools.natural(to: folder, pack: args[3], language: args[4], voice: args[5], URL(fileURLWithPath: args[6]))
 } else if args[1] == "follow" {  // follow <web page> <x> <y> [film.mp4] [seconds]: reads it in a real window and checks the line under the text
