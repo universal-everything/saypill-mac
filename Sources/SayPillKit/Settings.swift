@@ -100,6 +100,18 @@ public final class Settings: ObservableObject {
     @Published var extendedAccess: Bool { didSet { store.set(extendedAccess, forKey: "extendedAccess") } }
     /// Chosen to read in, as soon as the bigger model is here.
     var waitsForBig: String? { get { store.string(forKey: "waitsForBig") } set { store.set(newValue, forKey: "waitsForBig") } }
+    /// Where the setup is, as long as its window is open.
+    var setupStep: SetupModel.Step? {
+        get { store.string(forKey: "setupStep").flatMap { name in SetupModel.Step.allCases.first { "\($0)" == name } } }
+        set { store.set(newValue.map { "\($0)" }, forKey: "setupStep") }
+    }
+    /// Someone went to System Settings from this page. If SayPill starts again soon, it comes back there.
+    func leave(_ page: SettingsView.Page, now: Date = .now) { store.set(page.rawValue, forKey: "leftPage"); store.set(now, forKey: "leftAt") }
+    func comeBack(now: Date = .now) -> SettingsView.Page? {
+        defer { store.removeObject(forKey: "leftPage"); store.removeObject(forKey: "leftAt") }
+        guard let at = store.object(forKey: "leftAt") as? Date, (0..<900).contains(now.timeIntervalSince(at)) else { return nil }
+        return store.string(forKey: "leftPage").flatMap(SettingsView.Page.init)
+    }
     /// SayPill starts again from its settings, so they open again too.
     var openSettingsOnce: Bool { get { store.bool(forKey: "openSettingsOnce") } set { store.set(newValue, forKey: "openSettingsOnce") } }
     /// The settings opened once by themselves to show that the old access can go. It stays available there.

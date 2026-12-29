@@ -27,13 +27,16 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         controller.showLanguages = { [weak self] in self?.openLanguages() }
         controller.showTranslation = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openTranslation() } } }
         controller.showReading = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openReading() } } }
+        controller.willLeave = { [weak self] in if let self, self.setupWindow == nil, self.window?.isVisible == true { controller.settings.leave(self.place.page) } }
         controller.activate()
         _ = updates  // starts the daily check
         let settings = controller.settings
         let ready = controller.allAllowed && settings.model.isInstalled
         settings.setup = Self.stateAtLaunch(settings.setup, ready: ready)
         settings.openAtLoginOnce(isNew: settings.setup != .done)
-        if settings.setup != .done { openSetup() }
+        let left = settings.comeBack()
+        if settings.setup != .done || settings.setupStep != nil { openSetup() }
+        else if let left { place.page = left; openSettings() }
         else if !ready || settings.openSettingsOnce || controller.hasOldAccess && !settings.sawOldAccess { if !controller.allAllowed || controller.hasOldAccess { place.page = .permissions }; openSettings() }  // the old access only once
         settings.openSettingsOnce = false
         if controller.hasOldAccess { settings.sawOldAccess = true }
@@ -130,7 +133,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         if setupWindow == nil {
             let isNew = controller.settings.setup == .new
             if isNew { controller.settings.setup = .started }
-            let model = SetupModel(controller: controller, from: step ?? (isNew ? .welcome : nil)) { [weak self] in
+            let model = SetupModel(controller: controller, from: step ?? (isNew ? .welcome : SetupModel.goOn(at: controller.settings.setupStep, allowed: controller.allAllowed))) { [weak self] in
                 self?.controller.settings.setup = .done
                 self?.setupWindow?.close()
             }
@@ -150,6 +153,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         guard notification.object as? NSWindow === setupWindow else { return }
         setup?.stopListening()
         setup = nil; setupWindow = nil
+        controller.settings.setupStep = nil
     }
 
     /// Menu bar apps have no menus, but text fields need these for Cmd+V and friends.

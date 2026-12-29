@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Bilibili의 Index 팀이 만들었습니다. 더 자연스러운 번역과 더 많은 언어를 위한 모델입니다. 이 모델이나 이 모델이 필요한 언어를 선택한 경우에만 SayPill이 다운로드합니다.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "ggml 개발자들이 만들었습니다. 더 자연스러운 번역을 위한 모델을 실행합니다. 변경 없이 포함되어 있습니다.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "‘더 자연스러움’이나 Apple이 지원하지 않는 언어를 선택하면 SayPill 안의 모델이 대신 번역하며, 이 역시 이 Mac에서 이루어집니다. SayPill은 이 모델을 huggingface.co에서 다운로드합니다. 이 모델이 번역하지 못하는 내용은 Apple의 번역 기능이 대신 번역합니다.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Mac에서 허용되었습니다. SayPill을 다시 열기만 하면 적용됩니다.";
+"Reopen SayPill" = "SayPill 다시 열기";
+"Search your dictations" = "받아쓰기 검색";
+"Nothing found" = "찾은 내용 없음";
+"Clear" = "지우기";

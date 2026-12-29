@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Của nhóm Index thuộc Bilibili. Mô hình cho bản dịch tự nhiên hơn và nhiều ngôn ngữ hơn. SayPill chỉ tải về nếu bạn chọn mô hình này hoặc một ngôn ngữ cần đến nó.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "Của các tác giả ggml. Chạy mô hình cho bản dịch tự nhiên hơn. Đi kèm nguyên bản.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Nếu bạn chọn “Tự nhiên hơn”, hoặc một ngôn ngữ mà Apple không hỗ trợ, một mô hình trong SayPill sẽ dịch thay, cũng trên máy Mac này. SayPill tải mô hình từ huggingface.co. Tính năng dịch của Apple sẽ hỗ trợ khi mô hình đó không dịch được nội dung nào đó.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Máy Mac của bạn đã cho phép. Chỉ cần mở lại SayPill để ứng dụng nhận ra.";
+"Reopen SayPill" = "Mở lại SayPill";
+"Search your dictations" = "Tìm trong nội dung đã đọc";
+"Nothing found" = "Không tìm thấy gì";
+"Clear" = "Xóa";

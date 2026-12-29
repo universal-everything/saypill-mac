@@ -6,12 +6,13 @@ import SwiftUI
 /// First start: languages, permissions, microphone, and a try at everything.
 @MainActor
 public final class SetupModel: ObservableObject {
-    public enum Step: Int, CaseIterable { case welcome, languages, permissions, microphone, practice, translation, reading, ready }
+    public enum Step: Int, CaseIterable, Sendable { case welcome, languages, permissions, microphone, practice, translation, reading, ready }
     /// Translating needs macOS 26.
     static func steps(translates: Bool) -> [Step] { Step.allCases.filter { $0 != .translation || translates } }
     var steps: [Step] { Self.steps(translates: controller.languages.translator != nil) }
 
-    @Published public internal(set) var step: Step
+    /// Kept while the setup is open, because macOS starts SayPill again after some permissions. Then it goes on right there.
+    @Published public internal(set) var step: Step { didSet { controller.settings.setupStep = step } }
     /// The microphone picked up a voice.
     @Published var heard = false
     @Published var micProblem: String?
@@ -25,8 +26,11 @@ public final class SetupModel: ObservableObject {
     public init(controller: DictationController, from step: Step? = nil, onFinish: @escaping () -> Void = {}) {
         self.controller = controller; self.onFinish = onFinish
         self.step = step ?? Self.firstOpen(allowed: controller.allAllowed, installed: controller.settings.model.isInstalled, reading: controller.settings.readAloud, translating: controller.settings.recognizesChat && controller.languages.translator != nil)
+        controller.settings.setupStep = self.step
         arrived()
     }
+    /// Where the setup goes on after a restart in the middle of it.
+    static func goOn(at step: Step?, allowed: Bool) -> Step? { step.map { !allowed && $0.rawValue > Step.permissions.rawValue ? .permissions : $0 } }
     /// What a page needs comes by itself. People only decide what nobody else can decide for them.
     private func arrived() {
         switch step {
@@ -221,7 +225,7 @@ public struct SetupView: View {
             ForEach(all) { one in
                 PermissionCard(permission: one, isNext: one.id == next) {
                     switch one.id {
-                    case .key: if controller.askedForKeys, !one.ok { MissingInList() }  // most Macs add SayPill by themselves
+                    case .key: if controller.askedForKeys, !one.ok, !controller.allowedAfterRestart.contains(.keys) { MissingInList() }  // most Macs add SayPill by themselves
                     case .typing: if !one.ok { TypingProblem(controller: controller) }
                     case .allApps: if !one.ok { AccessSteps(controller: controller) }
                     default: EmptyView()
@@ -441,7 +445,7 @@ struct TypingPermission: View {
     var body: some View {
         ForEach(controller.neededPermissions.filter { $0.id != .microphone && !(onlyMissing && $0.ok) }) { one in
             PermissionRow(one, canStop: canStop)
-            if one.id == .key, controller.askedForKeys, !one.ok { MissingInList() }  // most Macs add SayPill by themselves
+            if one.id == .key, controller.askedForKeys, !one.ok, !controller.allowedAfterRestart.contains(.keys) { MissingInList() }  // most Macs add SayPill by themselves
             if one.id == .typing, !one.ok { TypingProblem(controller: controller) }
             if one.id == .allApps { AccessSteps(controller: controller) }
         }
@@ -541,10 +545,10 @@ struct PermissionRow: View {
     let name: LocalizedStringResource, why: LocalizedStringResource
     /// What to do, shown only until it is allowed.
     var how: LocalizedStringResource?
-    let ok: Bool, ask: () -> Void
+    let ok: Bool, ask: () -> Void, button: LocalizedStringResource
     var stop: (() -> Void)?
     init(_ permission: NeededPermission, canStop: Bool = true) {
-        name = permission.name; why = permission.why; how = permission.how; ok = permission.ok; ask = permission.ask; stop = canStop ? permission.stop : nil
+        name = permission.name; why = permission.why; how = permission.how; ok = permission.ok; ask = permission.ask; button = permission.button; stop = canStop ? permission.stop : nil
     }
     var body: some View {
         LabeledContent {
@@ -553,7 +557,7 @@ struct PermissionRow: View {
                     Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     if let stop { Button("Turn Off", action: stop).accessibilityLabel("Turn off: \(String(localized: name))") }
                 }
-            } else { Button("Allow…", action: ask).buttonStyle(.borderedProminent) }
+            } else { Button(action: ask) { Text(button) }.buttonStyle(.borderedProminent) }
         } label: {
             Text(name)
             keyText(why, size: 11)

@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "De echipa Index de la Bilibili. Modelul pentru o traducere mai naturală și mai multe limbi. SayPill îl descarcă numai dacă îl alegeți sau dacă alegeți o limbă care are nevoie de el.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "De autorii ggml. Rulează modelul pentru o traducere mai naturală. Inclus fără modificări.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Dacă alegeți „Mai naturală” sau o limbă pe care Apple nu o cunoaște, traduce în schimb un model din SayPill, tot pe acest Mac. SayPill îl descarcă de pe huggingface.co. Traducerea de la Apple intervine când acel model nu poate traduce ceva.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Mac-ul a permis acest lucru. SayPill trebuie doar redeschis ca să observe.";
+"Reopen SayPill" = "Redeschide SayPill";
+"Search your dictations" = "Caută în dictări";
+"Nothing found" = "Nu s-a găsit nimic";
+"Clear" = "Șterge";

@@ -8,6 +8,8 @@ struct NeededPermission: Identifiable {
     /// What to do, shown only until it is allowed.
     var how: LocalizedStringResource?
     let ok: Bool, ask: () -> Void, stop: () -> Void
+    /// The button. macOS sometimes needs SayPill to start again after it has allowed something.
+    var button: LocalizedStringResource = "Allow…"
 }
 
 extension DictationController {
@@ -16,14 +18,21 @@ extension DictationController {
     var neededPermissions: [NeededPermission] {
         let microphone = NeededPermission(id: .microphone, icon: "mic.fill", name: "Microphone", why: "Lets SayPill hear you while you dictate. Your voice is never saved.", ok: micAllowed, ask: askForMicrophone, stop: stopMicrophone)
         guard InputSource.isAvailable else {
-            return [microphone, NeededPermission(id: .allApps, icon: "keyboard.fill", name: "Access to all apps", why: "Lets SayPill notice the dictation key and paste your text into any app.", ok: fullAccess, ask: askForAppsOrOpenSettings, stop: giveUpOldAccess)]
+            return [microphone, NeededPermission(id: .allApps, icon: "keyboard.fill", name: "Access to all apps", why: "Lets SayPill notice the dictation key and paste your text into any app.", ok: fullAccess, ask: askForAppsOrOpenSettings, stop: giveUpOldAccess).afterRestart(.apps, self)]
         }
         return [microphone,
-                NeededPermission(id: .key, icon: "keyboard.fill", name: "Dictation key", why: "Lets SayPill notice when you press `\(settings.trigger.label)`.", how: Self.turnOn, ok: keysAllowed, ask: askForKeys, stop: stopKeys),
+                NeededPermission(id: .key, icon: "keyboard.fill", name: "Dictation key", why: "Lets SayPill notice when you press `\(settings.trigger.label)`.", how: Self.turnOn, ok: keysAllowed, ask: askForKeys, stop: stopKeys).afterRestart(.keys, self),
                 NeededPermission(id: .typing, icon: "character.cursor.ibeam", name: "Typing into your apps", why: "Lets SayPill put your words where your cursor is.", how: "Click `Allow…`, then allow it again when your Mac asks. Your Mac warns that the developer could see what you type. It says that about every app of this kind. SayPill never saves or sends what you type.", ok: inputAdded, ask: askToType, stop: stopTyping)]
     }
     func screenPermission(_ why: LocalizedStringResource) -> NeededPermission {
-        NeededPermission(id: .screen, icon: "rectangle.dashed.badge.record", name: "Screen Recording", why: why, how: Self.turnOn, ok: screenAllowed, ask: askForScreen, stop: stopScreen)
+        NeededPermission(id: .screen, icon: "rectangle.dashed.badge.record", name: "Screen Recording", why: why, how: Self.turnOn, ok: screenAllowed, ask: askForScreen, stop: stopScreen).afterRestart(.screen, self)
+    }
+}
+
+private extension NeededPermission {
+    @MainActor func afterRestart(_ right: Right, _ controller: DictationController) -> NeededPermission {
+        guard !ok, controller.allowedAfterRestart.contains(right) else { return self }
+        return NeededPermission(id: id, icon: icon, name: name, why: why, how: "Your Mac has allowed this. SayPill only has to open again to notice it.", ok: false, ask: controller.restart, stop: stop, button: "Reopen SayPill")
     }
 }
 
@@ -76,8 +85,8 @@ struct PermissionCard<More: View>: View {
     var body: some View {
         SetupCard(icon: permission.icon, title: Text(permission.name), why: permission.why, how: permission.how, state: permission.ok ? .done : isNext ? .next : .later, control: {
             if permission.ok { Text("Allowed").font(.system(size: 13, weight: .semibold)).foregroundStyle(.green) }
-            else if isNext { Button("Allow…", action: permission.ask).buttonStyle(BigButton()) }
-            else { Button("Allow…", action: permission.ask).controlSize(.large) }
+            else if isNext { Button(action: permission.ask) { Text(permission.button) }.buttonStyle(BigButton()) }
+            else { Button(action: permission.ask) { Text(permission.button) }.controlSize(.large) }
         }, more: { more })
     }
 }

@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Sukūrė „Bilibili“ „Index“ komanda. Natūralesnio vertimo ir daugiau kalbų modelis. SayPill jį atsisiunčia tik tada, jei pasirenkate jį arba kalbą, kuriai jo reikia.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "Sukūrė „ggml“ autoriai. Vykdo natūralesnio vertimo modelį. Įtraukta be pakeitimų.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jei pasirinksite „Natūralesnis“ arba kalbą, kurios „Apple“ nemoka, vietoj to vers SayPill modelis, taip pat šiame „Mac“. SayPill jį atsisiunčia iš huggingface.co. „Apple“ vertimas pasitelkiamas, kai šis modelis ko nors negali išversti.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "„Mac“ tai leido. „SayPill“ tereikia atidaryti iš naujo, kad tai pastebėtų.";
+"Reopen SayPill" = "Atidaryti „SayPill“ iš naujo";
+"Search your dictations" = "Ieškoti diktavimuose";
+"Nothing found" = "Nieko nerasta";
+"Clear" = "Išvalyti";

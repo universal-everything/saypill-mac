@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Mit-tim Index ta’ Bilibili. Il-mudell għal traduzzjoni aktar naturali u għal aktar lingwi. SayPill tniżżlu biss jekk tagħżlu, jew jekk tagħżel lingwa li teħtieġu.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "Mill-awturi ta’ ggml. Iħaddem il-mudell għal traduzzjoni aktar naturali. Inkluż mingħajr tibdil.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jekk tagħżel “Aktar naturali”, jew lingwa li Apple ma tafx, minflok jittraduċi mudell f’SayPill, ukoll fuq dan il-Mac. SayPill tniżżlu minn huggingface.co. It-traduzzjoni ta’ Apple tidħol meta dak il-mudell ma jkunx jista’ jittraduċi xi ħaġa.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Il-Mac tiegħek ippermettieh. SayPill għandu bżonn biss jerġa’ jinfetaħ biex jinduna.";
+"Reopen SayPill" = "Erġa’ iftaħ SayPill";
+"Search your dictations" = "Fittex fid-dettaturi tiegħek";
+"Nothing found" = "Ma nstab xejn";
+"Clear" = "Ħassar";

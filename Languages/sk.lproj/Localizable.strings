@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Od tímu Index spoločnosti Bilibili. Model pre prirodzenejší preklad a viac jazykov. SayPill ho stiahne, iba ak si vyberiete tento model alebo jazyk, ktorý ho potrebuje.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "Od autorov ggml. Spúšťa model pre prirodzenejší preklad. Priložené bez zmien.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Keď vyberiete „Prirodzenejší“ alebo jazyk, ktorý Apple nepozná, prekladá namiesto toho model v SayPill, tiež na tomto Macu. SayPill ho stiahne z huggingface.co. Keď tento model niečo nedokáže preložiť, zastúpi ho preklad od Apple.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Mac to povolil. SayPill stačí znova otvoriť, aby si to všimol.";
+"Reopen SayPill" = "Znova otvoriť SayPill";
+"Search your dictations" = "Hľadať v diktátoch";
+"Nothing found" = "Nič sa nenašlo";
+"Clear" = "Vymazať";

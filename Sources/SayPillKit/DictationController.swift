@@ -46,6 +46,12 @@ public final class DictationController: ObservableObject {
     var isHere: (SpeechModel) -> Bool = { $0.isInstalled }
     /// Allow was clicked for the dictation key since SayPill started.
     @Published var askedForKeys = false
+    let asking = Asking()
+    /// Allowed in System Settings, but this running SayPill doesn't get it before it starts again.
+    @Published var allowedAfterRestart: Set<Right> = []
+    private var isLooking = false
+    /// Someone goes to System Settings from here, and macOS may start SayPill again there. So it has to come back to the same page.
+    var willLeave: () -> Void = {}
     enum Style: Hashable { case hold, handsFree }
     /// Ways of dictating that have worked since the app started. Setup ticks them off.
     @Published var practiced: Set<Style> = []
@@ -185,8 +191,22 @@ public final class DictationController: ObservableObject {
         settings.$modelID.removeDuplicates().sink { [weak self] id in self?.warmUp(SpeechModel.with(id: id)) }.store(in: &bag)
         refreshPermissions()
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { if let self, !self.allAllowed || self.watching || self.hotkey?.isRunning == false { self.refreshPermissions() } }
+            MainActor.assumeIsolated { if let self, !self.allAllowed || self.watching || self.hotkey?.isRunning == false { self.refreshPermissions() }; self?.lookAgain() }
         }
+    }
+    /// Asks a new process, because macOS may not tell this one.
+    private func lookAgain() {
+        guard watching, !isLooking, asking.asked.contains(where: { !$0.isAllowed }) else { return }
+        isLooking = true
+        Task {
+            let new = await Right.allowedAfterRestart().filter { !$0.isAllowed }
+            if new != allowedAfterRestart { allowedAfterRestart = new; log.info("allowed after a restart: \(new.map(\.rawValue), privacy: .public)") }
+            try? await Task.sleep(for: .seconds(2)); isLooking = false
+        }
+    }
+    private func ask(for right: Right) {
+        willLeave()
+        Task { if await asking.ask(for: right) { allowedAfterRestart.insert(right) }; refreshPermissions() }
     }
 
     /// The settings window is open, so keep its permission list current.
@@ -493,7 +513,10 @@ public final class DictationController: ObservableObject {
         reader.sample(samples[language] ?? "", language: language, voice: settings.voice, speed: settings.voiceSpeed, natural: true)
     }
     @Published private(set) var preparing: Set<String> = []
-    func askForScreen() { Permissions.askForScreen(); refreshPermissions() }
+    func askForScreen() {
+        // Turned off meanwhile, but this running SayPill still thinks it is allowed.
+        if screenAllowed { Permissions.askForScreen(); openSystemSettings(Right.screen.pane) } else { ask(for: .screen) }
+    }
     func stopScreen() { giveUp("ScreenCapture", page: "Privacy_ScreenCapture") { self.screenAllowed } }
 
     func barClicked() { hotkey?.click() }
@@ -1191,7 +1214,7 @@ public final class DictationController: ObservableObject {
         }
     }
     func stopTyping() { InputSource.remove(); refreshPermissions() }
-    func askForKeys() { askedForKeys = true; Permissions.askForKeys(); refreshPermissions() }
+    func askForKeys() { askedForKeys = true; ask(for: .keys) }
     func giveUpOldAccess() {
         Task {
             let removed = await Permissions.giveUp("Accessibility", "PostEvent")
@@ -1203,7 +1226,7 @@ public final class DictationController: ObservableObject {
             if removed { restart() } else { removeByHand = true; openSystemSettings("com.apple.preference.security?Privacy_Accessibility") }
         }
     }
-    func restart() { settings.openSettingsOnce = true; startAgain() }
+    func restart() { willLeave(); settings.openSettingsOnce = true; startAgain() }
     /// For apps that take no text from SayPill Input: SayPill presses ⌘V there.
     func askForExtendedAccess() { settings.extendedAccess = true; askForAppsOrOpenSettings() }
     func stopMicrophone() { giveUp("Microphone", page: "Privacy_Microphone") { self.micAllowed } }
@@ -1221,16 +1244,5 @@ public final class DictationController: ObservableObject {
     }
     func askForApps() { askedForApps = true; Permissions.askForAllApps() }
 
-    /// For the Allow button. After a recent no, macOS ignores the question without a word, so open System Settings instead.
-    func askForAppsOrOpenSettings() {
-        askForApps()
-        Task {
-            for _ in 0..<6 {
-                try? await Task.sleep(for: .milliseconds(250))
-                if Permissions.allApps || Permissions.questionIsOpen { return }
-            }
-            log.info("macOS did not ask, opening System Settings")
-            openSystemSettings("com.apple.preference.security?Privacy_Accessibility")
-        }
-    }
+    func askForAppsOrOpenSettings() { askedForApps = true; ask(for: .apps) }
 }

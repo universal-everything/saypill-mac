@@ -4,6 +4,8 @@
 - **11 more languages to translate into:** Bulgarian, Croatian, Czech, Estonian, Greek, Hungarian, Latvian, Lithuanian, Romanian, Slovak and Slovenian. They need one download of 2.1 GB together, and SayPill only loads it when you choose one of them. Needs macOS 26 and a Mac with Apple silicon.
 - **Right times in translations:** “halb vier” is 3:30, not 4:30. That was wrong from German, Dutch, Swedish, Russian and many other languages.
 - Downloads go on where they stopped, also after a restart.
+- **Search your history:** type a word at the top of the History, and SayPill shows the dictations with it. It also finds what you said before a translation.
+- After you allow something in System Settings, SayPill comes back to the same page, also when your Mac opens it again.
 - **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads. The arrow keys jump back or ahead 10 seconds.
 - **Dictate in another language:** talk in your language, and your words come out in the one you choose. SayPill can recognize the language of a chat. Shift turns the translation off and on, Tab picks another language. Or just begin with “In Spanish, …”.
 - **Your words fit into the sentence:** select a word and say a new one, or dictate in the middle of a sentence. Capital letters, spaces and full stops come out right.

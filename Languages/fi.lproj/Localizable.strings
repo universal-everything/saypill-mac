@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "Bilibilin Index-tiimiltä. Malli luonnollisempaan käännökseen ja useampiin kieliin. SayPill lataa sen vain, jos valitset sen tai kielen, joka tarvitsee sitä.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "ggml:n tekijöiltä. Ajaa luonnollisemman käännöksen mallia. Mukana muuttamattomana.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Jos valitset ”Luonnollisempi” tai kielen, jota Apple ei osaa, sen sijaan kääntää SayPillin oma malli, myös tässä Macissa. SayPill lataa sen osoitteesta huggingface.co. Applen käännöstoiminto auttaa, kun malli ei pysty kääntämään jotakin.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Mac on sallinut tämän. SayPill täytyy vain avata uudelleen, jotta se huomaa sen.";
+"Reopen SayPill" = "Avaa SayPill uudelleen";
+"Search your dictations" = "Hae saneluista";
+"Nothing found" = "Mitään ei löytynyt";
+"Clear" = "Tyhjennä";

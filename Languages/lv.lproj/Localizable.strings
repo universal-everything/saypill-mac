@@ -448,3 +448,8 @@
 "By the Index team of Bilibili. The model for more natural translation and more languages. SayPill downloads it only if you choose it, or a language that needs it." = "No Bilibili Index komandas. Modelis dabiskākam tulkojumam un vairāk valodām. SayPill to lejupielādē tikai tad, ja izvēlaties to vai valodu, kurai tas vajadzīgs.";
 "By the ggml authors. Runs the model for more natural translation. Included unchanged." = "No ggml autoriem. Darbina dabiskāka tulkojuma modeli. Iekļauts bez izmaiņām.";
 "If you choose “More natural”, or a language that Apple doesn’t know, a model in SayPill translates instead, also on this Mac. SayPill downloads it from huggingface.co. Apple’s translation steps in when that model can’t translate something." = "Ja izvēlaties “Dabiskāks” vai valodu, ko Apple neprot, tā vietā tulko modelis programmā SayPill, arī šajā Mac. SayPill to lejupielādē no huggingface.co. Apple tulkošanas funkcija palīdz, ja šis modelis kaut ko nevar iztulkot.";
+"Your Mac has allowed this. SayPill only has to open again to notice it." = "Mac to ir atļāvis. SayPill tikai jāatver vēlreiz, lai tas to pamanītu.";
+"Reopen SayPill" = "Atvērt SayPill vēlreiz";
+"Search your dictations" = "Meklēt diktējumos";
+"Nothing found" = "Nekas nav atrasts";
+"Clear" = "Notīrīt";

@@ -39,6 +39,7 @@ public struct SettingsView: View {
     @ObservedObject var languages: Languages
     @ObservedObject var updates: Updates
     @State private var newWord = ""
+    @State private var search = ""
     /// Permissions are at the very top while one is missing. That only changes when the window opens, never under the mouse.
     @State private var permissionsFirst: Bool
     var showSetup: () -> Void
@@ -48,10 +49,10 @@ public struct SettingsView: View {
     let isPicture: Bool
     @ObservedObject var place: SettingsPlace
 
-    init(controller: DictationController, updates: Updates? = nil, page: Page = .general, place: SettingsPlace? = nil, height: CGFloat = size.height, isPicture: Bool = false, showSetup: @escaping () -> Void = {}) {
+    init(controller: DictationController, updates: Updates? = nil, page: Page = .general, place: SettingsPlace? = nil, height: CGFloat = size.height, isPicture: Bool = false, search: String = "", showSetup: @escaping () -> Void = {}) {
         self.updates = updates ?? Updates(info: nil)
         self.controller = controller; settings = controller.settings; languages = controller.languages; self.place = place ?? SettingsPlace(page); self.showSetup = showSetup
-        self.height = height
+        self.height = height; _search = State(initialValue: search)
         self.isPicture = isPicture; _permissionsFirst = State(initialValue: !controller.allAllowed && !isPicture)
     }
 
@@ -215,29 +216,37 @@ public struct SettingsView: View {
     }
 
     private var history: some View {
-        Form {
-            Section {
-                Toggle("Keep the last 200 dictations on this Mac", isOn: $settings.keepHistory)
-                if !settings.history.isEmpty { Button("Delete All", role: .destructive) { settings.history = [] } }
-            } footer: {
-                Text("You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted.")
-                    .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Section {
-                if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
-                ForEach(settings.history) { entry in
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(entry.text).textSelection(.enabled)
-                            if let original = entry.original { Text(original).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
-                            Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
+        let words = HistorySearch(search), found = settings.history.filter(words.finds)
+        return VStack(spacing: 0) {
+            if !settings.history.isEmpty { SearchField(text: $search, prompt: "Search your dictations").padding(.horizontal, 20).padding(.top, 10) }
+            Form {
+                // While someone searches, the results come first.
+                if words.isEmpty {
+                    Section {
+                        Toggle("Keep the last 200 dictations on this Mac", isOn: $settings.keepHistory)
+                        if !settings.history.isEmpty { Button("Delete All", role: .destructive) { settings.history = [] } }
+                    } footer: {
+                        Text("You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted.")
+                            .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
-            }
-        }.formStyle(.grouped)
+                Section {
+                    if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
+                    else if found.isEmpty { Text("Nothing found").foregroundStyle(.secondary) }
+                    ForEach(found) { entry in
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(words.marked(entry.text)).textSelection(.enabled)
+                                if let original = entry.original { Text(words.marked(original)).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
+                                Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
+                        }
+                    }
+                }
+            }.formStyle(.grouped)
+        }
     }
 }
 

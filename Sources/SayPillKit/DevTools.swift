@@ -891,6 +891,12 @@ public enum DevTools {
         }
         controller.askedForKeys = true; controller.downloadProblem = "The Internet connection appears to be offline."
         for step in [SetupModel.Step.permissions, .languages, .practice] { try save(SetupView(setup: SetupModel(controller: controller, from: step)), folder.appendingPathComponent("setup-\(step.rawValue + 1)-problem.png")) }
+        controller.allowedAfterRestart = [.keys, .screen]; controller.keysAllowed = false
+        try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)).onAppear { controller.keysAllowed = false }, folder.appendingPathComponent("setup-3-reopen.png"))
+        controller.allowedAfterRestart = []
+        settings.history = [("A holnapi vonat hatkor indul Budapestre.", "Der Zug morgen fährt um sechs nach Budapest."), ("Can you book the train to Budapest for Friday?", nil), ("Thanks, see you tonight 🍷", nil), ("The café opens at nine.", nil)].map { HistoryEntry(date: .now, text: $0.0, original: $0.1) }
+        for (name, search) in [("", ""), ("-found", "budapest"), ("-nothing", "xyz")] { try save(SettingsView(controller: controller, updates: updates, page: .history, isPicture: true, search: search), folder.appendingPathComponent("history\(name).png")) }
+        settings.history = []
         // As in a build that needs access to all apps, and in dark.
         InputSource.isAvailable = false; try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)), folder.appendingPathComponent("setup-access.png")); InputSource.isAvailable = true
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
