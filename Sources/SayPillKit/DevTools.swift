@@ -641,7 +641,7 @@ public enum DevTools {
     @MainActor private static func place(_ web: WKWebView) async -> Double { (try? await web.evaluateJavaScript("window.scrollY")) as? Double ?? 0 }
     private static func cpu() -> Double { var r = rusage(); getrusage(RUSAGE_SELF, &r); return Double(r.ru_utime.tv_sec + r.ru_stime.tv_sec) + Double(r.ru_utime.tv_usec + r.ru_stime.tv_usec) / 1e6 }
     @available(macOS 15, *) private final class Filming: NSObject, SCRecordingOutputDelegate { func recordingOutput(_ output: SCRecordingOutput, didFailWithError error: any Error) { print("film:", error.localizedDescription) } }
-    /// Pictures of the first two seconds of reading, 30 in a second, from a window outside the screen. DARK=1, STILL=1 for less motion.
+    /// Pictures of the first two seconds of reading, 30 in a second, from a window outside the screen. DARK=1, STILL=1 for less motion. SKIP=1.5,-3 skips ahead after 1.5 s and back after 3.
     @MainActor public static func readingStart(_ folder: URL) async throws {
         NSApplication.shared.setActivationPolicy(.accessory)
         let environment = ProcessInfo.processInfo.environment, isDark = environment["DARK"] != nil
@@ -669,20 +669,21 @@ public enum DevTools {
         let page = picture(of: text).cgImage!
         let before = Date(); print("lines:", try await WindowText.lines(in: page, size: CGSize(width: 560, height: 300)).count, "in", Date().timeIntervalSince(before))
         try NSBitmapImageRep(cgImage: page).representation(using: .png, properties: [:])!.write(to: folder.deletingLastPathComponent().appendingPathComponent("page.png"))
-        let reader = ReadAloud(host: host, play: { samples, _ in try await Task.sleep(for: .seconds(Double(samples.count) / VoiceHost.sampleRate)) })
-        var heard: Date?
-        reader.onChange = { print("state:", $0); if $0 == .reading { heard = Date() } }
+        var heard: Date?, said: Date?
+        let reader = ReadAloud(host: host, play: { samples, _ in said = Date(); defer { said = nil }; try await Task.sleep(for: .seconds(Double(samples.count) / VoiceHost.sampleRate)) })
+        reader.onChange = { print("state:", $0); if $0 == .reading, heard == nil { heard = Date() } }
         reader.onPiece = { print("piece:", $0.text.prefix(40)) }
-        reader.line.time = { heard.map { Date().timeIntervalSince($0) } ?? 0 }
+        reader.line.time = { said.map { Date().timeIntervalSince($0) } ?? 0 }
+        var skips = (environment["SKIP"] ?? "").split(separator: ",").compactMap { Double($0) }, over = (skips.last.map(abs) ?? 0) + (skips.isEmpty ? 1.2 : 3)
         reader.onProblem = { print("problem:", $0) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let began = Date()
-        reader.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: CGPoint(x: 260, y: 90), voice: .f1, speed: 1.05)
-        if environment["STILL"] != nil { reader.line.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: CGPoint(x: 260, y: 90), reduceMotion: true) }
+        let began = Date(), point = skips.isEmpty ? CGPoint(x: 260, y: 90) : CGPoint(x: 160, y: 40)
+        reader.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: point, voice: .f1, speed: 1.05)
+        if environment["STILL"] != nil { reader.line.start(Page(id: CGWindowID(window.windowNumber), picture: page), at: point, reduceMotion: true) }
         print("panel after \(Int(Date().timeIntervalSince(began) * 1000)) ms, visible \(reader.line.panel?.isVisible == true)")
         var shots: [(Int, CGImage)] = [], end = began.addingTimeInterval(8)
         while Date() < end {
-            if let heard { end = min(end, heard.addingTimeInterval(1.2)) }
+            if let heard { end = heard.addingTimeInterval(over); if let next = skips.first, Date().timeIntervalSince(heard) > abs(next) { skips.removeFirst(); print("skips after \(Int(Date().timeIntervalSince(began) * 1000)) ms"); reader.skip(next < 0 ? -10 : 10) } }
             if let layer = reader.line.panel?.contentView?.layer, let context = CGContext(data: nil, width: 1120, height: 600, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
                 context.draw(page, in: CGRect(x: 0, y: 0, width: 1120, height: 600)); context.scaleBy(x: 2, y: 2); layer.render(in: context)
                 shots.append((Int(Date().timeIntervalSince(began) * 1000), context.makeImage()!))

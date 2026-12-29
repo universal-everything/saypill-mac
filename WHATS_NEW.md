@@ -1,3 +1,6 @@
+## 2.3.1
+- **Read Screen:** the dot at the start is smaller and flies to the first word. When you skip with the arrow keys, the line becomes the dot and leaps to the new place.
+
 ## 2.3.0
 - **Just an emoji:** hold Fn and tap Tab until you have the right one, then let go. It’s written at your cursor.
 - If you let go right after the first Tab, the bar stays open for 3 seconds, then the first emoji is written. Until then, go on with Tab or the arrow keys, click one, or press Return.
