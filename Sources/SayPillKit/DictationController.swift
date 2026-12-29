@@ -72,6 +72,7 @@ public final class DictationController: ObservableObject {
     var reader = ReadAloud()
     /// What the reading pill says about the translation. Nil if nothing is translated.
     var languages = Languages()
+    private(set) lazy var later = HistoryTranslation(controller: self)
     /// Shows the Read Screen page, or the setup if it is open.
     var showReading: () -> Void = {}
     var showTranslation: () -> Void = {}
@@ -399,6 +400,7 @@ public final class DictationController: ObservableObject {
         if let wanted {
             if isReading { output.choose(wanted); nameForAMoment(); readInChosen() } else { settings.readIn(wanted) }
         } else { reader.translatorArrived() }
+        later.bigArrived()
     }
     func bigFailed() {
         bigProblem = true
@@ -412,7 +414,7 @@ public final class DictationController: ObservableObject {
     /// The languages in the menu at the end of the row. Reading needs a voice for them too.
     var offered: [String] { isReading ? languages.targets : languages.writable }
     /// The person's own choice comes first. A language that needs a download is only in the menu.
-    private var usualLanguages: [String] { settings.writesIn + (settings.spoken.map(\.rawValue) + Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"]) }
+    var usualLanguages: [String] { settings.writesIn + (settings.spoken.map(\.rawValue) + Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"]) }
     /// The settings before the person chose something in the pill. "Don't translate" goes back to them if the text was fine as it was.
     private var beforeReading: (target: String?, originals: Set<String>)?
     /// Waits until the person has stopped stepping through the languages.
@@ -505,6 +507,20 @@ public final class DictationController: ObservableObject {
         try? FileManager.default.removeItem(at: pack.model.folder)
         use(pack, false)
         Task { [voices = reader.host] in await voices.natural.free() }
+    }
+    /// Someone can also have chosen the default voice for all of its languages.
+    func isOn(_ pack: KokoroPack) -> Bool { settings.naturalVoices.contains(pack.id) && pack.languages.contains { settings.naturalVoice[$0] != KokoroPack.usual } }
+    /// Without a download, for the ones that are here. Off: the default voice reads these languages.
+    func turn(_ pack: KokoroPack, _ on: Bool) {
+        if on { for language in pack.languages where settings.naturalVoice[language] == KokoroPack.usual { settings.naturalVoice[language] = nil } }
+        use(pack, on)
+    }
+    /// Read Screen can't do without them. As long as it is on, SayPill would download them again.
+    func removeVoices() {
+        reader.stop()
+        settings.readAloud = false
+        try? FileManager.default.removeItem(at: Voice.model.folder)
+        objectWillChange.send()
     }
     /// The voice that reads this language, whichever it is.
     func tryVoice(for language: String) {
@@ -951,7 +967,7 @@ public final class DictationController: ObservableObject {
         let spoken = [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } + Translation.ownLanguages
         return SpokenEmoji.apply(to: text, languages: spoken, keep: settings.dictionary)
     }
-    private var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
+    var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
     private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String { Fit.withoutStop(await withLines(text, language), names: ownWords) }
     private func withLines(_ text: String, _ language: SpokenLanguage) async -> String {
         let text = withEmojis(text, language)
@@ -968,7 +984,7 @@ public final class DictationController: ObservableObject {
         var rule = ownRule
         if case .yes(let words, let target) = other { text = Fit.withoutStop(words, names: ownWords); translation = text; rule.language = target }
         guard !text.isEmpty else { if phase == .idle { show(String(localized: "Didn’t hear anything"), seconds: 1.5) }; return }
-        settings.remember(text, original: translation == nil ? nil : own)
+        settings.remember(text, original: translation == nil ? nil : own, language: translation == nil ? nil : rule.language)
         germanWords?.need(for: rule.language ?? ChatLanguage.spoken(text, chosen: .auto))
         swap = nil
         let outcome = await insert(text, rule)
@@ -1130,6 +1146,12 @@ public final class DictationController: ObservableObject {
         guard !isInUse(model) else { return }
         try? FileManager.default.removeItem(at: model.folder)
         objectWillChange.send()
+    }
+    /// The person doesn't want it any more, so it doesn't go on after the next start either.
+    func stopByHand(_ model: SpeechModel) {
+        settings.waitingFor.removeAll { $0 == model.id }; byHand.remove(model.id)
+        if let pack = KokoroPack(rawValue: model.id) { use(pack, false) }
+        stopLoading(model)
     }
     func stopLoading(_ model: SpeechModel) {
         guard downloads[model.id] != nil else { return }

@@ -40,18 +40,20 @@ struct DictationTranslation: View {
 struct MissingPair: View {
     @ObservedObject var controller: DictationController
     let pair: LanguagePair
+    var ready: (() -> Void)?
     @State private var asking = false
     var body: some View {
         let row = LabeledContent { Button("Download…") { asking = true }.buttonStyle(.borderedProminent).disabled(asking) } label: {
             Label { Text(verbatim: Translation.name(pair.unknown())) } icon: { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.orange) }
             Text("Your Mac needs this language to translate your text.")
         }
-        if #available(macOS 26, *) { row.modifier(PairDownload(controller: controller, pair: pair, asking: $asking)) } else { row }
+        if #available(macOS 26, *) { row.modifier(PairDownload(controller: controller, pair: pair, ready: ready, asking: $asking)) } else { row }
     }
 }
 @available(macOS 26, *) private struct PairDownload: ViewModifier {
     @ObservedObject var controller: DictationController
     let pair: LanguagePair
+    let ready: (() -> Void)?
     @Binding var asking: Bool
     @State private var request: TranslationSession.Configuration?
     func body(content: Content) -> some View {
@@ -66,7 +68,7 @@ struct MissingPair: View {
         }
         .task(id: pair) {  // macOS doesn't say when the download is done
             while !Task.isCancelled, let translator = controller.languages.translator {
-                if await translator.state(from: pair.from, to: pair.to) == .ready { controller.missingPair = nil; return }
+                if await translator.state(from: pair.from, to: pair.to) == .ready { if let ready { ready() } else { controller.missingPair = nil }; return }
                 try? await Task.sleep(for: .seconds(4))
             }
         }

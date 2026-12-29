@@ -1,15 +1,16 @@
 import SwiftUI
 
-/// Finds dictations that contain all the words, in any order, in capital or small letters, with or without accents. Also in what was said before a translation.
+/// Finds dictations that contain all the words, in any order, in capital or small letters, with or without accents. Also in what was said before a translation, and in one that was made later.
 struct HistorySearch {
     let words: [String]
     init(_ text: String) { words = text.split(whereSeparator: \.isWhitespace).map(String.init) }
     var isEmpty: Bool { words.isEmpty }
 
     private static let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
-    func finds(_ entry: HistoryEntry) -> Bool {
-        words.allSatisfy { word in entry.text.range(of: word, options: Self.options) != nil || entry.original?.range(of: word, options: Self.options) != nil }
-    }
+    private func has(_ word: String, _ text: String?) -> Bool { text?.range(of: word, options: Self.options) != nil }
+    func finds(_ entry: HistoryEntry) -> Bool { words.allSatisfy { has($0, entry.text) || has($0, entry.original) || has($0, entry.later?.text) } }
+    /// How many of the words are in this text.
+    func count(in text: String) -> Int { words.filter { has($0, text) }.count }
     /// The found words get a yellow background.
     func marked(_ text: String) -> AttributedString {
         var all = AttributedString(text)

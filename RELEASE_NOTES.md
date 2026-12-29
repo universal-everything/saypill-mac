@@ -1,10 +1,12 @@
 - **SayPill asks for your languages:** say which ones you speak and which ones you often translate into, and SayPill gets what it needs for them by itself. You can also mix languages that needed two different speech models before, such as Japanese and Swedish.
 - **A new setup:** big, clear steps, and you can try everything right there: dictating, answering in another language, and reading aloud.
 - **New settings:** a page each for Languages, Dictation, Translation, Read Screen, Language Models and Permissions, with small films that show what to press. If something is missing, it’s at the top.
+- **All models on one page:** under Language Models you see everything SayPill uses to listen, translate and read to you, and what each one does. You can download, switch off or delete them there.
 - **11 more languages to translate into:** Bulgarian, Croatian, Czech, Estonian, Greek, Hungarian, Latvian, Lithuanian, Romanian, Slovak and Slovenian. They need one download of 2.1 GB together, and SayPill only loads it when you choose one of them. Needs macOS 26 and a Mac with Apple silicon.
 - **Right times in translations:** “halb vier” is 3:30, not 4:30. That was wrong from German, Dutch, Swedish, Russian and many other languages.
 - Downloads go on where they stopped, also after a restart.
 - **Search your history:** type a word at the top of the History, and SayPill shows the dictations with it. It also finds what you said before a translation.
+- **Translate later:** click the small translation button next to a dictation in the History and choose a language. The ones you used last are at the top. You can switch between the original and the translation at any time.
 - After you allow something in System Settings, SayPill comes back to the same page, also when your Mac opens it again.
 - **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads. The arrow keys jump back or ahead 10 seconds.
 - **Dictate in another language:** talk in your language, and your words come out in the one you choose. SayPill can recognize the language of a chat. Shift turns the translation off and on, Tab picks another language. Or just begin with “In Spanish, …”.

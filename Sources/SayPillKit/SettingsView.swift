@@ -28,7 +28,7 @@ public struct SettingsView: View {
             case .dictation: "Talk instead of typing, in any app."
             case .translation: "SayPill translates in two ways, both on this Mac."
             case .reading: "Point at any text, and SayPill reads it aloud."
-            case .models: "SayPill chooses the speech model that fits your languages. You can also do that yourself."
+            case .models: "Everything SayPill uses to listen, translate and read to you. It all runs on this Mac."
             case .permissions: "Your Mac asks you once for each of these."
             default: nil
             }
@@ -235,20 +235,10 @@ public struct SettingsView: View {
                 Section {
                     if settings.history.isEmpty { Text("Your dictations will appear here.").foregroundStyle(.secondary) }
                     else if found.isEmpty { Text("Nothing found").foregroundStyle(.secondary) }
-                    ForEach(found) { entry in
-                        HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(words.marked(entry.text)).textSelection(.enabled)
-                                if let original = entry.original { Text(words.marked(original)).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
-                                Text(entry.date, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Button("Copy") { copyToClipboard(entry.text) }.controlSize(.small)
-                        }
-                    }
+                    ForEach(found) { HistoryRow(entry: $0, search: words, controller: controller) }
                 }
             }.formStyle(.grouped)
-        }
+        }.task { await languages.refresh(target: settings.translateTo) }
     }
 }
 
