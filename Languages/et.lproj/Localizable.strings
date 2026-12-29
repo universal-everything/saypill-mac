@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilma selleta ei lähe midagi kaotsi: SayPill kopeerib su teksti ja sina vajutad ise `⌘V`.";
 "Emojis by voice" = "Emojid häälega";
 "Writes it" = "Lisab selle";
-"Writes it if you have let go already" = "Lisab selle, kui oled juba lahti lasknud";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Lisab selle kohe, kui oled juba lahti lasknud. Kui ootad, lisatakse see ise";
 "Writing…" = "Kirjutan…";
 "Yes, I’ll be there at eight." = "Jah, olen kell kaheksa kohal.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Võid neil ka klõpsata. Kõik teised on kolme punkti taga. Dikteerimise ajal avab riba kapsli all olev klaviatuurinupp.";

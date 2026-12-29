@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Nếu không có quyền này, không có gì bị mất: SayPill sao chép văn bản, còn bạn tự nhấn `⌘V`.";
 "Emojis by voice" = "Emoji bằng giọng nói";
 "Writes it" = "Chèn emoji";
-"Writes it if you have let go already" = "Chèn emoji nếu bạn đã thả phím";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Chèn emoji ngay nếu bạn đã thả phím. Nếu bạn chờ, emoji sẽ tự được chèn";
 "Writing…" = "Đang viết…";
 "Yes, I’ll be there at eight." = "Có, tám giờ mình đến.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Bạn cũng có thể bấm vào chúng. Tất cả emoji khác nằm sau dấu ba chấm. Khi đọc chính tả, nút bàn phím bên dưới thanh nổi sẽ mở thanh emoji.";

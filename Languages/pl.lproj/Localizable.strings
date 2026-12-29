@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez niego nic nie przepada: SayPill kopiuje Twój tekst, a Ty naciskasz `⌘V`.";
 "Emojis by voice" = "Emoji głosem";
 "Writes it" = "Wstawia je";
-"Writes it if you have let go already" = "Wstawia je, jeśli klawisz jest już puszczony";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Wstawia je od razu, jeśli klawisz jest już puszczony. Jeśli poczekasz, wstawi się samo";
 "Writing…" = "Piszę…";
 "Yes, I’ll be there at eight." = "Tak, będę o ósmej.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Możesz je też kliknąć. Wszystkie inne są pod trzema kropkami. Podczas dyktowania przycisk klawiatury pod pigułką otwiera pasek.";

@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "없어도 잃어버리는 것은 없습니다. SayPill이 텍스트를 복사하고, 사용자가 직접 `⌘V`를 누르면 됩니다.";
 "Emojis by voice" = "음성으로 이모지 입력";
 "Writes it" = "입력합니다";
-"Writes it if you have let go already" = "이미 손을 뗐다면 입력합니다";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "이미 손을 뗐다면 바로 입력합니다. 기다리면 저절로 입력됩니다";
 "Writing…" = "받아쓰는 중…";
 "Yes, I’ll be there at eight." = "응, 여덟 시에 갈게.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "클릭해도 됩니다. 나머지는 모두 점 세 개 뒤에 있습니다. 받아쓰는 동안에는 캡슐 아래의 키보드 버튼으로 막대를 열 수 있습니다.";

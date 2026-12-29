@@ -30,7 +30,7 @@ import Testing
         guard opens else { return }
         #expect(m.process(.keyDown, code: 48, flags: flags, at: 1.6).swallow, "held down, nothing of it reaches the app")
         _ = m.process(.keyUp, code: 48, flags: flags, at: 1.7)
-        #expect(m.process(.flagsChanged, code: key.keyCode, flags: 0, at: 1.8).actions.isEmpty, "only the first Tab: the bar stays")
+        #expect(m.process(.flagsChanged, code: key.keyCode, flags: 0, at: 1.8).actions == [.takeEmojiSoon], "only the first Tab: the bar stays for a moment")
         // Hands-free, Tab belongs to the app. While the languages are open, it goes through them.
         let free = HotkeyMonitor(trigger: key); free.click(); #expect(free.process(.keyDown, code: 48, flags: 0, at: 1).actions.isEmpty)
         let row = HotkeyMonitor(trigger: key); _ = row.process(.flagsChanged, code: key.keyCode, flags: flags, at: 1); row.choosesForTests(true)
@@ -47,10 +47,12 @@ import Testing
             _ = m.key(48, down: false); #expect(m.key(step, down: true, at: 1.5).actions.isEmpty == isOurs); _ = m.key(step, down: false)
             #expect(m.trigger(down: false, at: 1.8) == [.takeEmoji]); #expect(m.trigger(down: true, at: 9) == [.begin], "the next press dictates")
         }
-        var m = opened(); _ = m.key(48, down: false); #expect(m.trigger(down: false, at: 1.4).isEmpty, "the bar stays"); #expect(m.key(48, down: true).actions.isEmpty == isOurs)
+        var m = opened(); _ = m.key(48, down: false); #expect(m.trigger(down: false, at: 1.4) == [.takeEmojiSoon], "the bar stays for a moment"); #expect(m.key(48, down: true).actions.isEmpty == isOurs)
         #expect(m.trigger(down: true, at: 9) == [.begin])
         m = opened(); _ = m.key(48, down: false); _ = m.key(48, down: true); _ = m.key(48, down: false); _ = m.key(53, down: true); m.isPicking = false
         #expect(m.trigger(down: false, at: 2).isEmpty, "closed with Esc: nothing is written")
+        m = HotkeyMachine(); m.tabElsewhere = isOurs; _ = m.trigger(down: true, at: 1); _ = m.key(48, down: true, at: 1.1)
+        #expect(m.trigger(down: false, at: 1.15) == [.takeEmojiSoon] && m.state == .idle, "let go before the bar is there")
         // Three taps, the last one held: Tab goes on, letting go writes.
         m = twoTaps(); #expect(m.trigger(down: true, at: 0.6) == [.cancel, .emojis]); m.isPicking = true; #expect(m.trigger(down: false, at: 0.7).isEmpty)
     }
@@ -71,6 +73,22 @@ import Testing
         controller.handle(.nextEmoji); #expect(chosen(2.8) == controller.chosenEmoji)
         controller.handle(.nextEmoji); #expect(chosen(4) == controller.chosenEmoji)
         controller.insert = { _, _ in .inserted }; controller.handle(.takeEmoji); #expect(controller.phase == .idle && controller.chosenEmoji == nil && chosen(5) == nil)
+    }
+    /// Fn + Tab and nothing else: the heart is written a moment later. Every key gives that time again, and the mouse stops it.
+    @MainActor @Test func writesItByItself() async throws {
+        let controller = DictationController(settings: Settings(store: UserDefaults(suiteName: "saypill-soon-\(UUID())")!, folder: FileManager.default.temporaryDirectory))
+        var typed: [String] = [], mouse = CGPoint.zero; controller.insert = { text, _ in typed.append(text); return .inserted }; controller.mouse = { mouse }
+        controller.takeSeconds = 0.5; controller.emojiSeconds = 1.2
+        func wait(_ seconds: Double) async throws { try await Task.sleep(for: .seconds(seconds)); await controller.placing.value }
+        controller.handle(.emojis); try await wait(0.7); #expect(controller.phase == .emojis && typed.isEmpty, "not while the key is held")
+        controller.handle(.takeEmojiSoon); try await wait(0.25); #expect(controller.phase == .emojis); try await wait(0.5); #expect(typed == [Emojis.usual[0]] && controller.phase == .idle)
+        typed = []; controller.handle(.takeEmojiSoon); controller.handle(.emojis); try await wait(0.75); #expect(typed == [Emojis.usual[0]], "the other way around")
+        typed = []; controller.handle(.emojis); controller.handle(.takeEmojiSoon)
+        for _ in 0..<2 { try await wait(0.3); controller.handle(.nextEmoji) }; #expect(typed.isEmpty); let third = controller.settings.emojis.shown[2]; try await wait(0.75); #expect(typed == [third], "the time starts anew")
+        typed = []; controller.handle(.emojis); controller.handle(.takeEmojiSoon); controller.handle(.closeEmojis); try await wait(0.75); #expect(typed.isEmpty, "Esc")
+        controller.handle(.emojis); controller.handle(.takeEmojiSoon); controller.pointer(over: true); mouse.x = 40; controller.pointer(over: true); try await wait(0.75)
+        #expect(controller.phase == .emojis && typed.isEmpty, "someone chooses with the mouse"); try await wait(0.75); #expect(controller.phase == .idle && typed.isEmpty)
+        try await wait(0.1); controller.openEmojis(); controller.closeEmojis(); controller.switchToEmojis(); try await wait(0.75); #expect(controller.phase == .emojis && typed.isEmpty, "opened with the button"); controller.closeEmojis()
     }
     @MainActor private final class Given: ArrowKeys {
         var isOn = false

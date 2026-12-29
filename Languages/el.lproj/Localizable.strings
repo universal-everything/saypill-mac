@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Χωρίς αυτήν δεν χάνεται τίποτα: το SayPill αντιγράφει το κείμενό σας και πατάτε εσείς `⌘V`.";
 "Emojis by voice" = "Emoji με τη φωνή";
 "Writes it" = "Το εισάγει";
-"Writes it if you have let go already" = "Το εισάγει, αν έχετε ήδη αφήσει το πλήκτρο";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Το εισάγει αμέσως, αν έχετε ήδη αφήσει το πλήκτρο. Αν περιμένετε, εισάγεται μόνο του";
 "Writing…" = "Γράφει…";
 "Yes, I’ll be there at eight." = "Ναι, θα είμαι εκεί στις οκτώ.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Μπορείτε και να κάνετε κλικ. Όλα τα άλλα είναι πίσω από τις τρεις τελείες. Όσο υπαγορεύετε, το κουμπί πληκτρολογίου κάτω από την κάψουλα ανοίγει τη γραμμή.";

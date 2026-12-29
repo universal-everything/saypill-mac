@@ -18,7 +18,7 @@ struct EmojisView: View {
                 KeyRow(keys: "Tap `⇥ Tab`, `←` or `→`", does: "Chooses one")
                 if settings.trigger.opensWithTab {
                     KeyRow(keys: "Let go of `\(settings.trigger.label)`", does: "Writes it")
-                    KeyRow(keys: "Press `↩ Return`", does: "Writes it if you have let go already")
+                    KeyRow(keys: "Press `↩ Return`", does: "Writes it right away if you have let go already. If you wait, it’s written by itself")
                 } else { KeyRow(keys: "Press `↩ Return`", does: "Writes it") }
                 KeyRow(keys: "Press `Esc`", does: "Closes the bar. Typing does too")
                 if settings.trigger.opensWithTab { KeyRow(keys: "Tap `\(settings.trigger.label)` three times", does: "Opens the bar too") }

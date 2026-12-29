@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Mingħajru, xejn ma jintilef: SayPill tikkopja t-test tiegħek, u int tagħfas `⌘V`.";
 "Emojis by voice" = "Emojis bil-vuċi";
 "Writes it" = "Idaħħlu";
-"Writes it if you have let go already" = "Idaħħlu jekk diġà erħejt";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Idaħħlu minnufih jekk diġà erħejt. Jekk tistenna, jiddaħħal waħdu";
 "Writing…" = "Qed nikteb…";
 "Yes, I’ll be there at eight." = "Iva, inkun hemm fit-tmienja.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Tista’ wkoll tikklikkja fuqhom. L-oħrajn kollha qegħdin wara t-tliet tikek. Waqt li tiddetta, il-buttuna tat-tastiera taħt il-pillola tiftaħ il-barra.";

@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "なくても、何も失われません。SayPillがテキストをコピーするので、自分で`⌘V`を押します。";
 "Emojis by voice" = "声で絵文字を入力";
 "Writes it" = "入力します";
-"Writes it if you have let go already" = "すでに離している場合に入力します";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "すでに離している場合にすぐ入力します。そのまま待つと自動で入力されます";
 "Writing…" = "文字起こし中…";
 "Yes, I’ll be there at eight." = "うん、8時に行くね。";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "クリックでも選べます。ほかの絵文字はすべて「…」の中にあります。音声入力中は、カプセルの下のキーボードボタンでバーが開きます。";

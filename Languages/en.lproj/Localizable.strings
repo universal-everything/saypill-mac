@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself.";
 "Emojis by voice" = "Emojis by voice";
 "Writes it" = "Writes it";
-"Writes it if you have let go already" = "Writes it if you have let go already";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Writes it right away if you have let go already. If you wait, it’s written by itself";
 "Writing…" = "Writing…";
 "Yes, I’ll be there at eight." = "Yes, I’ll be there at eight.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar.";

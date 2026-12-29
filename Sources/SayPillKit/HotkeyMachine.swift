@@ -10,7 +10,7 @@ import Foundation
 ///   Return                  -> takes the language and closes the row
 ///   key + anything else     -> it was a normal shortcut (Fn + arrow), so discard, but never after a few seconds of talking
 public struct HotkeyMachine {
-    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel, toggleTranslation, nextLanguage, previousLanguage, takeLanguage, emojis, nextEmoji, previousEmoji, takeEmoji, closeEmojis }
+    public enum Action: Equatable, Sendable { case begin, lock, finish, cancel, toggleTranslation, nextLanguage, previousLanguage, takeLanguage, emojis, nextEmoji, previousEmoji, takeEmoji, takeEmojiSoon, closeEmojis }
     public enum State: Equatable { case idle, holding(since: TimeInterval), locked }
 
     static let space: UInt16 = 49, escape: UInt16 = 53, tab: UInt16 = 48, returns: Set<UInt16> = [36, 76]
@@ -29,7 +29,8 @@ public struct HotkeyMachine {
     /// The bar with emojis is open.
     var isPicking = false, picksElsewhere = false
     /// The quick way, like Command + Tab: the main key that opened the bar is still held. `hasMoved`: and another emoji was chosen meanwhile, so letting go writes it.
-    private var opened = false, hasMoved = false
+    /// `withTab`: opened with Tab. Letting go right after that writes the first emoji a moment later, unless someone goes on.
+    private var opened = false, hasMoved = false, withTab = false
     /// The Tab that opened the bar is still held down. It doesn't go on by itself.
     private var firstTab = false
     /// Tab with the main key opens the bar. Not with Command or Control: there it changes the app or the tab.
@@ -44,9 +45,10 @@ public struct HotkeyMachine {
     public mutating func trigger(down: Bool, at time: TimeInterval) -> [Action] {
         guard down != triggerIsDown else { return [] }
         triggerIsDown = down
-        defer { if !down { opened = false; hasMoved = false } }
+        defer { if !down { opened = false; hasMoved = false; withTab = false } }
         if !down, opened, hasMoved, isPicking, state == .idle { return [.takeEmoji] }
-        if down { opened = false; hasMoved = false }
+        if !down, opened, withTab, !hasMoved { state = .idle; return [.takeEmojiSoon] }
+        if down { opened = false; hasMoved = false; withTab = false }
         switch (state, down) {
         case (.idle, true):
             let isDoubleTap = lastTap.map { time - $0 < Self.doubleTapGap } ?? false
@@ -116,7 +118,7 @@ public struct HotkeyMachine {
             swallowed.insert(code)
             return ([.lock], true)
         case (.holding, Self.tab) where tabOpens && !isShortcut && !isBack:
-            opened = true; hasMoved = false; firstTab = true
+            opened = true; hasMoved = false; withTab = true; firstTab = true
             guard !tabElsewhere else { return ([], false) }
             state = .idle
             swallowed.insert(code)
