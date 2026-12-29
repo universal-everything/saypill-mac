@@ -13,6 +13,18 @@ struct EmojisView: View {
                     Text("Say “heart emoji” and SayPill writes ❤️. At the end of a sentence, just “heart” is enough.")
                 }
             }
+            Section {
+                EmojiKeyRow(trigger: settings.trigger)
+                KeyRow(keys: "Tap `⇥ Tab`, `←` or `→`", does: "Chooses one")
+                if settings.trigger.opensWithTab {
+                    KeyRow(keys: "Let go of `\(settings.trigger.label)`", does: "Writes it")
+                    KeyRow(keys: "Press `↩ Return`", does: "Writes it if you have let go already")
+                } else { KeyRow(keys: "Press `↩ Return`", does: "Writes it") }
+                KeyRow(keys: "Press `Esc`", does: "Closes the bar. Typing does too")
+                if settings.trigger.opensWithTab { KeyRow(keys: "Tap `\(settings.trigger.label)` three times", does: "Opens the bar too") }
+            } header: { Text("Emojis by keyboard") } footer: {
+                Text("You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar.").font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+            }
             Section("The name is enough") { list(guide.short) }
             Section { list(guide.long) } header: { Text("Say “emoji” as well") } footer: {
                 Text("English names always work too.").font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
@@ -28,6 +40,14 @@ struct EmojisView: View {
                 }.accessibilityElement(children: .combine)
             }
         }.padding(.vertical, 4).opacity(settings.writesEmojis ? 1 : 0.4)
+    }
+}
+
+/// How to open the bar with emojis.
+struct EmojiKeyRow: View {
+    let trigger: TriggerKey
+    var body: some View {
+        if trigger.opensWithTab { KeyRow(keys: "Hold `\(trigger.label)`, tap `⇥ Tab`", does: "Shows the emojis you used last") } else { KeyRow(keys: "Tap `\(trigger.label)` three times", does: "Shows the emojis you used last") }
     }
 }
 

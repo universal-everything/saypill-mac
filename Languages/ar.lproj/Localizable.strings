@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "اختر التطبيقات التي سيتحكم فيها \"SayPill\"";
 "Choose App…" = "اختيار تطبيق…";
 "Choose another language" = "اختيار لغة أخرى";
+"Chooses one" = "يختار واحدًا";
 "Click **Override System Protections** on the left, not the coloured button." = "انقر على **تجاوز حمايات النظام**، وليس على الزر الملوّن.";
 "Click `Allow…` above." = "انقر على `السماح…` أعلاه.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "انقر على `السماح…` أعلاه. إذا فُتحت القائمة في إعدادات النظام، فانقر على `+` أسفل القائمة واختر **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "انقر داخل المربع وأملِ شيئًا. يعمل ذلك بالطريقة نفسها في كل تطبيقاتك الأخرى.";
 "Click to dictate hands-free, or hold %@" = "انقر للإملاء دون استخدام اليدين، أو اضغط مطولاً على %@";
 "Close" = "إغلاق";
+"Closes the bar. Typing does too" = "يغلق الشريط، ومتابعة الكتابة تغلقه أيضًا";
 "Connect to the internet to look for updates. Dictation works without it." = "اتصل بالإنترنت للبحث عن تحديثات. يعمل الإملاء من دونه.";
 "Continue" = "متابعة";
 "Continue reading" = "متابعة القراءة";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "تعذّر الاستبدال هنا. انقر على حقل نص والصق:";
 "Couldn’t translate this. Here are your own words." = "تعذّرت الترجمة. إليك كلماتك كما قلتها.";
 "Couldn’t type here. Click a text field and paste:" = "تعذّرت الكتابة هنا. انقر على حقل نص والصق:";
+"Emojis by keyboard" = "الإيموجي بلوحة المفاتيح";
+"Hold `%@`, tap `⇥ Tab`" = "اضغط مطولاً على `%@` واضغط على `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "اضغط مطولاً على `%@`، واضغط على `⇥ Tab` حتى تصل إلى ما تريد، ثم ارفع إصبعك";
+"Just an emoji" = "إيموجي فقط";
+"Let go of `%@`" = "ارفع إصبعك عن `%@`";
+"Opens the bar too" = "يفتح الشريط أيضًا";
+"Shows the emojis you used last" = "يعرض آخر الإيموجي التي استخدمتها";
+"Tap `%@` three times" = "اضغط ثلاث مرات على `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "اضغط ثلاث مرات على `%@`، واختر واحدًا، ثم اضغط على `↩ Return`";
+"Tap `⇥ Tab` to choose" = "اختر بالضغط على `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "ألم يصل النص؟ انقر على حقل نص والصق:";
 "Delete All" = "حذف الكل";
 "Device Control and Data Access" = "التحكم في الأجهزة والوصول إلى البيانات";
@@ -338,8 +350,11 @@
 "Where your text goes" = "أين يذهب نصك";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "من دونه، لا يضيع شيء: ينسخ SayPill نصك، وتضغط أنت على `⌘V`.";
 "Emojis by voice" = "الإيموجي بالصوت";
+"Writes it" = "يُدرجه";
+"Writes it if you have let go already" = "يُدرجه إذا كنت قد رفعت إصبعك";
 "Writing…" = "جارٍ الكتابة…";
 "Yes, I’ll be there at eight." = "نعم، سأصل في الثامنة.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "يمكنك أيضًا النقر عليها. وتجد البقية خلف النقاط الثلاث. أثناء الإملاء، يفتح زر لوحة المفاتيح أسفل الكبسولة هذا الشريط.";
 "You can continue while it downloads." = "يمكنك المتابعة أثناء التنزيل.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "يمكنك نسخها مرة أخرى هنا. تُحفظ فقط على جهاز Mac هذا ولا تدخل في نسخ آلة الزمن الاحتياطية. بعد 200 نص، يحل كل نص جديد محل الأقدم. إذا أوقفت هذا، تُحذف كل النصوص المحفوظة.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "لا تحتاج إليه إلا لأمرين. في بعض التطبيقات التي لا تسمح لتطبيق SayPill بالكتابة، مثل Spark، يضغط SayPill عندها على `⌘V` نيابةً عنك. ويمكنه التمرير من تلقاء نفسه عندما يقرأ لك.";

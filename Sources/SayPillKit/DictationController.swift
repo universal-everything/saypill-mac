@@ -26,6 +26,8 @@ public final class DictationController: ObservableObject {
         /// A dictation came out in another language. `own`: the user's own words are there now.
         /// `open`: the mouse is on the pill, so it says what a click does. Otherwise it is small and covers nothing.
         case translated(String, own: Bool, open: Bool = false)
+        /// Three taps: no dictation, only the bar with emojis.
+        case emojis
     }
 
     @Published public internal(set) var phase = Phase.idle
@@ -52,7 +54,7 @@ public final class DictationController: ObservableObject {
     private var isLooking = false
     /// Someone goes to System Settings from here, and macOS may start SayPill again there. So it has to come back to the same page.
     var willLeave: () -> Void = {}
-    enum Style: Hashable { case hold, handsFree }
+    enum Style: Hashable { case hold, handsFree, emojis }
     /// Ways of dictating that have worked since the app started. Setup ticks them off.
     @Published var practiced: Set<Style> = []
     @Published var micAllowed = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
@@ -101,6 +103,8 @@ public final class DictationController: ObservableObject {
         var looks = 0, said: String?
         /// Tenths of a second in which something was as loud as a voice.
         var loud = 0
+        /// The bar with emojis comes after it.
+        var thenEmojis = false
         /// Emojis were placed at the cursor, because nobody talked.
         var hasPlaced = false
         /// Its language, once the user has stopped talking. Until then it is in the controller, where the pill sees it.
@@ -139,7 +143,7 @@ public final class DictationController: ObservableObject {
             }
         }
         // All emojis close with the recording.
-        $phase.sink { [weak self] in if case .recording = $0 { return }; if self?.picksEmojis == true { self?.picksEmojis = false } }.store(in: &bag)
+        $phase.sink { [weak self] in if case .recording = $0 { return }; if $0 == .emojis { return }; if self?.picksEmojis == true { self?.picksEmojis = false } }.store(in: &bag)
         // The offer to try again comes back after everything else.
         $phase.filter { $0 == .idle }.receive(on: DispatchQueue.main).sink { [weak self] _ in
             if let self, !self.unwritten.isEmpty, self.phase == .idle { self.show(.unwritten, seconds: 86_400) }
@@ -183,7 +187,9 @@ public final class DictationController: ObservableObject {
         $output.map { $0.chosen != nil }.removeDuplicates().sink { [weak self] in if $0, let self, let session = self.session { self.translatorUse.hold(self.languages.translator, for: session.id.uuidString) } }.store(in: &bag)
         settings.$betterTranslation.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in self?.translatorChanged() }.store(in: &bag)
         $output.map(\.takesKeys).removeDuplicates().sink { [weak self] in self?.hotkey?.setChoosing($0); if $0 { self?.picksEmojis = false } }.store(in: &bag)
-        settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
+        $phase.map { $0 == .emojis }.removeDuplicates().sink { [weak self] in self?.hotkey?.setPicking($0) }.store(in: &bag)
+        $phase.map { $0 == .recording(handsFree: false) }.removeDuplicates().sink { [weak self] in self?.hotkey?.setTabbing($0) }.store(in: &bag)
+        settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.closeEmojis(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host, secondHost] m in Task { for one in [host, secondHost] { await one.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } } }.store(in: &bag)
         network.start(queue: .main)
         isOnPhone = { [network] in network.currentPath.isExpensive || network.currentPath.isConstrained }
@@ -550,6 +556,11 @@ public final class DictationController: ObservableObject {
         case .nextLanguage: change(after: stepSeconds) { $0.move(1) }
         case .previousLanguage: change(after: stepSeconds) { $0.move(-1) }
         case .takeLanguage: takeLanguage()
+        case .emojis: switchToEmojis()
+        case .nextEmoji: moveEmoji(1)
+        case .previousEmoji: moveEmoji(-1)
+        case .takeEmoji: takeEmoji()
+        case .closeEmojis: closeEmojis()
         }
     }
 
@@ -765,6 +776,7 @@ public final class DictationController: ObservableObject {
     /// The mouse has moved on the pill, or away from it.
     func pointer(over: Bool) {
         isOverPill = over
+        if over, phase == .emojis { closeEmojisSoon() }
         guard case .translated(let language, let own, let open) = phase else { return }
         guard over else { closePill(after: 0.4); return }
         pillTimer?.cancel()
@@ -872,10 +884,11 @@ public final class DictationController: ObservableObject {
         let (text, other) = await worded(said, for: done)
         if isWorking { phase = .idle }
         if !raw.isEmpty { practiced.insert(done.style) }
-        if !text.isEmpty || !done.hasPlaced { await deliver(text, other, done.language) }
+        if !text.isEmpty || !done.hasPlaced && !done.thenEmojis { await deliver(text, other, done.language) }
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()
+        if done.thenEmojis, session == nil { if case .translated = phase { openEmojis() } else if phase == .idle { openEmojis() } }
     }
     /// The user's own words, and what they become in another language.
     func worded(_ said: String, for done: Session) async -> (text: String, other: Translated) {
@@ -901,7 +914,7 @@ public final class DictationController: ObservableObject {
     // MARK: Clicked emojis
 
     /// The window with all emojis is open.
-    @Published var picksEmojis = false { didSet { if picksEmojis, !oldValue { settings.emojis.settle(); output.close() } } }
+    @Published var picksEmojis = false { didSet { if picksEmojis, !oldValue { settings.emojis.settle(); output.close() } else if !picksEmojis, oldValue, phase == .emojis { closeEmojisSoon() } } }
     /// Emojis that were clicked while someone talked, to show that they go into what is being said.
     let risen = PassthroughSubject<Rising, Never>()
     /// Emojis on their way to the cursor, one after the other.
@@ -911,6 +924,7 @@ public final class DictationController: ObservableObject {
     /// `from`: the middle of the clicked emoji on the screen.
     /// `atOnce`: it comes first in the bubble right away. Not if it was clicked there, or the next click would hit another one.
     func pick(_ emoji: String, from: CGPoint? = nil, atOnce: Bool = false) {
+        if phase == .emojis { leaveBar(with: emoji, from: from, isInBar: !atOnce); return }
         settings.emojis.use(emoji)
         if atOnce { withAnimation(.smooth(duration: 0.3)) { settings.emojis.settle() } }
         guard let one = session else { place(emoji, for: nil); return }
@@ -931,11 +945,60 @@ public final class DictationController: ObservableObject {
             place(emoji, for: one)
         }
     }
+    // MARK: Only emojis
+
+    /// The one in the bar that Return writes.
+    @Published private(set) var chosenEmoji: Int?
+    /// The one that was written. The bar gets smaller around it. Nil if it closed for another reason.
+    private(set) var takenEmoji: Int?
+    /// Where one of them is on the screen.
+    var spotInBar: (Int) -> CGPoint? = { _ in nil }
+    private var emojiTimer: Task<Void, Never>?
+    /// The bar goes by itself when nobody uses it.
+    var emojiSeconds = 8.0
+
+    func openEmojis() {
+        guard session == nil, reader.state == .stopped else { return }
+        settings.emojis.settle()
+        chosenEmoji = 0; takenEmoji = nil; phase = .emojis
+        closeEmojisSoon()
+    }
+    /// From a dictation. What was said before is written first.
+    func switchToEmojis() {
+        guard let one = session else { openEmojis(); return }
+        hotkey?.reset()
+        guard one.loud >= 2 || !one.words.text.isEmpty || !one.words.marks.isEmpty else { cancel(); openEmojis(); return }
+        one.thenEmojis = true; finish()
+    }
+    func moveEmoji(_ step: Int) {
+        guard phase == .emojis else { return }
+        chosenEmoji = ((chosenEmoji ?? 0) + step + EmojiBar.count) % EmojiBar.count
+        closeEmojisSoon()
+    }
+    func takeEmoji() {
+        guard phase == .emojis, let n = chosenEmoji, settings.emojis.shown.indices.contains(n) else { return }
+        pick(settings.emojis.shown[n])
+    }
+    /// It goes to the cursor, rises from where it was, and the bar is gone. `isInBar`: not from the window with all emojis.
+    private func leaveBar(with emoji: String, from: CGPoint?, isInBar: Bool) {
+        let n = isInBar ? settings.emojis.shown.prefix(EmojiBar.count).firstIndex(of: emoji) : nil
+        if let spot = from ?? n.flatMap(spotInBar) { risen.send(Rising(emoji: emoji, from: spot, size: isInBar ? EmojiBar.chosenSize : 23, grows: 1.4)) }
+        settings.emojis.use(emoji)
+        takenEmoji = n; emojiTimer?.cancel(); phase = .idle; chosenEmoji = nil
+        place(emoji, for: nil, fromBar: true)
+    }
+    func closeEmojis() { if phase == .emojis { emojiTimer?.cancel(); phase = .idle } }
+    /// Starts anew with every key, click and movement of the mouse over the bar.
+    private func closeEmojisSoon() {
+        emojiTimer?.cancel()
+        emojiTimer = Task { try? await Task.sleep(for: .seconds(emojiSeconds)); if !Task.isCancelled, !picksEmojis { closeEmojis() } }
+    }
+
     func takeEmojiBack() {
         guard let one = session, let last = one.words.marks.last else { return }
         one.words.remove(last.id); output.waiting = one.words.marks.map(\.emoji)
     }
-    private func place(_ emoji: String, for one: Session?) {
+    private func place(_ emoji: String, for one: Session?, fromBar: Bool = false) {
         one?.hasPlaced = true
         swap = nil
         if case .translated = phase { phase = .idle }
@@ -943,7 +1006,7 @@ public final class DictationController: ObservableObject {
             await before.value
             let outcome = await insert(emoji, .init())
             log.info("emoji: \(String(describing: outcome), privacy: .public)")
-            if outcome == .inserted { return }
+            if outcome == .inserted { if fromBar { practiced.insert(.emojis) }; return }
             // Nothing covers the pill while it listens. So the emoji waits, and the note comes at the end.
             if let one, one === session, outcome != .unsure, outcome != .perhapsLost { one.hasPlaced = false; _ = one.words.mark(emoji, at: one.recorder.position); output.waiting = one.words.marks.map(\.emoji); return }
             tell(outcome, emoji)

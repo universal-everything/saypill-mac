@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Chọn các ứng dụng mà “SayPill” sẽ điều khiển";
 "Choose App…" = "Chọn ứng dụng…";
 "Choose another language" = "Chọn ngôn ngữ khác";
+"Chooses one" = "Chọn một emoji";
 "Click **Override System Protections** on the left, not the coloured button." = "Bấm **Ghi đè biện pháp bảo vệ hệ thống** ở bên trái, không phải nút có màu.";
 "Click `Allow…` above." = "Bấm `Cho phép…` ở trên.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Bấm `Cho phép…` ở trên. Nếu danh sách trong Cài đặt hệ thống mở ra, hãy bấm `+` bên dưới danh sách rồi chọn **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Bấm vào ô rồi đọc thử một câu. Trong mọi ứng dụng khác của bạn cũng làm như vậy.";
 "Click to dictate hands-free, or hold %@" = "Bấm để nói rảnh tay, hoặc giữ %@";
 "Close" = "Đóng";
+"Closes the bar. Typing does too" = "Đóng thanh. Gõ tiếp cũng sẽ đóng";
 "Connect to the internet to look for updates. Dictation works without it." = "Hãy kết nối internet để tìm bản cập nhật. Đọc chính tả vẫn hoạt động khi không có mạng.";
 "Continue" = "Tiếp tục";
 "Continue reading" = "Đọc tiếp";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Không đổi được ở đây. Hãy bấm vào một ô văn bản và dán:";
 "Couldn’t translate this. Here are your own words." = "Không dịch được. Đây là lời gốc của bạn.";
 "Couldn’t type here. Click a text field and paste:" = "Không nhập được ở đây. Bấm vào một ô văn bản rồi dán:";
+"Emojis by keyboard" = "Emoji bằng bàn phím";
+"Hold `%@`, tap `⇥ Tab`" = "Giữ `%@`, nhấn `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Giữ `%@`, nhấn `⇥ Tab` đến emoji bạn muốn, rồi thả ra";
+"Just an emoji" = "Chỉ một emoji";
+"Let go of `%@`" = "Thả `%@`";
+"Opens the bar too" = "Cũng mở thanh này";
+"Shows the emojis you used last" = "Hiện các emoji bạn dùng gần đây";
+"Tap `%@` three times" = "Nhấn `%@` ba lần";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Nhấn `%@` ba lần, chọn một emoji, rồi nhấn `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Chọn bằng `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Không thấy văn bản? Bấm vào một ô văn bản rồi dán:";
 "Delete All" = "Xóa tất cả";
 "Device Control and Data Access" = "Điều khiển thiết bị và truy cập dữ liệu";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Văn bản của bạn đi đâu";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Nếu không có quyền này, không có gì bị mất: SayPill sao chép văn bản, còn bạn tự nhấn `⌘V`.";
 "Emojis by voice" = "Emoji bằng giọng nói";
+"Writes it" = "Chèn emoji";
+"Writes it if you have let go already" = "Chèn emoji nếu bạn đã thả phím";
 "Writing…" = "Đang viết…";
 "Yes, I’ll be there at eight." = "Có, tám giờ mình đến.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Bạn cũng có thể bấm vào chúng. Tất cả emoji khác nằm sau dấu ba chấm. Khi đọc chính tả, nút bàn phím bên dưới thanh nổi sẽ mở thanh emoji.";
 "You can continue while it downloads." = "Bạn có thể tiếp tục trong lúc tải về.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Bạn có thể sao chép lại tại đây. Văn bản chỉ được lưu trên máy Mac này và không nằm trong bản sao lưu Time Machine của bạn. Sau 200 văn bản, mỗi văn bản mới sẽ thay thế văn bản cũ nhất. Nếu bạn tắt tính năng này, tất cả văn bản đã lưu sẽ bị xóa.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Bạn chỉ cần quyền này cho hai việc. Trong một vài ứng dụng không cho SayPill nhập văn bản, như Spark, SayPill sẽ nhấn `⌘V` giúp bạn. Và SayPill có thể tự cuộn khi đọc cho bạn.";

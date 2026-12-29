@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "A(z) „SayPill” által vezérelhető appok kiválasztása";
 "Choose App…" = "App kiválasztása…";
 "Choose another language" = "Másik nyelv választása";
+"Chooses one" = "Egy emoji kiválasztása";
 "Click **Override System Protections** on the left, not the coloured button." = "Kattintson bal oldalt ide: **Rendszerbiztonsági funkciók felülbírálása**, ne a színes gombra.";
 "Click `Allow…` above." = "Kattintson fent ide: `Engedélyezés…`.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Kattintson fent ide: `Engedélyezés…`. Ha megnyílik a Rendszerbeállítások listája, kattintson alatta a `+` gombra, és válassza: **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Kattintson a mezőbe, és diktáljon valamit. Minden más appban is ugyanígy működik.";
 "Click to dictate hands-free, or hold %@" = "Kattintson a kéz nélküli diktáláshoz, vagy tartsa lenyomva: %@";
 "Close" = "Bezárás";
+"Closes the bar. Typing does too" = "A sáv bezárása. A gépelés folytatása is bezárja";
 "Connect to the internet to look for updates. Dictation works without it." = "A frissítések kereséséhez csatlakozzon az internethez. A diktálás enélkül is működik.";
 "Continue" = "Tovább";
 "Continue reading" = "Felolvasás folytatása";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Itt nem sikerült kicserélni. Kattintson egy szövegmezőbe, és illessze be:";
 "Couldn’t translate this. Here are your own words." = "Nem sikerült lefordítani. Itt vannak a saját szavai.";
 "Couldn’t type here. Click a text field and paste:" = "Ide nem sikerült írni. Kattintson egy mezőbe, és illessze be:";
+"Emojis by keyboard" = "Emojik billentyűzettel";
+"Hold `%@`, tap `⇥ Tab`" = "`%@` nyomva tartása, `⇥ Tab` megnyomása";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Tartsa nyomva: `%@`, nyomkodja a `⇥ Tab` billentyűt a megfelelőig, majd engedje el";
+"Just an emoji" = "Csak egy emoji";
+"Let go of `%@`" = "`%@` elengedése";
+"Opens the bar too" = "Ez is megnyitja a sávot";
+"Shows the emojis you used last" = "A legutóbb használt emojik megjelenítése";
+"Tap `%@` three times" = "`%@` háromszori megnyomása";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Nyomja meg háromszor: `%@`, válasszon, majd nyomja meg: `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Válasszon: `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Nem jelent meg a szöveg? Kattintson egy mezőbe, és illessze be:";
 "Delete All" = "Összes törlése";
 "Device Control and Data Access" = "Eszközvezérlés és adathozzáférés";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Hová kerül a szövege?";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Enélkül sem vész el semmi: a SayPill kimásolja a szövegét, a `⌘V` billentyűket pedig Ön nyomja meg.";
 "Emojis by voice" = "Emojik hanggal";
+"Writes it" = "Az emoji beszúrása";
+"Writes it if you have let go already" = "Az emoji beszúrása, ha már elengedte";
 "Writing…" = "Írás…";
 "Yes, I’ll be there at eight." = "Igen, nyolckor ott leszek.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Rájuk is kattinthat. Az összes többi a három pont mögött van. Diktálás közben a kapszula alatti billentyűzetgomb nyitja meg a sávot.";
 "You can continue while it downloads." = "A letöltés közben továbbléphet.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Itt újra kimásolhatja őket. Csak ezen a Macen tárolódnak, és nem részei a Time Machine biztonsági mentéseinek. 200 után minden új diktálás a legrégebbit váltja fel. Ha ezt kikapcsolja, minden mentett diktálás törlődik.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Csak két dologhoz kell. Néhány appban, amely nem engedi írni a SayPillt, például a Sparkban, a SayPill Ön helyett nyomja meg a `⌘V` billentyűket. És magától görgethet, amikor felolvas Önnek.";

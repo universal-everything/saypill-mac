@@ -2,18 +2,20 @@ import SwiftUI
 
 /// One way to use SayPill, shown in a few seconds.
 enum Clip: String, CaseIterable, Identifiable {
-    case hold, handsFree, translate, shift, pick, read, readTranslated
+    case hold, handsFree, emojis, translate, shift, pick, read, readTranslated
     var id: String { rawValue }
-    static let dictation: [Clip] = [.hold, .handsFree], translation: [Clip] = [.translate, .shift, .pick]
+    static let dictation: [Clip] = [.hold, .handsFree, .emojis], translation: [Clip] = [.translate, .shift, .pick]
     static func reading(translates: Bool) -> [Clip] { translates ? [.read, .readTranslated] : [.read] }
 
     var length: Double {
-        switch self { case .hold: 6.8; case .handsFree: 7.8; case .translate: 7.2; case .shift: 7.6; case .pick: 8.8; case .read, .readTranslated: 7.4 }
+        switch self { case .hold: 6.8; case .handsFree: 7.8; case .emojis: 7.4; case .translate: 7.2; case .shift: 7.6; case .pick: 8.8; case .read, .readTranslated: 7.4 }
     }
     /// The moment that says the most, for people who don't want things to move.
     var telling: Double {
-        switch self { case .hold: 2.9; case .handsFree: 3.2; case .translate: 2.9; case .shift: 2.6; case .pick: 2.9; case .read, .readTranslated: 4.2 }
+        switch self { case .hold: 2.9; case .handsFree: 3.2; case .emojis: 3.6; case .translate: 2.9; case .shift: 2.6; case .pick: 2.9; case .read, .readTranslated: 4.2 }
     }
+    /// Ways that are ticked off once they have worked.
+    var style: DictationController.Style? { switch self { case .hold: .hold; case .handsFree: .handsFree; case .emojis: .emojis; default: nil } }
     var isReading: Bool { self == .read || self == .readTranslated }
     var translates: Bool { Self.translation.contains(self) }
 }
@@ -90,6 +92,7 @@ struct FilmScene: View {
         switch clip {
         case .hold: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk"), (4.0, "Let go")]
         case .handsFree: return [(0.3, "Tap `\(talkKey)` twice"), (1.8, "Talk"), (4.4, "Tap `\(talkKey)` once")]
+        case .emojis: return withTab ? [(0.3, "Hold `\(talkKey)`"), (1.3, "Tap `⇥ Tab` to choose"), (4.1, "Let go")] : [(0.3, "Tap `\(talkKey)` three times"), (2.0, "Tap `⇥ Tab`, `←` or `→`"), (4.2, "Press `↩ Return`")]
         case .translate: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk in your language"), (4.0, "It comes out in \(other)")]
         case .shift: return [(0.3, "SayPill translates"), (1.5, "Tap `⇧ Shift`: off"), (3.6, "Tap it again: on")]
         case .pick: return [(0.3, "Tap `⇧ Shift`"), (1.9, "Tap `⇥ Tab`, `←` or `→`"), (5.6, "It comes out in \(third)")]
@@ -102,13 +105,13 @@ struct FilmScene: View {
         VStack(spacing: 0) {
             HStack(alignment: .bottom, spacing: 26) {
                 VStack(alignment: .leading, spacing: 0) {
-                    speech
+                    if clip != .emojis { speech }
                     Spacer(minLength: 8)
                     keys
                 }.frame(width: 232, alignment: .leading)
                 ZStack(alignment: .bottom) {
                     window
-                    VStack(spacing: 6) { if rowOpen { row }; pill }.padding(.bottom, 11)
+                    VStack(spacing: 6) { if rowOpen { row }; if clip == .emojis { emojiBar } else { pill } }.padding(.bottom, 11)
                 }
             }.padding(.horizontal, 32).padding(.top, 34).padding(.bottom, 16)
             words.environment(\.layoutDirection, Self.direction).padding(.bottom, 16)
@@ -138,7 +141,7 @@ struct FilmScene: View {
     // MARK: Left: the voice and the keys
 
     private var talking: (from: Double, to: Double) {
-        switch clip { case .hold, .translate: (1.5, 3.7); case .handsFree: (1.8, 4.1); case .shift: (0.5, 5.0); case .pick: (0.5, 5.3); case .read, .readTranslated: (2.4, 5.6) }
+        switch clip { case .hold, .translate: (1.5, 3.7); case .handsFree: (1.8, 4.1); case .emojis: (98, 99); case .shift: (0.5, 5.0); case .pick: (0.5, 5.3); case .read, .readTranslated: (2.4, 5.6) }
     }
     private var speech: some View {
         let text = clip.isReading ? String(localized: "The market opens at eight.") : answer, words = text.split(separator: " ", omittingEmptySubsequences: false)
@@ -161,6 +164,8 @@ struct FilmScene: View {
         switch clip {
         case .hold, .translate: [Key(id: talkKey, presses: [(0.8, 4.0)])]
         case .handsFree: [Key(id: talkKey, presses: [(0.7, 0.86), (1.05, 1.21), (4.6, 4.8)])]
+        case .emojis where withTab: [Key(id: talkKey, presses: [(0.7, Self.takenAt)]), Key(id: Self.tab, presses: [(1.4, 1.58), (2.4, 2.58), (3.2, 3.38)])]
+        case .emojis: [Key(id: talkKey, presses: [(0.6, 0.74), (0.9, 1.04), (1.2, 1.34)]), Key(id: Self.tab, presses: [(2.4, 2.6)]), Key(id: "→", presses: [(3.2, 3.4)]), Key(id: Self.enter, presses: [(4.6, 4.8)])]
         case .shift: [Key(id: Self.shift, presses: [(1.6, 1.82), (3.7, 3.92)])]
         case .pick: [Key(id: Self.shift, presses: [(0.9, 1.12)]), Key(id: Self.tab, presses: [(2.2, 2.42)]), Key(id: "←", presses: [(3.3, 3.52)]), Key(id: "→", presses: [(4.3, 4.52)])]
         case .read, .readTranslated: [Key(id: readKey, presses: [(1.6, 2.2)]), Key(id: talkKey, presses: [(1.7, 2.2)])]
@@ -168,9 +173,14 @@ struct FilmScene: View {
     }
     /// As the texts call them: Umschalt, Maj, Vaihto.
     private static let shift = keyName("Tap `⇧ Shift`"), tab = keyName("Then press `⇥ Tab`, `←` or `→`")
+    private static let enter = keyName("Press `↩ Return`")
     static func keyName(_ text: LocalizedStringResource) -> String { let parts = String(localized: text).split(separator: "`", omittingEmptySubsequences: false); return parts.count > 1 ? String(parts[1]) : "" }
     @ViewBuilder private var keys: some View {
-        if clip == .pick {
+        if clip == .emojis, withTab, talkKey != TriggerKey.fn.label {
+            VStack(alignment: .leading, spacing: 11) { ForEach(shownKeys) { key($0, isSmall: true) } }
+        } else if clip == .emojis, !withTab {
+            VStack(alignment: .leading, spacing: 11) { key(shownKeys[0], isSmall: true); HStack(spacing: 9) { ForEach(shownKeys[1...2]) { key($0, isSmall: true) } }; key(shownKeys[3], isSmall: true) }
+        } else if clip == .pick {
             VStack(alignment: .leading, spacing: 11) { key(shownKeys[0], isSmall: true); HStack(spacing: 9) { ForEach(shownKeys.dropFirst()) { key($0, isSmall: true) } } }
         } else if clip.isReading, talkKey != TriggerKey.fn.label {  // two long names
             VStack(alignment: .leading, spacing: 11) { ForEach(shownKeys) { key($0, isSmall: true) } }
@@ -208,7 +218,7 @@ struct FilmScene: View {
                 }
             } else { Text(question).font(.system(size: 15)).foregroundStyle(.black.opacity(0.85)).padding(.horizontal, 13).padding(.vertical, 8).background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(white: 0.92))) }
             HStack(spacing: 0) {
-                Text(written).font(.system(size: 15, weight: .medium)).foregroundStyle(.black.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.75).opacity(shown(textAt))
+                Text(clip == .emojis && t >= Self.takenAt + 0.05 ? written + " " + Self.emojis[2] : written).font(.system(size: 15, weight: .medium)).foregroundStyle(.black.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.75).opacity(shown(textAt))
                 Spacer(minLength: 0)
             }.padding(.horizontal, 14).frame(height: 36)
                 .overlay(alignment: .leading) { Capsule().fill(LanguageTag.color).frame(width: 2, height: 19).padding(.leading, 13).opacity(shown(textAt) > 0 ? 0 : Int(t * 2) % 2 == 0 ? 1 : 0) }
@@ -234,9 +244,36 @@ struct FilmScene: View {
 
     // MARK: The pill, as big as the real one
 
-    private var textAt: Double { switch clip { case .hold, .translate: 4.5; case .handsFree: 5.3; case .shift: 5.6; case .pick: 6.1; case .read, .readTranslated: 99 } }
+    /// Held, three times Tab, let go. Main keys that don't open it that way: three taps, two steps to the right, Return. The same emojis as in a new SayPill.
+    private static let emojis = Array(Emojis.usual.prefix(EmojiBar.count)), takenAt = 4.6, place: CGFloat = 27
+    private var withTab: Bool { TriggerKey.allCases.first { $0.label == talkKey }?.opensWithTab ?? true }
+    var chosenEmoji: Int? { t < 2.4 ? 0 : t < 3.2 ? 1 : t < Self.takenAt ? 2 : nil }
+    private var emojiBar: some View {
+        let start = withTab ? 1.42 : 1.25, open = during(start, Self.takenAt + 0.45), pressed = during(withTab ? 0.75 : 0.65, start), taken = ramp(Self.takenAt, Self.takenAt + EmojiShrink.seconds)
+        let full = Self.place * CGFloat(EmojiBar.count) + 40, width = full + (28 - full) * taken, aside = (6 + Self.place * 2.5 - full / 2) * taken
+        let up = RisingEmoji.look((t - Self.takenAt) / RisingEmoji.seconds)
+        return ZStack {
+            ZStack {
+                Capsule().fill(.black.opacity(open || pressed ? 0.92 : 0.35)).overlay(Capsule().strokeBorder(.white.opacity(open || pressed ? 0.22 : 0.5), lineWidth: 1))
+                if open {
+                    HStack(spacing: 0) {
+                        ForEach(Self.emojis.indices, id: \.self) { n in
+                            Text(verbatim: Self.emojis[n]).font(.system(size: 20)).fixedSize().scaleEffect(n == chosenEmoji ? 1 : 0.84).frame(width: 28, height: 28).background(Circle().fill(.white.opacity(n == chosenEmoji ? 0.32 : 0))).frame(width: Self.place)
+                                .animation(.spring(duration: 0.3, bounce: 0.35), value: chosenEmoji)
+                        }
+                        Image(systemName: "ellipsis").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).frame(width: 28)
+                    }.fixedSize().offset(x: -aside).opacity(1 - ramp(Self.takenAt, Self.takenAt + 0.12)).transition(.opacity)
+                } else if pressed { DemoWave(t: t, isLoud: false).transition(.opacity) }
+            }
+            .frame(width: open ? width : pressed ? 112 : 42, height: open ? 34 - 6 * taken : pressed ? 38 : 9).clipShape(Capsule()).offset(x: open ? aside : 0)
+            .opacity(open ? 1 - ramp(Self.takenAt + 0.2, Self.takenAt + 0.42) : 1).padding(.bottom, open || pressed ? 0 : 5)
+            .animation(.spring(duration: 0.28, bounce: 0.18), value: open).animation(.spring(duration: 0.28, bounce: 0.18), value: pressed)
+            if t >= Self.takenAt, up.opacity > 0 { Text(verbatim: Self.emojis[2]).font(.system(size: 29)).fixedSize().scaleEffect((1 + (up.scale - 1) / 1.5) / 1.4).opacity(up.opacity).offset(x: 6 + Self.place * 2.5 - full / 2, y: -up.up * 0.8) }
+        }.frame(height: 38, alignment: .bottom)
+    }
+    private var textAt: Double { switch clip { case .emojis: -1; case .hold, .translate: 4.5; case .handsFree: 5.3; case .shift: 5.6; case .pick: 6.1; case .read, .readTranslated: 99 } }
     private var active: (from: Double, to: Double) {
-        switch clip { case .hold, .translate: (0.85, 4.0); case .handsFree: (0.75, 4.75); case .shift: (-1, 5.1); case .pick: (-1, 5.6); case .read, .readTranslated: (2.1, 6.4) }
+        switch clip { case .hold, .translate: (0.85, 4.0); case .handsFree: (0.75, 4.75); case .emojis: (98, 99); case .shift: (-1, 5.1); case .pick: (-1, 5.6); case .read, .readTranslated: (2.1, 6.4) }
     }
     private var isHandsFree: Bool { switch clip { case .handsFree: t >= 1.1; case .shift, .pick: true; default: false } }
     var chosen: String? {

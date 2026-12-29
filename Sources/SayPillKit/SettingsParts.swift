@@ -128,7 +128,7 @@ struct ClipCards: View {
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             ForEach(clips) { one in
-                let on = clip == one, done = one == .hold ? controller.practiced.contains(.hold) : one == .handsFree ? controller.practiced.contains(.handsFree) : nil
+                let on = clip == one, done = one.style.map(controller.practiced.contains)
                 Button { clip = one } label: {
                     HStack(alignment: .top, spacing: 8) {
                         if let done { Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? .green : .secondary).font(.title3) }
@@ -148,6 +148,7 @@ struct ClipCards: View {
         switch clip {
         case .hold: "Short messages"
         case .handsFree: "Hands-free"
+        case .emojis: "Just an emoji"
         case .translate: "Answer in any language"
         case .shift: "Turn translation on or off"
         case .pick: "Choose another language"
@@ -159,6 +160,7 @@ struct ClipCards: View {
         switch clip {
         case .hold: "Hold `\(settings.trigger.label)`, talk, then let go"
         case .handsFree: "Tap `\(settings.trigger.label)` twice, talk, then tap once to stop"
+        case .emojis: settings.trigger.opensWithTab ? "Hold `\(settings.trigger.label)`, tap `⇥ Tab` until you have it, then let go" : "Tap `\(settings.trigger.label)` three times, choose one, then press `↩ Return`"
         case .translate: settings.recognizesChat ? "Turns on by itself in chats in other languages" : "First turn on “\(String(localized: "Recognize the language of the chat"))”"
         case .shift: "Tap `⇧ Shift` while you talk"
         case .pick: "Tap `⇧ Shift`, then press `⇥ Tab`, `←` or `→`"

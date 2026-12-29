@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "选取“SayPill”可控制的App";
 "Choose App…" = "选取App…";
 "Choose another language" = "选择其他语言";
+"Chooses one" = "选择一个";
 "Click **Override System Protections** on the left, not the coloured button." = "点按左侧的**覆盖系统保护**，不要点按彩色按钮。";
 "Click `Allow…` above." = "点按上方的 `允许…`。";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "点按上方的 `允许…`。如果“系统设置”列表打开，请点按列表下方的 `+`，然后选择 **SayPill**。";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "点按输入框，随便说点什么。在其他所有 App 中，用法都一样。";
 "Click to dictate hands-free, or hold %@" = "点按即可免手持听写，或按住 %@";
 "Close" = "关闭";
+"Closes the bar. Typing does too" = "关闭表情栏。继续打字也会关闭";
 "Connect to the internet to look for updates. Dictation works without it." = "请连接互联网以查找更新。听写无需联网。";
 "Continue" = "继续";
 "Continue reading" = "继续朗读";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "无法在此处替换。请点按文本栏并粘贴：";
 "Couldn’t translate this. Here are your own words." = "无法翻译。这是你的原话。";
 "Couldn’t type here. Click a text field and paste:" = "无法在这里输入。请点按输入框并粘贴：";
+"Emojis by keyboard" = "用键盘输入表情符号";
+"Hold `%@`, tap `⇥ Tab`" = "按住 `%@`，按 `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "按住 `%@`，连按 `⇥ Tab` 选到想要的，然后松开";
+"Just an emoji" = "只输入表情符号";
+"Let go of `%@`" = "松开 `%@`";
+"Opens the bar too" = "也可以打开表情栏";
+"Shows the emojis you used last" = "显示最近使用的表情符号";
+"Tap `%@` three times" = "按三下 `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "按三下 `%@`，选一个，再按 `↩ Return`";
+"Tap `⇥ Tab` to choose" = "按 `⇥ Tab` 选择";
 "Text didn’t arrive? Click a text field and paste:" = "文字没有出现？请点按输入框并粘贴：";
 "Delete All" = "全部删除";
 "Device Control and Data Access" = "设备控制和数据访问";
@@ -338,8 +350,11 @@
 "Where your text goes" = "文字输入到哪里";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "没有它也不会丢失任何内容：SayPill 会拷贝你的文字，由你自己按下 `⌘V`。";
 "Emojis by voice" = "语音输入表情符号";
+"Writes it" = "输入所选表情";
+"Writes it if you have let go already" = "如果已经松开，按此键输入";
 "Writing…" = "正在转成文字…";
 "Yes, I’ll be there at eight." = "来，我八点到。";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "也可以直接点按。其他表情符号都在三个点后面。听写时，点按胶囊下方的键盘按钮可打开表情栏。";
 "You can continue while it downloads." = "下载期间，你可以继续下一步。";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "你可以在这里再次拷贝。仅存储在这台 Mac 上，不包含在你的“时间机器”备份中。满 200 条后，每条新听写会替换最旧的一条。如果关闭此功能，所有已存储的听写都会被删除。";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "只有两件事需要它。在 Spark 等少数不让 SayPill 输入的 App 中，SayPill 会替你按下 `⌘V`。另外，为你朗读时，它可以自动滚动。";
