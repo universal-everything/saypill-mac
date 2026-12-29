@@ -170,7 +170,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     func start(_ source: any TextSource, at point: CGPoint, voice: Voice, speed: Double, words: ReadingWords = ReadingWords(), translation: Translation? = nil, originals: Set<String> = []) {
         stop()
         state = .preparing
-        line.start(source); hand.start { [line] in line.panel?.frame }; person = nil; handSeen = .distantPast; settled = 0; isGuess = false; trouble = nil
+        line.start(source, at: point); hand.start { [line] in line.panel?.frame }; person = nil; handSeen = .distantPast; settled = 0; isGuess = false; trouble = nil
         self.words = words; self.translation = translation; self.originals = originals; switched = false; saysAgain = false; isSaying = false; landing = nil; nextPiece = nil; following = nil; sounding = nil; self.source = source
         task = Task {
             var problem: String?, missing: String?, needed: String?, refused = false

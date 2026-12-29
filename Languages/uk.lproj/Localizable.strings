@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без нього нічого не зникне: SayPill скопіює ваш текст, а ви самі натиснете `⌘V`.";
 "Emojis by voice" = "Емодзі голосом";
 "Writes it" = "Вставляє його";
-"Writes it if you have let go already" = "Вставляє його, якщо клавішу вже відпущено";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Вставляє його одразу, якщо клавішу вже відпущено. Якщо зачекати, він вставиться сам";
 "Writing…" = "Пишу…";
 "Yes, I’ll be there at eight." = "Так, буду о восьмій.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Їх можна й натискати мишею. Усі інші — за трьома крапками. Під час диктування панель відкриває кнопка з клавіатурою під капсулою.";

@@ -249,7 +249,11 @@ struct PageFollower {
     private var speed = 0.0, seen = Date()
     private var size = CGSize.zero, ordered = Date.distantPast
 
-    func start(_ source: any TextSource) {
+    /// Shows where it will read, until the line gets there.
+    private var sign: ReadingStart?
+
+    /// `point` is the mouse in the window, from its top left.
+    func start(_ source: any TextSource, at point: CGPoint? = nil, reduceMotion: Bool = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion) {
         stop()
         guard let source = source as? any FollowedSource else { return }
         self.source = source
@@ -263,10 +267,11 @@ struct PageFollower {
         WindowText.ignored.insert(CGWindowID(max(panel.windowNumber, 0)))
         let ticker = Timer(timeInterval: 1 / 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.draw() } }
         RunLoop.main.add(ticker, forMode: .common); self.ticker = ticker
+        if let point, let root = view.layer { sign = ReadingStart(at: point, in: root, reduceMotion: reduceMotion); draw() }
     }
     func stop() {
         watching?.cancel(); watching = nil; ticker?.invalidate(); ticker = nil
-        panel?.orderOut(nil); panel?.close(); panel = nil; source = nil
+        panel?.orderOut(nil); panel?.close(); panel = nil; source = nil; sign = nil
         follower = PageFollower(); looks = [:]; last = nil; marks = []; passageSpots = []; unseen = nil; firstLook = 0; page = nil; passage = 0; now = nil; size = .zero; head = 0; target = 0; speed = 0
     }
 
@@ -341,7 +346,7 @@ struct PageFollower {
                 try? await Task.sleep(for: .milliseconds(Date().timeIntervalSince(moved) < 1.5 ? 4 : 40))
                 guard let self, !Task.isCancelled else { return }
                 let taken = Date()
-                guard panel?.isVisible == true || !marks.isEmpty, let (picture, size) = try? await source.capture(sharp: false), let small = await Self.small(picture, size), !Task.isCancelled else { try? await Task.sleep(for: .milliseconds(200)); continue }
+                guard panel?.isVisible == true && sign == nil || !marks.isEmpty, let (picture, size) = try? await source.capture(sharp: false), let small = await Self.small(picture, size), !Task.isCancelled else { try? await Task.sleep(for: .milliseconds(200)); continue }
                 let isResized = size != self.size
                 if isResized { if Date().timeIntervalSince(searched) > 0.6 { searched = Date(); _ = try? await look(source); moved = Date() }; continue }
                 let part = part(of: small), old = follower, known = changes
@@ -426,6 +431,7 @@ struct PageFollower {
     /// The passage that begins now takes `seconds`, and then there is a pause.
     func read(_ spots: [Spot], seconds: Double, pause: Double = 0.3) {
         guard panel != nil else { return }
+        sign?.land()
         length = max(seconds, 0.1); self.pause = pause; passage += 1; passageSpots = spots; unseen = nil
         if let look = spots.first?.look, look < firstLook, settle() { return }
         append(spots)
@@ -460,8 +466,9 @@ struct PageFollower {
 
     private func draw() {
         guard let panel, let source else { return }
-        guard let window = Self.window(source.id), window.isVisible, window.frame.size == size || size == .zero, !follower.isLost, !marks.isEmpty else {
-            if panel.isVisible, marks.isEmpty || !(Self.window(source.id)?.isVisible ?? false) { panel.orderOut(nil) }
+        let window = Self.window(source.id), isLine = window.map { $0.frame.size == size || size == .zero } ?? false && !follower.isLost && !marks.isEmpty
+        guard let window, window.isVisible, isLine || sign != nil else {
+            if panel.isVisible, marks.isEmpty || !(window?.isVisible ?? false) { panel.orderOut(nil) }
             for mark in marks { mark.layer.opacity = 0 }
             return
         }
@@ -471,6 +478,12 @@ struct PageFollower {
         // Directly above the window, so that whatever covers the text also covers the line.
         if !panel.isVisible || Date().timeIntervalSince(ordered) > 0.25 { panel.level = NSWindow.Level(window.level); panel.order(.above, relativeTo: Int(source.id)); ordered = Date() }
         CATransaction.begin(); CATransaction.setDisableActions(true); defer { CATransaction.commit() }
+        var place: CGPoint?
+        if isLine { place = drawLine(frame.height) } else { for mark in marks { mark.layer.opacity = 0 } }
+        if let sign, !sign.draw(height: frame.height, target: place) { self.sign = nil }
+    }
+    /// The place of the first word from the top left, if it can be seen.
+    private func drawLine(_ height: CGFloat) -> CGPoint? {
         let current = marks.filter { $0.passage == passage }
         for (mark, share) in zip(current, Spot.said(current.map(\.spot), at: Self.progress(at: time(), seconds: length, pause: pause))) where share > 0 { target = max(target, mark.begin + (mark.end - mark.begin) * share) }
         if isNew { head = target; isNew = false }  // it was somewhere else before
@@ -483,7 +496,7 @@ struct PageFollower {
             let tail = max(mark.begin, head - Self.trail), front = min(mark.end, head)
             guard front > tail, isSeen(mark.spot) else { mark.layer.opacity = 0; continue }
             let way: CGFloat = mark.spot.to < mark.spot.from ? -1 : 1, a = mark.spot.from + (tail - mark.begin) * way, b = mark.spot.from + (front - mark.begin) * way
-            mark.layer.frame = CGRect(x: min(a, b), y: frame.height - (mark.spot.bottom - offset - 1) - Self.height, width: abs(b - a), height: Self.height)
+            mark.layer.frame = CGRect(x: min(a, b), y: height - (mark.spot.bottom - offset - 1) - Self.height, width: abs(b - a), height: Self.height)
             let strength = Self.strength(from: tail, to: front, head: head)
             mark.layer.colors = [Self.color.withAlphaComponent(strength.0).cgColor, Self.color.withAlphaComponent(strength.1).cgColor]
             // Only its head is round, so that two parts look like one line.
@@ -494,6 +507,8 @@ struct PageFollower {
             guard mark.passage < passage, mark.end < head - Self.trail else { return false }
             mark.layer.removeFromSuperlayer(); return true
         }
+        guard let mark = marks.first(where: { $0.passage == passage }), isSeen(mark.spot) else { return nil }
+        return CGPoint(x: mark.spot.from, y: mark.spot.bottom - offset - 1 + Self.height / 2)
     }
     /// Menus that stay at the top of a page, or anything else, may cover the text.
     private func isSeen(_ spot: Spot) -> Bool {

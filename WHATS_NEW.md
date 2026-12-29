@@ -1,13 +1,12 @@
-## 2.2.2
+## 2.3.0
+- **Just an emoji:** hold Fn and tap Tab until you have the right one, then let go. It’s written at your cursor.
+- If you let go right after the first Tab, the bar stays open for 3 seconds, then the first emoji is written. Until then, go on with Tab or the arrow keys, click one, or press Return.
+- Three quick taps on your main key open it too, and so does the new keyboard button below the pill.
+- **Read Screen shows at once where it begins:** a circle and a dot appear at your mouse. The dot pulses until the voice is ready, then it becomes the line under the text.
 - **Seven more languages to dictate in:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish.
 - **Fewer mistakes** in Bulgarian, Estonian, Latvian, Lithuanian and Slovenian.
 - SayPill gets a small download for each of these languages by itself, if you speak it.
 - **What’s new:** see what changed in each version, right here. You find it in the settings under General and About. After an update, the menu shows it once.
-
-## 2.2.0
-- **Just an emoji:** hold Fn and tap Tab until you have the right one, then let go. It’s written at your cursor.
-- If you let go right after the first Tab, the bar stays open. Choose with Tab or the arrow keys and press Return, or click one.
-- Three quick taps on your main key open it too, and so does the new keyboard button below the pill.
 
 ## 2.1.6
 - **SayPill asks for your languages** and gets what it needs for them by itself.

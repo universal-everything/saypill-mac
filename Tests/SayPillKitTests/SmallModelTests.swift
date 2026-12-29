@@ -97,8 +97,8 @@ import Testing
     nonisolated static let ear = ProcessInfo.processInfo.environment["SMALL_EAR"], others = ProcessInfo.processInfo.environment["LANGUAGE_CLIPS"]
     @Test(.enabled(if: ear != nil && others != nil)) func hearsLanguagesNobodyChose() throws {
         let folder = URL(fileURLWithPath: Self.ear!), nano = SpeechModel.with(id: "nano").languages, parakeet = SpeechModel.with(id: "parakeet-ultra-coreml").languages
-        func sounds(_ name: String) throws -> [[Float]] {
-            try FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: Self.others!).appendingPathComponent(name).resolvingSymlinksInPath(), includingPropertiesForKeys: nil).filter { $0.pathExtension == "f32" }.sorted { $0.path < $1.path }.prefix(8)
+        func sounds(_ name: String, _ most: Int = 8) throws -> [[Float]] {
+            try FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: Self.others!).appendingPathComponent(name).resolvingSymlinksInPath(), includingPropertiesForKeys: nil).filter { $0.pathExtension == "f32" }.sorted { $0.path < $1.path }.prefix(most)
                 .map { try Data(contentsOf: $0).withUnsafeBytes { Array($0.bindMemory(to: Float.self)) } }
         }
         func hear(_ sound: [Float], _ spoken: [SpokenLanguage], _ main: some Sequence<SpokenLanguage>) -> SpokenLanguage? { SmallModels.language(of: sound, among: spoken, or: main.filter { !spoken.contains($0) }, in: folder) }
@@ -108,6 +108,10 @@ import Testing
         for (name, language) in [("tr_tr", SpokenLanguage.tr), ("nb_no", .nb), ("sr_rs", .sr), ("hi_in", .hi), ("id_id", .id_), ("fa_ir", .fa), ("th_th", .th), ("lt_lt", .lt), ("et_ee", .et), ("bg_bg", .bg)] {
             for sound in try sounds(name) { #expect(hear(sound, [language], nano) == language && hear(sound, [language, .en], parakeet) == language, "\(name) stays") }
         }
+        // Swedish and Norwegian are hard to tell apart. Most Swedish is heard, and Norwegian never gets lost.
+        let swedish = try sounds("sv_se", 100), heard = swedish.filter { hear($0, [.nb], parakeet) == .sv }.count
+        #expect(heard * 10 >= swedish.count * 7, "\(heard) of \(swedish.count)")
+        for sound in try sounds("nb_no", 100) { for from in stride(from: 0, to: sound.count - 128_000, by: 128_000) { #expect(hear(Array(sound[from..<from + 128_000]), [.nb, .en], parakeet) == .nb) } }
     }
     /// With real downloads and recordings: SMALL_MODELS=<folder with the .tzf files, silero_vad.onnx and tinylid.bin> SMALL_CLIPS=<folder/language/*.f32>
     nonisolated static let models = ProcessInfo.processInfo.environment["SMALL_MODELS"], clips = ProcessInfo.processInfo.environment["SMALL_CLIPS"]

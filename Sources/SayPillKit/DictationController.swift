@@ -570,6 +570,7 @@ public final class DictationController: ObservableObject {
         case .nextEmoji: moveEmoji(1)
         case .previousEmoji: moveEmoji(-1)
         case .takeEmoji: takeEmoji()
+        case .takeEmojiSoon: letGo = ProcessInfo.processInfo.systemUptime; mouseBefore = mouse(); if phase == .emojis { closeEmojisSoon() }
         case .closeEmojis: closeEmojis()
         }
     }
@@ -786,7 +787,11 @@ public final class DictationController: ObservableObject {
     /// The mouse has moved on the pill, or away from it.
     func pointer(over: Bool) {
         isOverPill = over
-        if over, phase == .emojis { closeEmojisSoon() }
+        if over, phase == .emojis {
+            let now = mouse()
+            if hypot(now.x - mouseBefore.x, now.y - mouseBefore.y) > 3 { letGo = nil }  // someone is choosing with the mouse
+            closeEmojisSoon()
+        }
         guard case .translated(let language, let own, let open) = phase else { return }
         guard over else { closePill(after: 0.4); return }
         pillTimer?.cancel()
@@ -924,7 +929,7 @@ public final class DictationController: ObservableObject {
     // MARK: Clicked emojis
 
     /// The window with all emojis is open.
-    @Published var picksEmojis = false { didSet { if picksEmojis, !oldValue { settings.emojis.settle(); output.close() } else if !picksEmojis, oldValue, phase == .emojis { closeEmojisSoon() } } }
+    @Published var picksEmojis = false { didSet { if picksEmojis, !oldValue { letGo = nil; settings.emojis.settle(); output.close() } else if !picksEmojis, oldValue, phase == .emojis { closeEmojisSoon() } } }
     /// Emojis that were clicked while someone talked, to show that they go into what is being said.
     let risen = PassthroughSubject<Rising, Never>()
     /// Emojis on their way to the cursor, one after the other.
@@ -966,6 +971,10 @@ public final class DictationController: ObservableObject {
     private var emojiTimer: Task<Void, Never>?
     /// The bar goes by itself when nobody uses it.
     var emojiSeconds = 8.0
+    /// Opened with the main key and Tab, and let go: the chosen one is written by itself. Every further key gives the same time again.
+    var takeSeconds = 3.0
+    /// When that was. Nil if the bar was opened in another way, or if someone took the mouse.
+    private var letGo: TimeInterval?
 
     func openEmojis() {
         guard session == nil, reader.state == .stopped else { return }
@@ -975,6 +984,8 @@ public final class DictationController: ObservableObject {
     }
     /// From a dictation. What was said before is written first.
     func switchToEmojis() {
+        // Letting go can arrive a moment before the Tab, because macOS hands them over in two ways.
+        if let at = letGo, ProcessInfo.processInfo.systemUptime - at > 0.3 { letGo = nil }
         guard let one = session else { openEmojis(); return }
         hotkey?.reset()
         guard one.loud >= 2 || !one.words.text.isEmpty || !one.words.marks.isEmpty else { cancel(); openEmojis(); return }
@@ -1001,7 +1012,11 @@ public final class DictationController: ObservableObject {
     /// Starts anew with every key, click and movement of the mouse over the bar.
     private func closeEmojisSoon() {
         emojiTimer?.cancel()
-        emojiTimer = Task { try? await Task.sleep(for: .seconds(emojiSeconds)); if !Task.isCancelled, !picksEmojis { closeEmojis() } }
+        let takes = letGo != nil
+        emojiTimer = Task {
+            try? await Task.sleep(for: .seconds(takes ? takeSeconds : emojiSeconds))
+            if !Task.isCancelled, !picksEmojis { if takes { takeEmoji() } else { closeEmojis() } }
+        }
     }
 
     func takeEmojiBack() {

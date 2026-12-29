@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "من دونه، لا يضيع شيء: ينسخ SayPill نصك، وتضغط أنت على `⌘V`.";
 "Emojis by voice" = "الإيموجي بالصوت";
 "Writes it" = "يُدرجه";
-"Writes it if you have let go already" = "يُدرجه إذا كنت قد رفعت إصبعك";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "يُدرجه فورًا إذا كنت قد رفعت إصبعك. وإذا انتظرت، يُدرج تلقائيًا";
 "Writing…" = "جارٍ الكتابة…";
 "Yes, I’ll be there at eight." = "نعم، سأصل في الثامنة.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "يمكنك أيضًا النقر عليها. وتجد البقية خلف النقاط الثلاث. أثناء الإملاء، يفتح زر لوحة المفاتيح أسفل الكبسولة هذا الشريط.";

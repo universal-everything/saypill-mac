@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "沒有它也不會遺失任何內容：SayPill 會拷貝你的文字，由你自己按下 `⌘V`。";
 "Emojis by voice" = "語音輸入表情符號";
 "Writes it" = "輸入所選表情";
-"Writes it if you have let go already" = "如果已經放開，按此鍵輸入";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "如果已經放開，按此鍵立即輸入。稍等片刻也會自動輸入";
 "Writing…" = "正在轉成文字…";
 "Yes, I’ll be there at eight." = "來，我八點到。";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "也可以直接點按。其他表情符號都在三個點後面。聽寫時，按膠囊下方的鍵盤按鈕可打開表情列。";

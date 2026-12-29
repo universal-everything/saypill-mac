@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Enélkül sem vész el semmi: a SayPill kimásolja a szövegét, a `⌘V` billentyűket pedig Ön nyomja meg.";
 "Emojis by voice" = "Emojik hanggal";
 "Writes it" = "Az emoji beszúrása";
-"Writes it if you have let go already" = "Az emoji beszúrása, ha már elengedte";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Az emoji azonnali beszúrása, ha már elengedte. Ha vár, magától beszúródik";
 "Writing…" = "Írás…";
 "Yes, I’ll be there at eight." = "Igen, nyolckor ott leszek.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Rájuk is kattinthat. Az összes többi a három pont mögött van. Diktálás közben a kapszula alatti billentyűzetgomb nyitja meg a sávot.";

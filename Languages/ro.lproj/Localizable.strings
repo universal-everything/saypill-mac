@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Fără el nu se pierde nimic: SayPill copiază textul, iar dumneavoastră apăsați `⌘V`.";
 "Emojis by voice" = "Emoji prin voce";
 "Writes it" = "Îl inserează";
-"Writes it if you have let go already" = "Îl inserează dacă ați eliberat deja tasta";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Îl inserează imediat dacă ați eliberat deja tasta. Dacă așteptați, se inserează singur";
 "Writing…" = "Se scrie…";
 "Yes, I’ll be there at eight." = "Da, ajung la opt.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Puteți și să dați clic pe ele. Toate celelalte sunt la cele trei puncte. În timp ce dictați, butonul cu tastatură de sub pastilă deschide bara.";

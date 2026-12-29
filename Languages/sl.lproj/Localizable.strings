@@ -354,7 +354,7 @@
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Tudi brez njega se nič ne izgubi: SayPill kopira vaše besedilo, `⌘V` pa pritisnete sami.";
 "Emojis by voice" = "Emodžiji z glasom";
 "Writes it" = "Vstavi ga";
-"Writes it if you have let go already" = "Vstavi ga, če ste tipko že spustili";
+"Writes it right away if you have let go already. If you wait, it’s written by itself" = "Vstavi ga takoj, če ste tipko že spustili. Če počakate, se vstavi sam";
 "Writing…" = "Pišem…";
 "Yes, I’ll be there at eight." = "Ja, tam bom ob osmih.";
 "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Lahko jih tudi kliknete. Vsi drugi so za tremi pikami. Med narekovanjem vrstico odpre gumb s tipkovnico pod tabletko.";
