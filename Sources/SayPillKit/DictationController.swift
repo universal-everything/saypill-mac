@@ -508,6 +508,20 @@ public final class DictationController: ObservableObject {
         use(pack, false)
         Task { [voices = reader.host] in await voices.natural.free() }
     }
+    /// Someone can also have chosen the default voice for all of its languages.
+    func isOn(_ pack: KokoroPack) -> Bool { settings.naturalVoices.contains(pack.id) && pack.languages.contains { settings.naturalVoice[$0] != KokoroPack.usual } }
+    /// Without a download, for the ones that are here. Off: the default voice reads these languages.
+    func turn(_ pack: KokoroPack, _ on: Bool) {
+        if on { for language in pack.languages where settings.naturalVoice[language] == KokoroPack.usual { settings.naturalVoice[language] = nil } }
+        use(pack, on)
+    }
+    /// Read Screen can't do without them. As long as it is on, SayPill would download them again.
+    func removeVoices() {
+        reader.stop()
+        settings.readAloud = false
+        try? FileManager.default.removeItem(at: Voice.model.folder)
+        objectWillChange.send()
+    }
     /// The voice that reads this language, whichever it is.
     func tryVoice(for language: String) {
         guard session == nil, Voice.model.isInstalled else { return }
@@ -1132,6 +1146,12 @@ public final class DictationController: ObservableObject {
         guard !isInUse(model) else { return }
         try? FileManager.default.removeItem(at: model.folder)
         objectWillChange.send()
+    }
+    /// The person doesn't want it any more, so it doesn't go on after the next start either.
+    func stopByHand(_ model: SpeechModel) {
+        settings.waitingFor.removeAll { $0 == model.id }; byHand.remove(model.id)
+        if let pack = KokoroPack(rawValue: model.id) { use(pack, false) }
+        stopLoading(model)
     }
     func stopLoading(_ model: SpeechModel) {
         guard downloads[model.id] != nil else { return }

@@ -28,7 +28,7 @@ public struct SettingsView: View {
             case .dictation: "Talk instead of typing, in any app."
             case .translation: "SayPill translates in two ways, both on this Mac."
             case .reading: "Point at any text, and SayPill reads it aloud."
-            case .models: "SayPill chooses the speech model that fits your languages. You can also do that yourself."
+            case .models: "Everything SayPill uses to listen, translate and read to you. It all runs on this Mac."
             case .permissions: "Your Mac asks you once for each of these."
             default: nil
             }

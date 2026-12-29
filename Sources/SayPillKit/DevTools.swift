@@ -905,6 +905,13 @@ public enum DevTools {
         for entry in settings.history { controller.later.stop(entry.id) }
         controller.languages = usualLanguages; settings.recentLanguages = []
         settings.history = []
+        // All models: some are here, one is on its way, one is switched off, and a new Mac with almost none.
+        controller.languages = Languages(translator: Waiting()); let (hadHere, hadProblem) = (controller.isHere, controller.downloadProblem); controller.downloadProblem = nil
+        controller.isHere = { ["nano", BetterTranslation.model.id, Voice.model.id, "kokoro-en"].contains($0.id) }; controller.downloads = ["kokoro-ja": 0.35]; settings.naturalVoices = ["kokoro-en"]; settings.readAloud = true
+        try save(Form { ModelsPage(controller: controller) }.formStyle(.grouped).frame(width: 580, height: 1500), folder.appendingPathComponent("models-some.png"))
+        controller.isHere = { $0.id == "parakeet-ultra-coreml" }; controller.downloads = [BetterTranslation.model.id: 0.6]; settings.naturalVoices = []; settings.readAloud = false
+        try save(Form { ModelsPage(controller: controller) }.formStyle(.grouped).frame(width: 580, height: 1500), folder.appendingPathComponent("models-few.png"))
+        controller.isHere = hadHere; controller.downloads = [:]; controller.downloadProblem = hadProblem; controller.languages = usualLanguages
         // As in a build that needs access to all apps, and in dark.
         InputSource.isAvailable = false; try save(SetupView(setup: SetupModel(controller: controller, from: .permissions)), folder.appendingPathComponent("setup-access.png")); InputSource.isAvailable = true
         NSApplication.shared.appearance = NSAppearance(named: .darkAqua)

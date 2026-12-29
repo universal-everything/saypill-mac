@@ -73,42 +73,6 @@ struct LanguagesPage: View {
     }
 }
 
-/// For people who want to choose the speech model themselves.
-struct ModelsPage: View {
-    @ObservedObject var controller: DictationController
-    @ObservedObject var settings: Settings
-    init(controller: DictationController) { self.controller = controller; settings = controller.settings }
-
-    var body: some View {
-        Section {
-            ForEach(SpeechModel.all) { model in
-                LabeledContent {
-                    if let progress = controller.downloads[model.id] {
-                        ProgressView(value: progress).frame(width: 110)
-                    } else if !controller.isHere(model) {
-                        Button("Download \(model.megabytes) MB") { controller.getSpeech(model) }
-                    } else if controller.isInUse(model) {
-                        Label("In use", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                    } else {
-                        HStack {
-                            Button { controller.removeSpeech(model) } label: { Image(systemName: "trash") }.help("Remove").accessibilityLabel("Remove")
-                            Button("Use") { controller.use(model) }
-                        }
-                    }
-                } label: { Text(model.name); Text(model.about()); Text(model.languageNames); Text(model.credit).font(.caption).foregroundStyle(.secondary) }
-            }
-        }
-        Section {
-            Picker(selection: $settings.idleMinutes) {
-                Text("1 minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("Never").tag(0)
-            } label: {
-                Text("Free up memory after")
-                Text("SayPill uses about 600 MB of memory while it’s ready to listen. If you don’t dictate for a while, it frees that memory. It gets ready again when you start your next dictation.")
-            }
-        }
-    }
-}
-
 /// Only for people with a single language, because SayPill then hears nothing else.
 struct OnlyThisLanguage: View {
     @ObservedObject var controller: DictationController
