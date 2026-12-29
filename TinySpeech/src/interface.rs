@@ -25,6 +25,14 @@ pub unsafe extern "C" fn tinyspeech_transcribe(speech: *const Speech, samples: *
         give(&text(&words))
     }).unwrap_or(null_mut())
 }
+/// The same, and in the lines after the text when each word was said: start, end and the word, with tabs between them.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn tinyspeech_transcribe_timed(speech: *const Speech, samples: *const f32, count: usize, language: *const c_char) -> *mut c_char {
+    safely(|| unsafe {
+        let (words, _) = speech.as_ref()?.transcribe(sound(samples, count)?, string(language)?).ok()?;
+        give(&(text(&words) + &words.iter().map(|w| format!("\n{:.2}\t{:.2}\t{}", w.start, w.end, w.text)).collect::<String>()))
+    }).unwrap_or(null_mut())
+}
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn tinyspeech_free(speech: *mut Speech) { if !speech.is_null() { safely(|| { drop(unsafe { Box::from_raw(speech) }); Some(()) }); } }
 

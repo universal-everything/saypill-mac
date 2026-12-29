@@ -116,7 +116,9 @@ enum Fit {
         static let system = Words(knows: { word, language in
             let all = NSSpellChecker.shared.availableLanguages
             guard let id = all.first(where: { $0 == language }) ?? all.first(where: { $0.hasPrefix(language + "_") }) else { return nil }
-            return NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: id, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound
+            func isRight(_ word: String) -> Bool { NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: id, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound }
+            // On a new Mac, the Turkish dictionary can be in the list before it's there. Then not even "one" is a word.
+            return language == "tr" && !isRight("bir") ? nil : isRight(word)
         }, kind: { sentence, offset, language in
             switch tag(sentence, offset, .lexicalClass, language) { case .noun?: .noun; case .verb?: .verb; case .adjective?: .adjective; case nil, .otherWord?: .none; default: .other }
         }, isName: { sentence, offset, language in

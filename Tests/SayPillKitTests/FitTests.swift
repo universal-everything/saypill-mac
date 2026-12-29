@@ -14,10 +14,16 @@ import Testing
         Inserter.type(said, into: box, .init(names: names, language: language))
         return box.string
     }
-    /// Arabic has its own comma, semicolon and question mark.
+    /// İ and i, I and ı, also on Macs where the Turkish dictionary isn't there yet.
     @Test func turkishLetters() {
-        #expect(Fit.apply("İyi misin?", before: "Merhaba, ", after: "", language: "tr") == "iyi misin?" && Fit.apply("Işık yok.", before: "Burada ", after: "", language: "tr") == "ışık yok.")
+        var without = Fit.Words.system; without.knows = { _, _ in nil }
+        print("Turkish dictionary on this Mac: \(["bir", "iyi", "ışık"].map { Fit.Words.system.knows($0, "tr").map(String.init) ?? "none" })")
+        for words in [without, .system] {
+            #expect(Fit.apply("İyi misin?", before: "Merhaba, ", after: "", language: "tr", words: words) == "iyi misin?")
+            #expect(Fit.apply("Işık yok.", before: "Burada ", after: "", language: "tr", words: words) == "ışık yok.")
+        }
     }
+    /// Arabic has its own comma, semicolon and question mark.
     @Test(arguments: [("مساء الجمعة.", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة؟", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "، ثم نأكل.", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "؛ ثم نأكل.", "", "مساء الجمعة"),
                       ("مساء الجمعة.", "شكرًا، ", "", "غدًا", "مساء الجمعة"), ("هل أنت هنا؟", "", "", "", "هل أنت هنا؟"), ("هل نلتقي؟ مساء الجمعة.", "شكرًا، ", "", "غدًا", "هل نلتقي؟ مساء الجمعة."), ("مساء الجمعة؟", "نلتقي ", "", "غدًا؟", "مساء الجمعة؟")])
     func inArabic(_ said: String, _ before: String, _ after: String, _ selected: String, _ written: String) { #expect(Fit.apply(said, before: before, after: after, selected: selected, language: "ar") == written, "\(before)[\(selected)]\(after)") }

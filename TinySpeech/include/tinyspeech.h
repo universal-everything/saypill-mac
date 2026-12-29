@@ -6,6 +6,7 @@
 typedef struct TinySpeech TinySpeech;
 TinySpeech *_Nullable tinyspeech_load(const char *_Nonnull pack, const char *_Nonnull voice, size_t threads);
 char *_Nullable tinyspeech_transcribe(const TinySpeech *_Nonnull speech, const float *_Nullable samples, size_t count, const char *_Nonnull language);
+char *_Nullable tinyspeech_transcribe_timed(const TinySpeech *_Nonnull speech, const float *_Nullable samples, size_t count, const char *_Nonnull language);
 void tinyspeech_free(TinySpeech *_Nullable speech);
 
 typedef struct TinyEar TinyEar;
