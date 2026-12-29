@@ -27,6 +27,8 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
         case .rightControl: return 0x2000
         }
     }
+    /// Held with Tab, it opens the emojis. With Command and Control, Tab does something else in macOS.
+    var opensWithTab: Bool { self == .fn || self == .rightOption }
     /// The same for both sides.
     var modifier: UInt64 {
         switch self {
@@ -68,7 +70,7 @@ final class HotkeyMonitor {
     private var loop: CFRunLoop?
     private var full = false
 
-    init(trigger: TriggerKey) { self.trigger = trigger; chord.main = trigger }
+    init(trigger: TriggerKey) { self.trigger = trigger; chord.main = trigger; machine.tabOpens = trigger.opensWithTab }
 
     /// macOS switches the listener off when the permission goes away.
     var isRunning: Bool { lock.withLock { tap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false } }
@@ -116,7 +118,7 @@ final class HotkeyMonitor {
             if CGEvent.tapIsEnabled(tap: others) != wanted { CGEvent.tapEnable(tap: others, enable: wanted) }
         }
     }
-    var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading }
+    var listensToOthers: Bool { machine.state != .idle || chord.isPending || isReading || machine.isPicking }
     func setReading(allowed: Bool) { lock.withLock { canRead = allowed; chord = ReadChord(key: chord.key, main: trigger) }; updateOthers() }
     func setReading(key: ReadKey) { lock.withLock { chord = ReadChord(key: key, main: trigger) }; updateOthers() }
     func setReading(active: Bool) { lock.withLock { isReading = active; machine.isReading = active }; updateOthers() }
@@ -152,8 +154,8 @@ final class HotkeyMonitor {
     @MainActor func setChoosing(_ on: Bool) {
         let (full, trigger, before) = lock.withLock { (self.full, self.trigger, machine.isChoosing) }
         guard on != before else { return }
-        if on { lock.withLock { machine.isChoosing = true }; updateSkips() }  // macOS gives each key to only one of them
-        defer { if !on { updateSkips() } }
+        if on { lock.withLock { machine.isChoosing = true }; updateSkips(); updateTab() }  // macOS gives each key to only one of them
+        defer { if !on { updateSkips(); updateTab() } }
         if on, !full {
             arrows.onStep = { [weak self] in self?.onAction?($0 < 0 ? .previousLanguage : $0 > 0 ? .nextLanguage : .takeLanguage) }
             let works = arrows.start(modifiers: trigger == .rightOption ? optionKey : trigger == .rightCommand ? cmdKey : trigger == .rightControl ? controlKey : 0)
@@ -161,11 +163,38 @@ final class HotkeyMonitor {
         } else { arrows.stop(); lock.withLock { machine.arrowsElsewhere = false } }
         lock.withLock { machine.isChoosing = on }
     }
+    /// Someone holds the main key and dictates, so Tab with it opens the emojis. While the row of languages is open, Tab belongs to that.
+    @MainActor func setTabbing(_ on: Bool) { wantsTab = on; updateTab() }
+    @MainActor private var wantsTab = false
+    @MainActor private func updateTab() {
+        let (full, trigger, before, choosing) = lock.withLock { (self.full, self.trigger, machine.tabElsewhere, machine.isChoosing) }, on = wantsTab && !choosing && !full && trigger.opensWithTab
+        guard on != before else { return }
+        if on {
+            tabKeys.onKey = { [weak self] _ in self?.onAction?(.emojis) }
+            let works = tabKeys.start(modifiers: trigger == .rightOption ? optionKey : 0, only: [kVK_Tab])
+            lock.withLock { machine.tabElsewhere = works }
+        } else { tabKeys.stop(); lock.withLock { machine.tabElsewhere = false } }
+    }
+    @MainActor lazy var tabKeys = ArrowKeys()
+    /// The bar with emojis is open.
+    @MainActor func setPicking(_ on: Bool) {
+        let (full, before, held) = lock.withLock { defer { machine.isPicking = on }; return (self.full, machine, trigger == .rightOption ? optionKey : 0) }
+        defer { updateOthers() }
+        guard on != before.isPicking else { return }
+        if on, !full {
+            pickKeys.onKey = { [weak self] in
+                self?.onAction?($0 == kVK_Escape ? .closeEmojis : [kVK_Return, kVK_ANSI_KeypadEnter].contains($0) ? .takeEmoji : [kVK_LeftArrow, kVK_Home, ArrowKeys.shiftTab].contains($0) ? .previousEmoji : .nextEmoji)
+            }
+            let works = pickKeys.start(modifiers: held, only: ArrowKeys.leftAndRight.union([kVK_Home, kVK_End, kVK_Escape, kVK_Tab, ArrowKeys.shiftTab, kVK_Return, kVK_ANSI_KeypadEnter]))
+            lock.withLock { machine.picksElsewhere = works }
+        } else { if before.picksElsewhere { pickKeys.stopWhenReleased() }; lock.withLock { machine.picksElsewhere = false } }
+    }
+    @MainActor lazy var pickKeys = ArrowKeys()
     /// Only tests put others here.
     @MainActor lazy var arrows = ArrowKeys()
     /// Without taking the real arrow keys away from anybody.
     func choosesForTests(_ on: Bool) { lock.withLock { machine.isChoosing = on } }
-    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; chord = ReadChord(key: chord.key, main: key); machine = HotkeyMachine(); machine.isReading = isReading }; updateOthers() }
+    func setTrigger(_ key: TriggerKey) { lock.withLock { trigger = key; chord = ReadChord(key: chord.key, main: key); machine = HotkeyMachine(); machine.tabOpens = key.opensWithTab; machine.isReading = isReading }; updateOthers() }
     func click() { send(lock.withLock { machine.click() }) }
     func reset() { lock.withLock { machine.reset() }; updateOthers() }
 
@@ -187,6 +216,8 @@ final class HotkeyMonitor {
             checkStillHeld()
             return false
         }
+        // SayPill may paste an emoji with Command + V. That is not someone typing.
+        if type != .flagsChanged, event.getIntegerValueField(.eventSourceUnixProcessID) == Int64(getpid()), lock.withLock({ machine.isPicking }) { return false }
         let result = process(type, code: event.getIntegerValueField(.keyboardEventKeycode), flags: event.flags.rawValue, at: ProcessInfo.processInfo.systemUptime)
         send(result.actions)
         if let read = result.read, let onRead { DispatchQueue.main.async { MainActor.assumeIsolated { onRead(read) } } }
@@ -246,7 +277,8 @@ final class HotkeyMonitor {
                 if type == .keyUp, skipKeys.remove(code) != nil { return ([], true, nil) }
             }
             let others = CGEventFlags([.maskCommand, .maskControl, .maskAlternate]).subtracting(trigger == .rightOption ? .maskAlternate : trigger == .rightControl ? .maskControl : [])
-            let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & others.rawValue != 0)
+            let result = machine.key(UInt16(truncatingIfNeeded: code), down: type == .keyDown, at: now, isShortcut: flags & (machine.isPicking && machine.state == .idle ? modifiers & ~(machine.triggerIsDown ? trigger.modifier : 0) : others.rawValue) != 0,
+                                     isBack: code == Int64(kVK_Tab) && flags & modifiers == CGEventFlags.maskShift.rawValue)
             return (result.actions, result.swallow, nil)
         }
     }

@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "“SayPill”が制御できるアプリを選択";
 "Choose App…" = "アプリを選択…";
 "Choose another language" = "別の言語を選ぶ";
+"Chooses one" = "絵文字を選びます";
 "Click **Override System Protections** on the left, not the coloured button." = "色付きのボタンではなく、左の**システム保護を上書き**をクリックします。";
 "Click `Allow…` above." = "上の`許可…`をクリックします。";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "上の`許可…`をクリックします。システム設定のリストが開いたら、リストの下の`+`をクリックして**SayPill**を選びます。";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "入力欄をクリックして、何か話してみてください。ほかのアプリでも使い方は同じです。";
 "Click to dictate hands-free, or hold %@" = "クリックでハンズフリー入力、または%@を長押し";
 "Close" = "閉じる";
+"Closes the bar. Typing does too" = "バーを閉じます。文字の入力を続けても閉じます";
 "Connect to the internet to look for updates. Dictation works without it." = "アップデートを確認するには、インターネットに接続してください。音声入力は接続なしでも使えます。";
 "Continue" = "続ける";
 "Continue reading" = "読み上げを再開";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "ここでは置き換えできませんでした。入力欄をクリックしてペースト：";
 "Couldn’t translate this. Here are your own words." = "翻訳できませんでした。話したままの言葉を入力しました。";
 "Couldn’t type here. Click a text field and paste:" = "入力できませんでした。入力欄をクリックしてペースト：";
+"Emojis by keyboard" = "キーボードで絵文字を入力";
+"Hold `%@`, tap `⇥ Tab`" = "`%@`を押したまま `⇥ Tab` を押す";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "`%@`を押したまま、目的の絵文字まで `⇥ Tab` を押し、離す";
+"Just an emoji" = "絵文字だけ";
+"Let go of `%@`" = "`%@`を離す";
+"Opens the bar too" = "これでもバーが開きます";
+"Shows the emojis you used last" = "最近使った絵文字を表示します";
+"Tap `%@` three times" = "`%@`を3回押す";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "`%@`を3回押して絵文字を選び、`↩ Return` を押す";
+"Tap `⇥ Tab` to choose" = "`⇥ Tab` で選ぶ";
 "Text didn’t arrive? Click a text field and paste:" = "入力されていませんか？入力欄をクリックしてペースト：";
 "Delete All" = "すべて削除";
 "Device Control and Data Access" = "デバイスの制御とデータへのアクセス";
@@ -338,8 +350,11 @@
 "Where your text goes" = "テキストの入力先";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "なくても、何も失われません。SayPillがテキストをコピーするので、自分で`⌘V`を押します。";
 "Emojis by voice" = "声で絵文字を入力";
+"Writes it" = "入力します";
+"Writes it if you have let go already" = "すでに離している場合に入力します";
 "Writing…" = "文字起こし中…";
 "Yes, I’ll be there at eight." = "うん、8時に行くね。";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "クリックでも選べます。ほかの絵文字はすべて「…」の中にあります。音声入力中は、カプセルの下のキーボードボタンでバーが開きます。";
 "You can continue while it downloads." = "ダウンロード中も先に進めます。";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "ここからもう一度コピーできます。このMacだけに保存され、Time Machineバックアップには含まれません。200件を超えると、新しい入力が最も古いものと置き換わります。オフにすると、保存された履歴はすべて削除されます。";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "必要なのは2つの場合だけです。SparkなどSayPillが入力できない一部のアプリで、SayPillが代わりに`⌘V`を押します。また、読み上げ時に自動でスクロールできます。";

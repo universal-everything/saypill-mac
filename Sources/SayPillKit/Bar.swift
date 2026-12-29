@@ -10,6 +10,9 @@ final class BarStage: ObservableObject {
     /// The pill is where the emojis were.
     @Published var isCovered = false
     @Published var jump: Jump?
+    /// An emoji was taken, and the bar gets small around it. `isGone`: and then fades out.
+    @Published var taken: Int?
+    @Published var isGone = false
     init(_ phase: DictationController.Phase, _ output: Output = Output()) { self.phase = phase; self.output = output }
 }
 
@@ -50,6 +53,7 @@ public struct BarView: View {
         case .recording(let free) where output.isDeaf: return CGSize(width: fit(Self.noSound, (free ? 92 : 32) + LanguageTag.width(output) + WaitingEmojis.width(output.waiting), atLeast: 190), height: 44)
         case .recording(let free): return CGSize(width: (free ? 190 : 130 + (output.isOn ? Self.edge : 0)) + LanguageTag.width(output) + WaitingEmojis.width(output.waiting), height: 44)
         case .working: return CGSize(width: 130, height: 44)
+        case .emojis: return CGSize(width: EmojiBar.size.width + 6, height: EmojiBar.size.height + 6)
         case .patience(let text): return CGSize(width: fit(text, 74, atLeast: 200), height: 44)
         case .translated(_, _, open: false): return CGSize(width: 72, height: 32)
         case .translated(let language, let own, _): return CGSize(width: LanguageTag.width(own ? String(localized: "My own words") : Translation.name(language)) + LanguageTag.width(own ? Translation.name(language) : String(localized: "Use my words")) + 82, height: 44)
@@ -84,13 +88,15 @@ public struct BarView: View {
     /// One pill for everything, so it can grow and shrink between states.
     public var body: some View {
         let idle = stage.phase == .idle, small = isSmall, size = Self.pillSize(for: stage.phase, output: stage.output), whole = Self.size(for: stage.phase, output: stage.output, isCovered: stage.isCovered, jumps: stage.jump != nil)
-        let pill = idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
+        let isTaking = stage.phase == .emojis && stage.taken != nil, aside = isTaking ? EmojiBar.middle(stage.taken ?? 0) - EmojiBar.size.width / 2 : 0
+        let pill = isTaking ? CGSize(width: EmojiBar.circle, height: EmojiBar.circle) : idle ? CGSize(width: hovering ? 60 : 42, height: hovering ? 24 : 9) : small ? CGSize(width: 42, height: 20) : CGSize(width: size.width - 6, height: size.height - 6)
         VStack(spacing: 0) {
         if Self.isOpen(stage.phase, stage.output) { Group { if let offer = stage.output.offer { VoiceOffer(controller: controller, voice: offer) } else { LanguageRow(controller: controller, output: stage.output) } }.padding(.bottom, 4).transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity)) }
         ZStack(alignment: .bottom) {
             ZStack {
                 Capsule().fill(idle && !hovering ? Color(white: 0.5).opacity(0.22) : .black.opacity(0.92))  // grey stays see-through on dark backgrounds too
                 content.frame(width: size.width - 6, height: size.height - 6).transition(.opacity)
+                    .opacity(isTaking ? 0 : 1).animation(isTaking ? .easeOut(duration: 0.12) : nil, value: isTaking).offset(x: -aside)
             }
             .frame(width: pill.width, height: pill.height)
             .clipShape(Capsule())
@@ -99,7 +105,7 @@ public struct BarView: View {
                 JumpBubble(jump: jump).id(jump.isBack).transition(.scale(scale: 0.6, anchor: jump.isBack ? .trailing : .leading).combined(with: .opacity))
                     .offset(x: (jump.isBack ? -1 : 1) * (pill.width / 2 + JumpBubble.gap + JumpBubble.size.width / 2))
             } }.environment(\.layoutDirection, .leftToRight) }  // the right arrow key is on the right in Arabic too
-            .padding(.bottom, (size.height - pill.height) / 2)
+            .padding(.bottom, (size.height - pill.height) / 2).offset(x: aside).opacity(stage.isGone ? 0 : 1)
             if idle {
                 Button(action: controller.barClicked) { Color.clear.frame(width: size.width, height: size.height).contentShape(Rectangle()) }
                     .buttonStyle(.plain).accessibilityLabel("Start dictation")
@@ -111,7 +117,7 @@ public struct BarView: View {
         .contentShape(Rectangle()).onContinuousHover { if case .active = $0 { controller.pointer(over: true) } else { controller.pointer(over: false) } }
         .zIndex(1)
         // The pill has 3 points of air around it, so the gap is as small as the one above.
-        if isRecording, !stage.isCovered { EmojiRow(controller: controller).modifier(EmojiRow.Bubble()).transition(EmojiRow.slide(under: size.width - 6)) }
+        if isRecording, !stage.isCovered { EmojiRow(controller: controller).transition(EmojiRow.shrink) }
         }
         .onChange(of: idle) { _, idle in if !idle { hovering = false } }
         .contextMenu {
@@ -141,6 +147,8 @@ public struct BarView: View {
             }
         case .working:
             pill { Dots() }
+        case .emojis:
+            EmojiBar(controller: controller)
         case .patience(let text):
             pill { Dots(name: text).padding(.leading, 8); label(text) }
         case .translated(_, let own, open: false):
@@ -308,6 +316,7 @@ final class BarPanel {
         let view = FirstClickView(rootView: BarView(controller: controller, stage: stage, openSettings: openSettings))
         view.sizingOptions = []
         panel.contentView = view
+        controller.spotInBar = { [weak panel] n in panel.map { CGPoint(x: $0.frame.midX - EmojiBar.size.width / 2 + EmojiBar.middle(n), y: $0.frame.minY + 3 + EmojiBar.size.height / 2) } }
         emojis = EmojiPanel(controller: controller, above: panel)
         rising = RisingPanel(controller: controller) { [weak self] in self?.reduceMotion() ?? true }
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
@@ -345,6 +354,11 @@ final class BarPanel {
 
     /// The window first grows to fit both sizes, then the pill animates inside it, then the window shrinks to fit.
     private func update(_ phase: DictationController.Phase, _ output: Output) {
+        if phase == .idle, stage.phase == .emojis, !reduceMotion() {
+            if stage.taken != nil { return }  // on its way out
+            if let taken = controller.takenEmoji { return leave(with: taken) }
+        }
+        if stage.taken != nil || stage.isGone { stage.taken = nil; stage.isGone = false }
         let hide = phase == .idle && !controller.settings.showBar
         if hide, !panel.isVisible { return }
         if screen == nil || phase == .recording(handsFree: false) && stage.phase != phase {
@@ -362,6 +376,24 @@ final class BarPanel {
             guard mine == changes else { return }
             place(size)
             if hide { panel.orderOut(nil) }
+        }
+    }
+
+    private static let fades = 0.22
+    /// The bar shrinks into the emoji that was taken and fades out while the emoji rises. Then the small pill comes back, if it is always shown.
+    private func leave(with taken: Int) {
+        changes += 1
+        let mine = changes
+        withAnimation(.smooth(duration: EmojiShrink.seconds)) { stage.taken = taken }
+        Task {
+            try? await Task.sleep(for: .seconds(EmojiShrink.seconds - 0.08)); guard mine == changes else { return }
+            withAnimation(.easeOut(duration: Self.fades)) { stage.isGone = true }
+            try? await Task.sleep(for: .seconds(Self.fades + 0.1)); guard mine == changes else { return }
+            stage.phase = .idle; stage.output = controller.output; stage.taken = nil
+            place(BarView.size(for: .idle))
+            guard controller.settings.showBar else { panel.orderOut(nil); stage.isGone = false; return }
+            try? await Task.sleep(for: .milliseconds(30)); guard mine == changes else { return }
+            withAnimation(.easeOut(duration: 0.25)) { stage.isGone = false }
         }
     }
 

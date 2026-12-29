@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Vælg apps, som “SayPill” må styre";
 "Choose App…" = "Vælg app…";
 "Choose another language" = "Vælg et andet sprog";
+"Chooses one" = "Vælger en";
 "Click **Override System Protections** on the left, not the coloured button." = "Klik på **Tilsidesæt systembeskyttelser** til venstre, ikke på den farvede knap.";
 "Click `Allow…` above." = "Klik på `Tillad…` ovenfor.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Klik på `Tillad…` ovenfor. Hvis listen i Systemindstillinger åbnes, så klik på `+` under listen, og vælg **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Klik i feltet, og dikter noget. Det virker på samme måde i alle dine andre apps.";
 "Click to dictate hands-free, or hold %@" = "Klik for at diktere håndfrit, eller hold %@ nede";
 "Close" = "Luk";
+"Closes the bar. Typing does too" = "Lukker linjen. Det gør det også at skrive videre";
 "Connect to the internet to look for updates. Dictation works without it." = "Opret forbindelse til internettet for at søge efter opdateringer. Diktering virker også uden.";
 "Continue" = "Fortsæt";
 "Continue reading" = "Fortsæt oplæsningen";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Det kunne ikke byttes her. Klik i et tekstfelt, og sæt ind:";
 "Couldn’t translate this. Here are your own words." = "Det kunne ikke oversættes. Her er dine egne ord.";
 "Couldn’t type here. Click a text field and paste:" = "Kunne ikke skrive her. Klik i et tekstfelt, og indsæt:";
+"Emojis by keyboard" = "Emojier med tastaturet";
+"Hold `%@`, tap `⇥ Tab`" = "Hold `%@` nede, tryk på `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Hold `%@` nede, tryk på `⇥ Tab`, til du har den, og slip så";
+"Just an emoji" = "Kun en emoji";
+"Let go of `%@`" = "Slip `%@`";
+"Opens the bar too" = "Åbner også linjen";
+"Shows the emojis you used last" = "Viser de emojis, du brugte senest";
+"Tap `%@` three times" = "Tryk tre gange på `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Tryk tre gange på `%@`, vælg en, og tryk på `↩ Retur`";
+"Tap `⇥ Tab` to choose" = "Vælg med `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Kom teksten ikke frem? Klik i et tekstfelt, og indsæt:";
 "Delete All" = "Slet alle";
 "Device Control and Data Access" = "Styring af enhed og adgang til data";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Hvor din tekst havner";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Uden den går intet tabt: SayPill kopierer din tekst, og du trykker selv på `⌘V`.";
 "Emojis by voice" = "Emojier med stemmen";
+"Writes it" = "Indsætter den";
+"Writes it if you have let go already" = "Indsætter den, hvis du allerede har sluppet";
 "Writing…" = "Skriver…";
 "Yes, I’ll be there at eight." = "Ja, jeg er der klokken otte.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Du kan også klikke på dem. Alle andre er bag de tre prikker. Mens du dikterer, åbner tastaturknappen under kapslen linjen.";
 "You can continue while it downloads." = "Du kan fortsætte, mens den hentes.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Du kan kopiere dem igen her. De gemmes kun på denne Mac og er ikke med i dine Time Machine-sikkerhedskopier. Efter 200 erstatter hvert nyt diktat det ældste. Hvis du slår dette fra, slettes alle gemte diktater.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Du skal kun bruge den til to ting. I nogle få apps, der ikke lader SayPill skrive, f.eks. Spark, trykker SayPill så på `⌘V` for dig. Og den kan selv rulle, når den læser op for dig.";

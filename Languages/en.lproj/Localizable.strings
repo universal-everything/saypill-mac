@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Choose Apps for “SayPill” to Control";
 "Choose App…" = "Choose App…";
 "Choose another language" = "Choose another language";
+"Chooses one" = "Chooses one";
 "Click **Override System Protections** on the left, not the coloured button." = "Click **Override System Protections** on the left, not the coloured button.";
 "Click `Allow…` above." = "Click `Allow…` above.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Click into the box and dictate something. It works the same way in all your other apps.";
 "Click to dictate hands-free, or hold %@" = "Click to dictate hands-free, or hold %@";
 "Close" = "Close";
+"Closes the bar. Typing does too" = "Closes the bar. Typing does too";
 "Connect to the internet to look for updates. Dictation works without it." = "Connect to the internet to look for updates. Dictation works without it.";
 "Continue" = "Continue";
 "Continue reading" = "Continue reading";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Couldn’t swap it here. Click a text field and paste:";
 "Couldn’t translate this. Here are your own words." = "Couldn’t translate this. Here are your own words.";
 "Couldn’t type here. Click a text field and paste:" = "Couldn’t type here. Click a text field and paste:";
+"Emojis by keyboard" = "Emojis by keyboard";
+"Hold `%@`, tap `⇥ Tab`" = "Hold `%@`, tap `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Hold `%@`, tap `⇥ Tab` until you have it, then let go";
+"Just an emoji" = "Just an emoji";
+"Let go of `%@`" = "Let go of `%@`";
+"Opens the bar too" = "Opens the bar too";
+"Shows the emojis you used last" = "Shows the emojis you used last";
+"Tap `%@` three times" = "Tap `%@` three times";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Tap `%@` three times, choose one, then press `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Tap `⇥ Tab` to choose";
 "Text didn’t arrive? Click a text field and paste:" = "Text didn’t arrive? Click a text field and paste:";
 "Delete All" = "Delete All";
 "Device Control and Data Access" = "Device Control and Data Access";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Where your text goes";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself.";
 "Emojis by voice" = "Emojis by voice";
+"Writes it" = "Writes it";
+"Writes it if you have let go already" = "Writes it if you have let go already";
 "Writing…" = "Writing…";
 "Yes, I’ll be there at eight." = "Yes, I’ll be there at eight.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar.";
 "You can continue while it downloads." = "You can continue while it downloads.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you.";

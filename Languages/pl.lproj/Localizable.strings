@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Wybierz aplikacje, którymi aplikacja SayPill będzie mogła sterować";
 "Choose App…" = "Wybierz aplikację…";
 "Choose another language" = "Wybierz inny język";
+"Chooses one" = "Wybiera jedno";
 "Click **Override System Protections** on the left, not the coloured button." = "Kliknij **Obejście ochrony systemowej** po lewej, a nie kolorowy przycisk.";
 "Click `Allow…` above." = "Kliknij powyżej `Zezwól…`.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Kliknij powyżej `Zezwól…`. Jeśli otworzy się lista w Ustawieniach systemowych, kliknij `+` pod listą i wybierz **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Kliknij pole i podyktuj coś. We wszystkich innych aplikacjach działa to tak samo.";
 "Click to dictate hands-free, or hold %@" = "Kliknij, by dyktować bez trzymania klawisza, albo przytrzymaj %@";
 "Close" = "Zamknij";
+"Closes the bar. Typing does too" = "Zamyka pasek. Dalsze pisanie też";
 "Connect to the internet to look for updates. Dictation works without it." = "Połącz się z internetem, aby sprawdzić aktualizacje. Dyktowanie działa bez niego.";
 "Continue" = "Dalej";
 "Continue reading" = "Czytaj dalej";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Nie udało się tu zamienić. Kliknij pole tekstowe i wklej:";
 "Couldn’t translate this. Here are your own words." = "Nie udało się przetłumaczyć. Oto Twoje własne słowa.";
 "Couldn’t type here. Click a text field and paste:" = "Nie udało się tu pisać. Kliknij pole tekstowe i wklej:";
+"Emojis by keyboard" = "Emoji z klawiatury";
+"Hold `%@`, tap `⇥ Tab`" = "Przytrzymaj `%@`, naciśnij `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Przytrzymaj `%@`, naciskaj `⇥ Tab`, aż trafisz na właściwe, i puść";
+"Just an emoji" = "Tylko emoji";
+"Let go of `%@`" = "Puść `%@`";
+"Opens the bar too" = "Też otwiera pasek";
+"Shows the emojis you used last" = "Pokazuje ostatnio używane emoji";
+"Tap `%@` three times" = "Naciśnij `%@` trzy razy";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Naciśnij `%@` trzy razy, wybierz jedno i naciśnij `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Wybierz klawiszem `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Tekst się nie pojawił? Kliknij pole tekstowe i wklej:";
 "Delete All" = "Usuń wszystkie";
 "Device Control and Data Access" = "Sterowanie urządzeniami i dostęp do danych";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Dokąd trafia Twój tekst";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez niego nic nie przepada: SayPill kopiuje Twój tekst, a Ty naciskasz `⌘V`.";
 "Emojis by voice" = "Emoji głosem";
+"Writes it" = "Wstawia je";
+"Writes it if you have let go already" = "Wstawia je, jeśli klawisz jest już puszczony";
 "Writing…" = "Piszę…";
 "Yes, I’ll be there at eight." = "Tak, będę o ósmej.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Możesz je też kliknąć. Wszystkie inne są pod trzema kropkami. Podczas dyktowania przycisk klawiatury pod pigułką otwiera pasek.";
 "You can continue while it downloads." = "Możesz przejść dalej, gdy trwa pobieranie.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Tutaj możesz je ponownie skopiować. Są zapisywane tylko na tym Macu i nie trafiają do backupów Time Machine. Po 200 każdy nowy tekst zastępuje najstarszy. Jeśli to wyłączysz, wszystkie zapisane teksty zostaną usunięte.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Potrzebujesz go tylko do dwóch rzeczy. W kilku aplikacjach, które nie pozwalają SayPill pisać, takich jak Spark, SayPill naciska wtedy za Ciebie `⌘V`. Może też sam przewijać, gdy Ci czyta.";

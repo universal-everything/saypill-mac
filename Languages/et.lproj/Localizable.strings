@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Choose Apps for “SayPill” to Control";
 "Choose App…" = "Choose App…";
 "Choose another language" = "Vali teine keel";
+"Chooses one" = "Valib ühe";
 "Click **Override System Protections** on the left, not the coloured button." = "Klõpsa vasakul **Override System Protections**, mitte värvilist nuppu.";
 "Click `Allow…` above." = "Klõpsa ülal `Luba…`.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Klõpsa ülal `Luba…`. Kui avaneb „System Settings“ loend, klõpsa selle all `+` ja vali **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Klõpsa kastis ja dikteeri midagi. Kõigis teistes äppides käib see samamoodi.";
 "Click to dictate hands-free, or hold %@" = "Klõpsa, et dikteerida vabade kätega, või hoia all %@";
 "Close" = "Sulge";
+"Closes the bar. Typing does too" = "Sulgeb riba. Edasi kirjutamine ka";
 "Connect to the internet to look for updates. Dictation works without it." = "Uuenduste otsimiseks loo internetiühendus. Dikteerimine töötab ka ilma.";
 "Continue" = "Jätka";
 "Continue reading" = "Jätka lugemist";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Siin ei õnnestunud vahetada. Klõpsa tekstiväljal ja kleebi:";
 "Couldn’t translate this. Here are your own words." = "Tõlkimine ei õnnestunud. Siin on sinu enda sõnad.";
 "Couldn’t type here. Click a text field and paste:" = "Siia ei saanud kirjutada. Klõpsa tekstiväljal ja kleebi:";
+"Emojis by keyboard" = "Emojid klaviatuuriga";
+"Hold `%@`, tap `⇥ Tab`" = "Hoia all `%@`, vajuta `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Hoia all `%@`, vajuta `⇥ Tab`, kuni õige on valitud, ja lase lahti";
+"Just an emoji" = "Ainult emoji";
+"Let go of `%@`" = "Lase `%@` lahti";
+"Opens the bar too" = "Avab samuti riba";
+"Shows the emojis you used last" = "Näitab viimati kasutatud emojisid";
+"Tap `%@` three times" = "Vajuta `%@` kolm korda";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Vajuta `%@` kolm korda, vali üks ja vajuta `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Vali klahviga `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Tekst ei jõudnud kohale? Klõpsa tekstiväljal ja kleebi:";
 "Delete All" = "Kustuta kõik";
 "Device Control and Data Access" = "Device Control and Data Access";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Kuhu su tekst läheb";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ilma selleta ei lähe midagi kaotsi: SayPill kopeerib su teksti ja sina vajutad ise `⌘V`.";
 "Emojis by voice" = "Emojid häälega";
+"Writes it" = "Lisab selle";
+"Writes it if you have let go already" = "Lisab selle, kui oled juba lahti lasknud";
 "Writing…" = "Kirjutan…";
 "Yes, I’ll be there at eight." = "Jah, olen kell kaheksa kohal.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Võid neil ka klõpsata. Kõik teised on kolme punkti taga. Dikteerimise ajal avab riba kapsli all olev klaviatuurinupp.";
 "You can continue while it downloads." = "Võid allalaadimise ajal jätkata.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Siin saad neid uuesti kopeerida. Need salvestatakse ainult selles Macis ega kuulu sinu Time Machine’i varukoopiatesse. Kui neid on 200, asendab iga uus dikteering vanima. Kui lülitad selle välja, kustutatakse kõik salvestatud dikteeringud.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Seda on vaja ainult kahe asja jaoks. Mõnes äpis, mis ei lase SayPillil kirjutada, nagu Spark, vajutab SayPill siis sinu eest `⌘V`. Ja ette lugedes saab see ise kerida.";

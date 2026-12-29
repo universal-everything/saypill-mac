@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Alegeți aplicațiile pe care să le controleze „SayPill”";
 "Choose App…" = "Alegeți o aplicație…";
 "Choose another language" = "Alegeți altă limbă";
+"Chooses one" = "Alege unul";
 "Click **Override System Protections** on the left, not the coloured button." = "Faceți clic pe **Evitați protecțiile de sistem** în stânga, nu pe butonul colorat.";
 "Click `Allow…` above." = "Faceți clic pe `Permiteți…` mai sus.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Faceți clic pe `Permiteți…` mai sus. Dacă se deschide lista din Configurări sistem, faceți clic pe `+` sub listă și alegeți **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Faceți clic în casetă și dictați ceva. Funcționează la fel în toate celelalte aplicații.";
 "Click to dictate hands-free, or hold %@" = "Faceți clic ca să dictați cu mâinile libere sau țineți apăsat %@";
 "Close" = "Închideți";
+"Closes the bar. Typing does too" = "Închide bara. La fel și dacă scrieți mai departe";
 "Connect to the internet to look for updates. Dictation works without it." = "Conectați-vă la internet ca să căutați actualizări. Dictarea funcționează și fără.";
 "Continue" = "Continuați";
 "Continue reading" = "Continuați citirea";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Nu s-a putut înlocui aici. Faceți clic într-un câmp de text și lipiți:";
 "Couldn’t translate this. Here are your own words." = "Nu s-a putut traduce. Iată propriile dumneavoastră cuvinte.";
 "Couldn’t type here. Click a text field and paste:" = "Nu s-a putut scrie aici. Faceți clic într-un câmp și lipiți:";
+"Emojis by keyboard" = "Emoji de la tastatură";
+"Hold `%@`, tap `⇥ Tab`" = "Țineți apăsat `%@`, apăsați `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Țineți apăsat `%@`, apăsați `⇥ Tab` până ajungeți la cel dorit, apoi eliberați";
+"Just an emoji" = "Doar un emoji";
+"Let go of `%@`" = "Eliberați `%@`";
+"Opens the bar too" = "Deschide și ea bara";
+"Shows the emojis you used last" = "Arată ultimele emojiuri folosite";
+"Tap `%@` three times" = "Apăsați de trei ori `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Apăsați de 3 ori `%@`, alegeți unul, apoi apăsați `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Alegeți cu `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Textul nu a apărut? Faceți clic într-un câmp și lipiți:";
 "Delete All" = "Ștergeți tot";
 "Device Control and Data Access" = "Control al dispozitivului și acces la date";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Unde ajunge textul";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Fără el nu se pierde nimic: SayPill copiază textul, iar dumneavoastră apăsați `⌘V`.";
 "Emojis by voice" = "Emoji prin voce";
+"Writes it" = "Îl inserează";
+"Writes it if you have let go already" = "Îl inserează dacă ați eliberat deja tasta";
 "Writing…" = "Se scrie…";
 "Yes, I’ll be there at eight." = "Da, ajung la opt.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Puteți și să dați clic pe ele. Toate celelalte sunt la cele trei puncte. În timp ce dictați, butonul cu tastatură de sub pastilă deschide bara.";
 "You can continue while it downloads." = "Puteți continua în timpul descărcării.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Le puteți copia din nou aici. Sunt salvate doar pe acest Mac și nu fac parte din backupurile Time Machine. După 200, fiecare dictare nouă o înlocuiește pe cea mai veche. Dacă dezactivați opțiunea, toate dictările salvate sunt șterse.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Aveți nevoie de el doar pentru două lucruri. În câteva aplicații care nu lasă SayPill să scrie, precum Spark, SayPill apasă atunci `⌘V` pentru dumneavoastră. Și poate derula singur când vă citește.";
