@@ -17,7 +17,7 @@ Hold **Fn** while you talk, or tap it twice to talk with your hands free. **Esc*
 - **Tidy text:** no “um” and “uh”, short paragraphs, and email greetings and sign-offs on their own lines (in English and German).
 - **Fits into your sentence:** select a word and say a new one, or add something in the middle. Capital letters, spaces and full stops come out right.
 - **Numbers, dates and addresses:** 200K, the 3rd of January, anna@example.com.
-- **Emojis:** click one below the pill while you talk, or say “heart emoji”.
+- **Emojis:** click one below the pill while you talk, or say “heart emoji”. Just an emoji? Hold **Fn**, tap **Tab** until you have the right one, and let go.
 - **Your words:** a dictionary for names and special words, and shortcuts such as “my email”.
 - **Nothing gets lost:** without a text field, your words wait on the clipboard. You can search your last 200 dictations in the history and translate them later, only on your Mac. You can turn it off.
 - **30 languages:** tell SayPill which ones you speak, and it gets the right speech model: Cohere Transcribe 2.0 Nano (454 MB, 14 languages), Parakeet Ultra (632 MB, 25 languages), or both. They leave memory when they aren’t used.

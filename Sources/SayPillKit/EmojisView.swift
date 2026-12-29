@@ -23,7 +23,7 @@ struct EmojisView: View {
                 KeyRow(keys: "Press `Esc`", does: "Closes the bar. Typing does too")
                 if settings.trigger.opensWithTab { KeyRow(keys: "Tap `\(settings.trigger.label)` three times", does: "Opens the bar too") }
             } header: { Text("Emojis by keyboard") } footer: {
-                Text("You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar.").font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                Text("You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar.").multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
             }
             Section("The name is enough") { list(guide.short) }
             Section { list(guide.long) } header: { Text("Say “emoji” as well") } footer: {
