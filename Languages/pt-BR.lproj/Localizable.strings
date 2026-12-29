@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Encontra o texto em uma janela, para “Ler a tela” e para reconhecer o idioma de um chat.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Ajuda a dividir ditados longos em parágrafos, se estiver ativado.";
 "More languages: %@" = "Mais idiomas: %@";
+"Press `Space` while it reads" = "Aperte `Espaço` durante a leitura";
+"Pauses, and again to go on" = "Pausa, e de novo para continuar";

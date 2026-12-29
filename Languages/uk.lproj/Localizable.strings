@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Знаходить текст у вікні — для функції «Читати вголос» і щоб визначити мову чату.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Допомагає ділити довгі диктування на абзаци, якщо ввімкнено.";
 "More languages: %@" = "Інші мови: %@";
+"Press `Space` while it reads" = "Натисніть `Пробіл` під час читання";
+"Pauses, and again to go on" = "Ставить на паузу, ще раз — продовжує";

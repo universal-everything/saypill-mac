@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Leiab aknast teksti, ettelugemiseks ja vestluse keele tuvastamiseks.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Aitab pikki dikteeringuid lõikudeks jagada, kui see on sisse lülitatud.";
 "More languages: %@" = "Veel keeli: %@";
+"Press `Space` while it reads" = "Vajuta ettelugemise ajal `tühikut`";
+"Pauses, and again to go on" = "Peatab, uuesti vajutades jätkab";

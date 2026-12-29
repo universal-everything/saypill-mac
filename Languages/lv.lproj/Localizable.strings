@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Atrod tekstu logā, lasīšanai priekšā un tērzēšanas valodas noteikšanai.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Palīdz garus diktējumus sadalīt rindkopās, ja tas ir ieslēgts.";
 "More languages: %@" = "Citas valodas: %@";
+"Press `Space` while it reads" = "Lasīšanas laikā nospiediet `atstarpi`";
+"Pauses, and again to go on" = "Pauzē, un nospiežot vēlreiz turpina";

@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "Finds the text in a window, for Read Screen and to see the language of a chat.";
 "Helps to split long dictations into paragraphs, if it’s on." = "Helps to split long dictations into paragraphs, if it’s on.";
 "More languages: %@" = "More languages: %@";
+"Press `Space` while it reads" = "Press `Space` while it reads";
+"Pauses, and again to go on" = "Pauses, and again to go on";

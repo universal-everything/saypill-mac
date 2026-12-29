@@ -8,7 +8,7 @@
 - **Search your history:** type a word at the top of the History, and SayPill shows the dictations with it. It also finds what you said before a translation.
 - **Translate later:** click the small translation button next to a dictation in the History and choose a language. The ones you used last are at the top. You can switch between the original and the translation at any time.
 - After you allow something in System Settings, SayPill comes back to the same page, also when your Mac opens it again.
-- **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads. The arrow keys jump back or ahead 10 seconds.
+- **Read Screen:** point at a text and press Control + Fn, and SayPill reads it to you. It scrolls along, shows the line it is at, and can translate what it reads. The space bar pauses and goes on, and the arrow keys jump back or ahead 10 seconds.
 - **Dictate in another language:** talk in your language, and your words come out in the one you choose. SayPill can recognize the language of a chat. Shift turns the translation off and on, Tab picks another language. Or just begin with “In Spanish, …”.
 - **Your words fit into the sentence:** select a word and say a new one, or dictate in the middle of a sentence. Capital letters, spaces and full stops come out right.
 - A single word gets no full stop: “OK”, not “OK.”.

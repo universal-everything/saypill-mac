@@ -80,10 +80,40 @@ import Testing
         m.setSkips(true, elsewhere: true); #expect(press(124) == nil, "macOS brings it already, never twice")
         m.setSkips(false, elsewhere: false); #expect(press(124) == nil)
     }
+    /// The space bar pauses and goes on. The app in front never gets it, neither while it reads nor in the pause.
+    @Test func spacePauses() {
+        let m = monitor()
+        func press(_ flags: UInt64 = 0) -> HotkeyMonitor.Read? {
+            let down = m.process(.keyDown, code: 49, flags: flags, at: 1), held = m.process(.keyDown, code: 49, flags: flags, at: 1.5), up = m.process(.keyUp, code: 49, flags: flags, at: 2)
+            #expect(held.read == nil && up.read == nil && down.actions.isEmpty && down.swallow == (down.read != nil) && held.swallow == down.swallow && up.swallow == down.swallow)
+            return down.read
+        }
+        #expect(press() == nil, "nothing is read"); m.setReading(active: true); #expect(press() == nil, "someone has to scroll")
+        m.setPauses(true, elsewhere: false); #expect(press() == .pause && press() == .pause, "pauses, and goes on")
+        for other in [CGEventFlags.maskCommand, .maskShift, .maskAlternate, .maskControl] { #expect(press(other.rawValue) == nil) }
+        m.choosesForTests(true); #expect(press() == .pause, "also while the row of languages is open"); m.choosesForTests(false)
+        #expect(m.process(.keyDown, code: 49, flags: 0, at: 3).read == .pause); m.setReading(active: false); m.setPauses(false, elsewhere: false)
+        #expect(m.process(.keyDown, code: 49, flags: 0, at: 3.5).swallow && m.process(.keyUp, code: 49, flags: 0, at: 4).swallow, "stopped while it is still held down")
+        #expect(press() == nil, "a normal space bar again")
+        m.setReading(active: true); m.setPauses(true, elsewhere: true); #expect(press() == nil, "macOS brings it already, never twice")
+    }
+    /// Dictating stops the reading, so the space bar locks the dictation as always.
+    @Test func spaceStillLocksADictation() {
+        let m = monitor(); m.setReading(active: true); m.setPauses(true, elsewhere: false)
+        #expect(m.process(.flagsChanged, code: 63, flags: fn, at: 1).actions == [.begin])
+        let space = m.process(.keyDown, code: 49, flags: fn, at: 1.2); #expect(space.actions == [.lock] && space.read == nil && space.swallow)
+    }
+    @MainActor @Test func spacePausesWithoutAccess() {
+        let m = monitor(), key = Given(), jumps = Given(); m.pauseKey = key; m.skipArrows = jumps
+        var got: [String] = []; m.onRead = { got.append("\($0)") }
+        m.setReading(active: true); m.setReading(skips: true); m.setReading(pauses: true); #expect(key.isOn && jumps.isOn); key.onStep(0)
+        m.setReading(skips: false); #expect(key.isOn && !jumps.isOn, "in the pause, too"); key.onStep(0); #expect(got == ["pause", "pause"])
+        m.setReading(pauses: false); #expect(!key.isOn, "the space bar is free again")
+    }
     /// Without access to all apps, macOS gives the arrow keys to SayPill, each to only one of the two.
     @MainActor private final class Given: ArrowKeys {
         var isOn = false
-        override func start(modifiers: Int, onlyArrows: Bool) -> Bool { isOn = true; return true }
+        override func start(modifiers: Int, only: Set<Int>?) -> Bool { isOn = true; return true }
         override func stop() { isOn = false }
     }
     @MainActor @Test func arrowsJumpOrChangeTheLanguageWithoutAccess() {

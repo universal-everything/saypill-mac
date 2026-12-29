@@ -28,7 +28,7 @@ public enum TriggerKey: String, CaseIterable, Identifiable, Sendable {
 /// With access to all apps, it also keeps Fn from macOS: two taps would otherwise open Apple's dictation if that is switched on.
 final class HotkeyMonitor {
     var onAction: (@MainActor (HotkeyMachine.Action) -> Void)?
-    enum Read { case toggle, stop, translate, back, forward }
+    enum Read { case toggle, stop, pause, translate, back, forward }
     var onRead: (@MainActor (Read) -> Void)?
 
     private let lock = NSLock()
@@ -38,6 +38,8 @@ final class HotkeyMonitor {
     private var canRead = false, isReading = false
     /// The arrow keys jump. Not in a pause: someone may write something meanwhile.
     private var skips = false, skipsElsewhere = false, skipKeys: Set<Int64> = []
+    /// The space bar pauses and goes on. Also in the pause it belongs to SayPill: whoever needs it stops the reading.
+    private var pauses = false, pausesElsewhere = false
     /// Shift turns the translation on or off.
     private var canTranslate = false
     /// What is being read is translated, and Shift by itself turns that off and on. When it went down, unless anything else was pressed since.
@@ -110,13 +112,24 @@ final class HotkeyMonitor {
         guard on != before else { return }
         if on, !full {
             skipArrows.onStep = { [weak self] in self?.onRead?($0 < 0 ? .back : .forward) }
-            setSkips(true, elsewhere: skipArrows.start(modifiers: 0, onlyArrows: true))
+            setSkips(true, elsewhere: skipArrows.start(modifiers: 0, only: ArrowKeys.leftAndRight))
         } else { skipArrows.stop(); setSkips(on, elsewhere: false) }
     }
     @MainActor private var wantsSkips = false
     /// `elsewhere`: macOS already gives the arrow keys to SayPill in another way.
     func setSkips(_ on: Bool, elsewhere: Bool) { lock.withLock { skips = on; skipsElsewhere = elsewhere; if !on { skipKeys = [] } } }
     @MainActor lazy var skipArrows = ArrowKeys()
+    @MainActor func setReading(pauses on: Bool) {
+        let (full, before) = lock.withLock { (self.full, pauses) }
+        guard on != before else { return }
+        if on, !full {
+            pauseKey.onStep = { [weak self] _ in self?.onRead?(.pause) }
+            setPauses(true, elsewhere: pauseKey.start(modifiers: 0, only: [kVK_Space]))
+        } else { pauseKey.stop(); setPauses(on, elsewhere: false) }
+    }
+    /// `elsewhere`: as for the arrow keys.
+    func setPauses(_ on: Bool, elsewhere: Bool) { lock.withLock { pauses = on; pausesElsewhere = elsewhere } }
+    @MainActor lazy var pauseKey = ArrowKeys()
 
     func setReading(translates: Bool) { lock.withLock { translatesReading = translates; shiftDown = nil } }
     func setTranslating(allowed: Bool) { lock.withLock { canTranslate = allowed } }
@@ -214,8 +227,12 @@ final class HotkeyMonitor {
                 chord.otherKey(); shiftDown = nil
                 if isReading, machine.state == .idle, code == Int64(HotkeyMachine.escape) { isReading = false; machine.isReading = false; machine.swallow(UInt16(code)); return ([], true, .stop) }
             }
+            let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskShift]).rawValue
+            if type == .keyDown, code == Int64(HotkeyMachine.space), pauses, !pausesElsewhere, isReading, machine.state == .idle, flags & modifiers == 0, !machine.isSwallowed(HotkeyMachine.space) {
+                machine.swallow(HotkeyMachine.space)  // held down, it counts once, and nothing of it reaches the app
+                return ([], true, .pause)
+            }
             if code == Int64(kVK_LeftArrow) || code == Int64(kVK_RightArrow), !skipsElsewhere {
-                let modifiers = CGEventFlags([.maskCommand, .maskControl, .maskAlternate, .maskShift]).rawValue
                 if type == .keyDown, skipKeys.contains(code) { return ([], true, nil) }  // held down
                 if type == .keyDown, skips, isReading, !machine.isChoosing, machine.state == .idle, flags & modifiers == 0 { skipKeys.insert(code); return ([], true, code == Int64(kVK_LeftArrow) ? .back : .forward) }
                 if type == .keyUp, skipKeys.remove(code) != nil { return ([], true, nil) }

@@ -39,6 +39,7 @@ struct ReadAloudSections: View {
             KeyChoice(title: "Keys", keys: ReadKey.allCases.map { ($0, $0.label) }, chosen: $settings.readKey, with: TriggerKey.fn.label)
             KeyRow(keys: "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", does: "Reads from that sentence on")
             KeyRow(keys: "Press them again, or `Esc`", does: "Stops reading")
+            KeyRow(keys: "Press `Space` while it reads", does: "Pauses, and again to go on")
             KeyRow(keys: "Press `←` or `→` while it reads", does: "Jumps back or ahead 10 seconds")
             if controller.languages.translator != nil { LabeledContent { Button(SettingsView.Page.translation.label + "…") { open(.translation) } } label: { Text("Listen to foreign texts in your language") } }
         }

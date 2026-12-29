@@ -471,3 +471,5 @@
 "Finds the text in a window, for Read Screen and to see the language of a chat." = "找出視窗中的文字，用於「朗讀」和辨識聊天的語言。";
 "Helps to split long dictations into paragraphs, if it’s on." = "開啟後，可協助將較長的聽寫分段。";
 "More languages: %@" = "更多語言：%@";
+"Press `Space` while it reads" = "朗讀時按 `空白鍵`";
+"Pauses, and again to go on" = "暫停，再按一次繼續";
