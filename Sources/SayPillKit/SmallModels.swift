@@ -48,9 +48,15 @@ enum SmallModels {
         // It doesn't know Maltese. That sounds like Arabic and Italian to it.
         let codes = languages.filter { $0 != .mt }.map(code) + (languages.contains(.mt) ? ["ar", "it"].filter { !languages.map(\.rawValue).contains($0) } : [])
         let lead: Float = samples.count < Listening.enough ? 100 : 10
-        guard let found = tinyspeech_language(model, samples, samples.count, codes.joined(separator: ","), others.filter { $0 != .mt }.map(code).joined(separator: ","), lead) else { return nil }
-        defer { tinyspeech_free_text(found) }
-        let language = String(cString: found)
+        func hear(_ own: [String], or others: [String], lead: Float) -> String? {
+            guard let found = tinyspeech_language(model, samples, samples.count, own.joined(separator: ","), others.joined(separator: ","), lead) else { return nil }
+            defer { tinyspeech_free_text(found) }
+            return String(cString: found)
+        }
+        guard var language = hear(codes, or: others.filter { $0 != .mt }.map(code), lead: lead) else { return nil }
+        // Swedish is seldom 10 times more likely than Norwegian, but Norwegian never sounds like Swedish. Measured with 23 Swedish recordings and 12 Norwegian ones, also cut into pieces from 4 seconds on:
+        // with twice as likely, 18 of the 23 are heard as Swedish instead of 5, and none of the Norwegian pieces are.
+        if language == code(.nb), others.contains(.sv), samples.count >= Listening.enough { language = hear([language], or: [code(.sv)], lead: 2) ?? language }
         return (languages + others).first { code($0) == language } ?? (languages.contains(.mt) ? .mt : nil)
     }
     private static func code(_ language: SpokenLanguage) -> String { language == .nb ? "no" : language.rawValue }
