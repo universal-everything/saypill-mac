@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Odaberite aplikacije kojima će “SayPill” upravljati";
 "Choose App…" = "Odaberi aplikaciju…";
 "Choose another language" = "Odaberite drugi jezik";
+"Chooses one" = "Odabire jedan";
 "Click **Override System Protections** on the left, not the coloured button." = "Kliknite **Nadjačaj zaštite sustava** lijevo, a ne obojeni gumb.";
 "Click `Allow…` above." = "Kliknite `Dozvoli…` iznad.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Kliknite `Dozvoli…` iznad. Ako se otvori popis u Postavkama sustava, kliknite `+` ispod popisa i odaberite **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Kliknite u okvir i nešto izdiktirajte. Jednako radi i u svim drugim aplikacijama.";
 "Click to dictate hands-free, or hold %@" = "Kliknite za diktiranje bez ruku ili držite %@";
 "Close" = "Zatvori";
+"Closes the bar. Typing does too" = "Zatvara traku. Nastavak tipkanja također";
 "Connect to the internet to look for updates. Dictation works without it." = "Spojite se na internet da provjerite ima li ažuriranja. Diktiranje radi i bez njega.";
 "Continue" = "Nastavi";
 "Continue reading" = "Nastavi čitati";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Zamjena ovdje nije uspjela. Kliknite tekstno polje i zalijepite:";
 "Couldn’t translate this. Here are your own words." = "Prijevod nije uspio. Evo vaših riječi.";
 "Couldn’t type here. Click a text field and paste:" = "Ovdje nije uspjelo. Kliknite polje za tekst i zalijepite:";
+"Emojis by keyboard" = "Emojiji tipkovnicom";
+"Hold `%@`, tap `⇥ Tab`" = "Držite `%@`, pritisnite `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Držite `%@`, pritišćite `⇥ Tab` dok ne dođete do pravog, a zatim pustite";
+"Just an emoji" = "Samo emoji";
+"Let go of `%@`" = "Pustite `%@`";
+"Opens the bar too" = "Također otvara traku";
+"Shows the emojis you used last" = "Prikazuje zadnje korištene emojije";
+"Tap `%@` three times" = "Triput pritisnite `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Triput pritisnite `%@`, odaberite jedan i pritisnite `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Odaberite tipkom `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Tekst nije stigao? Kliknite polje za tekst i zalijepite:";
 "Delete All" = "Obriši sve";
 "Device Control and Data Access" = "Upravljanje uređajem i pristup podacima";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Kamo ide vaš tekst";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez njega se ništa ne gubi: SayPill kopira vaš tekst, a vi sami pritisnete `⌘V`.";
 "Emojis by voice" = "Emojiji glasom";
+"Writes it" = "Umeće ga";
+"Writes it if you have let go already" = "Umeće ga ako ste tipku već pustili";
 "Writing…" = "Pišem…";
 "Yes, I’ll be there at eight." = "Da, stižem u osam.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Možete ih i kliknuti. Svi ostali su iza tri točkice. Dok diktirate, traku otvara gumb s tipkovnicom ispod kapsule.";
 "You can continue while it downloads." = "Možete nastaviti dok se preuzima.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Ovdje ih možete ponovno kopirati. Spremaju se samo na ovom Macu i nisu dio vaših Time Machine sigurnosnih kopija. Nakon 200 diktata svaki novi zamjenjuje najstariji. Ako ovo isključite, brišu se svi spremljeni diktati.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Treba vam samo za dvije stvari. U nekoliko aplikacija koje ne daju da SayPill piše, kao što je Spark, SayPill tada umjesto vas pritisne `⌘V`. I može sam listati dok vam čita.";

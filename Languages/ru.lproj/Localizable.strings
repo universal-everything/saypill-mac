@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Выбор приложений, которыми будет управлять приложение «SayPill»";
 "Choose App…" = "Выбрать приложение…";
 "Choose another language" = "Выбрать другой язык";
+"Chooses one" = "Выбирает один";
 "Click **Override System Protections** on the left, not the coloured button." = "Нажмите **Обойти защиту системы** слева, а не цветную кнопку.";
 "Click `Allow…` above." = "Нажмите `Разрешить…` выше.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Нажмите `Разрешить…` выше. Если откроется список в Системных настройках, нажмите `+` под списком и выберите **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Щёлкните в поле и продиктуйте что-нибудь. Во всех других приложениях это работает так же.";
 "Click to dictate hands-free, or hold %@" = "Щёлкните и диктуйте без рук или удерживайте %@";
 "Close" = "Закрыть";
+"Closes the bar. Typing does too" = "Закрывает панель. Если печатать дальше, она тоже закроется";
 "Connect to the internet to look for updates. Dictation works without it." = "Подключитесь к интернету, чтобы проверить обновления. Диктовка работает и без него.";
 "Continue" = "Продолжить";
 "Continue reading" = "Читать дальше";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Здесь не удалось заменить. Щёлкните текстовое поле и вставьте:";
 "Couldn’t translate this. Here are your own words." = "Не удалось перевести. Вот ваши собственные слова.";
 "Couldn’t type here. Click a text field and paste:" = "Здесь не вышло. Щёлкните текстовое поле и вставьте:";
+"Emojis by keyboard" = "Эмодзи с клавиатуры";
+"Hold `%@`, tap `⇥ Tab`" = "Удерживайте `%@`, нажмите `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Удерживайте `%@`, нажимайте `⇥ Tab`, пока не дойдёте до нужного, и отпустите";
+"Just an emoji" = "Только эмодзи";
+"Let go of `%@`" = "Отпустите `%@`";
+"Opens the bar too" = "Тоже открывает панель";
+"Shows the emojis you used last" = "Показывает недавние эмодзи";
+"Tap `%@` three times" = "Трижды нажмите `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Трижды нажмите `%@`, выберите эмодзи и нажмите `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Выберите клавишей `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Текст не появился? Щёлкните текстовое поле и вставьте:";
 "Delete All" = "Удалить все";
 "Device Control and Data Access" = "Управление устройством и доступ к данным";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Куда попадает ваш текст";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без него ничего не пропадёт: SayPill скопирует ваш текст, а вы сами нажмёте `⌘V`.";
 "Emojis by voice" = "Эмодзи голосом";
+"Writes it" = "Вставляет его";
+"Writes it if you have let go already" = "Вставляет его, если клавиша уже отпущена";
 "Writing…" = "Пишу…";
 "Yes, I’ll be there at eight." = "Да, буду в восемь.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "На них можно и нажимать мышью. Все остальные — за тремя точками. Во время диктовки панель открывает кнопка с клавиатурой под капсулой.";
 "You can continue while it downloads." = "Можно продолжать, пока идёт загрузка.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Их можно скопировать здесь снова. Они сохраняются только на этом Mac и не входят в ваши резервные копии Time Machine. После 200 каждая новая диктовка заменяет самую старую. Если это выключить, все сохранённые диктовки будут удалены.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Он нужен только для двух вещей. В некоторых приложениях, которые не дают SayPill вводить текст, например в Spark, SayPill тогда нажимает `⌘V` за вас. И он может сам прокручивать текст, когда читает вам.";

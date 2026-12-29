@@ -220,7 +220,7 @@ import Testing
         var typed: [String] = []; controller.insert = { text, _ in typed.append(text); return .inserted }
         controller.mouse = { .zero }; bar.coverAfter = 60
         controller.phase = .recording(handsFree: false); try await Task.sleep(for: .milliseconds(600)); try await soon { bar.panel.frame.width == EmojiRow.width + 6 }
-        let window = bar.panel.frame.size, left = (window.width - EmojiRow.width) / 2 + 4
+        let window = bar.panel.frame.size, left = (window.width - EmojiRow.width) / 2 + EmojiRow.first
         #expect(window == CGSize(width: EmojiRow.width + 6, height: 44 + EmojiRow.height))
         func click(_ x: CGFloat) async throws {
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {

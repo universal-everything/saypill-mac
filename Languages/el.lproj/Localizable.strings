@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Επιλέξτε τις εφαρμογές που θα ελέγχονται από «SayPill»";
 "Choose App…" = "Επιλογή εφαρμογής…";
 "Choose another language" = "Επιλογή άλλης γλώσσας";
+"Chooses one" = "Επιλέγει ένα";
 "Click **Override System Protections** on the left, not the coloured button." = "Κάντε κλικ στην **Παράκαμψη των προστασιών συστήματος** αριστερά, όχι στο χρωματιστό κουμπί.";
 "Click `Allow…` above." = "Κάντε κλικ στο `Επιτρέψτε…` παραπάνω.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Κάντε κλικ στο `Επιτρέψτε…` παραπάνω. Αν ανοίξει η λίστα στις Ρυθμίσεις συστήματος, κάντε κλικ στο `+` από κάτω και επιλέξτε **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Κάντε κλικ στο πλαίσιο και υπαγορεύστε κάτι. Λειτουργεί με τον ίδιο τρόπο σε όλες τις άλλες εφαρμογές σας.";
 "Click to dictate hands-free, or hold %@" = "Κλικ για υπαγόρευση με ελεύθερα χέρια, ή κρατήστε %@";
 "Close" = "Κλείσιμο";
+"Closes the bar. Typing does too" = "Κλείνει τη γραμμή. Το ίδιο κι αν συνεχίσετε να γράφετε";
 "Connect to the internet to look for updates. Dictation works without it." = "Συνδεθείτε στο διαδίκτυο για να βρείτε ενημερώσεις. Η υπαγόρευση λειτουργεί και χωρίς αυτό.";
 "Continue" = "Συνέχεια";
 "Continue reading" = "Συνέχεια ανάγνωσης";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Η αλλαγή δεν έγινε εδώ. Κάντε κλικ σε ένα πεδίο κειμένου και επικολλήστε:";
 "Couldn’t translate this. Here are your own words." = "Η μετάφραση δεν έγινε. Ορίστε τα δικά σας λόγια.";
 "Couldn’t type here. Click a text field and paste:" = "Δεν γράφτηκε εδώ. Κάντε κλικ σε πεδίο και επικολλήστε:";
+"Emojis by keyboard" = "Emoji με το πληκτρολόγιο";
+"Hold `%@`, tap `⇥ Tab`" = "Κρατήστε `%@`, πατήστε `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Κρατήστε `%@`, πατήστε `⇥ Tab` μέχρι να βρείτε το σωστό και αφήστε το";
+"Just an emoji" = "Μόνο ένα emoji";
+"Let go of `%@`" = "Αφήστε το `%@`";
+"Opens the bar too" = "Ανοίγει κι αυτό τη γραμμή";
+"Shows the emojis you used last" = "Δείχνει τα τελευταία emoji σας";
+"Tap `%@` three times" = "Πατήστε `%@` τρεις φορές";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Πατήστε `%@` τρεις φορές, διαλέξτε ένα και πατήστε `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Επιλέξτε με `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Δεν εμφανίστηκε; Κάντε κλικ σε πεδίο και επικολλήστε:";
 "Delete All" = "Διαγραφή όλων";
 "Device Control and Data Access" = "Έλεγχος συσκευής και πρόσβαση σε δεδομένα";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Πού πηγαίνει το κείμενό σας";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Χωρίς αυτήν δεν χάνεται τίποτα: το SayPill αντιγράφει το κείμενό σας και πατάτε εσείς `⌘V`.";
 "Emojis by voice" = "Emoji με τη φωνή";
+"Writes it" = "Το εισάγει";
+"Writes it if you have let go already" = "Το εισάγει, αν έχετε ήδη αφήσει το πλήκτρο";
 "Writing…" = "Γράφει…";
 "Yes, I’ll be there at eight." = "Ναι, θα είμαι εκεί στις οκτώ.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Μπορείτε και να κάνετε κλικ. Όλα τα άλλα είναι πίσω από τις τρεις τελείες. Όσο υπαγορεύετε, το κουμπί πληκτρολογίου κάτω από την κάψουλα ανοίγει τη γραμμή.";
 "You can continue while it downloads." = "Μπορείτε να συνεχίσετε όσο γίνεται η λήψη.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Εδώ μπορείτε να τις αντιγράψετε ξανά. Αποθηκεύονται μόνο σε αυτό το Mac και δεν περιλαμβάνονται στα εφεδρικά αντίγραφα του Time Machine. Μετά τις 200, κάθε νέα υπαγόρευση αντικαθιστά την παλαιότερη. Αν το απενεργοποιήσετε, διαγράφονται όλες οι αποθηκευμένες υπαγορεύσεις.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Τη χρειάζεστε μόνο για δύο πράγματα. Σε λίγες εφαρμογές που δεν αφήνουν το SayPill να γράψει, όπως το Spark, το SayPill πατά `⌘V` για εσάς. Και μπορεί να κάνει κύλιση μόνο του όταν σας διαβάζει.";

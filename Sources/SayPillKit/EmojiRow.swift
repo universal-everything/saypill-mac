@@ -2,32 +2,85 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// The bubble below the pill while someone dictates: the emojis used last, and three dots for all others.
+/// The bubble below the pill while someone dictates: a button for only emojis, the ones used last, and three dots for all others.
 struct EmojiRow: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var emojis: Emojis
     static let height: CGFloat = 34, count = 6, place: CGFloat = 29
-    static let width = place * CGFloat(count) + 34 + 8
+    /// `first`: where the emojis begin.
+    static let edge: CGFloat = 7, first = edge + 32, width = first + place * CGFloat(count) + 34 + edge
 
     init(controller: DictationController) { self.controller = controller; emojis = controller.settings.emojis }
     var body: some View {
         HStack(spacing: 0) {
+            Button(action: controller.switchToEmojis) { EmojiKeyboard().frame(width: Self.first - Self.edge, height: Self.height).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel("Just an emoji").help("Just an emoji")
             ForEach(emojis.shown.prefix(Self.count), id: \.self) { emoji in EmojiButton(emoji: emoji, size: 18, place: CGSize(width: Self.place, height: Self.height)) { controller.pick(emoji, from: $0) } }
-            Button { controller.picksEmojis.toggle() } label: {
-                Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 26, height: 22).background(Capsule().fill(.white.opacity(controller.picksEmojis ? 0.24 : 0)))
-                    .frame(width: 34, height: Self.height).contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityLabel("All emojis").help("All emojis")
+            EmojiDots(controller: controller, size: CGSize(width: 34, height: Self.height))
         }
-        .foregroundStyle(.white).padding(.horizontal, 4).frame(width: Self.width, height: Self.height)
+        .foregroundStyle(.white).padding(.horizontal, Self.edge).frame(width: Self.width, height: Self.height)
     }
-    /// It gets as narrow as the pill while the pill slides over it.
-    static func slide(under pill: CGFloat) -> AnyTransition { .modifier(active: Bubble(width: min(pill, width), opacity: 0), identity: Bubble()) }
-    struct Bubble: ViewModifier {
-        var width = EmojiRow.width, opacity = 1.0
+    /// It gets small in the middle, like the bar with only emojis, while the pill moves over it.
+    static let shrink = AnyTransition.modifier(active: Shrink(gone: 1), identity: Shrink(gone: 0))
+    /// Also draws the bubble, and is there while nothing moves too. The emojis fade first, and the bubble only once it is small.
+    struct Shrink: ViewModifier, Animatable {
+        var gone: Double
+        var animatableData: Double { get { gone } set { gone = newValue } }
         func body(content: Content) -> some View {
-            content.mask(Capsule().frame(width: width))
-                .background(Capsule().fill(.black.opacity(0.92)).frame(width: width)).overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 1).frame(width: width).allowsHitTesting(false)).opacity(opacity)
+            let shape = Capsule().size(width: size.width, height: size.height).offset(x: (EmojiRow.width - size.width) / 2, y: (EmojiRow.height - size.height) / 2)
+            content.opacity(1 - min(gone / 0.4, 1)).clipShape(shape).background(shape.fill(.black.opacity(0.92))).opacity(1 - max(gone - 0.8, 0) / 0.2)
         }
+        /// At the end a small round spot, hidden by the pill.
+        private var size: CGSize { let p = min(max(gone, 0), 1), end: CGFloat = 20; return CGSize(width: EmojiRow.width + (end - EmojiRow.width) * p, height: EmojiRow.height + (end - EmojiRow.height) * p) }
+    }
+}
+
+/// A keyboard with a face.
+struct EmojiKeyboard: View {
+    @State private var isOver = false
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            Image(systemName: "keyboard").font(.system(size: 14.5, weight: .medium))
+                .mask { Rectangle().overlay(alignment: .bottomTrailing) { Circle().frame(width: 13.5, height: 13.5).offset(x: 4.2, y: 4.2).blendMode(.destinationOut) }.compositingGroup() }
+            Image(systemName: "face.smiling").font(.system(size: 10, weight: .bold)).offset(x: 3.2, y: 3.2)
+        }.offset(x: -1.5, y: -1).frame(width: 29, height: 26).background(Capsule().fill(.white.opacity(isOver ? 0.18 : 0))).onHover { isOver = $0 }
+    }
+}
+
+/// After three taps on the main key, in place of the pill: twice as many emojis, a bit larger, for the mouse and for the arrow keys.
+struct EmojiBar: View {
+    @ObservedObject var controller: DictationController
+    @ObservedObject var emojis: Emojis
+    /// `first`: where the emojis begin. The circle around the first one follows the round end of the bar.
+    static let count = 12, place: CGFloat = 33, first: CGFloat = 3.5, dots: CGFloat = 36, size = CGSize(width: first + place * CGFloat(count) + dots + 6.5, height: 40)
+
+    /// The middle of one of them, from the left edge.
+    static func middle(_ n: Int) -> CGFloat { first + place * (CGFloat(n) + 0.5) }
+    static let circle: CGFloat = 34, chosenSize = 21 * EmojiButton.grows
+    init(controller: DictationController) { self.controller = controller; emojis = controller.settings.emojis }
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(emojis.shown.prefix(Self.count).enumerated()), id: \.element) { n, emoji in
+                EmojiButton(emoji: emoji, size: 21, place: CGSize(width: Self.place, height: Self.size.height), isChosen: controller.chosenEmoji == n, isRound: true) { controller.pick(emoji, from: $0) }
+            }
+            EmojiDots(controller: controller, size: CGSize(width: Self.dots, height: Self.size.height))
+        }
+        .foregroundStyle(.white).padding(.leading, Self.first).padding(.trailing, 6.5).frame(width: Self.size.width, height: Self.size.height)
+        .environment(\.layoutDirection, .leftToRight)  // the right arrow key is on the right in Arabic too
+    }
+}
+
+/// How long the bar takes to get small around the emoji that was taken.
+enum EmojiShrink { static let seconds = 0.28 }
+
+/// Opens the window with all emojis.
+private struct EmojiDots: View {
+    @ObservedObject var controller: DictationController
+    let size: CGSize
+    var body: some View {
+        Button { controller.picksEmojis.toggle() } label: {
+            Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 26, height: 22).background(Capsule().fill(.white.opacity(controller.picksEmojis ? 0.24 : 0)))
+                .frame(width: size.width, height: size.height).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel("All emojis").help("All emojis")
     }
 }
 
@@ -78,13 +131,26 @@ struct WaitingEmojis: View {
 }
 
 private struct EmojiButton: View {
-    let emoji: String, size: CGFloat, place: CGSize, pick: (CGPoint?) -> Void
+    let emoji: String, size: CGFloat, place: CGSize
+    /// The arrow keys are here.
+    var isChosen = false, isRound = false
+    @Environment(\.accessibilityReduceMotion) private var calm
+    /// How much the chosen one grows. Drawn that big all the time, so that it is sharp.
+    static let grows: CGFloat = 1.22
+    let pick: (CGPoint?) -> Void
     @State private var isOver = false
     @State private var spot = EmojiSpot()
     var body: some View {
         Button { pick(spot.middle) } label: {
-            Text(emoji).font(.system(size: size)).fixedSize().frame(width: place.width - 1, height: min(place.height - 4, 34))
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.white.opacity(isOver ? 0.18 : 0)))
+            Group {
+                if isRound {
+                    Text(emoji).font(.system(size: size * Self.grows)).fixedSize().scaleEffect(isChosen ? 1 : 1 / Self.grows).animation(calm ? nil : .spring(duration: 0.3, bounce: 0.35), value: isChosen)
+                        .frame(width: EmojiBar.circle, height: EmojiBar.circle).background(Circle().fill(.white.opacity(isChosen ? 0.32 : isOver ? 0.18 : 0)).animation(calm ? nil : .easeOut(duration: 0.12), value: isChosen))
+                } else {
+                    Text(emoji).font(.system(size: size)).fixedSize().frame(width: place.width - 1, height: min(place.height - 4, 34))
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.white.opacity(isOver ? 0.18 : 0)))
+                }
+            }
                 .frame(width: place.width, height: place.height).contentShape(Rectangle())
         }.buttonStyle(.plain).onHover { isOver = $0 }.background(EmojiSpotFinder(spot: spot))
     }
@@ -107,10 +173,14 @@ struct Rising: Identifiable, Equatable {
     let id = UUID()
     let emoji: String
     let from: CGPoint
+    /// Its size where it starts, and how much it grows.
+    var size: CGFloat = 18, grows: CGFloat = 1.6
 }
 
 struct RisingEmoji: View {
-    let emoji: String, reduceMotion: Bool, done: () -> Void
+    let emoji: String
+    var size: CGFloat = 18, grows: CGFloat = 1.6
+    let reduceMotion: Bool, done: () -> Void
     static let seconds = 1.0, height: CGFloat = 96
     struct Look { var up: CGFloat = 0, scale: CGFloat = 1, opacity = 1.0 }
     /// How it looks after a part of the time, 0 to 1. Quick at first, then slower, and gone before it stops.
@@ -122,7 +192,7 @@ struct RisingEmoji: View {
     var body: some View {
         TimelineView(.animation) { time in
             let look = Self.look(time.date.timeIntervalSince(began) / Self.seconds, reduceMotion: reduceMotion)
-            Text(emoji).font(.system(size: 18 * 1.6)).fixedSize().scaleEffect(look.scale / 1.6).opacity(look.opacity).offset(y: -look.up)
+            Text(emoji).font(.system(size: size * grows)).fixedSize().scaleEffect((1 + (look.scale - 1) / 0.6 * (grows - 1)) / grows).opacity(look.opacity).offset(y: -look.up)
         }.accessibilityHidden(true).task { try? await Task.sleep(for: .seconds(Self.seconds)); done() }
     }
 }
@@ -136,7 +206,7 @@ final class RisingPanel {
         @ObservedObject var sky: Sky
         let frame: CGRect, reduceMotion: Bool, done: (UUID) -> Void
         var body: some View {
-            ZStack { ForEach(sky.all) { one in RisingEmoji(emoji: one.emoji, reduceMotion: reduceMotion) { done(one.id) }.position(x: one.from.x - frame.minX, y: frame.maxY - one.from.y) } }.frame(width: frame.width, height: frame.height)
+            ZStack { ForEach(sky.all) { one in RisingEmoji(emoji: one.emoji, size: one.size, grows: one.grows, reduceMotion: reduceMotion) { done(one.id) }.position(x: one.from.x - frame.minX, y: frame.maxY - one.from.y) } }.frame(width: frame.width, height: frame.height)
         }
     }
     private let sky = Sky()
@@ -246,7 +316,7 @@ final class EmojiPanel {
             view.sizingOptions = []
             panel.contentView = view
             // Where it opens is where it stays, also when the pill gets smaller below it.
-            panel.setFrame(NSRect(x: (bar.frame.midX - size.width / 2).rounded(), y: bar.frame.minY + EmojiRow.height + 4 + 44 + 4, width: size.width, height: size.height), display: true)
+            panel.setFrame(NSRect(x: (bar.frame.midX - size.width / 2).rounded(), y: bar.frame.minY + (controller.phase == .emojis ? EmojiBar.size.height + 6 : EmojiRow.height + 4 + 44) + 4, width: size.width, height: size.height), display: true)
             panel.orderFrontRegardless()
         }.store(in: &bag)
     }

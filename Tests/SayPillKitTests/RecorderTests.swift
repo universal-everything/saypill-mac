@@ -326,6 +326,25 @@ private actor Broken {
         #expect(typed as? [String] == ["We can 🎉 meet there ❤️❤️ soon after lunch or later."], "\(typed)")
         #expect(c.settings.history.first?.text == typed[0] as? String)
     }
+    /// Fn + Tab or a click on the keyboard, in the middle of a dictation: every word is written first, then the bar opens.
+    @Test func switchingToEmojisLosesNoWords() async throws {
+        let room = Room(); room.current = Room.desk
+        guard let (c, typed) = app(room, { audio, _ in Self.hear(audio) }) else { return }
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(3.0, real: true); c.handle(.emojis); #expect(c.phase != .emojis, "the words come first")
+        await until { c.phase == .emojis }
+        #expect(c.phase == .emojis && typed.count == 1 && (typed.firstObject as? String)?.hasPrefix("We can meet there") == true && c.settings.history.count == 1, "\(typed)")
+        c.handle(.takeEmoji); await until { typed.count == 2 }; #expect(typed.lastObject as? String == c.settings.emojis.shown[0]); c.closeEmojis()
+        // Nothing was said: the bar is there at once, and no note comes.
+        room.states = [Room.desk: .silence, Room.own: .silence]
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        c.switchToEmojis(); #expect(c.phase == .emojis && c.session == nil); try await Task.sleep(for: .milliseconds(400)); #expect(c.phase == .emojis && typed.count == 2)
+        c.closeEmojis()
+        // Only a noise: no note that nothing was heard.
+        room.states = [:]; guard let (d, noise) = app(room, { _, _ in "" }) else { return }
+        d.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(0.5); d.switchToEmojis(); await until { d.phase == .emojis }; #expect(d.phase == .emojis && noise.count == 0); d.closeEmojis()
+    }
     @Test func emojisWithoutTalkingComeAtOnce() async throws {
         let room = Room(); room.current = Room.desk; room.states = [Room.desk: .silence, Room.own: .silence]
         guard let (c, typed) = app(room, { audio, _ in Self.hear(audio) }) else { return }

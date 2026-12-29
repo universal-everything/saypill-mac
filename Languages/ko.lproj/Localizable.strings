@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "‘SayPill’ 앱이 제어할 앱 선택";
 "Choose App…" = "앱 선택…";
 "Choose another language" = "다른 언어 선택";
+"Chooses one" = "하나를 고릅니다";
 "Click **Override System Protections** on the left, not the coloured button." = "색이 있는 버튼이 아니라 왼쪽의 **시스템 보호 기능 오버라이드**를 클릭하세요.";
 "Click `Allow…` above." = "위의 `허용…`을 클릭하세요.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "위의 `허용…`을 클릭하세요. 시스템 설정 목록이 열리면 목록 아래의 `+`를 클릭하고 **SayPill**을 선택하세요.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "상자 안을 클릭하고 아무 말이나 받아써 보세요. 다른 모든 앱에서도 똑같이 작동합니다.";
 "Click to dictate hands-free, or hold %@" = "클릭하면 손을 떼고 받아쓰기, 또는 %@ 길게 누르기";
 "Close" = "닫기";
+"Closes the bar. Typing does too" = "막대를 닫습니다. 계속 입력해도 닫힙니다";
 "Connect to the internet to look for updates. Dictation works without it." = "업데이트를 확인하려면 인터넷에 연결하세요. 받아쓰기는 인터넷 없이도 작동합니다.";
 "Continue" = "계속";
 "Continue reading" = "이어서 읽기";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "여기서는 바꿀 수 없습니다. 텍스트 필드를 클릭하고 붙여넣으세요:";
 "Couldn’t translate this. Here are your own words." = "번역하지 못했습니다. 말한 그대로 입력했습니다.";
 "Couldn’t type here. Click a text field and paste:" = "입력하지 못했습니다. 입력란을 클릭하고 붙여넣으세요:";
+"Emojis by keyboard" = "키보드로 이모지 입력";
+"Hold `%@`, tap `⇥ Tab`" = "`%@` 누른 채 `⇥ Tab` 누름";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "`%@` 키를 누른 채 원하는 이모지까지 `⇥ Tab` 키를 누르고 손을 떼세요";
+"Just an emoji" = "이모지만";
+"Let go of `%@`" = "`%@`에서 손 떼기";
+"Opens the bar too" = "이 방법으로도 막대가 열립니다";
+"Shows the emojis you used last" = "최근에 사용한 이모지를 보여 줍니다";
+"Tap `%@` three times" = "`%@` 세 번 누름";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "`%@` 키를 세 번 눌러 하나를 고르고 `↩ Return` 키를 누르세요";
+"Tap `⇥ Tab` to choose" = "`⇥ Tab` 키로 선택";
 "Text didn’t arrive? Click a text field and paste:" = "텍스트가 안 보이나요? 입력란을 클릭하고 붙여넣으세요:";
 "Delete All" = "모두 삭제";
 "Device Control and Data Access" = "기기 제어 및 데이터 접근";
@@ -338,8 +350,11 @@
 "Where your text goes" = "텍스트가 들어가는 곳";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "없어도 잃어버리는 것은 없습니다. SayPill이 텍스트를 복사하고, 사용자가 직접 `⌘V`를 누르면 됩니다.";
 "Emojis by voice" = "음성으로 이모지 입력";
+"Writes it" = "입력합니다";
+"Writes it if you have let go already" = "이미 손을 뗐다면 입력합니다";
 "Writing…" = "받아쓰는 중…";
 "Yes, I’ll be there at eight." = "응, 여덟 시에 갈게.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "클릭해도 됩니다. 나머지는 모두 점 세 개 뒤에 있습니다. 받아쓰는 동안에는 캡슐 아래의 키보드 버튼으로 막대를 열 수 있습니다.";
 "You can continue while it downloads." = "다운로드하는 동안 계속 진행해도 됩니다.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "여기에서 다시 복사할 수 있습니다. 이 Mac에만 저장되며 Time Machine 백업에는 포함되지 않습니다. 200개가 넘으면 새 받아쓰기가 가장 오래된 것을 대체합니다. 이 기능을 끄면 저장된 받아쓰기가 모두 삭제됩니다.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "두 가지 경우에만 필요합니다. Spark처럼 SayPill이 입력할 수 없는 몇몇 앱에서 SayPill이 대신 `⌘V`를 누릅니다. 그리고 읽어 줄 때 알아서 스크롤할 수 있습니다.";

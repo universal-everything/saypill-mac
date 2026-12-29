@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Kies apps die SayPill mag bedienen";
 "Choose App…" = "Kies app…";
 "Choose another language" = "Andere taal kiezen";
+"Chooses one" = "Kiest er een";
 "Click **Override System Protections** on the left, not the coloured button." = "Klik links op **Opheffing systeembeveiligingen**, niet op de gekleurde knop.";
 "Click `Allow…` above." = "Klik hierboven op `Sta toe…`.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Klik hierboven op `Sta toe…`. Gaat de lijst in Systeeminstellingen open, klik dan onder de lijst op `+` en kies **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Klik in het vak en dicteer iets. In al je andere apps werkt het net zo.";
 "Click to dictate hands-free, or hold %@" = "Klik om handsfree te dicteren, of houd %@ ingedrukt";
 "Close" = "Sluit";
+"Closes the bar. Typing does too" = "Sluit de balk. Verder typen ook";
 "Connect to the internet to look for updates. Dictation works without it." = "Maak verbinding met internet om naar updates te zoeken. Dicteren werkt ook zonder.";
 "Continue" = "Ga door";
 "Continue reading" = "Verder lezen";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Verwisselen lukte hier niet. Klik in een tekstveld en plak:";
 "Couldn’t translate this. Here are your own words." = "Vertalen lukte niet. Hier zijn je eigen woorden.";
 "Couldn’t type here. Click a text field and paste:" = "Typen lukte hier niet. Klik in een tekstveld en plak:";
+"Emojis by keyboard" = "Emoji’s met het toetsenbord";
+"Hold `%@`, tap `⇥ Tab`" = "Houd `%@` ingedrukt, tik op `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Houd `%@` ingedrukt, tik op `⇥ Tab` tot je hem hebt en laat dan los";
+"Just an emoji" = "Alleen een emoji";
+"Let go of `%@`" = "Laat `%@` los";
+"Opens the bar too" = "Opent de balk ook";
+"Shows the emojis you used last" = "Toont je laatst gebruikte emoji’s";
+"Tap `%@` three times" = "Tik drie keer op `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Tik drie keer op `%@`, kies er een en druk op `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Kies met `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Tekst niet aangekomen? Klik in een tekstveld en plak:";
 "Delete All" = "Verwijder alles";
 "Device Control and Data Access" = "Apparaatbeheer en gegevenstoegang";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Waar je tekst terechtkomt";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Ook zonder gaat er niets verloren: SayPill kopieert je tekst en je drukt zelf op `⌘V`.";
 "Emojis by voice" = "Emoji’s met je stem";
+"Writes it" = "Voegt hem in";
+"Writes it if you have let go already" = "Voegt hem in als je al hebt losgelaten";
 "Writing…" = "Schrijven…";
 "Yes, I’ll be there at eight." = "Ja, ik ben er om acht uur.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Je kunt er ook op klikken. Alle andere zitten achter de drie puntjes. Tijdens het dicteren opent de toetsenbordknop onder de capsule de balk.";
 "You can continue while it downloads." = "Je kunt doorgaan tijdens het downloaden.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Je kunt ze hier opnieuw kopiëren. Ze worden alleen op deze Mac bewaard en zitten niet in je Time Machine-reservekopieën. Na 200 vervangt elk nieuw dictaat het oudste. Zet je dit uit, dan worden alle bewaarde dictaten verwijderd.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Je hebt die toegang maar voor twee dingen nodig. In een paar apps waarin SayPill niet mag typen, zoals Spark, drukt SayPill dan voor je op `⌘V`. En het kan zelf scrollen tijdens het voorlezen.";

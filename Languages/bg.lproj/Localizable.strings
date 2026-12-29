@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Choose Apps for “SayPill” to Control";
 "Choose App…" = "Choose App…";
 "Choose another language" = "Избор на друг език";
+"Chooses one" = "Избира едно";
 "Click **Override System Protections** on the left, not the coloured button." = "Щракнете върху **Override System Protections** вляво, а не върху цветния бутон.";
 "Click `Allow…` above." = "Щракнете върху `Позволи…` по-горе.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Щракнете върху `Позволи…` по-горе. Ако се отвори списъкът в System Settings, щракнете върху `+` под него и изберете **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Щракнете в полето и продиктувайте нещо. Във всички други приложения работи по същия начин.";
 "Click to dictate hands-free, or hold %@" = "Щракнете за диктовка със свободни ръце или задръжте %@";
 "Close" = "Затвори";
+"Closes the bar. Typing does too" = "Затваря лентата. Писането също я затваря";
 "Connect to the internet to look for updates. Dictation works without it." = "Свържете се с интернет, за да проверите за актуализации. Диктовката работи и без него.";
 "Continue" = "Продължи";
 "Continue reading" = "Продължаване на четенето";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Замяната тук не стана. Щракнете в текстово поле и поставете:";
 "Couldn’t translate this. Here are your own words." = "Преводът не стана. Ето вашите собствени думи.";
 "Couldn’t type here. Click a text field and paste:" = "Тук не се получи. Щракнете в текстово поле и поставете:";
+"Emojis by keyboard" = "Емоджита от клавиатурата";
+"Hold `%@`, tap `⇥ Tab`" = "Задръжте `%@`, натиснете `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Задръжте `%@`, натискайте `⇥ Tab`, докато стигнете до желаното, и пуснете";
+"Just an emoji" = "Само емоджи";
+"Let go of `%@`" = "Пуснете `%@`";
+"Opens the bar too" = "Също отваря лентата";
+"Shows the emojis you used last" = "Показва последно използваните емоджита";
+"Tap `%@` three times" = "Натиснете `%@` три пъти";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Натиснете `%@` три пъти, изберете едно и натиснете `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Изберете с `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Текстът не се появи? Щракнете в текстово поле и поставете:";
 "Delete All" = "Изтрий всички";
 "Device Control and Data Access" = "Device Control and Data Access";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Къде отива текстът ви";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Без него нищо не се губи: SayPill копира текста ви, а вие сами натискате `⌘V`.";
 "Emojis by voice" = "Емоджита с глас";
+"Writes it" = "Вмъква го";
+"Writes it if you have let go already" = "Вмъква го, ако вече сте пуснали клавиша";
 "Writing…" = "Пиша…";
 "Yes, I’ll be there at eight." = "Да, ще бъда там в осем.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Можете и да щракнете върху тях. Всички останали са зад трите точки. Докато диктувате, бутонът с клавиатура под капсулата отваря лентата.";
 "You can continue while it downloads." = "Може да продължите, докато се изтегля.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Може да ги копирате отново тук. Те се запазват само на този Mac и не са част от резервните ви копия в Time Machine. След 200 всяка нова диктовка заменя най-старата. Ако изключите това, всички запазени диктовки се изтриват.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Нужен ви е само за две неща. В няколко приложения, които не дават на SayPill да пише, като Spark, SayPill тогава натиска `⌘V` вместо вас. И може да превърта сам, когато ви чете.";

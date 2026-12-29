@@ -129,6 +129,7 @@ struct DictationPage: View {
             if controller.fnClashes { FnHint(controller: controller) }
             KeyRow(keys: "Hold `\(settings.trigger.label)`", does: "Records until you let go")
             KeyRow(keys: "Tap `\(settings.trigger.label)` twice", does: "Records until you tap it again")
+            EmojiKeyRow(trigger: settings.trigger)
             KeyRow(keys: "Press `Esc`", does: "Cancels the recording")
         }
         Section { MicrophonePicker(settings: settings) }

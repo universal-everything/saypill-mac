@@ -52,6 +52,7 @@
 "Choose Apps for “SayPill” to Control" = "Choose Apps for “SayPill” to Control";
 "Choose App…" = "Choose App…";
 "Choose another language" = "Izvēlieties citu valodu";
+"Chooses one" = "Izvēlas vienu";
 "Click **Override System Protections** on the left, not the coloured button." = "Pa kreisi noklikšķiniet uz **Override System Protections**, nevis uz krāsainās pogas.";
 "Click `Allow…` above." = "Augstāk noklikšķiniet uz `Atļaut…`.";
 "Click `Allow…` above. If the System Settings list opens, click `+` below the list and choose **SayPill**." = "Augstāk noklikšķiniet uz `Atļaut…`. Ja atveras “System Settings” saraksts, zem tā noklikšķiniet uz `+` un izvēlieties **SayPill**.";
@@ -61,6 +62,7 @@
 "Click into the box and dictate something. It works the same way in all your other apps." = "Noklikšķiniet lodziņā un kaut ko nodiktējiet. Visās pārējās lietotnēs tas darbojas tāpat.";
 "Click to dictate hands-free, or hold %@" = "Noklikšķiniet, lai diktētu brīvām rokām, vai turiet %@";
 "Close" = "Aizvērt";
+"Closes the bar. Typing does too" = "Aizver joslu. Rakstīšana arī to aizver";
 "Connect to the internet to look for updates. Dictation works without it." = "Lai meklētu atjauninājumus, izveidojiet savienojumu ar internetu. Diktēšana darbojas arī bez tā.";
 "Continue" = "Turpināt";
 "Continue reading" = "Turpināt lasīt";
@@ -70,6 +72,16 @@
 "Couldn’t swap it here. Click a text field and paste:" = "Šeit neizdevās apmainīt. Noklikšķiniet teksta laukā un ielīmējiet:";
 "Couldn’t translate this. Here are your own words." = "Neizdevās iztulkot. Šeit ir jūsu pašu vārdi.";
 "Couldn’t type here. Click a text field and paste:" = "Šeit nevar rakstīt. Noklikšķiniet teksta laukā un ielīmējiet:";
+"Emojis by keyboard" = "Emocijzīmes ar tastatūru";
+"Hold `%@`, tap `⇥ Tab`" = "Turiet `%@`, nospiediet `⇥ Tab`";
+"Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Turiet `%@`, spiediet `⇥ Tab`, līdz ir īstā, tad atlaidiet";
+"Just an emoji" = "Tikai emocijzīme";
+"Let go of `%@`" = "Atlaidiet `%@`";
+"Opens the bar too" = "Arī atver joslu";
+"Shows the emojis you used last" = "Parāda pēdējās lietotās emocijzīmes";
+"Tap `%@` three times" = "Trīsreiz nospiediet `%@`";
+"Tap `%@` three times, choose one, then press `↩ Return`" = "Trīsreiz nospiediet `%@`, izvēlieties vienu un nospiediet `↩ Return`";
+"Tap `⇥ Tab` to choose" = "Izvēlieties ar `⇥ Tab`";
 "Text didn’t arrive? Click a text field and paste:" = "Teksts neparādījās? Noklikšķiniet teksta laukā un ielīmējiet:";
 "Delete All" = "Dzēst visu";
 "Device Control and Data Access" = "Device Control and Data Access";
@@ -338,8 +350,11 @@
 "Where your text goes" = "Kur nonāk jūsu teksts";
 "Without it, nothing gets lost: SayPill copies your text, and you press `⌘V` yourself." = "Bez tās nekas nezūd: SayPill nokopē jūsu tekstu, un `⌘V` nospiežat jūs.";
 "Emojis by voice" = "Emocijzīmes ar balsi";
+"Writes it" = "Ievieto to";
+"Writes it if you have let go already" = "Ievieto to, ja jau esat atlaidis";
 "Writing…" = "Raksta…";
 "Yes, I’ll be there at eight." = "Jā, būšu astoņos.";
+"You can also click them. All others are behind the three dots. While you dictate, the keyboard button below the pill opens the bar." = "Varat arī uz tām noklikšķināt. Visas pārējās ir aiz trim punktiem. Kamēr diktējat, tastatūras poga zem kapsulas atver joslu.";
 "You can continue while it downloads." = "Varat turpināt, kamēr notiek lejupielāde.";
 "You can copy them again here. They’re saved only on this Mac and are not part of your Time Machine backups. After 200, each new dictation replaces the oldest one. If you turn this off, all saved dictations are deleted." = "Šeit varat tos vēlreiz nokopēt. Tie tiek glabāti tikai šajā Mac un nav jūsu Time Machine dublējumos. Kad to ir 200, katrs jauns diktējums aizstāj vecāko. Ja to izslēdzat, visi saglabātie diktējumi tiek dzēsti.";
 "You only need it for two things. In a few apps that don’t let SayPill type, like Spark, SayPill then presses `⌘V` for you. And it can scroll by itself when it reads to you." = "Tā vajadzīga tikai divām lietām. Dažās lietotnēs, kas neļauj SayPill rakstīt, piemēram, Spark, SayPill tad jūsu vietā nospiež `⌘V`. Un tas var pats ritināt, kad lasa jums priekšā.";

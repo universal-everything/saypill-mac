@@ -819,12 +819,16 @@ public enum DevTools {
         try save(VStack(spacing: 14) {
             ForEach(withEmojis.indices, id: \.self) { n in BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = withEmojis[n].0; c.output = withEmojis[n].1; controller.meter.levels.forEach(c.meter.push); return c }()) }
         }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("emojis.png"))
+        // After three taps: only emojis.
+        try save(VStack(spacing: 14) {
+            ForEach([0, 3, -1], id: \.self) { n in BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.openEmojis(); if n < 0 { c.pick(settings.emojis.shown[0]) } else { for _ in 0..<n { c.moveEmoji(1) } }; return c }()) }
+        }.padding(24).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("onlyemojis.png"))
         // A clicked emoji on its way up.
         try save(HStack(spacing: 10) {
             ForEach([0.0, 0.08, 0.2, 0.4, 0.6, 0.8], id: \.self) { t in
                 BarView(controller: { () -> DictationController in let c = DictationController(settings: settings); c.phase = hold; controller.meter.levels.forEach(c.meter.push); if t > 0 { c.output.waiting = ["❤️"] }; return c }()).fixedSize().overlay(alignment: .bottomLeading) {
                     let look = RisingEmoji.look(t)
-                    Text(verbatim: "❤️").font(.system(size: 18 * 1.6)).fixedSize().scaleEffect(look.scale / 1.6).opacity(look.opacity).position(x: (BarView.size(for: hold).width - EmojiRow.width) / 2 + 4 + EmojiRow.place * 1.5, y: 44 + EmojiRow.height / 2 - look.up)
+                    Text(verbatim: "❤️").font(.system(size: 18 * 1.6)).fixedSize().scaleEffect(look.scale / 1.6).opacity(look.opacity).position(x: (BarView.size(for: hold).width - EmojiRow.width) / 2 + EmojiRow.first + EmojiRow.place * 1.5, y: 44 + EmojiRow.height / 2 - look.up)
                 }
             }
         }.padding(24).padding(.top, 40).background(LinearGradient(colors: [.white, .blue.opacity(0.5)], startPoint: .leading, endPoint: .trailing)), folder.appendingPathComponent("rising.png"))
