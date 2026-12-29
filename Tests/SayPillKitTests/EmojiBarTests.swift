@@ -132,9 +132,10 @@ extension BarTests {
         var risen: [Rising] = []; let watch = controller.risen.sink { risen.append($0) }; defer { watch.cancel() }
         func gone() async throws { try await soon { !bar.panel.isVisible }; #expect(!bar.panel.isVisible && controller.phase == .idle && controller.chosenEmoji == nil) }
         #expect(controller.chosenEmoji == 0)
+        let open = bar.panel.frame  // on a slow computer the bar is already gone when the text is written
         controller.handle(.nextEmoji); controller.handle(.nextEmoji); controller.handle(.takeEmoji); controller.handle(.takeEmoji); await controller.placing.value
         #expect(typed == [usual[2]] && controller.phase == .idle, "once, and at once"); #expect(controller.practiced == [.emojis], "the setup ticks it off")
-        #expect(risen.map(\.emoji) == [usual[2]] && abs(risen[0].from.x - (bar.panel.frame.minX + 3 + EmojiBar.middle(2))) < 1 && bar.panel.frame.contains(risen[0].from), "\(risen)")
+        #expect(risen.map(\.emoji) == [usual[2]] && abs(risen[0].from.x - (open.minX + 3 + EmojiBar.middle(2))) < 1 && open.contains(risen[0].from), "\(risen)")
         try await gone()
         controller.handle(.emojis); #expect(controller.chosenEmoji == 0); controller.handle(.previousEmoji); #expect(controller.chosenEmoji == EmojiBar.count - 1, "around the end")
         // Opened again while the last one is still going away.
