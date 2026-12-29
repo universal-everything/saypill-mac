@@ -13,6 +13,8 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
     var onSkip: (Double) -> Void = { _ in }
     /// This language has to be downloaded before SayPill can translate it.
     var onMissing: (String) -> Void = { _ in }
+    /// A text in this language could be translated with the bigger model. It is read as it is meanwhile, if a voice speaks it.
+    var onNeedsBig: (String) -> Void = { _ in }
     /// This language needs a voice of its own, which isn't on this Mac yet.
     var onNeedsVoice: ((String) -> Void)?
     /// Whether the passage that can be heard now is translated. Nil at the end, and if this Mac can't translate.
@@ -58,6 +60,14 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
         self.originals = originals
         shown = ReadingTranslation(from: now.from, to: to, isOn: to != nil && !(canStop && originals.contains(from)), canStop: canStop); switched = true; saysAgain = isSaying
         log.info("reading in \(to ?? "the original", privacy: .public), on: \(self.shown?.isOn == true)")
+        sounding?.cancel()
+    }
+
+    /// Another translator is there now, so what was impossible may work.
+    func translatorArrived() {
+        states = [:]
+        guard let now = shown, let target = translation?.target, state == .reading || state == .paused, Translation.base(now.from) != target, !originals.contains(Translation.base(now.from)), !now.isOn else { return }
+        switched = true; saysAgain = isSaying
         sounding?.cancel()
     }
 
@@ -303,6 +313,7 @@ public enum ReadingState: Equatable, Sendable { case stopped, preparing, reading
             nextTranslation = original
             return (text, Translation.base(found))
         }
+        if state == .big { onNeedsBig(Translation.base(found)) }
         let plan = ReadingPlan.make(found: found, target: target, state: state, declined: translation.declined.contains(found))
         switch plan {
         case .original(let code): nextTranslation = original; return (text, code)

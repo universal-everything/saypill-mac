@@ -29,6 +29,16 @@ import Testing
             #expect(c.downloads[m.id] == nil && c.downloadProblem != nil)
         }
     }
+    /// Someone chooses another language and then the first one again. The stopped download must not take away the files of the new one.
+    @MainActor @Test func canBeStoppedAndStartedAgain() async throws {
+        let c = DictationController(settings: Settings(store: UserDefaults(suiteName: "test-\(UUID())")!)), m = model(ModelFile.nano.filter { $0.path == "vocab.json" })
+        defer { try? FileManager.default.removeItem(at: m.folder) }
+        c.download(m); try await Task.sleep(for: .milliseconds(50)); c.stopLoading(m)
+        #expect(c.downloads[m.id] == nil)
+        c.download(m)
+        for _ in 0..<200 where c.downloads[m.id] != nil { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(m.isInstalled && c.downloads[m.id] == nil && c.downloadProblem == nil)
+    }
     /// Both models completely, from SayPill's own copy. About 1.1 GB, so only with FULL_DOWNLOAD=1.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["FULL_DOWNLOAD"] != nil), arguments: ["nano", "parakeet-ultra-coreml"]) func gitHubHasEverything(id: String) async throws {
         let real = SpeechModel.with(id: id), m = SpeechModel(id: "test-\(UUID())", name: "Test", note: "", repo: "", revision: "", subfolder: "", contents: real.contents, megabytes: 0, load: { _ in throw CancellationError() })
@@ -48,9 +58,22 @@ import Testing
         await #expect(throws: ModelDownloader.Failure.self) { try await ModelDownloader.download(m, from: [ModelDownloader.huggingFace]) { _ in } }
         #expect(!FileManager.default.fileExists(atPath: m.folder.path))
     }
+    /// Stopped in the middle of a big file: it goes on from there, and the result is the right file.
+    @Test func goesOnWhereItStopped() async throws {
+        let big = ModelFile.nano.filter { $0.size > ModelDownloader.piece * 2 }.min { $0.size < $1.size }!, m = model([big]), part = ModelDownloader.unfinished(m).appendingPathComponent(big.path + ".part")
+        defer { try? FileManager.default.removeItem(at: m.folder); try? FileManager.default.removeItem(at: ModelDownloader.unfinished(m)) }
+        func size() -> Int64 { ((try? FileManager.default.attributesOfItem(atPath: part.path))?[.size] as? NSNumber)?.int64Value ?? 0 }
+        let first = Task { try await ModelDownloader.download(m) { _ in } }
+        while size() < ModelDownloader.piece, !first.isCancelled { try await Task.sleep(for: .milliseconds(20)) }
+        first.cancel(); _ = await first.result
+        let before = size(); #expect(before >= ModelDownloader.piece && !m.isInstalled)
+        final class First: @unchecked Sendable { var value: Double? }; let seen = First()
+        try await ModelDownloader.download(m) { if seen.value == nil { seen.value = $0 } }
+        #expect(m.isInstalled && (seen.value ?? 0) >= Double(before) / Double(big.size) - 0.001, "not from the beginning")
+    }
     @Test func missingFilesLeaveNothingBehind() async {
         let m = model([missing])
         await #expect(throws: (any Error).self) { try await ModelDownloader.download(m) { _ in } }
-        #expect(!FileManager.default.fileExists(atPath: m.folder.path))
+        #expect(!FileManager.default.fileExists(atPath: m.folder.path) && !FileManager.default.fileExists(atPath: ModelDownloader.unfinished(m).path))
     }
 }

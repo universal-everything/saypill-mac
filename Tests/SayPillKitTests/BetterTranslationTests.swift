@@ -93,3 +93,99 @@ import Testing
         #expect(await !h.isLoaded)
     }
 }
+
+/// Languages that only the bigger model knows, such as Hungarian. It's 2.1 GB, so it only comes when someone chooses one of them.
+@Suite @MainActor struct BigLanguageTests {
+    /// Knows what Apple knows.
+    struct Apple: Translator {
+        func targets() async -> Set<String> { ["de", "en", "es"] }
+        func state(from: String, to: String) async -> LanguageState { ["de", "en", "es"].contains(from) && ["de", "en", "es"].contains(to) ? .ready : .impossible }
+        func translate(_ text: String, from: String, to: String) async throws -> String { "apple: " + text }
+    }
+    private func chosen(isHere: Bool, isOn: Bool = false) -> ChosenTranslator {
+        final class Echo: LoadedTranslator { func translate(_ text: String, from: String, to: String, isCancelled: () -> Bool) throws -> String { "big: " + text } }
+        var t = ChosenTranslator(apple: Apple(), better: TranslationHost { Echo() }, isOn: { isOn }); t.isHere = { isHere }; t.isPossible = true
+        return t
+    }
+    @Test func theBigModelOnlyDoesWhatAppleCant() async throws {
+        let without = chosen(isHere: false), with = chosen(isHere: true)
+        #expect(await without.targets().isSuperset(of: ["hu", "de"])); #expect(await without.needsBig() == BetterTranslation.extra); #expect(await with.needsBig().isEmpty)
+        #expect(await without.state(from: "de", to: "hu") == .big)
+        for (from, to) in [("de", "hu"), ("hu", "de"), ("de", "es")] { #expect(await with.state(from: from, to: to) == .ready) }
+        #expect(await without.state(from: "mt", to: "de") == .impossible, "nobody translates Maltese")
+        #expect(try await with.translate("Hallo", from: "de", to: "es") == "apple: Hallo"); #expect(try await with.translate("Hallo", from: "de", to: "hu") == "big: Hallo")
+        #expect(try await chosen(isHere: true, isOn: true).translate("Hallo", from: "de", to: "es") == "big: Hallo", "chosen for everything")
+        #expect(try await with.translate("Um halb vier.", from: "de", to: "es") == "apple: Um 3:30 Uhr.")
+        var intel = without; intel.isPossible = false
+        #expect(await intel.targets() == ["de", "en", "es"]); #expect(await intel.needsBig().isEmpty)
+    }
+    @Test func choosingOneLoadsIt() async throws {
+        let store = UserDefaults(suiteName: "saypill-big-\(UUID())")!, settings = Settings(store: store, folder: FileManager.default.temporaryDirectory.appendingPathComponent("saypill-big-\(UUID())"))
+        let c = DictationController(settings: settings), id = BetterTranslation.model.id
+        var isHere = false; c.isHere = { $0.id != id || isHere }
+        var loaded: [String] = []; c.loads = { model, _ in loaded.append(model.id); c.downloads[model.id] = 0 }
+        settings.spoken = [.de]; c.languages = Languages(translator: chosen(isHere: false)); await c.languages.refresh(target: nil)
+        #expect(c.languages.needsBig == BetterTranslation.extra)
+        c.readIn("es"); #expect(settings.translateTo == "es" && loaded.isEmpty)
+        c.readIn("hu"); #expect(settings.translateTo == "es" && c.waitsForBig == "hu" && loaded == [id], "nothing changes before it is here")
+        #expect(settings.waitingFor == [id], "it goes on after a restart")
+        c.stopBig(); #expect(c.downloads[id] == nil && c.waitsForBig == nil && settings.waitingFor.isEmpty)
+        c.readIn("hu"); isHere = true; c.downloads[id] = nil; c.languages = Languages(translator: chosen(isHere: true)); await c.bigArrived()
+        #expect(settings.translateTo == "hu" && c.waitsForBig == nil && c.languages.needsBig.isEmpty)
+        isHere = false; c.languages = Languages(translator: chosen(isHere: false)); loaded = []
+        c.write(in: ["es", "cs"]); for _ in 0..<40 where loaded.isEmpty { try await Task.sleep(for: .milliseconds(25)) }
+        #expect(loaded == [id] && settings.writesIn == ["es", "cs"], "chosen in the setup")
+        c.downloads = [:]; c.bigFailed(); #expect(c.bigProblem && settings.waitingFor == [BetterTranslation.model.id])
+    }
+    @Test func theOfferSaysHowBigItIs() {
+        #expect(BetterTranslation.size(Locale(identifier: "en")) == "2.1 GB" && BetterTranslation.size(Locale(identifier: "de")) == "2,1 GB")
+        #expect(VoiceOffer.text(.big("hu")).contains("Hungarian") && MissingVoice.big("hu").canLoad && MissingVoice.loadingBig("hu").isLoading && !MissingVoice.loadingBig("hu").canLoad)
+        var output = Output(); output.offer(.big("hu")); #expect(output.offer == .big("hu") && output.isOpen)
+    }
+}
+
+/// Found in the review of 2.1.0.
+@Suite @MainActor struct BigDownloadRules {
+    private func controller(spoken: [SpokenLanguage], here: Set<String> = ["nano", Voice.model.id]) async throws -> (DictationController, Loads, UserDefaults) {
+        let name = "BigDownloadRules-\(UUID())", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let settings = Settings(store: store, folder: folder), controller = DictationController(settings: settings), loads = Loads()
+        controller.isHere = { here.contains($0.id) }; controller.loads = { model, _ in loads.all.append(model.id) }; controller.home = { spoken.first?.rawValue }
+        controller.languages = Languages(translator: ChosenTranslator(apple: BigLanguageTests.Apple(), better: TranslationHost { throw CancellationError() }, isOn: { false }, isHere: { false }, isPossible: true))
+        settings.spoken = spoken
+        await controller.languages.refresh(target: nil)
+        return (controller, loads, store)
+    }
+    final class Loads { var all: [String] = [] }
+
+    @Test func theSizeIsShownForTheirOwnLanguageToo() async throws {
+        let (hungarian, _, _) = try await controller(spoken: [.hu]), (german, _, _) = try await controller(spoken: [.de])
+        #expect(hungarian.needsBig(for: "en") && hungarian.needsBig(for: "de"), "Apple doesn't know what they speak")
+        #expect(!german.needsBig(for: "en") && german.needsBig(for: "hu"))
+    }
+    @Test func returnNeverStartsIt() {
+        var one = Output(reading: ReadingTranslation(from: "hu", to: "en", canStop: true), recent: [], usual: ["en"], available: ["en", "de"])
+        one.offer(.big("hu")); #expect(one.isOpen && !one.takesKeys)
+        one.offer(.failedBig("hu")); #expect(!one.takesKeys)
+    }
+    @Test func theChosenLanguageOutlivesARestart() async throws {
+        let (one, loads, store) = try await controller(spoken: [.de])
+        one.readIn("hu"); #expect(loads.all == [BetterTranslation.model.id] && store.string(forKey: "waitsForBig") == "hu" && one.settings.translateTo == nil)
+        one.bigFailed(); #expect(one.settings.waitingFor == [BetterTranslation.model.id], "it goes on later")
+        one.settings.betterTranslation = true
+        one.stopBig(); #expect(one.settings.waitingFor.isEmpty && store.string(forKey: "waitsForBig") == nil && !one.settings.betterTranslation)
+    }
+    @Test func practiceEndsAtTheWindow() async throws {
+        let (one, _, _) = try await controller(spoken: [.de])
+        one.isInFront = { true }; one.practice(in: "es"); #expect(one.practiceChat == "es")
+        one.isInFront = { false }; #expect(one.practiceChat == nil, "a mail in another app")
+    }
+    @Test func bothModelsStayWhileBothAreInUse() async throws {
+        let (one, _, _) = try await controller(spoken: [.ja, .sv], here: Set(SpeechModel.all.map(\.id)))
+        one.settle(); #expect(SpeechModel.all.allSatisfy(one.isInUse))
+        one.speak([.sv]); #expect(!one.isInUse(TwoEars.first))
+    }
+    @Test func whatIsHereNeedsNoSpace() {
+        #expect(LanguagePlan.missingSpace(for: 2100, free: 4_000_000_000) != nil && LanguagePlan.missingSpace(for: 2100, already: 1_900_000_000, free: 4_000_000_000) == nil)
+    }
+}

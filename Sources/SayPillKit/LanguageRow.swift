@@ -67,7 +67,13 @@ struct LanguageRow: View {
             Button(action: controller.takeLanguage) {
                 Image(systemName: "return").font(.system(size: 11, weight: .bold)).frame(width: 24, height: 20).background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(.white.opacity(0.26))).frame(width: Self.keyWidth, height: 32).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityLabel("Done").help("Done")
-            Menu { ForEach(controller.offered, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } } } label: {
+            Menu {
+                let big = controller.languages.needsBig
+                ForEach(controller.offered.filter { !big.contains($0) }, id: \.self) { language in Button(Translation.name(language)) { controller.choose(language) } }
+                // One download brings all of these.
+                let others = controller.offered.filter(big.contains)
+                if !others.isEmpty { Section("One download for all of these") { ForEach(others, id: \.self) { language in Button("\(Translation.name(language)) (needs a \(BetterTranslation.size) download)") { controller.choose(language) } } } }
+            } label: {
                 Image(systemName: "ellipsis").font(.system(size: 12, weight: .bold)).frame(width: 36, height: 32).contentShape(Rectangle())
             }.menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).frame(width: 36).accessibilityLabel("More languages").help("More languages")
         }

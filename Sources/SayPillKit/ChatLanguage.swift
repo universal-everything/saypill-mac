@@ -23,8 +23,8 @@ struct Output: Equatable {
     private(set) var offer: MissingVoice?
     /// The language a text is translated into now, whatever the row shows.
     private var reads: String?
-    /// The arrow keys, Tab and Return belong to the row.
-    var takesKeys: Bool { isOpen && offer?.isLoading != true }
+    /// The arrow keys, Tab and Return belong to the row. But the big download offers itself, perhaps while someone presses Return to send a message, so it only takes a click.
+    var takesKeys: Bool { isOpen && offer?.isLoading != true && offer?.isBig != true }
     /// The language the user picked by name, with the arrow keys or the mouse.
     private var picked: String?
     /// The user has decided, so nothing may change it any more.
@@ -119,7 +119,10 @@ struct Output: Equatable {
     mutating func toggleRow() { if isOn { if offer != nil { offer = nil } else if isOpen { close() } else { isOpen = true }; isNamed = false } }
     mutating func close() { isOpen = false; offer = nil; if needsVoice != nil, chosen == nil { chosen = reads } }
     /// Says what is missing for "Don't translate". The translation goes on.
-    mutating func offer(_ voice: MissingVoice) { guard needsVoice != nil else { return }; offer = voice; chosen = reads; isOpen = true; isNamed = false }
+    mutating func offer(_ voice: MissingVoice) {
+        if voice.isBig { offer = voice; isOpen = true; isNamed = false; return }
+        guard needsVoice != nil else { return }; offer = voice; chosen = reads; isOpen = true; isNamed = false
+    }
     mutating func name(_ on: Bool) { if isOn { isNamed = on && !isOpen } }
 
     static func unique(_ languages: [String]) -> [String] {

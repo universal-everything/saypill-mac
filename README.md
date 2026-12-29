@@ -20,17 +20,17 @@ Hold **Fn** while you talk, or tap it twice to talk with your hands free. **Esc*
 - **Emojis:** click one below the pill while you talk, or say “heart emoji”.
 - **Your words:** a dictionary for names and special words, and shortcuts such as “my email”.
 - **Nothing gets lost:** without a text field, your words wait on the clipboard. Your last 200 dictations are in the history, only on your Mac. You can turn it off.
-- **Two speech models:** Cohere Transcribe 2.0 Nano (454 MB, 14 languages) or Parakeet Ultra (632 MB, 25 languages). Together they understand 30. The model leaves memory when it isn’t used.
+- **30 languages:** tell SayPill which ones you speak, and it gets the right speech model: Cohere Transcribe 2.0 Nano (454 MB, 14 languages), Parakeet Ultra (632 MB, 25 languages), or both. They leave memory when they aren’t used.
 
 ## You point, it reads
-Turn on **Read Screen** in the settings, point at a text and press **Control + Fn**. SayPill reads from that sentence on.
+Point at a text and press **Control + Fn**. SayPill reads from that sentence on.
 
 ![SayPill reads a Spanish page in English, with a line under the words it is at](pictures/reading.jpg)
 
 - **In every app:** it reads the text in the window under your mouse, also in PDFs and pictures.
 - **Easy to follow:** a line shows where it is. The arrow keys **←** and **→** jump back or ahead 10 seconds.
 - **Long texts:** you scroll and it keeps reading, or it scrolls by itself if you allow that.
-- **Ten voices for 31 languages** (219 MB). For English, Spanish, French, Japanese and Chinese, you can download voices that sound more natural.
+- **Ten voices for 31 languages** (219 MB). For English, Spanish, French, Japanese and Chinese, there are voices that sound more natural.
 
 ## And if you want, it translates
 Translation is optional. Without it, SayPill types in the language you speak and reads in the language of the page.
@@ -40,7 +40,7 @@ Translation is optional. Without it, SayPill types in the language you speak and
 - **When you talk:** SayPill can recognize the language of a chat and write in it. Or begin with “In Spanish, …”. One click brings your own words back.
 - **When it reads:** hear a page in your language. Texts that are already in your language stay as they are.
 - **Your choice, any time:** **Shift** turns the translation off and on, **Tab** picks another language.
-- **On your Mac:** Apple’s translation does the work, between 25 languages on the newest macOS. On Macs with Apple silicon, you can download a second translation model that sounds more natural.
+- **On your Mac:** Apple’s translation does the work, between 25 languages on the newest macOS. On Macs with Apple silicon, a second translation model (2.1 GB) adds 11 more, such as Hungarian, Czech and Greek. It only comes if you choose one of them, or if you want translations that sound more natural.
 
 ## The pill
 A small pill at the bottom of the screen shows what SayPill is doing. You can hide it when it isn’t in use.
@@ -50,11 +50,11 @@ A small pill at the bottom of the screen shows what SayPill is doing. You can hi
 ## The settings
 The app comes in 32 languages. It follows the language of your Mac, or you choose one.
 
-| General | Read Screen |
+| Dictation | Languages |
 |---|---|
-| ![General settings](pictures/settings-general.jpg) | ![Read Screen settings](pictures/settings-reading.jpg) |
-| **Models** | **Privacy** |
-| ![Speech and translation models](pictures/settings-models.jpg) | ![What SayPill looks at and when it goes online](pictures/settings-privacy.jpg) |
+| ![How to dictate, with a film and a box to try it](pictures/settings-dictation.jpg) | ![The languages you speak and translate into](pictures/settings-languages.jpg) |
+| **Translation** | **Read Screen** |
+| ![Two ways to translate](pictures/settings-translation.jpg) | ![Read Screen settings](pictures/settings-reading.jpg) |
 
 ## Requirements
 - **macOS 14 or later.** The translation needs macOS 26, and the more natural voices need macOS 15.
@@ -63,7 +63,7 @@ The app comes in 32 languages. It follows the language of your Mac, or you choos
 ## Permissions
 - **Microphone:** to hear you.
 - **Input Monitoring:** to notice the dictation key. SayPill looks at other keys only while you dictate or while it reads to you.
-- **SayPill Input:** to type for you. It’s a small input source of the same kind as Apple’s dictation. It can put text at the cursor, but can’t control other apps. SayPill copies it to `~/Library/Input Methods`, and you can remove it in the settings under General. The two check each other’s signature, so no other program can type through it.
+- **SayPill Input:** to type for you. It’s a small input source of the same kind as Apple’s dictation. It can put text at the cursor, but can’t control other apps. SayPill copies it to `~/Library/Input Methods`, and you can remove it in the settings under Permissions. The two check each other’s signature, so no other program can type through it.
 - **Screen Recording, optional:** for Read Screen, and to recognize the language of a chat. The pictures are never saved or sent.
 - **Accessibility, optional:** to scroll by itself while it reads, and to paste into the few apps that don’t accept SayPill Input. This permission lets an app control your Mac, so SayPill also works without it.
 
@@ -81,7 +81,7 @@ NETWORK_TESTS=1 swift test   # also tests the model download
 
 Without an Apple Development certificate, SayPill can’t prove who it is to SayPill Input. It then needs access to all apps instead, and macOS asks for the permissions again after every rebuild.
 
-On first start, SayPill downloads the speech model you choose from Hugging Face, or from the copy in this repository’s [models release](https://github.com/universal-everything/saypill-mac/releases/tag/models-1) if that doesn’t work. The voices only come if you turn on Read Screen, and the second translation model only if you choose it. SayPill checks every file against a fingerprint in the code.
+On first start, SayPill downloads the speech model for your languages from Hugging Face, or from the copy in this repository’s [models release](https://github.com/universal-everything/saypill-mac/releases/tag/models-1) if that doesn’t work. The voices come with Read Screen, which the setup turns on and where you can turn it off. The second translation model only comes if you choose it, or a language that needs it. SayPill checks every file against a fingerprint in the code.
 
 ## Add a speech model
 Add an entry to `SpeechModel.all` in [Models.swift](Sources/SayPillKit/Models.swift): a name, the Hugging Face repository with its exact version, its files with their fingerprints ([ModelFiles.swift](Sources/SayPillKit/ModelFiles.swift)), and how to load it. The files also go into a new models release. A model needs one function: audio samples in, text out. The app takes care of the download, checks, switching and memory. Add its credit to [AboutView.swift](Sources/SayPillKit/AboutView.swift) and [NOTICE.md](NOTICE.md); a test checks this.

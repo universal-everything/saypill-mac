@@ -19,8 +19,16 @@ public final class Settings: ObservableObject {
 
     @Published public var trigger: TriggerKey { didSet { store.set(trigger.rawValue, forKey: "trigger") } }
     @Published public var language: SpokenLanguage { didSet { store.set(language.rawValue, forKey: "language") } }
-    /// Chosen, but its model isn't downloaded yet. See DictationController.speak.
-    var waitingLanguage: SpokenLanguage? { get { store.string(forKey: "waitingLanguage").flatMap(SpokenLanguage.init) } set { store.set(newValue?.rawValue, forKey: "waitingLanguage") } }
+    /// The languages this person speaks, the first one named first. Before they choose, the ones of their Mac. `language` is what the speech model is told: one of them, or automatic.
+    @Published public var spoken: [SpokenLanguage] { didSet { store.set(spoken.map(\.rawValue), forKey: "spoken") } }
+    /// The languages they often translate into, such as "es".
+    @Published public var writesIn: [String] { didSet { store.set(writesIn, forKey: "writesIn") } }
+    /// The person has said which languages they speak.
+    var hasChosenLanguages: Bool { store.object(forKey: "spoken") != nil }
+    /// A speech model for one of the languages isn't here yet. See DictationController.settle.
+    var waitsForSpeech: Bool { get { store.bool(forKey: "waitsForSpeech") } set { store.set(newValue, forKey: "waitsForSpeech") } }
+    /// More natural voices and the bigger translator, on their way without a click. They go on after a restart.
+    var waitingFor: [String] { get { store.stringArray(forKey: "waitingFor") ?? [] } set { store.set(newValue, forKey: "waitingFor") } }
     @Published public var modelID: String {
         didSet {
             store.set(modelID, forKey: "model")
@@ -50,9 +58,9 @@ public final class Settings: ObservableObject {
     public enum SetupState: String { case new, started, done }
     @Published public var setup: SetupState { didSet { store.set(setup.rawValue, forKey: "setup") } }
 
-    /// Reading the screen is an extra. It's off until someone turns it on, because it needs another permission and another download.
     /// Scrolls on by itself when a text is longer than the window. Only works with extended access.
     @Published public var scrolls: Bool { didSet { store.set(scrolls, forKey: "scrolls") } }
+    /// Reading the screen. The setup turns it on when people get to that page, and there they can turn it off again. Before that, it's off.
     @Published public var readAloud: Bool { didSet { store.set(readAloud, forKey: "readAloud") } }
     @Published public var readKey: ReadKey { didSet { store.set(readKey.rawValue, forKey: "readKey") } }
     @Published public var voice: Voice { didSet { store.set(voice.rawValue, forKey: "voice") } }
@@ -74,12 +82,24 @@ public final class Settings: ObservableObject {
     @Published var naturalVoices: Set<String> { didSet { store.set(naturalVoices.sorted(), forKey: KokoroPack.key) } }
     /// The natural voice for each language.
     @Published var naturalVoice: [String: String] { didSet { store.set(naturalVoice, forKey: KokoroPack.voiceKey) } }
+    /// A language to translate into was chosen before, or "Off".
+    var hasDecidedOnTarget: Bool { store.object(forKey: "translateTo") != nil || store.bool(forKey: "readsOriginals") }
+    /// Texts in other languages are read in this one. The languages the person speaks stay as they are.
+    func readIn(_ target: String?) {
+        store.set(target == nil, forKey: "readsOriginals")
+        translateTo = target
+        if hasChosenLanguages { readInOriginal = Set(spoken.map(\.rawValue)).subtracting([target].compactMap { $0 }) }
+    }
+    /// Reading was turned on or off before, by the setup or by the person.
+    var hasDecidedOnReading: Bool { store.object(forKey: "readAloud") != nil }
     /// The microphone to dictate with. Nil is the one macOS uses.
     @Published var microphone: MicrophoneChoice? { didSet { store.set(microphone.map { [$0.id, $0.name] }, forKey: MicrophoneChoice.key) } }
     @Published public var voiceSpeed: Double { didSet { store.set(voiceSpeed, forKey: "voiceSpeed") } }
 
     /// The user chose access to all apps for apps like Spark. Without this, it is left over from an older version.
     @Published var extendedAccess: Bool { didSet { store.set(extendedAccess, forKey: "extendedAccess") } }
+    /// Chosen to read in, as soon as the bigger model is here.
+    var waitsForBig: String? { get { store.string(forKey: "waitsForBig") } set { store.set(newValue, forKey: "waitsForBig") } }
     /// SayPill starts again from its settings, so they open again too.
     var openSettingsOnce: Bool { get { store.bool(forKey: "openSettingsOnce") } set { store.set(newValue, forKey: "openSettingsOnce") } }
     /// The settings opened once by themselves to show that the old access can go. It stays available there.
@@ -109,6 +129,11 @@ public final class Settings: ObservableObject {
         extendedAccess = store.bool(forKey: "extendedAccess")
         trigger = TriggerKey(rawValue: store.string(forKey: "trigger") ?? "") ?? .fn
         language = SpokenLanguage(rawValue: store.string(forKey: "language") ?? "") ?? .auto
+        // Up to 2.0, people chose one language or "Automatic", and one could wait for its model.
+        let waiting = store.string(forKey: "waitingLanguage").flatMap(SpokenLanguage.init), old = SpokenLanguage(rawValue: store.string(forKey: "language") ?? "") ?? .auto
+        spoken = store.stringArray(forKey: "spoken").map { $0.compactMap(SpokenLanguage.init) } ?? (waiting ?? (old == .auto ? nil : old)).map { [$0] } ?? LanguagePlan.spoken()
+        if waiting != nil { store.removeObject(forKey: "waitingLanguage"); store.set(true, forKey: "waitsForSpeech") }
+        writesIn = store.stringArray(forKey: "writesIn") ?? []
         modelID = store.string(forKey: "model").map { SpeechModel.with(id: $0).id } ?? SpeechModel.first().id
         showBar = store.bool(forKey: "showBar")
         formatting = store.bool(forKey: "formatting")
@@ -128,6 +153,7 @@ public final class Settings: ObservableObject {
         keepHistory = store.bool(forKey: "keepHistory")
         history = []
         if let old = entries(in: historyFile) { history = old } else { isUnread = true }
+        if store.object(forKey: "spoken") == nil, waiting != nil || old != .auto { store.set(spoken.map(\.rawValue), forKey: "spoken") }  // or it would be forgotten once nothing waits any more
         // Another language for the Mac or another download must not change it later.
         if model.isInstalled, store.string(forKey: "model") == nil { store.set(modelID, forKey: "model") }
     }

@@ -1,23 +1,27 @@
 import SwiftUI
 
-/// Turning on reading the screen, and what it needs. The same in the setup and in the settings.
+/// The page Read Screen in the settings.
 struct ReadAloudSections: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var settings: Settings
-    /// In the settings, permissions can also be turned off again.
-    var canStop = false
+    /// While something is missing, it comes first. The order doesn't change under the mouse, only when the page opens again.
+    @State private var needsFirst: Bool
     @State private var showAccess = false
-    @State private var showRules = false
-    init(controller: DictationController, canStop: Bool = false) { self.controller = controller; settings = controller.settings; self.canStop = canStop }
+    @State private var clip = Clip.read
+    let open: (SettingsView.Page) -> Void
+    init(controller: DictationController, open: @escaping (SettingsView.Page) -> Void = { _ in }) { self.controller = controller; settings = controller.settings; self.open = open; _needsFirst = State(initialValue: !controller.screenAllowed || !controller.isHere(Voice.model)) }
 
     var body: some View {
         if settings.readAloud, settings.translateTo != nil { MissingLanguages(languages: controller.languages) }
+        if settings.readAloud, needsFirst { needs }
+        Section { StagePlayer(clips: [.read], clip: $clip, readKey: settings.readKey.label) }
         Section {
             Toggle(isOn: $settings.readAloud) {
                 Text("Read my screen")
                 Text("SayPill reads the text on your screen aloud, in any app.")
             }
             if settings.readAloud {
+                ReadingPractice(settings: settings)
                 Toggle(isOn: $settings.scrolls) {
                     Text("Scroll for me")
                     Text(!settings.scrolls ? "You scroll, and SayPill keeps reading." : controller.fullAccess ? "When a text is longer than the window, SayPill scrolls on by itself." : "This needs extended access. You can set it up below.")
@@ -25,7 +29,8 @@ struct ReadAloudSections: View {
             }
         }
         if settings.readAloud {
-            usage; needs
+            usage
+            if !needsFirst { needs }
         }
     }
 
@@ -35,15 +40,10 @@ struct ReadAloudSections: View {
             KeyRow(keys: "Point at a text and press `\(settings.readKey.label)` + `\(TriggerKey.fn.label)`", does: "Reads from that sentence on")
             KeyRow(keys: "Press them again, or `Esc`", does: "Stops reading")
             KeyRow(keys: "Press `←` or `→` while it reads", does: "Jumps back or ahead 10 seconds")
-            if controller.languages.translator != nil {
-                KeyRow(keys: "Tap `⇧ Shift` while it reads", does: "Turns translation on or off")
-                KeyRow(keys: "Then press `⇥ Tab`, `←` or `→`", does: "Changes the language")
-                KeyRow(keys: "Press `↩ Return`", does: "Takes this language")
-            }
+            if controller.languages.translator != nil { LabeledContent { Button(SettingsView.Page.translation.label + "…") { open(.translation) } } label: { Text("Listen to foreign texts in your language") } }
         }
-        TranslationSection(settings: settings, languages: controller.languages)
         if Voice.model.isInstalled {
-            if canStop, KokoroPack.isPossible { allVoices; downloads } else {
+            if KokoroPack.isPossible { allVoices; downloads } else {
                 Section("Voice") {
                     voices("Female", Voice.female)
                     voices("Male", Voice.male)
@@ -61,7 +61,7 @@ struct ReadAloudSections: View {
         }
     }
 
-    // MARK: Voices in the settings. The setup stays short.
+    // MARK: Voices
 
     private func isReady(_ pack: KokoroPack) -> Bool { pack.model.isInstalled && controller.downloads[pack.id] == nil && !controller.preparing.contains(pack.id) }
 
@@ -81,7 +81,10 @@ struct ReadAloudSections: View {
                 Text("Default voice")
                 if !own.isEmpty { Text("Reads every language that has no voice of its own below.") }
             }
-            ForEach(own, id: \.self, content: choice)
+            // Their own languages are in view, the others one click away.
+            let mine = Set(settings.spoken.map(\.rawValue) + [settings.translateTo].compactMap { $0 }), others = own.filter { !mine.contains($0) }
+            ForEach(own.filter(mine.contains), id: \.self, content: choice)
+            if !others.isEmpty { DisclosureGroup("More languages") { ForEach(others, id: \.self, content: choice) } }
             speed()
         }
     }
@@ -120,7 +123,7 @@ struct ReadAloudSections: View {
                     if pack == .chinese { Text("The default voice doesn’t speak this language.") }
                 }
             }
-        } header: { Text("More natural voices") } footer: {
+        } header: { Text("More natural voices (optional)") } footer: {
             VStack(alignment: .leading, spacing: 3) {
                 Text("They are made for one language each and sound more like a person. After the download, you choose them above.")
                 Text(KokoroPack.western.model.credit).font(.caption)
@@ -134,22 +137,12 @@ struct ReadAloudSections: View {
 
     private var needs: some View {
         Section("Permissions") {
-            PermissionRow(name: "Screen Recording", why: "Lets SayPill see the text under your mouse. It looks only while it reads to you. The pictures are never saved or sent.",
-                          how: "Click `Allow…`. In the list that opens, turn on the switch next to SayPill. If your Mac offers to quit and reopen SayPill, accept it.",
-                          ok: controller.screenAllowed, ask: controller.askForScreen, stop: canStop ? { controller.stopScreen() } : nil)
-            LabeledContent {
-                if let progress = controller.downloads[Voice.model.id] { ProgressView(value: progress).frame(width: 110) }
-                else if Voice.model.isInstalled { Label("Ready", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
-                else { Button("Download \(Voice.model.megabytes) MB") { controller.download(Voice.model) } }
-            } label: {
+            PermissionRow(controller.screenPermission("Lets SayPill see the text under your mouse. It looks only while it reads to you. The pictures are never saved or sent."))
+            LabeledContent { VoicesState(controller: controller) } label: {
                 Text("Voices"); Text(Voice.model.note)
-                VStack(alignment: .leading, spacing: 2) {  // one text for the label, a fourth one would be too pale
-                    Text(Voice.model.credit)
-                    if !Voice.model.isInstalled { Text("By downloading them, you accept the [rules for their use](voices:rules).") }
-                }.font(.caption)
+                if let problem = controller.voicesProblem { Text("The download didn’t work. \(problem)").foregroundStyle(.orange) }
+                VoiceRules()
             }
-            .environment(\.openURL, OpenURLAction { _ in showRules = true; return .handled })
-            .sheet(isPresented: $showRules) { LicenceText(text: Credit.voiceRules) { showRules = false } }
             if settings.scrolls || controller.fullAccess { LabeledContent {
                 if controller.fullAccess { Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
                 else { Button(showAccess ? "Hide" : "Set Up…") { showAccess.toggle() } }
@@ -194,40 +187,76 @@ struct MissingLanguages: View {
     }
 }
 
-/// Which language to translate into, and the languages this Mac still needs for that.
-struct TranslationSection: View {
-    @ObservedObject var settings: Settings
+/// The languages this Mac still needs. macOS downloads one only after asking.
+struct AppleLanguages: View {
     @ObservedObject var languages: Languages
-
     var body: some View {
-        Section("Translation") {
-            if languages.translator == nil {
-                LabeledContent { Text("Needs macOS 26 or later") } label: { Text("Translate to") }
-            } else {
-                Picker(selection: $settings.translateTo) {
-                    Text("Off").tag(String?.none)
-                    Divider()
-                    let first = languages.suggested(), rest = languages.targets.filter { !first.contains($0) }
-                    entries(first)
-                    if !first.isEmpty { Divider() }
-                    entries(rest)
-                    if let chosen = settings.translateTo, !languages.targets.contains(chosen) { entries([chosen]) }  // the list isn't there yet
-                } label: {
-                    Text("Translate to")
-                    Text("SayPill reads texts in other languages to you in the language you choose. The translation happens on this Mac.")
-                }
-                if settings.translateTo != nil, !languages.missing.isEmpty { downloads }
-            }
-        }
-    }
-
-    private var downloads: some View {
         LabeledContent {
-            Menu("Download…") { ForEach(languages.missing, id: \.self) { language in Button(Translation.name(language)) { languages.asking = language } } }.fixedSize().disabled(languages.asking != nil)
+            Menu("Choose…") { ForEach(languages.missing, id: \.self) { language in Button(Translation.name(language)) { languages.asking = language } } }.fixedSize().disabled(languages.asking != nil)
         } label: {
             Text("More languages")
             Text("Your Mac downloads each language from Apple once. You can do that now or when you need it.")
         }
     }
+}
+/// Which language to read foreign texts in.
+struct TranslationPicker: View {
+    @ObservedObject var controller: DictationController
+    @ObservedObject var settings: Settings
+    @ObservedObject var languages: Languages
+    init(controller: DictationController) { self.controller = controller; settings = controller.settings; languages = controller.languages }
+    var body: some View {
+        // A language that is still loading is shown as chosen, but nothing changes until it is here.
+        Picker(selection: Binding { controller.waitsForBig ?? settings.translateTo } set: { controller.readIn($0) }) {
+            Text("Off").tag(String?.none)
+            Divider()
+            let first = languages.suggested().filter { !languages.needsBig.contains($0) }, rest = languages.targets.filter { !first.contains($0) && !languages.needsBig.contains($0) }, big = languages.targets.filter(languages.needsBig.contains)
+            entries(first)
+            if !first.isEmpty { Divider() }
+            entries(rest)
+            if !big.isEmpty { Section("One download for all of these") { ForEach(big, id: \.self) { Text("\(Translation.name($0)) (needs a \(BetterTranslation.size) download)").tag(String?.some($0)) } } }
+            if let chosen = settings.translateTo, !languages.targets.contains(chosen) { entries([chosen]) }  // the list isn't there yet
+        } label: {
+            Text("Translate to")
+            Text("SayPill reads texts in other languages to you in the language you choose. The translation happens on this Mac.")
+        }
+    }
     private func entries(_ codes: [String]) -> some View { ForEach(codes, id: \.self) { Text(verbatim: Translation.name($0)).tag(String?.some($0)) } }
+}
+
+/// The voices come by themselves. A button is only there when that didn't work.
+struct VoicesState: View {
+    @ObservedObject var controller: DictationController
+    var body: some View {
+        if let progress = controller.downloads[Voice.model.id] {
+            HStack(spacing: 8) {
+                ProgressView(value: progress).frame(width: 110)
+                Text(progress, format: .percent.precision(.fractionLength(0))).monospacedDigit().foregroundStyle(.secondary)
+            }
+        } else if Voice.model.isInstalled { Label("Ready", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
+        else if controller.voicesProblem != nil { Button("Try Again") { controller.download(Voice.model) }.buttonStyle(.borderedProminent) }
+        else { Button("Download \(Voice.model.megabytes) MB") { controller.download(Voice.model) }.buttonStyle(.borderedProminent) }
+    }
+}
+/// Who made the voices, and the rules that come with them. Always in view, because the voices are downloaded without a click.
+struct VoiceRules: View {
+    @State private var isOpen = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) { Text(Voice.model.credit); Text("By using them, you accept the [rules for their use](voices:rules).") }.font(.caption)
+            .environment(\.openURL, OpenURLAction { _ in isOpen = true; return .handled })
+            .sheet(isPresented: $isOpen) { LicenceText(text: Credit.voiceRules) { isOpen = false } }
+    }
+}
+/// The same in the setup.
+struct VoicesCard: View {
+    @ObservedObject var controller: DictationController
+    var body: some View {
+        let isLoading = controller.downloads[Voice.model.id] != nil, isReady = Voice.model.isInstalled && !isLoading
+        SetupCard(icon: "person.wave.2.fill", title: Text("Voices"), why: isLoading ? "You can continue while it downloads." : Voice.model.note, state: isReady ? .done : controller.voicesProblem != nil ? .next : .later, control: {
+            if isReady { Button("Listen", action: controller.tryVoice).controlSize(.large) } else { VoicesState(controller: controller) }
+        }, more: {
+            if let problem = controller.voicesProblem { Text("The download didn’t work. \(problem)").font(.callout).foregroundStyle(.orange) }
+            VoiceRules().foregroundStyle(.secondary).padding(.leading, 52)
+        })
+    }
 }

@@ -71,12 +71,12 @@ public enum Screenshots {
         settings.readAloud = true
         let voices = DictationController(settings: settings), before = settings.voice
         (settings.voice, settings.naturalVoices, settings.naturalVoice) = (.f4, [KokoroPack.western.id], ["en": "am_puck", "es": KokoroPack.usual])
-        let choice = window("SayPill", size: CGSize(width: 560, height: 1400), before: { voices.screenAllowed = true }) { Form { ReadAloudSections(controller: voices, canStop: true) }.formStyle(.grouped) }
+        let choice = window("SayPill", size: CGSize(width: 560, height: 1400), before: { voices.screenAllowed = true }) { Form { ReadAloudSections(controller: voices) }.formStyle(.grouped) }
         try save(backdrop { picture(choice) }, folder.appendingPathComponent("voices.png"))
         (settings.voice, settings.naturalVoices, settings.naturalVoice) = (before, [], [:])
-        for page in [SettingsView.Page.general, .reading, .models, .dictionary, .privacy] {
+        for page in [SettingsView.Page.general, .languages, .dictation, .translation, .reading, .dictionary, .permissions, .privacy] {
             let c = DictationController(settings: settings)
-            let shot = window("SayPill", size: CGSize(width: 640, height: 610), before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page) }
+            let shot = window("SayPill", size: SettingsView.size, before: { c.micAllowed = true; c.keysAllowed = true; c.inputAdded = true; c.screenAllowed = true; c.fullAccess = page == .reading; c.fnUse = .nothing }) { SettingsView(controller: c, page: page, isPicture: true) }
             try save(backdrop { picture(shot) }, folder.appendingPathComponent("settings-\(page).png"))
         }
     }
@@ -88,8 +88,19 @@ public enum Screenshots {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         guard let page = SettingsView.Page.allCases.first(where: { "\($0)" == name }) else { print("pages: \(SettingsView.Page.allCases)"); return }
         let settings = Settings(store: store, folder: temp), language = Bundle.main.preferredLocalizations.first ?? "en"
-        try save(backdrop { picture(window("SayPill", size: CGSize(width: 640, height: 610)) { SettingsView(controller: DictationController(settings: settings), page: page) }) }, folder.appendingPathComponent("\(name)-\(language).png"))
-        if page == .emojis { try save(picture(window("SayPill", size: CGSize(width: 640, height: 1330)) { EmojisView(settings: settings) }).padding(30).background(Color(white: 0.9)), folder.appendingPathComponent("\(name)-\(language)-all.png")) }
+        // As on a Mac where everything is allowed, and as on a new one.
+        InputSource.isAvailable = true
+        for (state, isNew) in [("", false), ("-new", true)] {
+            settings.readAloud = true; settings.spoken = [.de, .en]; settings.writesIn = ["es"]
+            func shot(_ size: CGSize) -> NSImage {
+                let c = DictationController(settings: settings); c.isHere = { $0.id == SpeechModel.all[0].id || !isNew && $0.id == Voice.model.id }
+                if isNew { c.downloads[Voice.model.id] = 0.45 }
+                return window("SayPill", size: size, before: { c.micAllowed = true; c.keysAllowed = !isNew; c.inputAdded = !isNew; c.screenAllowed = !isNew; c.fullAccess = false; c.fnUse = .nothing }) { SettingsView(controller: c, page: page, height: size.height, isPicture: !isNew) }
+            }
+            try save(backdrop { picture(shot(SettingsView.size)) }, folder.appendingPathComponent("\(name)-\(language)\(state).png"))
+            if [.languages, .dictation, .translation, .reading, .permissions].contains(page) { try save(picture(shot(CGSize(width: SettingsView.size.width, height: 1500))), folder.appendingPathComponent("\(name)-\(language)\(state)-all.png")) }
+        }
+        if page == .emojis { try save(picture(window("SayPill", size: CGSize(width: 640, height: 2500)) { EmojisView(settings: settings) }).padding(30).background(Color(white: 0.9)), folder.appendingPathComponent("\(name)-\(language)-all.png")) }
     }
     /// What someone says or hears is above the window, and the pill below it.
     @MainActor private static func feature(_ icon: String, _ said: String, _ window: some View, _ bar: BarView) -> some View {

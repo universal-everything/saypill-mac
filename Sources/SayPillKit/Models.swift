@@ -184,39 +184,92 @@ public enum ModelDownloader {
     /// Files in a release have no folders.
     static func assetName(_ id: String, _ path: String) -> String { "\(id)--" + path.replacingOccurrences(of: "/", with: "--") }
 
-    static func download(_ model: SpeechModel, from sources: [Source] = [huggingFace, gitHub], progress: @escaping @Sendable (Double) -> Void) async throws {
-        let fm = FileManager.default, temp = SpeechModel.root.appendingPathComponent(".\(model.id)-download", isDirectory: true)
-        try? fm.removeItem(at: temp)
-        defer { try? fm.removeItem(at: temp) }
-        let total = Double(max(model.contents.reduce(0) { $0 + $1.size }, 1))
-        var done: Int64 = 0, sources = model.hasCopy ? sources : Array(sources.prefix(1))
-        for file in model.contents {
-            let target = temp.appendingPathComponent(file.path), before = done
-            try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
-            while true {
-                do {
-                    try await fetch(sources[0](model, file), to: target, file) { progress((Double(before) + $0 * Double(file.size)) / total) }
-                    break
-                } catch {
-                    guard sources.count > 1, !Task.isCancelled else { throw error }
-                    sources.removeFirst()  // the next one also gets the remaining files
-                }
-            }
-            done += file.size
+    /// Where the files of a download are until all of them are here. They stay when it stops, so that it can go on later.
+    static func unfinished(_ model: SpeechModel) -> URL { SpeechModel.root.appendingPathComponent(".\(model.id)-download", isDirectory: true) }
+    /// Nobody has gone on with these for a week.
+    static func removeOldUnfinished(in root: URL = SpeechModel.root, now: Date = Date(), except used: Set<String> = []) {
+        let all = (try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
+        for one in all where one.lastPathComponent.hasPrefix(".") && one.lastPathComponent.hasSuffix("-download") && !used.contains(String(one.lastPathComponent.dropFirst().dropLast(9))) {
+            if let used = try? one.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, now.timeIntervalSince(used) > 7 * 86_400 { try? FileManager.default.removeItem(at: one) }
         }
-        try model.finish(temp)
+    }
+
+    /// `everywhere`: also over a mobile hotspot and in Low Data Mode.
+    static func download(_ model: SpeechModel, from sources: [Source] = [huggingFace, gitHub], everywhere: Bool = true, progress: @escaping @Sendable (Double) -> Void) async throws {
+        let fm = FileManager.default, temp = unfinished(model), total = Double(max(model.contents.reduce(0) { $0 + $1.size }, 1))
+        var done: Int64 = 0, sources = model.hasCopy ? sources : Array(sources.prefix(1))
+        do {
+            for file in model.contents {
+                let target = temp.appendingPathComponent(file.path), before = done
+                try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                while true {
+                    do {
+                        try await fetch(sources[0](model, file), to: target, file, everywhere) { progress((Double(before) + $0 * Double(file.size)) / total) }
+                        break
+                    } catch {
+                        guard sources.count > 1, !Task.isCancelled else { throw error }
+                        sources.removeFirst()  // the next one also gets the remaining files
+                    }
+                }
+                done += file.size
+                try? fm.setAttributes([.modificationDate: Date()], ofItemAtPath: temp.path)
+            }
+        } catch {
+            if !hasFiles(temp) { try? fm.removeItem(at: temp) }
+            throw error
+        }
+        do { try model.finish(temp) } catch { try? fm.removeItem(at: temp); throw error }
         try? fm.removeItem(at: model.folder)
         try fm.moveItem(at: temp, to: model.folder)
     }
+    /// Bytes that are here already, from a download that stopped.
+    static func already(_ model: SpeechModel) -> Int64 {
+        let all = FileManager.default.enumerator(at: unfinished(model), includingPropertiesForKeys: [.fileSizeKey])
+        var bytes: Int64 = 0
+        while let one = all?.nextObject() as? URL { bytes += Int64((try? one.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) }
+        return bytes
+    }
+    private static func hasFiles(_ folder: URL) -> Bool {
+        let all = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey])
+        while let one = all?.nextObject() as? URL { if (try? one.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true { return true } }
+        return false
+    }
 
-    private static func fetch(_ url: URL, to target: URL, _ file: ModelFile, report: @escaping @Sendable (Double) -> Void) async throws {
-        let watcher = Watcher(report: report)
-        let (temporary, response) = try await URLSession.shared.download(from: url, delegate: watcher)
-        defer { try? FileManager.default.removeItem(at: temporary) }
-        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard code == 200 else { throw Failure(errorDescription: String(localized: "The server answered with code \(String(code)).")) }
-        try verify(temporary, file)
-        try FileManager.default.moveItem(at: temporary, to: target)
+    /// Big files come in pieces. After a stop, only the piece it was at is lost.
+    static let piece: Int64 = 32 << 20
+    private static func fetch(_ url: URL, to target: URL, _ file: ModelFile, _ everywhere: Bool, report: @escaping @Sendable (Double) -> Void) async throws {
+        let fm = FileManager.default, part = target.appendingPathExtension("part")
+        if fm.fileExists(atPath: target.path) {
+            if (try? verify(target, file)) != nil { return report(1) }
+            try fm.removeItem(at: target)
+        }
+        func here() -> Int64 { ((try? fm.attributesOfItem(atPath: part.path))?[.size] as? NSNumber)?.int64Value ?? 0 }
+        if here() >= max(file.size, 1) { try? fm.removeItem(at: part) }
+        repeat {
+            try Task.checkCancellation()
+            let start = here(), isWhole = file.size <= piece, end = min(start + piece, file.size)
+            var request = URLRequest(url: url)
+            request.allowsExpensiveNetworkAccess = everywhere; request.allowsConstrainedNetworkAccess = everywhere
+            if !isWhole { request.setValue("bytes=\(start)-\(end - 1)", forHTTPHeaderField: "Range") }
+            let size = Double(max(file.size, 1)), watcher = Watcher { report(isWhole ? $0 : (Double(start) + $0 * Double(end - start)) / size) }
+            let (temporary, response) = try await URLSession.shared.download(for: request, delegate: watcher)
+            defer { try? fm.removeItem(at: temporary) }
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            switch code {
+            case 200:  // the whole file, also if only a piece was asked for
+                try? fm.removeItem(at: part)
+                try fm.moveItem(at: temporary, to: part)
+                if here() < file.size { try fm.removeItem(at: part); throw Failure(errorDescription: String(localized: "A downloaded file is damaged.")) }
+            case 206:
+                let new = try Data(contentsOf: temporary, options: .alwaysMapped)
+                guard Int64(new.count) == end - start else { throw Failure(errorDescription: String(localized: "A downloaded file is damaged.")) }
+                if start == 0 { try? fm.removeItem(at: part); try fm.moveItem(at: temporary, to: part) }
+                else { let handle = try FileHandle(forWritingTo: part); defer { try? handle.close() }; try handle.seekToEnd(); try handle.write(contentsOf: new) }
+            default: throw Failure(errorDescription: String(localized: "The server answered with code \(String(code))."))
+            }
+        } while here() < file.size
+        do { try verify(part, file) } catch { try? fm.removeItem(at: part); throw error }
+        try fm.moveItem(at: part, to: target)
     }
 
     private static func verify(_ url: URL, _ file: ModelFile) throws {

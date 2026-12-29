@@ -24,7 +24,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let menu = NSMenu(); menu.delegate = self; item.menu = menu
         status = item
         InputSource.start()
-        controller.showGeneral = { [weak self] in self?.place.page = .general; self?.openSettings() }
+        controller.showLanguages = { [weak self] in self?.openLanguages() }
+        controller.showTranslation = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openTranslation() } } }
         controller.showReading = { [weak self] in if let self { if self.setupWindow != nil { self.openSetup() } else { self.openReading() } } }
         controller.activate()
         _ = updates  // starts the daily check
@@ -33,7 +34,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         settings.setup = Self.stateAtLaunch(settings.setup, ready: ready)
         settings.openAtLoginOnce(isNew: settings.setup != .done)
         if settings.setup != .done { openSetup() }
-        else if !ready || settings.openSettingsOnce || controller.hasOldAccess && !settings.sawOldAccess { openSettings() }  // the old access only once
+        else if !ready || settings.openSettingsOnce || controller.hasOldAccess && !settings.sawOldAccess { if !controller.allAllowed || controller.hasOldAccess { place.page = .permissions }; openSettings() }  // the old access only once
         settings.openSettingsOnce = false
         if controller.hasOldAccess { settings.sawOldAccess = true }
     }
@@ -51,6 +52,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     public func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+        // What is still on its way, only to read.
+        for one in Loading.names(controller) { menu.addItem(withTitle: String(localized: "Loading: \(one.name), \((controller.downloads[one.id] ?? 0).formatted(.percent.precision(.fractionLength(0))))"), action: nil, keyEquivalent: "") }
+        if menu.numberOfItems > 0 { menu.addItem(.separator()) }
         for item in Self.menuItems(hasHistory: !controller.settings.history.isEmpty, microphones: microphoneMenu()) { if !item.isSeparatorItem, item.action != #selector(NSApplication.terminate(_:)) { item.target = self }; menu.addItem(item) }
         if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
             menu.addItem(.separator())
@@ -75,7 +79,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let microphone = item(String(localized: "Microphone"), "mic", nil)
         microphone.submenu = microphones
         return [item(String(localized: "Copy Last Dictation"), "doc.on.doc", hasHistory ? #selector(copyLastDictation) : nil), microphone, .separator(),
-                page(.reading, #selector(openReading)), page(.dictionary, #selector(openDictionary)), page(.emojis, #selector(openEmojis)), page(.history, #selector(openHistory)), .separator(),
+                item(String(localized: "How to Use SayPill…"), "questionmark.circle", #selector(openDictation)), page(.languages, #selector(openLanguages)), page(.translation, #selector(openTranslation)), page(.reading, #selector(openReading)), .separator(),
+                page(.dictionary, #selector(openDictionary)), page(.emojis, #selector(openEmojis)), page(.history, #selector(openHistory)), .separator(),
                 item(String(localized: "Settings…"), "gearshape", #selector(openGeneral), ","), item(String(localized: "Quit SayPill"), "power", #selector(NSApplication.terminate(_:)), "q")]
     }
 
@@ -101,6 +106,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     @objc private func copyLastDictation() { if let last = controller.settings.history.first { copyToClipboard(last.text) } }
 
     @objc private func openReading() { place.page = .reading; openSettings() }
+    @objc private func openDictation() { place.page = .dictation; openSettings() }
+    @objc private func openLanguages() { place.page = .languages; openSettings() }
+    @objc private func openTranslation() { place.page = .translation; openSettings() }
     @objc private func openGeneral() { openSettings() }
     @objc private func openDictionary() { place.page = .dictionary; openSettings() }
     @objc private func openEmojis() { place.page = .emojis; openSettings() }
@@ -108,7 +116,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
 
     @objc private func openSettings() {
         if window == nil {
-            let new = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(controller: controller, updates: updates, place: place, showSetup: { [weak self] in self?.openSetup(from: .permissions) })))
+            let new = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(controller: controller, updates: updates, place: place, showSetup: { [weak self] in self?.openSetup(from: .languages) })))
             new.title = "SayPill"; new.styleMask = [.titled, .closable, .miniaturizable]; new.isReleasedWhenClosed = false
             new.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]  // open where the user is, also over full-screen apps
             new.center()
