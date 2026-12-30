@@ -132,6 +132,45 @@ import Testing
 }
 
 extension BarTests {
+    /// The mouse on the small pill: the microphone, only emojis, and the three used last.
+    @Test func smallPillUnderTheMouse() async throws {
+        let name = "saypill-small-pill-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        store.removePersistentDomain(forName: name)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { store.removePersistentDomain(forName: name); try? FileManager.default.removeItem(at: folder) }
+        let controller = DictationController(settings: Settings(store: store, folder: folder)), stage = BarStage(.idle), bar = BarPanel(controller: controller, stage: stage, openSettings: {})
+        defer { bar.panel.orderOut(nil); bar.emojis.panel.orderOut(nil) }
+        var typed: [String] = [], risen: [Rising] = []; controller.insert = { text, _ in typed.append(text); return .inserted }
+        let watch = controller.risen.sink { risen.append($0) }; defer { watch.cancel() }
+        func soon(_ isThere: () -> Bool) async throws { for _ in 0..<500 where !isThere() { try await Task.sleep(for: .milliseconds(10)) } }
+        var mouse = CGPoint.zero; controller.mouse = { mouse }
+        let rest = CGSize(width: 72, height: 32), open = CGSize(width: SmallPill.size.width + 6, height: 32), usual = Emojis.usual
+        controller.phase = .working; try await Task.sleep(for: .milliseconds(400)); controller.phase = .idle; try await soon { bar.panel.frame.size == rest }
+        #expect(bar.panel.isVisible && bar.panel.frame.size == rest)
+        stage.mouseMoved(); #expect(!stage.isOver, "a mouse that only lies there")
+        func enter() async throws { mouse = CGPoint(x: bar.panel.frame.midX, y: bar.panel.frame.midY); stage.mouseMoved(); try await soon { stage.isSettled && bar.panel.frame.size == open }; try await Task.sleep(for: .milliseconds(300)) }
+        func click(_ x: CGFloat) async throws {
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                bar.panel.sendEvent(NSEvent.mouseEvent(with: type, location: CGPoint(x: 3 + x, y: 16), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: bar.panel.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1)!)
+                try await Task.sleep(for: .milliseconds(60))
+            }
+        }
+        try await enter(); #expect(stage.isOver && bar.panel.frame.size == open && !bar.panel.isKeyWindow)
+        let first = SmallPill.edge + SmallPill.microphone + SmallPill.keyboard
+        // The last one first, and once more: nothing moves under the mouse.
+        for n in [2, 2, 0, 1] {
+            typed = []; risen = []; try await click(first + SmallPill.place * (CGFloat(n) + 0.5)); await controller.placing.value
+            #expect(typed == [usual[n]] && risen.map(\.emoji) == [usual[n]] && controller.phase == .idle && stage.isOver, "\(n): \(typed)")
+            #expect(risen.first.map { bar.panel.frame.contains($0.from) } == true)
+        }
+        mouse = .zero; try await soon { bar.panel.frame.size == rest }; #expect(!stage.isOver && bar.panel.frame.size == rest, "small again")
+        try await enter(); #expect(controller.settings.emojis.shown.prefix(3) == [usual[1], usual[0], usual[2]], "the last one comes first the next time")
+        typed = []; try await click(SmallPill.edge + SmallPill.microphone + SmallPill.keyboard / 2); #expect(controller.phase == .emojis && typed.isEmpty)
+        try await soon { !stage.isOver }; #expect(!stage.isOver); controller.handle(.closeEmojis); try await soon { bar.panel.frame.size == rest }
+        // Someone clicks at once, without looking: that has always meant to dictate.
+        mouse.x += 10; stage.mouseMoved(); #expect(!stage.isSettled); try await click(first + 5); #expect(typed.isEmpty && controller.phase != .emojis)
+    }
+
     /// The real bar: real clicks, the arrow keys, and how it goes away.
     @Test func onlyEmojis() async throws {
         let name = "saypill-only-emojis-test", store = UserDefaults(suiteName: name)!, folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
