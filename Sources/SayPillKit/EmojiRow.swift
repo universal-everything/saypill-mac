@@ -46,6 +46,33 @@ struct EmojiKeyboard: View {
     }
 }
 
+/// The small pill while the mouse is on it: to dictate, only emojis, and the three used last.
+struct SmallPill: View {
+    @ObservedObject var controller: DictationController
+    @ObservedObject var emojis: Emojis
+    @State private var isOverMicrophone = false
+    /// Someone who clicks as soon as the mouse is there wants to dictate, wherever the click lands.
+    let isSettled: () -> Bool
+    static let count = 3, place: CGFloat = 24, edge: CGFloat = 4, microphone: CGFloat = 34, keyboard: CGFloat = 32
+    static let size = CGSize(width: 2 * edge + microphone + keyboard + place * CGFloat(count) + 2, height: 24)
+
+    init(controller: DictationController, isSettled: @escaping () -> Bool = { true }) { self.controller = controller; emojis = controller.settings.emojis; self.isSettled = isSettled }
+    var body: some View {
+        HStack(spacing: 0) {
+            Button(action: controller.barClicked) {
+                Image(systemName: "mic.fill").font(.system(size: 11, weight: .semibold)).frame(width: 30, height: 19).background(Capsule().fill(.white.opacity(isOverMicrophone ? 0.18 : 0)))
+                    .frame(width: Self.microphone, height: Self.size.height).contentShape(Rectangle())
+            }.buttonStyle(.plain).onHover { isOverMicrophone = $0 }.accessibilityLabel("Start dictation").help("Click to dictate hands-free, or hold \(controller.settings.trigger.label)")
+            Button { isSettled() ? controller.switchToEmojis() : controller.barClicked() } label: { EmojiKeyboard().scaleEffect(0.8).frame(width: Self.keyboard, height: Self.size.height).contentShape(Rectangle()) }
+                .buttonStyle(.plain).accessibilityLabel("Just an emoji").help("Just an emoji")
+            ForEach(emojis.shown.prefix(Self.count), id: \.self) { emoji in
+                EmojiButton(emoji: emoji, size: 14, place: CGSize(width: Self.place, height: Self.size.height)) { isSettled() ? controller.pickFromSmallPill(emoji, from: $0) : controller.barClicked() }
+            }
+        }
+        .foregroundStyle(.white).padding(.leading, Self.edge).padding(.trailing, Self.edge + 2).frame(width: Self.size.width, height: Self.size.height)
+    }
+}
+
 /// After three taps on the main key, in place of the pill: twice as many emojis, a bit larger, for the mouse and for the arrow keys.
 struct EmojiBar: View {
     @ObservedObject var controller: DictationController

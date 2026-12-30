@@ -965,6 +965,13 @@ public final class DictationController: ObservableObject {
             place(emoji, for: one)
         }
     }
+    /// One of the three in the small pill: it goes to the cursor and rises from there. The others keep their places while the mouse is there.
+    func pickFromSmallPill(_ emoji: String, from: CGPoint?) {
+        guard phase == .idle, session == nil else { return }
+        if let from { risen.send(Rising(emoji: emoji, from: from, size: 14, grows: 1.8)) }
+        settings.emojis.use(emoji)
+        place(emoji, for: nil)
+    }
     // MARK: Only emojis
 
     /// The one in the bar that Return writes.
