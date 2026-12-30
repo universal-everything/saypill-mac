@@ -1,5 +1,6 @@
 ## 2.3.6
 - **Emojis in the small pill:** move the mouse over the small pill at the bottom. Next to the microphone, you find the emoji keyboard and the three emojis you used last. One click writes one at your cursor.
+- **Read Screen:** if you paused at the very end of a passage, it could get stuck when you continued. Now it always goes on.
 
 ## 2.3.5
 - **Lists while you talk:** say “my list is milk, eggs, bread” and you get bullets. Count “first, second, third” and you get numbers. You can also say “as a list” at the end.
