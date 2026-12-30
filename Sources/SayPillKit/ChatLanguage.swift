@@ -266,7 +266,8 @@ enum ChatLanguage {
     static func translate(_ text: String, from: String, to: String, with translator: any Translator, own: [String] = Translation.ownLanguages, all: Bool = false) async throws -> String {
         var lines: [String] = []
         for line in text.components(separatedBy: "\n") {
-            var new = ""
+            let (mark, line) = SpokenLists.split(line)  // "1. " and "• " stay
+            var new = mark
             for piece in pieces(line, into: to, own: own) {
                 guard all || piece.isForeign, piece.text.contains(where: \.isLetter) else { new += piece.text; continue }
                 new += try await translator.translate(FullNumbers.write(piece.text, from: from), from: from, to: to).trimmingCharacters(in: .whitespacesAndNewlines) + piece.text.reversed().prefix(while: \.isWhitespace)

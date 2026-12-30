@@ -31,7 +31,7 @@ cat > "$A/Info.plist" <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>SayPill</string><key>CFBundleIdentifier</key><string>io.universaleverything.saypill</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleName</key><string>SayPill</string><key>CFBundleIconFile</key><string>Icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>2.3.1</string><key>CFBundleVersion</key><string>85</string>
+<key>CFBundleShortVersionString</key><string>2.3.5</string><key>CFBundleVersion</key><string>89</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>© 2026 Universal Everything GmbH</string>
 <key>NSMicrophoneUsageDescription</key><string>SayPill turns your speech into text on this Mac. Audio is never saved or sent anywhere.</string>

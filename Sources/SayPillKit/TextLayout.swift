@@ -25,13 +25,15 @@ enum Place: Equatable {
     }
 }
 
-/// Adds line breaks, and nothing else apart from the comma and capital letter around a greeting. Words never change.
+/// Adds line breaks and lists, and nothing else apart from the comma and capital letter around a greeting. Words never change, only "first" and "bullet point" become 1. and •.
 enum TextLayout {
     typealias Finder = ([String]) async -> [Int]?
 
     /// `findBreaks` gets the sentences and names those that start a new paragraph (counted from 0). It is only asked about long stretches.
-    static func format(_ text: String, for place: Place, findBreaks: Finder = ParagraphFinder.find) async -> String {
+    /// `paragraphs` and `lists`: what the user switched on.
+    static func format(_ text: String, for place: Place, paragraphs: Bool = true, lists: Bool = true, languages: [String] = SpokenLists.usual, findBreaks: Finder = ParagraphFinder.find) async -> String {
         guard place != .plain else { return text }
+        guard paragraphs else { return lists ? withLists(text, languages) : text }
         let blocks = spokenBreaks(text)
         var greeting: String?, closing: String?, blocksOut: [String] = []
         for (i, block) in blocks.enumerated() {
@@ -40,10 +42,19 @@ enum TextLayout {
             if i == blocks.count - 1 { (body, closing) = splitClosing(body) }
             // SayPill can't see whether a browser shows an email or a chat. A short "Hi Anna, are you coming?" stays on one line there.
             if place != .email, !isLong(text), greeting == nil || closing == nil { greeting = nil; closing = nil; body = block.text }
-            let paragraphs = await paragraphs(body, findBreaks)
+            let list = lists ? SpokenLists.find(in: body, languages: languages) : nil, paragraphs: String
+            if let list { paragraphs = joined(await self.paragraphs(list.before, findBreaks), list, await self.paragraphs(list.after, findBreaks)) } else { paragraphs = await self.paragraphs(body, findBreaks) }
             if !paragraphs.isEmpty { blocksOut.append((blocksOut.isEmpty ? "" : block.separator) + paragraphs) }
         }
         return [greeting, blocksOut.isEmpty ? nil : blocksOut.joined(), closing].compactMap { $0 }.joined(separator: "\n\n")
+    }
+
+    // MARK: Lists
+
+    static func hasList(_ text: String) -> Bool { text.split(separator: "\n").contains { $0.hasPrefix(SpokenLists.bullet) || $0.hasPrefix("1. ") } }
+    private static func withLists(_ text: String, _ languages: [String]) -> String { SpokenLists.find(in: text, languages: languages).map { joined($0.before, $0, $0.after) } ?? text }
+    private static func joined(_ before: String, _ list: SpokenLists.List, _ after: String) -> String {
+        (before.isEmpty ? "" : before + "\n") + list.text + (after.isEmpty ? "" : "\n\n" + after)
     }
 
     // MARK: Paragraphs

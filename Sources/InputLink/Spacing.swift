@@ -1,7 +1,7 @@
 /// Keeps two dictations in a row from sticking together. Chinese and Japanese are written without spaces.
 public enum Spacing {
     public static func needsSpace(after last: Character?, before next: Character?) -> Bool {
-        guard let last, let next, !last.isWhitespace else { return false }
+        guard let last, let next, !last.isWhitespace, !next.isNewline else { return false }
         return !"([{\"'“„‘‚/@#".contains(last) && !isUnspaced(last) && !isUnspaced(next) && !(isEmoji(last) && isEmoji(next))
     }
     /// Behind a dictation that goes in front of another word. Not before a comma or a full stop.

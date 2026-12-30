@@ -16,6 +16,8 @@ enum Fit {
     static func apply(_ text: String, before: String?, after: String?, selected: String? = nil, names: [String] = [], language: String? = nil, words: Words = .system) -> String {
         let before = before ?? "", after = after ?? "", selected = selected ?? "", goesOn = isInsideSentence(before)
         var text = withoutStop(text, names: names)
+        // A list starts in a line of its own: "We need: |"
+        if SpokenLists.begins(text) { return (before.last { $0.isNewline || !$0.isWhitespace }.map { !$0.isNewline } ?? false ? "\n" : "") + text }
         // A single word gets its full stop only if it replaces one: "[today.]"
         if selected.last == ".", after.first != ".", !needsStop(selected), isOneWord(text), text.last!.isLetter || text.last!.isNumber { text += "." }
         if hasSuperfluousStop(text, goesOn: goesOn, after: after, selected: selected) { text = String(text.dropLast()) }

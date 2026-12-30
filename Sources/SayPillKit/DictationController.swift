@@ -57,7 +57,7 @@ public final class DictationController: ObservableObject {
     private var isLooking = false
     /// Someone goes to System Settings from here, and macOS may start SayPill again there. So it has to come back to the same page.
     var willLeave: () -> Void = {}
-    enum Style: Hashable { case hold, handsFree, emojis }
+    enum Style: Hashable { case hold, handsFree, emojis, lists }
     /// Ways of dictating that have worked since the app started. Setup ticks them off.
     @Published var practiced: Set<Style> = []
     @Published var micAllowed = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
@@ -430,6 +430,11 @@ public final class DictationController: ObservableObject {
     private var isReading: Bool { session == nil && reader.shown != nil }
     /// The languages in the menu at the end of the row. Reading needs a voice for them too.
     var offered: [String] { isReading ? languages.targets : languages.writable }
+    /// The menu, in three parts: the ones the person has chosen, all others, and those that need the big download first.
+    static func parts(_ offered: [String], mine: [String], needsBig: Set<String>) -> (mine: [String], others: [String], big: [String]) {
+        let now = offered.filter { !needsBig.contains($0) }
+        return (now.filter(mine.contains), now.filter { !mine.contains($0) }, offered.filter(needsBig.contains))
+    }
     /// The person's own choice comes first. A language that needs a download is only in the menu.
     var usualLanguages: [String] { settings.writesIn + (settings.spoken.map(\.rawValue) + Translation.ownLanguages.map(Translation.base) + ["en", "es", "fr", "de"]) }
     /// The settings before the person chose something in the pill. "Don't translate" goes back to them if the text was fine as it was.
@@ -1050,19 +1055,20 @@ public final class DictationController: ObservableObject {
         return .yes(EmojiPlaces.keep(done.words.marks.map(\.emoji), in: words), language: language)
     }
 
-    /// The languages the user speaks. A few words aren't enough to be sure of one.
+    /// The language of the text first, then those the user speaks. A few words aren't enough to be sure of one.
+    private func spoken(_ text: String, _ language: SpokenLanguage) -> [String] { [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } }
     private func withEmojis(_ text: String, _ language: SpokenLanguage) -> String {
         guard settings.writesEmojis else { return text }
-        let spoken = [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } + Translation.ownLanguages
-        return SpokenEmoji.apply(to: text, languages: spoken, keep: settings.dictionary)
+        return SpokenEmoji.apply(to: text, languages: spoken(text, language) + Translation.ownLanguages, keep: settings.dictionary)
     }
     var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
     private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String { Fit.withoutStop(await withLines(text, language), names: ownWords) }
     private func withLines(_ text: String, _ language: SpokenLanguage) async -> String {
         let text = withEmojis(text, language)
-        guard settings.formatting, !text.isEmpty else { return text }
+        guard settings.formatting || settings.makesLists, !text.isEmpty else { return text }
         let place = Inserter.place(), started = Date()
-        let formatted = await TextLayout.format(text, for: place)
+        let formatted = await TextLayout.format(text, for: place, paragraphs: settings.formatting, lists: settings.makesLists, languages: settings.makesLists ? spoken(text, language) + settings.spoken.map(\.rawValue) + Translation.ownLanguages : [])
+        if settings.makesLists, TextLayout.hasList(formatted), !TextLayout.hasList(text) { practiced.insert(.lists) }
         log.info("layout: \(String(describing: place), privacy: .public), \(Int(Date().timeIntervalSince(started) * 1000)) ms")
         return Inserter.place() == place ? formatted : text  // moved elsewhere meanwhile, maybe to a terminal
     }

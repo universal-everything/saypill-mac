@@ -1,3 +1,10 @@
+## 2.3.5
+- **Lists while you talk:** say “my list is milk, eggs, bread” and you get bullets. Count “first, second, third” and you get numbers. You can also say “as a list” at the end.
+- It works in all 37 languages you can dictate in. The setup and the settings under Dictation show how, with a small film.
+
+## 2.3.3
+- **As many languages to translate into as you like**, not just three. The pill shows the ones you used last, and yours come first in its menu.
+
 ## 2.3.1
 - **Read Screen:** the dot at the start is smaller and flies to the first word. When you skip with the arrow keys, the line becomes the dot and leaps to the new place.
 

@@ -23,6 +23,30 @@ import Testing
         #expect(await email("Hi Anna, are you coming?", .text) == "Hi Anna, are you coming?")
         #expect(await email("Hi Anna, it is done. Best regards, Tom", .text) == "Hi Anna,\n\nIt is done.\n\nBest regards,\nTom")
     }
+    @Test func listsBetweenParagraphs() async {
+        let said = "Hi Anna, for tomorrow we need bullet point milk, bullet point eggs, bullet point bread. See you tomorrow. Best regards, Tom"
+        #expect(await email(said) == "Hi Anna,\n\nFor tomorrow we need:\n• Milk\n• Eggs\n• Bread\n\nSee you tomorrow.\n\nBest regards,\nTom")
+        #expect(await email("Hi Anna, we need number one milk, number two eggs.", .text) == "Hi Anna, we need:\n1. Milk\n2. Eggs")
+        #expect(await email("This is the plan. New paragraph. Bullet point milk, bullet point eggs. New paragraph. See you.") == "This is the plan.\n\n• Milk\n• Eggs\n\nSee you.")
+        #expect(await email(said, .plain) == said)
+        #expect(await TextLayout.format("We need bullet point milk, bullet point eggs.", for: .text, lists: false) { _ in nil } == "We need bullet point milk, bullet point eggs.")
+        #expect(await TextLayout.format("We need bullet point milk. Bullet point eggs. Bye.", for: .text, paragraphs: false) { _ in nil } == "We need:\n• Milk\n• Eggs\n\nBye.")
+    }
+    @Test func aListStartsInItsOwnLine() {
+        let list = "• Milk\n• Eggs", numbers = "1. Milk\n2. Eggs"
+        #expect(Fit.apply(list, before: "We need:", after: "") == "\n" + list); #expect(Fit.apply(numbers, before: "We need: ", after: "") == "\n" + numbers)
+        #expect(Fit.apply(list, before: "We need:\n", after: "") == list); #expect(Fit.apply(list, before: "", after: "") == list)
+        #expect(!Fit.apply("1. Mai", before: "Wir fahren am ", after: "").contains("\n"))
+    }
+    @Test func translatedListsStayLists() async throws {
+        struct Loud: Translator {
+            func targets() async -> Set<String> { ["de"] }
+            func state(from: String, to: String) async -> LanguageState { .ready }
+            func translate(_ text: String, from: String, to: String) async throws -> String { "<\(text)>" }
+        }
+        #expect(try await ChatLanguage.translate("We need:\n1. Milk\n2. Eggs", from: "en", to: "de", with: Loud(), all: true) == "<We need:>\n1. <Milk>\n2. <Eggs>")
+        #expect(try await ChatLanguage.translate("• Milk", from: "en", to: "de", with: Loud(), all: true) == "• <Milk>")
+    }
     @Test func terminalsAndSingleLinesNeverGetABreak() async {
         let long = Array(repeating: "Hi Anna, this is a sentence.", count: 12).joined(separator: " ") + " New paragraph. Best regards, Tom"
         #expect(await email(long, breaks: [2, 5], .plain) == long)

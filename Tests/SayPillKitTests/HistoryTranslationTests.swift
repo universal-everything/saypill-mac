@@ -64,6 +64,16 @@ import Testing
         await d.fake.set("hu", .big); await d.controller.languages.refresh(target: nil)
         let big = d.controller.later.choices(for: d.first); #expect(big.big == ["hu"] && !big.first.contains("hu") && !big.others.contains("hu"))
     }
+    @Test func asManyLanguagesAsSomeoneLikes() {
+        let mine = ["it", "nl", "pl", "sv", "fi", "da"], known = ["da", "de", "en", "es", "fi", "fr", "it", "nl", "pl", "sv", "tr"]
+        let all = HistoryTranslation.Choices(recent: ["tr"], usual: mine + ["de"], mine: mine, writable: known, needsBig: ["fi"], without: ["de"])
+        #expect(all.first == ["tr", "it", "nl", "pl", "sv", "da"] && all.others == ["en", "es", "fr"] && all.big == ["fi"])
+        // The pill: three in the row, the rest of the own ones first in its menu.
+        let row = Output(recent: ["tr"], usual: mine, available: Set(known).subtracting(["fi"])); #expect(row.choices == [nil, "tr", "it", "nl"])
+        let menu = DictationController.parts(known, mine: mine, needsBig: ["fi"])
+        #expect(menu.mine == ["da", "it", "nl", "pl", "sv"] && menu.others == ["de", "en", "es", "fr", "tr"] && menu.big == ["fi"])
+        let none = DictationController.parts(known, mine: [], needsBig: []); #expect(none.mine.isEmpty && none.others == known && none.big.isEmpty)
+    }
     @Test func waitsForWhatIsMissing() async {
         let d = await Desk([Self.entry()]); defer { d.end() }
         await d.fake.set("es", .missing); d.controller.later.translate(d.first, into: "es"); await d.wait { d.step() != .working }
