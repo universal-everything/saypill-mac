@@ -78,7 +78,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Hold inne `%@`, trykk på `⇥ Tab` til du har den, og slipp";
 "Just an emoji" = "Bare en emoji";
 "Lists" = "Lister";
-"Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "Si «listen min er» og det som står på den. Vil du ha tall, teller du «for det første, for det andre, for det tredje».";
+"Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "Si «listen min er» og det som står på den. Vil du ha nummer, teller du «for det første, for det andre, for det tredje».";
 "Say “my list is” and what’s on it" = "Si «listen min er» og det som står på den";
 "My list is milk, cheese and bread." = "Listen min er melk, ost og brød.";
 "My list is:\n• Milk\n• Cheese\n• Bread" = "Listen min er:\n• Melk\n• Ost\n• Brød";
@@ -153,8 +153,8 @@
 "Lets SayPill notice the dictation key and paste your text into any app." = "Lar SayPill merke dikteringstasten og lime inn teksten din i alle apper.";
 "Lets SayPill notice when you press `%@`." = "Lar SayPill merke når du trykker på `%@`.";
 "Lets SayPill put your words where your cursor is." = "Lar SayPill sette inn ordene dine der markøren er.";
-"Lets SayPill see the messages. It looks only once, when you start to dictate. The picture is never saved or sent." = "Lar SayPill se meldingene. Den ser bare én gang, når du begynner å diktere. Bildet blir aldri lagret eller sendt.";
-"Lets SayPill see the text under your mouse. It looks only while it reads to you. The pictures are never saved or sent." = "Lar SayPill se teksten under musen. Den ser bare mens den leser for deg. Bildene blir aldri lagret eller sendt.";
+"Lets SayPill see the messages. It looks only once, when you start to dictate. The picture is never saved or sent." = "Lar SayPill se meldingene. Den ser på dem bare én gang, når du begynner å diktere. Bildet blir aldri lagret eller sendt.";
+"Lets SayPill see the text under your mouse. It looks only while it reads to you. The pictures are never saved or sent." = "Lar SayPill se teksten under musen. Det skjer bare mens den leser for deg. Bildene blir aldri lagret eller sendt.";
 "Licence: %@" = "Lisens: %@";
 "Listen" = "Lytt";
 "Listen in your language" = "Lytt på et annet språk";
@@ -237,7 +237,7 @@
 "SayPill keeps running when you close this window." = "SayPill kjører videre når du lukker dette vinduet.";
 "SayPill keeps the sound only until it has turned it into text. Then it’s gone." = "SayPill beholder lyden bare til den er gjort om til tekst. Så er den borte.";
 "SayPill notices when you press the dictation key. While you dictate, it also notices other keys, so that you can cancel with `Esc`. It never saves what you type." = "SayPill merker når du trykker på dikteringstasten. Mens du dikterer, merker den også andre taster, slik at du kan avbryte med `Esc`. Den lagrer aldri det du skriver.";
-"SayPill now works without it. It’s only still needed for a few apps, like Spark, and to scroll by itself when it reads to you. If you don’t need that, you can remove it." = "SayPill fungerer nå uten. Tilgangen trengs bare fortsatt for noen få apper, som Spark, og for å rulle av seg selv når den leser for deg. Hvis du ikke trenger det, kan du fjerne den.";
+"SayPill now works without it. It’s only still needed for a few apps, like Spark, and to scroll by itself when it reads to you. If you don’t need that, you can remove it." = "SayPill fungerer nå uten. Tilgangen trengs fortsatt bare for noen få apper, som Spark, og for å rulle av seg selv når den leser for deg. Hvis du ikke trenger det, kan du fjerne den.";
 "SayPill reads texts in other languages to you in the language you choose. The translation happens on this Mac." = "SayPill leser tekster på andre språk for deg på språket du velger. Oversettingen skjer på denne Macen.";
 "SayPill reads the text on your screen aloud, in any app." = "SayPill leser opp tekster på skjermen din, i alle apper.";
 "SayPill restarts when you change this." = "SayPill starter på nytt når du endrer dette.";
@@ -333,7 +333,7 @@
 "Translation" = "Oversetting";
 "Travel & places" = "Reise og steder";
 "Try Again" = "Prøv igjen";
-"Try it" = "Prøv det";
+"Try it" = "Prøv selv";
 "Turn Off" = "Slå av";
 "Turn off: %@" = "Slå av: %@";
 "Turn translation on or off" = "Slå oversetting på eller av";
@@ -345,7 +345,7 @@
 "Use" = "Bruk";
 "Use my words" = "Bruk mine ord";
 "Version %@" = "Versjon %@";
-"Very fast" = "Veldig raskt";
+"Very fast" = "Veldig rask";
 "Voice" = "Stemme";
 "Voices" = "Stemmer";
 "Welcome to SayPill" = "Velkommen til SayPill";
@@ -392,7 +392,7 @@
 "Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Særlig i hverdagsspråk. Bruker rundt 2,3 GB minne mens den oversetter.";
 "Add a language" = "Legg til et språk";
 "Language Models" = "Språkmodeller";
-"By using them, you accept the [rules for their use](voices:rules)." = "Når du bruker dem, godtar du [reglene for bruken](voices:rules).";
+"By using them, you accept the [rules for their use](voices:rules)." = "Når du bruker dem, godtar du [bruksreglene](voices:rules).";
 "Choose…" = "Velg…";
 "Comes from Apple. Uses little memory." = "Kommer fra Apple. Bruker lite minne.";
 "Download %@" = "Last ned %@";
@@ -409,7 +409,7 @@
 "I only speak %@" = "Jeg snakker bare ett språk: %@";
 "Keys while it reads" = "Taster under opplesing";
 "Languages" = "Språk";
-"Lets SayPill see the text under your mouse, or the messages in a chat. It looks only when you use it. The pictures are never saved or sent." = "Lar SayPill se teksten under musen eller meldingene i en chat. Den ser bare når du bruker det. Bildene blir aldri lagret eller sendt.";
+"Lets SayPill see the text under your mouse, or the messages in a chat. It looks only when you use it. The pictures are never saved or sent." = "Lar SayPill se teksten under musen eller meldingene i en chat. Det skjer bare når du bruker det. Bildene blir aldri lagret eller sendt.";
 "Listen to foreign texts in your language" = "Hør fremmedspråklige tekster på et språk du velger";
 "Loading %@" = "Laster ned %@";
 "Loading more languages" = "Laster ned flere språk";
