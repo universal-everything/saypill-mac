@@ -65,7 +65,8 @@ enum SpokenLists {
             let count = (1...10).map { "(?<n\($0)>\(w.numbers[$0 - 1])|\($0))" }.joined(separator: "|")
             number = Rewriting.regex("(?<![\\p{L}\\p{M}\\p{N}-])(?:(?:\(w.and))\(gap))?(?:\(w.number))\\s+(?:\(count))(?![\\p{L}\\p{M}\\p{N}])[.,:;،]?(?:\\s+|$)")
             let order = (1...10).map { "(?<n\($0)>\(w.ordinals[$0 - 1]))" }.joined(separator: "|")
-            ordinal = Rewriting.regex(start + "(?:(?:\(w.and))\(gap))?(?:\(order)|(?<last>\(w.last)))(?![\\p{L}\\p{M}\\p{N}-])(?!\\s+(?:\(w.noItem))(?![\\p{L}\\p{M}]))[,:،]?\\s+(?=\\S)")
+            // Where it starts is checked afterwards: looking back at every letter takes long.
+            ordinal = Rewriting.regex("(?<!\\S)(?:(?:\(w.and))\(gap))?(?:\(order)|(?<last>\(w.last)))(?![\\p{L}\\p{M}\\p{N}-])(?!\\s+(?:\(w.noItem))(?![\\p{L}\\p{M}]))[,:،]?\\s+(?=\\S)")
             end = SpokenLists.end(w)
         }
 
@@ -81,7 +82,7 @@ enum SpokenLists {
             // "We need number one milk": the first one can come right after a word, the others need a mark.
             let numbers = number.matches(in: text, range: whole(text)).filter { !isTalkedAbout($0.range, text) }.map { Mark(range: $0.range, number: count($0)) }
             if let marks = inOrder(numbers), marks.count > 1, marks.dropFirst().allSatisfy({ isStart($0.range, text) }), let list = list(text, marks, isNumbered: true), !list.items.contains(where: isNoItem) { return list }
-            let ordinals = ordinal.matches(in: text, range: whole(text)).map { Mark(range: $0.range, number: count($0)) }
+            let ordinals = ordinal.matches(in: text, range: whole(text)).filter { isStart($0.range, text) || before($0.range, text).reversed().prefix { $0.isWhitespace }.contains { $0.isNewline } }.map { Mark(range: $0.range, number: count($0)) }
             guard let marks = inOrder(ordinals), marks.count > 2, let list = list(text, marks, isNumbered: true), list.items.allSatisfy({ sentences($0).count < 3 }) else { return nil }
             return list
         }
@@ -95,14 +96,16 @@ enum SpokenLists {
             }
             return out
         }
+        /// Only what is right before it: copying everything for every match takes long in very long texts.
+        private func before(_ range: NSRange, _ text: String) -> String { let from = max(0, range.location - 100); return (text as NSString).substring(with: NSRange(location: from, length: range.location - from)) }
         private func isTalkedAbout(_ range: NSRange, _ text: String) -> Bool {
-            let before = (text as NSString).substring(to: range.location)
+            let before = before(range, text)
             guard let last = before.last(where: { !$0.isWhitespace }), last.isLetter || last.isNumber else { return false }
             let word = before.split { !$0.isLetter && !$0.isNumber && $0 != "'" && $0 != "’" }.last ?? ""
             return word.contains(where: \.isNumber) || word.range(of: "^(?:\(about))$", options: [.regularExpression, .caseInsensitive]) != nil
         }
         private func isStart(_ range: NSRange, _ text: String) -> Bool {
-            (text as NSString).substring(to: range.location).last { !$0.isWhitespace }.map { ".,:;!?…،؛؟।".contains($0) } ?? true
+            before(range, text).last { !$0.isWhitespace }.map { ".,:;!?…،؛؟।".contains($0) } ?? true
         }
         func isNoItem(_ item: String) -> Bool { item.range(of: "^(?:\(words.noItem))(?![\\p{L}])", options: [.regularExpression, .caseInsensitive]) != nil }
 

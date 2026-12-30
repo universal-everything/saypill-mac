@@ -105,6 +105,8 @@ enum Fit {
     private static let smallGerman: Set<String> = ["ich", "du", "er", "sie", "es", "wir", "ihr", "man", "der", "die", "das", "den", "dem", "ein", "eine", "einen", "und", "oder", "aber", "weil", "dass", "wenn", "ob", "nicht", "auch", "noch", "schon", "sehr", "heute", "morgen", "gestern", "bald", "später", "dann", "danach", "hier", "dort", "mit", "von", "für", "auf", "in", "im", "am", "an", "bei", "beim", "zu", "zum", "zur", "nach", "vor", "aus", "um", "über", "unter", "ohne", "ist", "sind", "war", "hat", "haben", "habe", "kann", "können", "muss", "will", "möchte", "bitte", "danke", "ja", "nein", "vielleicht", "leider", "gerne", "mein", "dein", "sein", "unser", "wie", "was", "wer", "wo", "wann", "warum", "so", "nur", "wieder", "gut", "schnell", "gegen", "bis", "ab"]
 
     enum Kind: Sendable { case noun, verb, adjective, other, none }
+    /// On a new Mac, the Turkish dictionary can be in the list before it's there. While it loads, it knows some words and not others.
+    static func isTurkishHere(_ isRight: (String) -> Bool) -> Bool { ["bir", "ve", "iyi", "için", "çok", "değil", "ışık", "güzel"].allSatisfy(isRight) }
     /// What Apple's dictionaries know. Replaced in tests.
     struct Words: Sendable {
         /// Nil without a dictionary for the language.
@@ -119,8 +121,7 @@ enum Fit {
             let all = NSSpellChecker.shared.availableLanguages
             guard let id = all.first(where: { $0 == language }) ?? all.first(where: { $0.hasPrefix(language + "_") }) else { return nil }
             func isRight(_ word: String) -> Bool { NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: id, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound }
-            // On a new Mac, the Turkish dictionary can be in the list before it's there. Then not even "one" is a word.
-            return language == "tr" && !isRight("bir") ? nil : isRight(word)
+            return language == "tr" && !isTurkishHere(isRight) ? nil : isRight(word)
         }, kind: { sentence, offset, language in
             switch tag(sentence, offset, .lexicalClass, language) { case .noun?: .noun; case .verb?: .verb; case .adjective?: .adjective; case nil, .otherWord?: .none; default: .other }
         }, isName: { sentence, offset, language in

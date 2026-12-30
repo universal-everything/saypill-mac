@@ -22,7 +22,7 @@ enum AnnouncedLists {
             cue = Rewriting.regex("(?<!\(letter))(?:(?<points>\(w.points))|(?<list>\(w.list)))(?!\(letter))")
             last = Rewriting.regex("(?<comma>[,،])?\\s+(?:\(w.asList))(?=\\s*(?:[.!,;:?،؛؟।]|$|\\n))")
         }
-        private func has(_ words: Set<String>, _ word: String) -> Bool { words.contains(word.lowercased().replacingOccurrences(of: "\u{307}", with: "")) }
+        private func has(_ words: Set<String>, _ word: String) -> Bool { let small = word.lowercased(); return words.contains(small.unicodeScalars.contains("\u{307}") ? small.replacingOccurrences(of: "\u{307}", with: "") : small) }
 
         func first(_ text: String) -> SpokenLists.List? {
             let source = text as NSString, whole = NSRange(location: 0, length: source.length)
@@ -76,7 +76,7 @@ enum AnnouncedLists {
         }
         private func clauseStart(_ text: NSString, _ end: Int) -> Int {
             var i = end
-            while i > 0, let c = Unicode.Scalar(text.character(at: i - 1)), !".,:;!?…،؛؟।\n".unicodeScalars.contains(c), end - i < 120 { i -= 1 }
+            while i > 0, !AnnouncedLists.isMark(text.character(at: i - 1)), end - i < 120 { i -= 1 }
             while i < end, text.character(at: i) == 32 { i += 1 }
             return i
         }
@@ -86,7 +86,7 @@ enum AnnouncedLists {
             while i > 0 {
                 guard end - i < 3_000 else { return nil }
                 let c = text.character(at: i - 1)
-                if c == 10 || i < end && [46, 33, 63, 0x2026, 0x61F, 0x964].contains(c) && [32, 10, 0xA0].contains(text.character(at: i)) { return i }
+                if c == 10 || i < end && AnnouncedLists.endsSentence(c) && AnnouncedLists.isSpace(text.character(at: i)) { return i }
                 i -= 1
             }
             return 0
@@ -160,5 +160,13 @@ enum AnnouncedLists {
             return items.map { $0.replacingOccurrences(of: and, with: "", options: options).trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         }
     }
-    fileprivate static func words(_ text: String) -> [String] { text.split { !$0.isLetter && !$0.isNumber && !"'’".contains($0) }.map { $0.replacingOccurrences(of: "’", with: "'") } }
+    /// Quick, because they look at every letter of texts that can be hours long.
+    private static func isMark(_ c: unichar) -> Bool { switch c { case 10, 33, 44, 46, 58, 59, 63, 0x2026, 0x60C, 0x61B, 0x61F, 0x964: true; default: false } }
+    private static func endsSentence(_ c: unichar) -> Bool { switch c { case 33, 46, 63, 0x2026, 0x61F, 0x964: true; default: false } }
+    private static func isSpace(_ c: unichar) -> Bool { c == 32 || c == 10 || c == 0xA0 }
+    private static func isInWord(_ c: Character) -> Bool {
+        if let a = c.asciiValue { switch a { case 39, 48...57, 65...90, 97...122: return true; default: return false } }
+        return c.isLetter || c.isNumber || c == "’"
+    }
+    fileprivate static func words(_ text: String) -> [String] { text.split { !isInWord($0) }.map { $0.utf8.contains(0xE2) ? $0.replacingOccurrences(of: "’", with: "'") : String($0) } }
 }

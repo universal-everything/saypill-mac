@@ -105,10 +105,12 @@ import Testing
     @Test func marks() {
         #expect(SpokenLists.split("12. Milk") == ("12. ", "Milk")); #expect(SpokenLists.split("• Milk") == ("• ", "Milk")); #expect(SpokenLists.split("2.5 liters") == ("", "2.5 liters"))
     }
+    /// The time this thread computes, without the waiting for other tests on a busy Mac.
+    private func seconds() -> Double { Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)) / 1e9 }
     @Test func veryLongTextStaysQuick() {
-        let long = Array(repeating: "This is the first thing I said, and a second one, and number two of them is on page 3.", count: 2_500).joined(separator: " "), started = Date()
-        #expect(SpokenLists.find(in: long) == nil); #expect(Date().timeIntervalSince(started) < 1.5)
-        let lists = Array(repeating: "I lost my list, and the list is on the table as a list, next to the bullet points in my room.", count: 2_300).joined(separator: " "), again = Date()
-        _ = SpokenLists.find(in: lists); let took = Date().timeIntervalSince(again); #expect(took < 1.5)
+        let long = Array(repeating: "This is the first thing I said, and a second one, and number two of them is on page 3.", count: 2_500).joined(separator: " "), started = seconds()
+        #expect(SpokenLists.find(in: long) == nil); #expect(seconds() - started < 1.5)
+        let lists = Array(repeating: "I lost my list, and the list is on the table as a list, next to the bullet points in my room.", count: 2_300).joined(separator: " "), again = seconds()
+        _ = SpokenLists.find(in: lists); let took = seconds() - again; #expect(took < 1.5)
     }
 }
