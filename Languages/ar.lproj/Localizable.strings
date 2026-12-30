@@ -427,7 +427,7 @@
 "Rarely needed" = "نادرًا ما تحتاج إليها";
 "Read aloud" = "القراءة بصوت عالٍ";
 "Say an emoji" = "قل اسم إيموجي";
-"SayPill also reads to you" = "SayPill يقرأ لك أيضًا";
+"SayPill also reads to you" = "‏SayPill يقرأ لك أيضًا";
 "SayPill can’t write these down yet" = "لا يستطيع SayPill كتابة هذه اللغات بعد";
 "SayPill chooses the speech model that fits your languages. You can also do that yourself." = "يختار SayPill نموذج الكلام المناسب للغاتك. ويمكنك أيضًا اختياره بنفسك.";
 "SayPill downloads what it needs for them, just once. After that, it works without the internet." = "ينزّل SayPill ما يحتاج إليه لهذه اللغات، مرة واحدة فقط. بعد ذلك، يعمل دون إنترنت.";
