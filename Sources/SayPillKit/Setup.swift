@@ -171,7 +171,9 @@ public struct SetupView: View {
         case .microphone:
             Waveform(meter: setup.meter).scaleEffect(3).frame(width: 440, height: 124).background(Capsule().fill(.black.opacity(0.92)).shadow(color: LanguageTag.color.opacity(setup.heard ? 0.6 : 0.25), radius: 28, y: 10))
                 .padding(.top, 14).frame(maxWidth: .infinity).frame(height: 300).background(StageBackground())
-        case .practice: Film(clips: Clip.dictation, clip: clips(Clip.dictation), talkKey: settings.trigger.label)
+        case .practice:  // a bit smaller, so that a whole list fits into the box below
+            Film(clips: Clip.dictation, clip: clips(Clip.dictation), talkKey: settings.trigger.label, isClear: true)
+                .scaleEffect(0.83).frame(width: Self.size.width, height: FilmScene.size.height * 0.83).background(StageBackground())
         case .translation: Film(clips: Clip.translation, clip: clips(Clip.translation), talkKey: settings.trigger.label)
         case .reading: Film(clips: Clip.reading(translates: translates), clip: clips(Clip.reading(translates: translates)), talkKey: settings.trigger.label, readKey: settings.readWith.label)
         case .ready: ReadyStage()
@@ -286,7 +288,7 @@ public struct SetupView: View {
                 VStack(alignment: .leading, spacing: 10) { LanguageChips(controller: controller, kind: .speak); OnlyThisLanguage(controller: controller).toggleStyle(.switch) }.padding(.leading, 52)
             })
             if translates {
-                SetupCard(icon: "character.bubble.fill", title: Text("Which languages do you want to translate into?"), why: "Up to three, or none. You can always choose another one later.", state: .later, control: { EmptyView() }, more: {
+                SetupCard(icon: "character.bubble.fill", title: Text("Which languages do you want to translate into?"), why: "As many as you like, or none. You can always choose another one later.", state: .later, control: { EmptyView() }, more: {
                     VStack(alignment: .leading, spacing: 10) { LanguageChips(controller: controller, kind: .write); BigDownload(controller: controller) }.padding(.leading, 52)
                 })
             }
@@ -341,7 +343,7 @@ public struct SetupView: View {
             cards(Clip.dictation).padding(.horizontal, -24)
             if !controller.isHere(settings.model), controller.downloads[settings.model.id] == nil { MissingModel(controller: controller) }
             if controller.fnClashes { FnHint(controller: controller) }
-            PracticeBox(controller: controller, hint: "Hold `\(settings.trigger.label)` and say something", height: 120, isFirst: true)
+            PracticeBox(controller: controller, hint: "Hold `\(settings.trigger.label)` and say something", height: 120, least: 44, isFirst: true)
             MainKeyMenu(settings: settings)
         }.padding(.horizontal, 24)
     }

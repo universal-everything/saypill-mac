@@ -25,8 +25,6 @@ struct LanguageChips: View {
     @ObservedObject var settings: Settings
     @ObservedObject var languages: Languages
     let kind: Kind
-    /// More would only make the row in the pill long.
-    static let mostToWrite = 3
     init(controller: DictationController, kind: Kind) { self.controller = controller; settings = controller.settings; languages = controller.languages; self.kind = kind }
 
     private var chosen: [String] { kind == .speak ? settings.spoken.map(\.rawValue) : settings.writesIn }
@@ -36,7 +34,7 @@ struct LanguageChips: View {
     var body: some View {
         Flow {
             ForEach(chosen, id: \.self, content: chip)
-            if kind == .speak || chosen.count < Self.mostToWrite { add }
+            add
         }.task { await languages.refresh(target: settings.translateTo) }
     }
     private func chip(_ language: String) -> some View {
@@ -126,29 +124,35 @@ struct ClipCards: View {
     init(controller: DictationController, clips: [Clip], clip: Binding<Clip>) { self.controller = controller; settings = controller.settings; self.clips = clips; _clip = clip }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            ForEach(clips) { one in
-                let on = clip == one, done = one.style.map(controller.practiced.contains)
-                Button { clip = one } label: {
-                    HStack(alignment: .top, spacing: 8) {
-                        if let done { Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? .green : .secondary).font(.title3) }
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(name(one)).font(.system(size: 13, weight: .semibold))
-                            keyText(how(one), size: 11.5).font(.system(size: 11.5)).foregroundStyle(.secondary)
-                        }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                    }.padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? LanguageTag.color.opacity(0.12) : .primary.opacity(0.05)))
-                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? LanguageTag.color : .primary.opacity(0.2), lineWidth: on ? 1.5 : 1)).contentShape(Rectangle())
-                }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityValue(done.map { $0 ? Text("Done") : Text("Not done yet") } ?? Text(verbatim: "")).accessibilityHint("Shows how it works")
+        // Four in a row would be too narrow for long words.
+        let perRow = clips.count > 3 ? 2 : clips.count
+        VStack(spacing: 8) {
+            ForEach(Array(stride(from: 0, to: clips.count, by: perRow)), id: \.self) { from in
+                HStack(alignment: .top, spacing: clips.count > 3 ? 8 : 10) { ForEach(clips[from..<min(from + perRow, clips.count)]) { card($0) } }.fixedSize(horizontal: false, vertical: true)
             }
-        }.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+    private func card(_ one: Clip) -> some View {
+        let on = clip == one, done = one.style.map(controller.practiced.contains)
+        return Button { clip = one } label: {
+            HStack(alignment: .top, spacing: 8) {
+                if let done { Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? .green : .secondary).font(.title3) }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(name(one)).font(.system(size: 13, weight: .semibold))
+                    keyText(how(one), size: 11.5).font(.system(size: 11.5)).foregroundStyle(.secondary)
+                }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }.padding(.horizontal, 12).padding(.vertical, clips.count > 3 ? 9 : 12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? LanguageTag.color.opacity(0.12) : .primary.opacity(0.05)))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? LanguageTag.color : .primary.opacity(0.2), lineWidth: on ? 1.5 : 1)).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityValue(done.map { $0 ? Text("Done") : Text("Not done yet") } ?? Text(verbatim: "")).accessibilityHint("Shows how it works")
     }
     private func name(_ clip: Clip) -> LocalizedStringResource {
         switch clip {
         case .hold: "Short messages"
         case .handsFree: "Hands-free"
         case .emojis: "Just an emoji"
+        case .lists: "Lists"
         case .translate: "Answer in any language"
         case .shift: "Turn translation on or off"
         case .pick: "Choose another language"
@@ -161,6 +165,7 @@ struct ClipCards: View {
         case .hold: "Hold `\(settings.trigger.label)`, talk, then let go"
         case .handsFree: "Tap `\(settings.trigger.label)` twice, talk, then tap once to stop"
         case .emojis: settings.trigger.opensWithTab ? "Hold `\(settings.trigger.label)`, tap `⇥ Tab` until you have it, then let go" : "Tap `\(settings.trigger.label)` three times, choose one, then press `↩ Return`"
+        case .lists: settings.makesLists ? "Say “my list is” and what’s on it. For numbers, count “first, second, third”." : "First turn on “\(String(localized: "Make lists for me"))”"
         case .translate: settings.recognizesChat ? "Turns on by itself in chats in other languages" : "First turn on “\(String(localized: "Recognize the language of the chat"))”"
         case .shift: "Tap `⇧ Shift` while you talk"
         case .pick: "Tap `⇧ Shift`, then press `⇥ Tab`, `←` or `→`"
@@ -176,12 +181,14 @@ struct PracticeBox: View {
     @ObservedObject var settings: Settings
     let hint: LocalizedStringResource
     var height: CGFloat = 104, isFirst = false
+    /// Smaller than `height` where the page is full.
+    var least: CGFloat?
     /// The cursor is in it, or not any more.
     var onFocus: (Bool) -> Void = { _ in }
     @State private var text = ""
     @FocusState private var typing: Bool
-    init(controller: DictationController, hint: LocalizedStringResource, height: CGFloat = 104, isFirst: Bool = false, onFocus: @escaping (Bool) -> Void = { _ in }) {
-        self.controller = controller; settings = controller.settings; self.hint = hint; self.height = height; self.isFirst = isFirst; self.onFocus = onFocus
+    init(controller: DictationController, hint: LocalizedStringResource, height: CGFloat = 104, least: CGFloat? = nil, isFirst: Bool = false, onFocus: @escaping (Bool) -> Void = { _ in }) {
+        self.controller = controller; settings = controller.settings; self.hint = hint; self.height = height; self.least = least; self.isFirst = isFirst; self.onFocus = onFocus
     }
     var body: some View {
         let progress = controller.isHere(settings.model) ? nil : controller.downloads[settings.model.id]
@@ -194,7 +201,7 @@ struct PracticeBox: View {
                 }
             }
             .background(RoundedRectangle(cornerRadius: 12).fill(Color(nsColor: .textBackgroundColor))).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(typing ? LanguageTag.color : .secondary.opacity(0.3), lineWidth: typing ? 1.5 : 1))
-            .frame(height: height).accessibilityLabel("Practice text")
+            .frame(minHeight: least ?? height, maxHeight: height).accessibilityLabel("Practice text")
             .onAppear { if isFirst { typing = true } }
             .onChange(of: typing) { _, now in onFocus(now) }.onDisappear { onFocus(false) }
     }

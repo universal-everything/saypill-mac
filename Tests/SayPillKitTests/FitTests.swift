@@ -23,6 +23,11 @@ import Testing
             #expect(Fit.apply("Işık yok.", before: "Burada ", after: "", language: "tr", words: words) == "ışık yok.")
         }
     }
+    /// On GitHub, a new Mac knew "bir" already, but not "iyi" yet.
+    @Test func turkishDictionaryStillLoads() {
+        #expect(!Fit.isTurkishHere { $0 == "bir" } && !Fit.isTurkishHere { $0 != "iyi" } && !Fit.isTurkishHere { _ in false } && Fit.isTurkishHere { _ in true })
+        print("Turkish dictionary complete on this Mac: \(Fit.Words.system.knows("kitap", "tr").map(String.init) ?? "not yet")")
+    }
     /// Arabic has its own comma, semicolon and question mark.
     @Test(arguments: [("مساء الجمعة.", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة؟", "هل نلتقي ", "؟", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "، ثم نأكل.", "", "مساء الجمعة"), ("مساء الجمعة.", "نلتقي ", "؛ ثم نأكل.", "", "مساء الجمعة"),
                       ("مساء الجمعة.", "شكرًا، ", "", "غدًا", "مساء الجمعة"), ("هل أنت هنا؟", "", "", "", "هل أنت هنا؟"), ("هل نلتقي؟ مساء الجمعة.", "شكرًا، ", "", "غدًا", "هل نلتقي؟ مساء الجمعة."), ("مساء الجمعة؟", "نلتقي ", "", "غدًا؟", "مساء الجمعة؟")])

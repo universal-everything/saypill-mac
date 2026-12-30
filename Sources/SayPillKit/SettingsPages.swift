@@ -17,7 +17,7 @@ struct LanguagesPage: View {
             Section {
                 LanguageChips(controller: controller, kind: .write)
                 BigDownload(controller: controller)
-            } header: { Text("Which languages do you want to translate into?") } footer: { note("Up to three. They come first when you choose a language in the pill. All others stay one click away.") }
+            } header: { Text("Which languages do you want to translate into?") } footer: { note("They come first when you choose a language in the pill. All others stay one click away.") }
         }
         Section { works; Loading(controller: controller) } header: { Text("What works in your languages") }
         Section { LabeledContent { Button(SettingsView.Page.models.label + "…") { open(.models) } } label: { Text("SayPill chooses the speech model that fits your languages. You can also do that yourself.") } }
@@ -137,6 +137,10 @@ struct DictationPage: View {
             Toggle(isOn: $settings.formatting) {
                 Text("Add paragraphs for me")
                 Text("Splits longer dictations into short paragraphs. Your words stay the same. In English and German, greetings and sign-offs also get their own lines, and you can say “new paragraph” or “new line”.")
+            }
+            Toggle(isOn: $settings.makesLists) {
+                Text("Make lists for me")
+                Text("Count “first, second, third”, or say “my list is” before the items or “as a list” after them.")
             }
             Toggle(isOn: $settings.shortNumbers) {
                 Text("Shorten round numbers")

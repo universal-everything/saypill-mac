@@ -36,12 +36,13 @@ private let log = Logger(subsystem: "io.universaleverything.saypill", category: 
     private unowned let controller: DictationController
     init(controller: DictationController) { self.controller = controller }
 
-    /// The languages in the menu: the ones used last, then all of them. `big` needs a download first.
+    /// The languages in the menu: the ones used last and those the person has chosen, then all of them. `big` needs a download first.
     struct Choices: Equatable {
         var first: [String] = [], others: [String] = [], big: [String] = []
-        init(recent: [String], usual: [String], writable: [String], needsBig: Set<String>, without: Set<String>) {
+        init(recent: [String], usual: [String], mine: [String] = [], writable: [String], needsBig: Set<String>, without: Set<String>) {
             let free = writable.filter { !without.contains($0) }, now = free.filter { !needsBig.contains($0) }
-            first = Array(Output.unique((recent + usual).map(Translation.base)).filter(now.contains).prefix(Output.most))
+            let last = Output.unique((recent + usual).map(Translation.base)).filter(now.contains).prefix(Output.most)
+            first = Output.unique(last + mine.filter(now.contains))
             others = now.filter { !first.contains($0) }
             big = free.filter(needsBig.contains)
         }
@@ -49,7 +50,7 @@ private let log = Logger(subsystem: "io.universaleverything.saypill", category: 
     func choices(for entry: HistoryEntry) -> Choices {
         let languages = controller.languages, from = Translation.base(source(of: entry))
         // If the dictation itself is in such a language, all of them need the download. SayPill says so afterwards.
-        return Choices(recent: controller.settings.recentLanguages, usual: controller.usualLanguages, writable: languages.writable,
+        return Choices(recent: controller.settings.recentLanguages, usual: controller.usualLanguages, mine: controller.settings.writesIn, writable: languages.writable,
                        needsBig: languages.needsBig.contains(from) ? [] : languages.needsBig, without: Set([from, entry.written].compactMap { $0 }))
     }
     private func source(of entry: HistoryEntry) -> String { ChatLanguage.spoken(entry.own, chosen: .auto) ?? controller.home() ?? "en" }

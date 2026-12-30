@@ -2,20 +2,20 @@ import SwiftUI
 
 /// One way to use SayPill, shown in a few seconds.
 enum Clip: String, CaseIterable, Identifiable {
-    case hold, handsFree, emojis, translate, shift, pick, read, readTranslated
+    case hold, handsFree, emojis, lists, translate, shift, pick, read, readTranslated
     var id: String { rawValue }
-    static let dictation: [Clip] = [.hold, .handsFree, .emojis], translation: [Clip] = [.translate, .shift, .pick]
+    static let dictation: [Clip] = [.hold, .handsFree, .emojis, .lists], translation: [Clip] = [.translate, .shift, .pick]
     static func reading(translates: Bool) -> [Clip] { translates ? [.read, .readTranslated] : [.read] }
 
     var length: Double {
-        switch self { case .hold: 6.8; case .handsFree: 7.8; case .emojis: 7.4; case .translate: 7.2; case .shift: 7.6; case .pick: 8.8; case .read, .readTranslated: 7.4 }
+        switch self { case .hold: 6.8; case .handsFree: 7.8; case .emojis: 7.4; case .lists: 9.4; case .translate: 7.2; case .shift: 7.6; case .pick: 8.8; case .read, .readTranslated: 7.4 }
     }
     /// The moment that says the most, for people who don't want things to move.
     var telling: Double {
-        switch self { case .hold: 2.9; case .handsFree: 3.2; case .emojis: 3.6; case .translate: 2.9; case .shift: 2.6; case .pick: 2.9; case .read, .readTranslated: 4.2 }
+        switch self { case .hold: 2.9; case .handsFree: 3.2; case .emojis: 3.6; case .lists: 6.6; case .translate: 2.9; case .shift: 2.6; case .pick: 2.9; case .read, .readTranslated: 4.2 }
     }
     /// Ways that are ticked off once they have worked.
-    var style: DictationController.Style? { switch self { case .hold: .hold; case .handsFree: .handsFree; case .emojis: .emojis; default: nil } }
+    var style: DictationController.Style? { switch self { case .hold: .hold; case .handsFree: .handsFree; case .emojis: .emojis; case .lists: .lists; default: nil } }
     var isReading: Bool { self == .read || self == .readTranslated }
     var translates: Bool { Self.translation.contains(self) }
 }
@@ -24,7 +24,7 @@ enum Clip: String, CaseIterable, Identifiable {
 @MainActor struct Film: View {
     let clips: [Clip]
     @Binding var clip: Clip
-    var talkKey = TriggerKey.fn.label, readKey = ReadKey.control.label
+    var talkKey = TriggerKey.fn.label, readKey = ReadKey.control.label, isClear = false
     @State private var start = Date()
     @Environment(\.accessibilityReduceMotion) private var calm
     /// For pictures of the setup.
@@ -33,7 +33,7 @@ enum Clip: String, CaseIterable, Identifiable {
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1 / 40, paused: still)) { now in
-            FilmScene(clip: clip, talkKey: talkKey, readKey: readKey, t: still ? clip.telling : min(max(0, now.date.timeIntervalSince(start)), clip.length))
+            FilmScene(clip: clip, talkKey: talkKey, readKey: readKey, isClear: isClear, t: still ? clip.telling : min(max(0, now.date.timeIntervalSince(start)), clip.length))
         }
         .accessibilityHidden(true)  // the text next to it says the same
         .onChange(of: clip, initial: true) { start = Date() }
@@ -59,7 +59,8 @@ struct StageBackground: View {
 /// One moment of a clip. Everything follows from `t`, so every picture can be drawn by itself.
 struct FilmScene: View {
     let clip: Clip
-    var talkKey = TriggerKey.fn.label, readKey = ReadKey.control.label
+    /// Clear if something else draws the background.
+    var talkKey = TriggerKey.fn.label, readKey = ReadKey.control.label, isClear = false
     let t: Double
     static let size = CGSize(width: 720, height: 318)
 
@@ -83,6 +84,9 @@ struct FilmScene: View {
     /// A new chat has no messages yet, so SayPill can't know its language, and people choose it themselves.
     private static var friend: String { third == "fr" ? "Marie" : "Anna" }
     private var answer: String { String(localized: "Yes, I’ll be there at eight.") }
+    /// The film for lists: what is said, and what SayPill makes of it. A test compares the two.
+    static var saidList: String { String(localized: "My list is milk, cheese and bread.") }
+    static var writtenList: String { String(localized: "My list is:\n• Milk\n• Cheese\n• Bread") }
     private var written: String { switch clip { case .translate, .shift: Self.answers[Self.other]!; case .pick: Self.answers[Self.third]!; default: answer } }
     private var page: String { clip == .readTranslated ? Self.other == "es" ? "El mercado abre a las ocho." : "The market opens at eight." : String(localized: "The market opens at eight.") }
 
@@ -93,6 +97,7 @@ struct FilmScene: View {
         case .hold: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk"), (4.0, "Let go")]
         case .handsFree: return [(0.3, "Tap `\(talkKey)` twice"), (1.8, "Talk"), (4.4, "Tap `\(talkKey)` once")]
         case .emojis: return withTab ? [(0.3, "Hold `\(talkKey)`"), (1.3, "Tap `⇥ Tab` to choose"), (4.1, "Let go")] : [(0.3, "Tap `\(talkKey)` three times"), (2.0, "Tap `⇥ Tab`, `←` or `→`"), (4.2, "Press `↩ Return`")]
+        case .lists: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Say “my list is” and what’s on it"), (4.9, "Let go")]
         case .translate: return [(0.3, "Hold `\(talkKey)`"), (1.5, "Talk in your language"), (4.0, "It comes out in \(other)")]
         case .shift: return [(0.3, "SayPill translates"), (1.5, "Tap `⇧ Shift`: off"), (3.6, "Tap it again: on")]
         case .pick: return [(0.3, "Tap `⇧ Shift`"), (1.9, "Tap `⇥ Tab`, `←` or `→`"), (5.6, "It comes out in \(third)")]
@@ -116,7 +121,7 @@ struct FilmScene: View {
             }.padding(.horizontal, 32).padding(.top, 34).padding(.bottom, 16)
             words.environment(\.layoutDirection, Self.direction).padding(.bottom, 16)
         }
-        .frame(width: Self.size.width, height: Self.size.height).background(StageBackground())
+        .frame(width: Self.size.width, height: Self.size.height).background { if !isClear { StageBackground() } }
         .environment(\.layoutDirection, .leftToRight).environment(\.colorScheme, .light)
     }
 
@@ -141,11 +146,11 @@ struct FilmScene: View {
     // MARK: Left: the voice and the keys
 
     private var talking: (from: Double, to: Double) {
-        switch clip { case .hold, .translate: (1.5, 3.7); case .handsFree: (1.8, 4.1); case .emojis: (98, 99); case .shift: (0.5, 5.0); case .pick: (0.5, 5.3); case .read, .readTranslated: (2.4, 5.6) }
+        switch clip { case .hold, .translate: (1.5, 3.7); case .handsFree: (1.8, 4.1); case .emojis: (98, 99); case .lists: (1.5, 4.6); case .shift: (0.5, 5.0); case .pick: (0.5, 5.3); case .read, .readTranslated: (2.4, 5.6) }
     }
     private var speech: some View {
-        let text = clip.isReading ? String(localized: "The market opens at eight.") : answer, words = text.split(separator: " ", omittingEmptySubsequences: false)
-        let part = line(talking.from, talking.from + min(2.4, talking.to - talking.from))
+        let text = clip.isReading ? String(localized: "The market opens at eight.") : clip == .lists ? Self.saidList : answer, words = text.split(separator: " ", omittingEmptySubsequences: false)
+        let part = line(talking.from, talking.from + min(clip == .lists ? 2.9 : 2.4, talking.to - talking.from))
         // Chinese and Japanese have no spaces.
         let letters = words.count > 2 ? words.prefix(Int((Double(words.count) * part).rounded(.up))).joined(separator: " ") : String(text.prefix(Int((Double(text.count) * part).rounded(.up))))
         return HStack(alignment: .top, spacing: 8) {
@@ -163,6 +168,7 @@ struct FilmScene: View {
     private var shownKeys: [Key] {
         switch clip {
         case .hold, .translate: [Key(id: talkKey, presses: [(0.8, 4.0)])]
+        case .lists: [Key(id: talkKey, presses: [(0.8, 4.9)])]
         case .handsFree: [Key(id: talkKey, presses: [(0.7, 0.86), (1.05, 1.21), (4.6, 4.8)])]
         case .emojis where withTab: [Key(id: talkKey, presses: [(0.7, Self.takenAt)]), Key(id: Self.tab, presses: [(1.4, 1.58), (2.4, 2.58), (3.2, 3.38)])]
         case .emojis: [Key(id: talkKey, presses: [(0.6, 0.74), (0.9, 1.04), (1.2, 1.34)]), Key(id: Self.tab, presses: [(2.4, 2.6)]), Key(id: "→", presses: [(3.2, 3.4)]), Key(id: Self.enter, presses: [(4.6, 4.8)])]
@@ -206,7 +212,7 @@ struct FilmScene: View {
     private var window: some View {
         VStack(spacing: 0) {
             HStack(spacing: 6) { ForEach([Color.red, .yellow, .green], id: \.self) { Circle().fill($0.opacity(0.75)).frame(width: 9, height: 9) }; Spacer() }.padding(.horizontal, 12).frame(height: 24).background(Color(white: 0.94))
-            Group { if clip.isReading { reading } else { chat.environment(\.layoutDirection, clip.translates ? .leftToRight : Self.direction) } }.padding(.horizontal, 16).padding(.top, 13).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            Group { if clip.isReading { reading } else if clip == .lists { note.environment(\.layoutDirection, Self.direction) } else { chat.environment(\.layoutDirection, clip.translates ? .leftToRight : Self.direction) } }.padding(.horizontal, 16).padding(.top, 13).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }.background(.white).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous)).compositingGroup().shadow(color: .black.opacity(0.18), radius: 12, y: 5)
     }
     private var chat: some View {
@@ -225,6 +231,15 @@ struct FilmScene: View {
                 .background { Capsule().fill(LanguageTag.color.opacity(0.16 * (shown(textAt) - ramp(textAt + 0.5, textAt + 1.3)))) }
                 .background { Capsule().strokeBorder(.black.opacity(0.18)) }
         }
+    }
+    /// A note, because a list needs more than one line.
+    private var note: some View {
+        let lines = Self.writtenList.split(separator: "\n")
+        return VStack(alignment: .leading, spacing: 5) {
+            ForEach(lines.indices, id: \.self) { i in Text(verbatim: String(lines[i])).font(.system(size: 16, weight: .medium)).foregroundStyle(.black.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.75).opacity(shown(textAt)) }
+        }.padding(.horizontal, 10).padding(.vertical, 7).frame(maxWidth: .infinity, alignment: .leading)
+            .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(LanguageTag.color.opacity(0.16 * (shown(textAt) - ramp(textAt + 0.5, textAt + 1.3)))) }
+            .overlay(alignment: .topLeading) { Capsule().fill(LanguageTag.color).frame(width: 2, height: 19).padding(.leading, 9).padding(.top, 7).opacity(shown(textAt) > 0 ? 0 : Int(t * 2) % 2 == 0 ? 1 : 0) }
     }
     private var reading: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -271,9 +286,9 @@ struct FilmScene: View {
             if t >= Self.takenAt, up.opacity > 0 { Text(verbatim: Self.emojis[2]).font(.system(size: 29)).fixedSize().scaleEffect((1 + (up.scale - 1) / 1.5) / 1.4).opacity(up.opacity).offset(x: 6 + Self.place * 2.5 - full / 2, y: -up.up * 0.8) }
         }.frame(height: 38, alignment: .bottom)
     }
-    private var textAt: Double { switch clip { case .emojis: -1; case .hold, .translate: 4.5; case .handsFree: 5.3; case .shift: 5.6; case .pick: 6.1; case .read, .readTranslated: 99 } }
+    private var textAt: Double { switch clip { case .emojis: -1; case .hold, .translate: 4.5; case .handsFree: 5.3; case .lists: 5.4; case .shift: 5.6; case .pick: 6.1; case .read, .readTranslated: 99 } }
     private var active: (from: Double, to: Double) {
-        switch clip { case .hold, .translate: (0.85, 4.0); case .handsFree: (0.75, 4.75); case .emojis: (98, 99); case .shift: (-1, 5.1); case .pick: (-1, 5.6); case .read, .readTranslated: (2.1, 6.4) }
+        switch clip { case .hold, .translate: (0.85, 4.0); case .handsFree: (0.75, 4.75); case .emojis: (98, 99); case .lists: (0.85, 4.9); case .shift: (-1, 5.1); case .pick: (-1, 5.6); case .read, .readTranslated: (2.1, 6.4) }
     }
     private var isHandsFree: Bool { switch clip { case .handsFree: t >= 1.1; case .shift, .pick: true; default: false } }
     var chosen: String? {
