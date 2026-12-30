@@ -22,13 +22,14 @@ struct SpokenCommand: Equatable {
             if isQuoted, let next = after.first, Quotes.all.contains(next) { after = after.dropFirst().drop(while: \.isWhitespace) }  // only the order was in quotation marks
             // Speech models like to write what follows as a quotation: "In English: “I’m coming tomorrow.”"
             let said = String(after.drop { $0.isWhitespace || breaks.contains($0) }), rest = Quotes.remove(around: said)
-            let isApart = after.first.map { breaks.contains($0) || Quotes.all.contains($0) && rest.first != $0 } ?? isBeginning
+            let hasPause = grammar.code == "th" && text.dropFirst(length).first?.isWhitespace == true
+            let isApart = hasPause || (after.first.map { breaks.contains($0) || Quotes.all.contains($0) && rest.first != $0 } ?? isBeginning)
             if rest.isEmpty {
                 guard isBeginning, isApart else { return nil }
                 return SpokenCommand(target: target, language: grammar.code, rest: "")
             }
             guard rest.contains(where: \.isLetter) else { return nil }
-            let first = String(rest.prefix { !".!?。！？؟\n".contains($0) }), isQuestion = rest.dropFirst(first.count).first.map { "?？؟".contains($0) } ?? false
+            let first = String(rest.prefix { !".!?。।！？؟\n".contains($0) }), isQuestion = rest.dropFirst(first.count).first.map { "?？؟".contains($0) } ?? false
             if isOrder {
                 // "Translate into Spanish and send it to Ana" is for someone else, and so is "Translate this into Spanish. Thanks!"
                 if grammar.and.matches(first) || hasObject && rest.split(whereSeparator: \.isWhitespace).count < 3 && Translation.isLatin(String(rest)) { return nil }
@@ -38,7 +39,7 @@ struct SpokenCommand: Equatable {
                 if !isApart, skills[grammar.code]?.matches(first) == true { return nil }
                 guard isApart || grammar.starts?.matches(first) == true || isQuestion && grammar.asks?.matches(first) == true else { return nil }
             }
-            return SpokenCommand(target: target, language: grammar.code, rest: rest.prefix(1).uppercased() + rest.dropFirst(), isOrder: isOrder)
+            return SpokenCommand(target: target, language: grammar.code, rest: rest.prefix(1).uppercased(with: grammar.code == "tr" ? Locale(identifier: "tr") : nil) + rest.dropFirst(), isOrder: isOrder)
         }
         return nil
     }
@@ -53,7 +54,7 @@ struct SpokenCommand: Equatable {
         static let all: Set<Character> = ["\"", "„", "“", "”", "«", "»", "「", "」", "『", "』", "‹", "›", "‚"]
         /// Also apostrophes, so these only count as a pair.
         private static let single: Set<Character> = ["'", "‘", "’"]
-        private static let ends: Set<Character> = [".", "!", "?", "…", "。", "！", "？", "؟"]
+        private static let ends: Set<Character> = [".", "!", "?", "…", "。", "।", "！", "？", "؟"]
 
         static func remove(around text: String) -> String {
             let letters = Array(text.trimmingCharacters(in: .whitespacesAndNewlines))
@@ -92,15 +93,16 @@ struct SpokenCommand: Equatable {
             return String(new).trimmingCharacters(in: .whitespacesAndNewlines)
         }
     }
-    private static let breaks: Set<Character> = [",", ".", ":", ";", "!", "?", "…", "-", "–", "—", "、", "。", "，", "：", "；", "！", "？", "،", "؛", "؟"]
+    private static let breaks: Set<Character> = [",", ".", ":", ";", "!", "?", "…", "-", "–", "—", "、", "。", "।", "，", "：", "；", "！", "？", "،", "؛", "؟"]
 
     /// "In English I speak badly." Without a comma, such a sentence starts like a command.
     private static let skills: [String: NSRegularExpression] = [
         "en": "speak|talk|read|write|understand|learn", "de": "sprech|lese|schreib|versteh|lerne", "fr": "parl|lis|écri|compren|appren", "es": "habl|leo|escrib|entiend|aprend", "it": "parl|legg|scriv|capisc|impar", "pt": "fal|leio|escrev|entend|aprend", "nl": "spreek|praat|lees|schrijf|begrijp|leer",
         "pl": "mówi|czyta|pisz|rozumi|ucz", "el": "μιλ|διαβάζ|γράφ|καταλαβ|μαθαίν", "ar": "أتحدث|أتكلم|أقرأ|أكتب|أفهم|أتعلم", "ja": "話|読|書|理解|勉強", "zh": "说|說|读|讀|写|寫|理解|学|學", "vi": "nói|đọc|viết|hiểu|học", "ko": "말하|읽|쓰|이해|배우", "bg": "говор|чета|пиш|разбир|уч", "hr": "govor|čita|piš|razumi|uči",
         "cs": "mluv|čtu|píš|rozum|uč", "da": "taler|læser|skriver|forstår|lærer", "et": "räägi|loen|kirjuta|mõista|õpi", "fi": "puhu|lue|kirjoit|ymmärr|opi", "hu": "beszél|olvas|ír|ért|tanul", "lv": "runā|las|rakst|saprot|māc", "lt": "kalb|skait|raš|suprant|mok", "mt": "nitkellem|naqra|nikteb|nifhem|nitgħallem",
-        "ro": "vorb|cit|scri|înțeleg|învăț", "ru": "говор|чита|пиш|понима|уч", "sk": "hovor|číta|píš|rozum|uč", "sl": "govor|bere|piš|razum|uči", "sv": "pratar|talar|läser|skriver|förstår|lär", "uk": "говор|розмовля|чита|пиш|розумі|вч"
-    ].mapValues { try! NSRegularExpression(pattern: "(?<![\\p{Latin}\\p{Cyrillic}\\p{Greek}\\p{Arabic}])(?:\($0))", options: [.caseInsensitive]) }
+        "ro": "vorb|cit|scri|înțeleg|învăț", "ru": "говор|чита|пиш|понима|уч", "sk": "hovor|číta|píš|rozum|uč", "sl": "govor|bere|piš|razum|uči", "sv": "pratar|talar|läser|skriver|förstår|lär", "uk": "говор|розмовля|чита|пиш|розумі|вч",
+        "tr": "konuş|oku|yaz|anl|öğren", "hi": "बोल|बात|पढ़|लिख|समझ|सीख", "id": "bicara|berbicara|baca|membaca|tulis|menulis|mengerti|paham|belajar", "nb": "snakker|prater|leser|skriver|forstår|lærer", "fa": "حرف|صحبت|می[\u{200C} ]?(?:خوان|نویس|فهم)|یاد", "sr": "говор|прича|чита|пиш|разум|уч|govor|priča|čita|piš|razum|uč", "th": "พูด|อ่าน|เขียน|เข้าใจ|เรียน"
+    ].mapValues { try! NSRegularExpression(pattern: "(?<![\\p{Latin}\\p{Cyrillic}\\p{Greek}\\p{Arabic}\\p{Devanagari}\\p{M}])(?:\($0))", options: [.caseInsensitive]) }
 
     /// The order of the names in every grammar.
     static let targets = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "ar", "ja", "zh", "vi", "ko", "da", "sv", "nb", "fi", "ru", "uk", "tr", "hi", "id", "th", "he", "ms"]
@@ -116,7 +118,7 @@ struct SpokenCommand: Equatable {
             func regex(_ pattern: String) -> NSRegularExpression { try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) }
             let list = names.split(separator: ",").map { "(?:\($0))" }
             precondition(list.count == SpokenCommand.targets.count, "names in \(code): \(list.count)")
-            let spaced = !["ja", "zh", "ko"].contains(code), gap = spaced ? "\\s+" : "\\s*", end = spaced ? "(?![\\p{L}\\p{N}])" : ""
+            let spaced = !["ja", "zh", "ko", "th"].contains(code), gap = spaced ? "\\s+" : "\\s*", end = spaced ? "(?![\\p{L}\\p{M}\\p{N}])" : ""
             func open(_ part: String) -> String { part.replacingOccurrences(of: " ?", with: "\\s*").replacingOccurrences(of: " ", with: gap) }
             let form = "(?<form>\(open(forms).replacingOccurrences(of: "%", with: "(?:\(list.joined(separator: "|")))")))", ask = "(?:(?:\(open(please)))[,]?\(gap))*", asked = "(?:,?\(gap)(?:\(open(please))))?"
             let verb = "(?:\(open(verbs)))", object = "(?<it>(?:\(open(objects)))\(gap))?"
@@ -263,6 +265,36 @@ struct SpokenCommand: Equatable {
                 names: "англійськ,німецьк,французьк,іспанськ,італійськ,португальськ,нідерландськ|голландськ,польськ,арабськ,японськ,китайськ,в[ʼ’'`]?єтнамськ,корейськ,данськ,шведськ,норвезьк,фінськ,російськ,українськ,турецьк,гінді,індонезійськ,тайськ,іврит,малайськ",
                 talk: "кажуть|кажемо|називається|означає|слово|слова|граматик\\p{L}*",
                 starts: "я|ми|завтра|сьогодні|привіт|вітаю|добрий день|доброго дня|доброго ранку|дякую|можеш|можете|побачимось|до завтра"),
+        Grammar("tr", forms: "%(?:['’]?y[ea]| olarak| dilinde| diline)", verbs: "çevirin|çevirir misin|çevir|tercüme (?:edin|et)|çeviri", objects: "bunu|şunu|hepsini|her şeyi|bu metni|bu mesajı|bu cümleyi", please: "lütfen|şimdi|tamam", and: "ve|veya|ama|çünkü|eğer",
+                names: "[İIi]ngilizce,Almanca,Frans[ıi]zca,[İIi]spanyolca,[İIi]talyanca,Portekizce,Felemenkçe|Hollandaca|Flemenkçe,Lehçe|Polonyaca,Arapça,Japonca,Çince|Mandarin,Vietnamca,Korece,Danca|Danimarkaca,[İIi]sveççe,Norveççe,Fince,Rusça,Ukraynaca,Türkçe,Hintçe,Endonezce|Endonezyaca,Tayca,[İIi]branice,Malayca",
+                talk: "denir|deniyor|diyoruz|derler|demek|anlamına|kelime\\p{L}*|sözcük\\p{L}*|gramer\\p{L}*|dil bilgisi",
+                starts: "ben|biz|yarın|bugün|merhaba|selam|günaydın|iyi (?:günler|akşamlar|geceler)|teşekkürler|teşekkür|lütfen|görüşürüz|canım|sevgili", asks: "nasılsın|nasıl|ne|nerede|kim|neden|niye|kaç|hangi|yarın|bana|bize"),
+        Grammar("hi", forms: "%(?: भाषा)? में", verbs: "(?:अनुवाद|अनुवादित|ट्रांसलेट|ट्रान्सलेट)(?: (?:करो|करें|करिए|कीजिए|कर दो|कर दीजिए|कर))?", objects: "इसे|इसी|इसको|यह|ये|इसका|सब कुछ|यह संदेश|इस संदेश को|इस वाक्य को", please: "कृपया|प्लीज़|प्लीज|अब|ठीक है|अभी", and: "और|या|लेकिन|क्योंकि|अगर",
+                names: "अंग्रेज़?ी|अंग्रे\u{095B}ी|इंग्लिश,जर्मन,फ़?्रें?च|\u{095E}्रेंच|फ़?्रांसीसी,स्पे?ै?निश,इतालवी|इटालियन|इटैलियन,पुर्तगाली,डच,पोलिश,अरबी,जापानी,चीनी|मंदारिन|चाइनीज़?,वियतनामी,कोरियाई|कोरियन,डेनिश,स्वीडिश,नॉर्वे(?:जियाई|जियन|ई),फ़?िनिश|फिनलैंडी,रूसी|रशियन,यूक्रेनियाई|यूक्रेनी,तुर्की|तुर्किश,हिन्दी|हिंदी,इंडोने?ी?शियाई|इंडोनेशियन,थाई,हिब्रू,मलय",
+                talk: "कहते हैं|कहा जाता|बोलते हैं|मतलब|अर्थ|शब्द|व्याकरण",
+                starts: "मैं|हम|कल|आज|नमस्ते|नमस्कार|हैलो|हेलो|धन्यवाद|शुक्रिया|सुप्रभात|मुझे|आप|कृपया|मेरा|मेरी", asks: "क्या|कब|कहाँ|कहां|कैसे|क्यों|कौन|कितना|कितने"),
+        Grammar("id", forms: "(?:ke dalam|dalam|ke|pakai) bahasa %", verbs: "terjemahkan|tolong terjemahkan|terjemahan|translate", objects: "ini|itu|semuanya|semua|teks ini|pesan ini|kalimat ini|yang berikut", please: "tolong|mohon|silakan|sekarang|ya|oke", and: "dan|atau|tapi|tetapi|karena|kalau|jika",
+                names: "Inggris,Jerman,Prancis|Perancis,Spanyol,Italia,Portugis,Belanda,Polandia|Polski,Arab,Jepang,Tionghoa|Mandarin|Cina|China|Tiongkok,Vietnam,Korea,Denmark|Dansk,Swedia,Norwegia,Finlandia|Suomi|Finlan,Rusia,Ukraina,Turki,Hindi,Indonesia,Thai|Thailand,Ibrani,Melayu|Malaysia",
+                talk: "disebut|dibilang|kita bilang|artinya|berarti|kata|kata-kata|tata bahasa",
+                starts: "saya|aku|kami|kita|besok|hari ini|halo|hai|selamat (?:pagi|siang|sore|malam)|terima kasih|makasih|tolong|sampai jumpa", asks: "apa|apakah|kapan|di mana|bagaimana|kenapa|mengapa|siapa|berapa|bisakah|bisa|boleh"),
+        Grammar("nb", forms: "(?:på|til) %", verbs: "oversett|oversette|oversettelse", objects: "det|dette|det her|alt|følgende|teksten|denne teksten|denne meldingen", please: "takk|vennligst|nå|ok", and: "og|eller|men|fordi|hvis",
+                names: "engelsk,tysk,fransk,spansk,italiensk,portugisisk,nederlandsk|hollandsk,polsk,arabisk,japansk,kinesisk,vietnamesisk,koreansk,dansk,svensk,norsk,finsk,russisk,ukrainsk,tyrkisk,hindi,indonesisk,thai|thailandsk,hebraisk,malayisk|malaysisk",
+                talk: "sier (?:man|vi)|heter|betyr|ordet|grammatikk\\p{L}*",
+                starts: "jeg|vi|i morgen|i dag|hei|god morgen|god kveld|takk|kjære|kan du|kunne du|vi ses|vi sees"),
+        Grammar("fa", forms: "(?:به|در) (?:زبان )?%", verbs: "ترجمه (?:کنید|کنین|کن)|ترجمه‌?اش کن|ترجمه", objects: "این را|این رو|اینو|این متن را|این پیام را|این جمله را|همه را|متن زیر را", please: "لطفا|لطفاً|الان|حالا", and: "و|یا|ولی|اما|چون|اگر",
+                names: "انگلیسی,آلمانی,فرانسوی,اسپانیایی|اسپانیولی|اسپانیائی,ایتالیایی|ایتالیائی,پرتغالی,هلندی,لهستانی,عربی,ژاپنی,چینی|ماندارین,ویتنامی,کره[\u{200C} ]?ای,دانمارکی,سوئدی,نروژی,فنلاندی,روسی,اوکراینی,ترکی استانبولی|ترکی,هندی,اندونزیایی|اندونزیائی,تایلندی,عبری,مالایی|مالزیایی",
+                talk: "می[\u{200C} ]?گوییم|می[\u{200C} ]?گویند|می[\u{200C} ]?گن|یعنی|به معنی|معنی|کلمه|کلمات|واژه|دستور زبان",
+                starts: "من|ما|فردا|امروز|سلام|صبح بخیر|شب بخیر|ممنون|مرسی|متشکرم|لطفا|لطفاً|می[\u{200C} ]?توانی|خداحافظ", asks: "آیا|چه|کجا|چطور|کی|چرا|چند|می[\u{200C} ]?شود|می[\u{200C} ]?شه"),
+        // In both alphabets.
+        Grammar("sr", forms: "(?:на|у|na|u) %\\p{L}*(?: (?:језик|jezik)\\p{L}*)?", verbs: "преведите|преведи|превод|prevedite|prevedi|prevod", objects: "ово|то|све|следеће|овај текст|ову поруку|ovo|to|sve|sledeće|ovaj tekst|ovu poruku", please: "молим те|молим вас|молим|сада|ок|molim te|molim vas|molim|sada|ok", and: "и|или|али|јер|ако|i|ili|ali|jer|ako",
+                names: "енглеск|englesk,немачк|nemačk,француск|francusk,шпанск|španisk|špansk,италијанск|italijansk,португалск|portugalsk,холандск|holandsk,пољск|poljsk,арапск|arapsk,јапанск|japansk,кинеск|kinesk,вијетнамск|vijetnamsk,корејск|korejsk,данск|dansk,шведск|švedsk,норвешк|norvešk,финск|finsk,руск|rusk,украјинск|ukrajinsk,турск|tursk,хинди|hindi,индонежанск|indonežansk|индонезијск|indonezijsk,тајландск|tajlandsk|тајск|tajsk,хебрејск|hebrejsk,малајск|malajsk",
+                talk: "каже се|се каже|кажемо|зове се|значи|реч|речи|граматик\\p{L}*|kaže se|se kaže|kažemo|zove se|znači|reč|reči|gramatik\\p{L}*",
+                starts: "ја|сутра|данас|здраво|ћао|добро јутро|добар дан|добро вече|хвала|можеш ли|можете ли|видимо се|ja|sutra|danas|zdravo|ćao|dobro jutro|dobar dan|dobro veče|hvala|možeš li|možete li|vidimo se"),
+        // No comma in Thai: a space is the pause.
+        Grammar("th", forms: "(?:ให้)?(?:เป็น|ด้วย)ภาษา%", verbs: "ช่วยแปล|แปลก|แปล", objects: "ข้อความนี้|ประโยคนี้|อันนี้|สิ่งนี้|นี่|ทั้งหมด", please: "กรุณา|ช่วย|หน่อย|ที|ตอนนี้", and: "และ|แล้ว|หรือ|แต่|เพราะ|ถ้า",
+                names: "อังกฤษ,เยอรมัน,ฝรั่งเศส,สเปน,อิตาลี|อิตาเลียน,โปรตุเกส,ดัตช์|เนเธอร์แลนด์|ฮอลแลนด์,โปแลนด์|โปลิช,อาหรับ|อารบิก,ญี่ปุ่น,จีน,เวียดนาม,เกาหลี,เดนมาร์ก,สวีเดน,นอร์เวย์,ฟินแลนด์|ฟินนิช,รัสเซีย,ยูเครน,ตุรกี,ฮินดี,อินโดนีเซีย,ไทย,ฮีบรู|ฮิบรู,มาเลย์|มลายู|มาเลเซีย",
+                talk: ".*(?:เรียกว่า|แปลว่า|หมายถึง|หมายความว่า|คำว่า|ไวยากรณ์)",
+                starts: "ฉัน|ผม|ดิฉัน|เรา|พรุ่งนี้|วันนี้|เมื่อวาน|สวัสดี|ขอบคุณ|ขอโทษ|คุณ|กรุณา|แล้วเจอกัน|เจอกัน"),
     ]
 }
 

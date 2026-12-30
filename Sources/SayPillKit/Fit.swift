@@ -22,7 +22,7 @@ enum Fit {
         if selected.last == ".", after.first != ".", !needsStop(selected), isOneWord(text), text.last!.isLetter || text.last!.isNumber { text += "." }
         if hasSuperfluousStop(text, goesOn: goesOn, after: after, selected: selected) { text = String(text.dropLast()) }
         guard goesOn, let word = firstWord(of: text), !names.contains(where: { $0 == word || $0.hasPrefix(word + " ") }) else { return text }
-        let line = String(before.suffix(160).split(whereSeparator: { ".!?…\n".contains($0) }).last ?? ""), rest = String(text.dropFirst(word.count) + (text.last?.isWhitespace == false && after.first?.isLetter == true ? " " : "") + after.prefix(80).prefix { !".!?…\n".contains($0) })
+        let line = String(before.suffix(160).split(whereSeparator: { ".!?…।\n".contains($0) }).last ?? ""), rest = String(text.dropFirst(word.count) + (text.last?.isWhitespace == false && after.first?.isLetter == true ? " " : "") + after.prefix(80).prefix { !".!?…।\n".contains($0) })
         let language = Translation.base(language ?? ChatLanguage.spoken(line + " " + word + rest, chosen: .auto) ?? "en"), small = lowered(word, language)
         return keepsCapital(word, small: small, line: line, rest: rest, selected: selected, language: language, words: words) ? text : small + text.dropFirst(word.count)
     }
@@ -47,15 +47,15 @@ enum Fit {
     }
     /// "the Meeting. on Thursday". A question or exclamation mark at the end of a sentence was meant, unless there is one already.
     static func hasSuperfluousStop(_ text: String, goesOn: Bool, after: String, selected: String) -> Bool {
-        guard let stop = text.last, ".!?؟".contains(stop), text.count > 1 else { return false }
+        guard let stop = text.last, ".।!?؟".contains(stop), text.count > 1 else { return false }
         let next = after.prefix { !$0.isNewline }.first { !$0.isWhitespace }
-        if let next, ".!?…؟".contains(next) { return !needsStop(text) }
+        if let next, ".।!?…؟".contains(next) { return !needsStop(text) }
         guard !needsStop(text) else { return false }
         if let next, next.isLowercase || ",;:،؛".contains(next) { return true }
-        guard stop == "." else { return false }
+        guard ".।".contains(stop) else { return false }
         // What is replaced had no full stop, so the new text gets none either.
-        let isOne = !text.dropLast().contains { ".!?؟\n".contains($0) }
-        guard let old = selected.last(where: { !$0.isWhitespace }), !".!?…؟".contains(old), isOne else { return false }
+        let isOne = !text.dropLast().contains { ".।!?؟\n".contains($0) }
+        guard let old = selected.last(where: { !$0.isWhitespace }), !".।!?…؟".contains(old), isOne else { return false }
         return next != nil || goesOn
     }
     /// "Well...", "p.m." and "etc." keep theirs, but not "SayPill.com."

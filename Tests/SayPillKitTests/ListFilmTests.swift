@@ -10,7 +10,7 @@ import Testing
         try #require(NSDictionary(contentsOf: Self.folder.appending(path: "\(language).lproj/Localizable.strings")) as? [String: String])
     }
 
-    @Test func everyLanguageIsHere() { #expect(Self.languages.count == 32) }
+    @Test func everyLanguageIsHere() { #expect(Self.languages.count == 40) }
     @Test(arguments: languages) func theFilmShowsWhatSayPillWrites(_ language: String) async throws {
         let texts = try texts(language), said = try #require(texts["My list is milk, cheese and bread."]), written = try #require(texts["My list is:\n• Milk\n• Cheese\n• Bread"])
         let made = await TextLayout.format(said, for: .text, languages: [String(language.prefix(2))])

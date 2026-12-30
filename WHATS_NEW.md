@@ -1,3 +1,8 @@
+## 2.3.7
+- **SayPill speaks seven more languages itself:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish. All menus and settings are in them now, Serbian in both alphabets.
+- **In these languages by voice too:** emojis, translating with “In Spanish, …” and “Translate into Spanish: …”.
+- **Hungarian times in translations:** “negyed nyolc” is 7:15 and “háromnegyed nyolc” is 7:45.
+
 ## 2.3.6
 - **Emojis in the small pill:** move the mouse over the small pill at the bottom. Next to the microphone, you find the emoji keyboard and the three emojis you used last. One click writes one at your cursor.
 - **Read Screen:** if you paused at the very end of a passage, it could get stuck when you continued. Now it always goes on.

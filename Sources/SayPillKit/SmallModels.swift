@@ -29,9 +29,6 @@ enum SmallModels {
                            load: { try TinyEngine(pack: $0.appendingPathComponent("\(file).tzf"), voice: $0.appendingPathComponent(voice), first: languages[0]) })
     }
 
-    /// SayPill writes these down, but has no texts, spoken commands and emoji names in them yet.
-    static let onlyWritten: Set<SpokenLanguage> = [.fa, .hi, .id_, .nb, .sr, .th, .tr]
-
     /// The downloads for these languages. `off`: the person chose a big model instead. That only counts if a big one knows the language.
     static func packs(for spoken: [SpokenLanguage], off: Set<String> = []) -> [SpeechModel] {
         spoken.compactMap { one in

@@ -269,7 +269,7 @@ struct ReadingPractice: View {
                           "fr": "Bonjour ! Aujourd’hui, le marché ouvre à huit heures. Vous y trouverez du pain frais, des fruits et des fleurs.", "it": "Buongiorno! Oggi il mercato apre alle otto. Troverete pane fresco, frutta e fiori."]
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Group { if isForeign { Text(verbatim: Self.foreign[foreign]!) } else { Text("Good morning! The market opens at eight today. You will find fresh bread, fruit and flowers there.") } }
+            Group { if isForeign { Text(verbatim: Self.foreign[foreign]!) } else if !Voice.speaksByDefault(Translation.base(Bundle.main.preferredLocalizations.first ?? "en")) { Text(verbatim: Self.foreign["en"]!) } else { Text("Good morning! The market opens at eight today. You will find fresh bread, fruit and flowers there.") } }
                 .font(.system(size: 17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true).padding(14).frame(maxWidth: .infinity, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color(nsColor: .textBackgroundColor))).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.secondary.opacity(0.3)))
             keyText("Point at this text, then press `\(settings.readWith.label)` and `\(settings.trigger.label)`", size: 12).font(.callout).foregroundStyle(.secondary)

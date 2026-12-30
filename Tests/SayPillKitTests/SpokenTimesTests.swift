@@ -42,6 +42,11 @@ import Testing
         ("fr", "Après trois heures et quart d’attente", "Après trois heures et quart d’attente"),
         ("nl", "Het was half een grap.", "Het was half een grap."),
         ("ru", "половина второго тайма", "половина второго тайма"),
+        ("id", "Rapatnya jam setengah empat dan 35 orang datang.", "Rapatnya jam 3:30 dan 35 orang datang."), ("id", "jam setengah satu", "jam 12:30"), ("id", "jam delapan kurang seperempat", "jam 7:45"), ("id", "satu setengah jam", "satu setengah jam"), ("id", "setengah jam lagi", "setengah jam lagi"),
+        ("hi", "बैठक साढ़े तीन बजे है", "बैठक 3:30 बजे है"), ("hi", "पौने आठ बजे", "7:45 बजे"), ("hi", "डेढ़ बजे", "1:30 बजे"), ("hi", "साढ़े तीन घंटे", "साढ़े तीन घंटे"),
+        ("hu", "Háromnegyed nyolc.", "7:45."), ("hu", "Negyed nyolc.", "7:15."), ("hu", "Fél nyolc.", "7:30."), ("hu", "Háromnegyed ötkor indul az utolsó busz.", "4:45 indul az utolsó busz."), ("hu", "Negyed hétkor vacsorázunk.", "6:15 vacsorázunk."),
+        ("hu", "háromnegyed 8-kor, negyed 8-kor", "7:45-kor, 7:15-kor"), ("hu", "Ma negyed egykor és háromnegyed egykor", "Ma 12:15 és 12:45"), ("hu", "Holnap negyed nyolc jó lesz.", "Holnap 7:15 jó lesz."),
+        ("hu", "A negyed három legjobb étterme.", "A negyed három legjobb étterme."), ("hu", "Háromnegyed óra múlva", "Háromnegyed óra múlva"), ("hu", "egy negyed óra", "egy negyed óra"),
         ("de", "Um halb ein Uhr", "Um 12:30 Uhr"), ("nl", "om half een bij mij", "om 12:30 uur bij mij"), ("hu", "Ma fél egy körül", "Ma 12:30 körül"), ("hu", "Holnap fél nyolc jó lesz.", "Holnap 7:30 jó lesz."),
         ("cs", "Sejdeme se v půl osmé u mě", "Sejdeme se v 7:30 u mě"), ("ru", "Встреча в половине восьмого вечера", "Встреча в 7:30 вечера"), ("en", "It's a quarter to three already", "It's 2:45 already"), ("sv", "Vi ses halv ett.", "Vi ses 12:30."),
     ]) func timesBecomeNumbers(_ language: String, _ said: String, _ wanted: String) { #expect(SpokenTimes.digits(said, language: language) == wanted) }

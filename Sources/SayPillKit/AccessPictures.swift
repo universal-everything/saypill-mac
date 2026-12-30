@@ -7,6 +7,9 @@ struct AccessPicture: View {
     enum Window: CaseIterable { case addKey, addApp, choose, warning }
     let window: Window
     static let width: CGFloat = 252
+    @Environment(\.layoutDirection) private var direction
+    /// macOS doesn't speak Persian, so its own windows aren't turned around there.
+    private static let isPersian = Translation.base(Bundle.main.preferredLocalizations.first ?? "en") == "fa"
 
     var body: some View {
         Group {
@@ -21,6 +24,7 @@ struct AccessPicture: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(.primary.opacity(0.18), lineWidth: 1))
+        .environment(\.layoutDirection, Self.isPersian ? .leftToRight : direction)
         .accessibilityHidden(true)  // the step beside it says the same in words
     }
 

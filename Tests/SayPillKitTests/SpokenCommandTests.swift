@@ -57,22 +57,25 @@ struct SpokenCommandTests {
         ("cs", "Anglicky", "Přelož do španělštiny"), ("cs", "V angličtině", "Přelož to do španělštiny"), ("da", "På engelsk", "Oversæt til spansk"), ("et", "Inglise keeles", "Tõlgi hispaania keelde"), ("fi", "Englanniksi", "Käännä espanjaksi"), ("hu", "Angolul", "Fordítsd spanyolra"), ("hu", "Angolul", "Fordítsd le spanyolra"),
         ("lv", "Angliski", "Tulko spāņu valodā"), ("lv", "Angļu valodā", "Iztulko spāniski"), ("lt", "Angliškai", "Išversk į ispanų kalbą"), ("lt", "Anglų kalba", "Išversk ispaniškai"), ("mt", "Bl-Ingliż", "Ittraduċi għall-Ispanjol"), ("ro", "În engleză", "Tradu în spaniolă"), ("ro", "În limba engleză", "Traduceți în spaniolă"),
         ("ru", "По-английски", "Переведи на испанский"), ("ru", "На английском", "Переведите на испанский язык"), ("sk", "Po anglicky", "Prelož do španielčiny"), ("sk", "V angličtine", "Prelož do španielčiny"), ("sl", "V angleščini", "Prevedi v španščino"), ("sl", "Po angleško", "Prevedi v španščino"), ("sv", "På engelska", "Översätt till spanska"),
+        ("tr", "İngilizce olarak", "İspanyolcaya çevir"), ("tr", "İngilizce'ye", "Bunu İspanyolca'ya çevir"), ("hi", "अंग्रेज़ी में", "स्पेनिश में अनुवाद करो"), ("hi", "इंग्लिश में", "इसे स्पेनिश में ट्रांसलेट करो"), ("id", "Dalam bahasa Inggris", "Terjemahkan ke bahasa Spanyol"), ("nb", "På engelsk", "Oversett til spansk"),
+        ("fa", "به انگلیسی", "به اسپانیایی ترجمه کن"), ("fa", "به زبان انگلیسی", "این را به اسپانیایی ترجمه کنید"), ("sr", "На енглеском", "Преведи на шпански"), ("sr", "Na engleskom jeziku", "Prevedi na španski"), ("th", "เป็นภาษาอังกฤษ", "แปลเป็นภาษาสเปน"), ("th", "เป็นภาษาอังกฤษ", "ช่วยแปลประโยคนี้เป็นภาษาสเปน"),
         ("uk", "Англійською", "Переклади іспанською"), ("uk", "Англійською мовою", "Переклади на іспанську")]
     @Test(arguments: everywhere) func inEveryLanguage(_ code: String, _ short: String, _ order: String) {
-        let comma = ["ja", "zh"].contains(code) ? "、" : code == "ar" ? "، " : ", "
+        let comma = ["ja", "zh"].contains(code) ? "、" : ["ar", "fa"].contains(code) ? "، " : code == "th" ? " " : ", "
         for (said, target) in [(short, "en"), (order, "es")] {
             #expect(find(said + comma + "Xyz abc def")?.target == target && find(said + ": xyz abc def")?.rest == "Xyz abc def", "\(code): \(said)")
             #expect(find(said) == nil && find(said, isBeginning: true)?.target == target, "\(code): \(said)")
         }
-        #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.filter { !SmallModels.onlyWritten.contains($0) }.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
+        #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
     }
 
     /// The names macOS uses, in languages where they stand unchanged after "in". None may be taken for another language.
     @Test func everyName() {
         let frames = ["en": "In %, xyz abc", "de": "Auf %, xyz abc", "fr": "En %, xyz abc", "es": "En %, xyz abc", "it": "In %, xyz abc", "pt": "Em %, xyz abc", "nl": "In het %, xyz abc", "el": "Στα %, xyz abc", "ja": "%で、xyz abc", "ko": "%로, xyz abc", "vi": "Bằng %, xyz abc",
-                      "da": "På %, xyz abc", "sv": "På %, xyz abc", "ro": "În %, xyz abc", "zh": "用%，xyz abc", "ru": "На %, xyz abc", "bg": "На %, xyz abc", "hr": "Na %, xyz abc", "pl": "Na %, xyz abc", "sl": "V %, xyz abc", "cs": "V %, xyz abc", "sk": "V %, xyz abc", "et": "% keeles, xyz abc", "lv": "% valodā, xyz abc", "lt": "% kalba, xyz abc", "ar": "ب%، xyz abc", "mt": "Bil-%, xyz abc"]  // Ukrainian names only appear with an ending
+                      "da": "På %, xyz abc", "sv": "På %, xyz abc", "ro": "În %, xyz abc", "zh": "用%，xyz abc", "ru": "На %, xyz abc", "bg": "На %, xyz abc", "hr": "Na %, xyz abc", "pl": "Na %, xyz abc", "sl": "V %, xyz abc", "cs": "V %, xyz abc", "sk": "V %, xyz abc", "et": "% keeles, xyz abc", "lv": "% valodā, xyz abc", "lt": "% kalba, xyz abc", "ar": "ب%، xyz abc", "mt": "Bil-%, xyz abc",
+                      "tr": "% olarak, xyz abc", "hi": "% में, xyz abc", "id": "Dalam bahasa %, xyz abc", "nb": "På %, xyz abc", "fa": "به %، xyz abc", "sr": "На %, xyz abc", "sr-Latn": "Na %, xyz abc", "th": "เป็นภาษา% xyz abc"]  // Ukrainian names only appear with an ending
         for (code, frame) in frames { for target in SpokenCommand.targets where target != "nb" {
-            let name = Locale(identifier: code).localizedString(forLanguageCode: target)!
+            let name = Locale(identifier: code).localizedString(forLanguageCode: target)!.replacingOccurrences(of: "ภาษา", with: "")
             #expect(find(frame.replacingOccurrences(of: "%", with: name))?.target == target, "\(code): \(name)")
         } }
     }
@@ -81,6 +84,12 @@ struct SpokenCommandTests {
     func withoutAComma(_ text: String) { #expect(find(text)?.target == "en", "\(text)") }
     @Test(arguments: ["Po angielsku mówię słabo.", "英語で話すのは難しい。", "En inglés hablo muy mal.", "En anglais on dit butterfly.", "По-английски я говорю плохо.", "Po angielsku ja mówię słabo.", "In German I can speak a little.", "Em inglês eu falo pouco.", "영어로 말하기는 어려워요.", "På engelska heter det butterfly."])
     func onlyTalkingAboutItElsewhere(_ text: String) { #expect(find(text) == nil, "\(text)") }
+    /// As TinyASR writes them, and sentences that only talk about a language.
+    @Test(arguments: [("Bunu İspanyolca'ya çevir, saat sekizde buluşuyoruz.", "es", "Saat sekizde buluşuyoruz."), ("İngilizce olarak, ismin ne?", "en", "İsmin ne?"), ("अंग्रेज़ी में मैं कल थोड़ी देर से आऊँगा.", "en", "मैं कल थोड़ी देर से आऊँगा."), ("इसी स्पेनिश में अनुवाद करो हम 8 बजे मिलते हैं.", "es", "हम 8 बजे मिलते हैं."),
+                      ("Dalam bahasa Inggris saya akan datang besok.", "en", "Saya akan datang besok."), ("På engelsk jeg kommer litt senere.", "en", "Jeg kommer litt senere."), ("به انگلیسی، فردا دیرتر می‌آیم.", "en", "فردا دیرتر می‌آیم."), ("На енглеском сутра долазим касније.", "en", "Сутра долазим касније."), ("แปลกเป็นภาษาสเปน เราเจอกันตอนแปดโมง", "es", "เราเจอกันตอนแปดโมง")])
+    func inTheLanguagesOfTinyASR(_ text: String, _ target: String, _ rest: String) { let c = find(text); #expect(c?.target == target && c?.rest == rest, "\(text): \(c?.rest ?? "no order")") }
+    @Test(arguments: ["İngilizce, matematik ve tarih.", "İngilizce konuşuyorum.", "अंग्रेज़ी में मैं कम बोलता हूँ.", "अंग्रेज़ी में इसे क्या कहते हैं?", "Dalam bahasa Inggris saya kurang bisa berbicara.", "Dalam bahasa Inggris, artinya kupu-kupu.", "Ke Jepang, saya mau pergi.", "På engelsk heter det sommerfugl.", "به انگلیسی، یعنی پروانه.", "به آلمان، فردا می‌روم.", "На енглеском, каже се лептир.", "เป็นภาษาอังกฤษ เรียกว่าผีเสื้อ", "ภาษาอังกฤษ ยากมาก"])
+    func onlyTalkingAboutItInTheLanguagesOfTinyASR(_ text: String) { let c = find(text); #expect(c == nil, "\(text): \(c?.target ?? "")") }
     @Test func isFast() {
         let long = String(repeating: "Ich komme morgen etwas später, weil mein Zug ausfällt. ", count: 200); _ = find(long)
         let start = Date(); for _ in 0..<50 { _ = find(long) }

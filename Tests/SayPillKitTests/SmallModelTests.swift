@@ -15,7 +15,7 @@ import Testing
         #expect(plan([.lv], off: [lv]) == [big] && plan([.tr], off: [tr]) == [tr], "only if a big one knows the language")
         #expect(LanguagePlan.spoken(own: ["nb-NO", "no", "sr-Latn-RS", "tr-TR", "he-IL"]) == [.nb, .sr, .tr])
         let languages = SmallModels.all.flatMap(\.languages)
-        #expect(languages.count == 12 && Set(languages).count == 12 && SmallModels.onlyWritten.isSubset(of: Set(languages)))
+        #expect(languages.count == 12 && Set(languages).count == 12)
         #expect(SmallModels.all.allSatisfy { $0.isSmall && (37...44).contains($0.megabytes) && $0.files.contains("tinylid.bin") && $0.files.contains("silero_vad.onnx") && $0.files.count == 3 })
         #expect(SpeechModel.all.filter(\.isSmall).isEmpty)
     }
