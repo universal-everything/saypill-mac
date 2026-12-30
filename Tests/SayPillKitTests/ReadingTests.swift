@@ -384,7 +384,7 @@ import Testing
             for _ in 0..<8 {
                 let start = Date(), playing = Task { try await player.play(VoiceHost.silence(seconds), volume: 0) }
                 while !player.isPlaying, Date().timeIntervalSince(start) < seconds * 2 { try await Task.sleep(for: .milliseconds(10)) }
-                if player.isPlaying { return (playing, start) }
+                if player.isPlaying, player.time < seconds - 1 { return (playing, start) }
                 playing.cancel(); _ = await playing.result
             }
             throw CancellationError()
@@ -400,6 +400,26 @@ import Testing
         player.pause(); stopped.cancel()
         _ = await stopped.result
         #expect(!player.isPaused, "stopping also works in a pause")
+    }
+    /// macOS has taken in the last sound by then. A pause there made the passage never end.
+    @MainActor @Test func pausingAtTheEnd() async throws {
+        var paused = 0
+        for n in 0..<60 where paused < 8 {  // on a busy Mac, many are over before anyone looks
+            let player = VoicePlayer(), length = 0.5, sound = VoiceHost.silence(length), speed = n % 2 == 0 ? 1 : 1.5
+            var isOver = false
+            let playing = Task { try await player.play(sound, speed: speed, volume: 0); isOver = true }
+            defer { playing.cancel() }
+            while !player.isPlaying, !isOver { try await Task.sleep(for: .milliseconds(5)) }
+            while player.isPlaying, player.time < length - 0.02 * Double(n / 2 % 8 + 1) { try await Task.sleep(for: .milliseconds(2)) }
+            player.pause()
+            guard player.isPaused else { continue }  // it was over before
+            paused += 1; let place = player.time
+            try await Task.sleep(for: .milliseconds(150)); #expect(player.isPaused && player.time == place && !isOver)
+            player.resume(); #expect(!player.isPaused)
+            let start = Date(); while !isOver, Date().timeIntervalSince(start) < 20 { try await Task.sleep(for: .milliseconds(10)) }
+            #expect(isOver, "paused at \(place) of \(length), speed \(speed)"); if !isOver { break }
+        }
+        #expect(paused > 0)
     }
     @MainActor @Test func scrollingCanBeTurnedOff() async {
         var window = WindowText(under: CGPoint(x: 150, y: 80), windows: [[kCGWindowLayer as String: 0, kCGWindowNumber as String: CGWindowID(1), kCGWindowBounds as String: CGRect(x: 0, y: 0, width: 500, height: 400).dictionaryRepresentation]])!

@@ -164,19 +164,19 @@ actor VoiceHost {
         player.enableRate = true; player.rate = Float(speed); player.volume = volume
         if begin > 0 { player.currentTime = min(begin, player.duration) }
         self.player = player
-        isPaused = false
-        defer { player.stop(); if self.player === player { self.player = nil; isPaused = false } }
+        isPaused = false; place = nil
+        defer { player.stop(); if self.player === player { self.player = nil; isPaused = false; place = nil } }
         guard player.play() else { throw ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t play sound right now")) }
         while player.isPlaying || isPaused { try await Task.sleep(for: .milliseconds(20)) }
     }
     var isPlaying: Bool { player?.isPlaying ?? false }
     /// Seconds of the passage that were played.
-    var time: Double { player?.currentTime ?? begin }
+    var time: Double { place ?? player?.currentTime ?? begin }
     /// Where the next passage starts, if someone jumps into the middle of it.
     var begin = 0.0
     var onSeek: (Double) -> Void = { _ in }
     /// Goes on at another place of the same passage, or stays paused there.
-    func seek(to seconds: Double) { begin = seconds; player?.currentTime = seconds; onSeek(seconds) }
+    func seek(to seconds: Double) { begin = seconds; if isPaused { place = seconds } else { player?.currentTime = seconds }; onSeek(seconds) }
     /// The quietest place nearby, so that it doesn't go on in the middle of a word.
     nonisolated static func quiet(_ samples: [Float], near seconds: Double, rate: Double) -> Double {
         let part = Int(rate * 0.03), first = max(Int((seconds - 0.5) * rate), 0), last = min(Int((seconds + 0.5) * rate), samples.count) - part
@@ -188,9 +188,21 @@ actor VoiceHost {
         return best.map { Double($0 + part / 2) / rate } ?? seconds
     }
     private(set) var isPaused = false
+    /// Where it goes on after a pause. macOS doesn't keep it at the end of a passage: once it has taken in the last sound, a paused player jumps back to the beginning, and then plays nothing and never ends.
+    private var place: Double?
     /// Goes on later at exactly the same place.
-    func pause() { if let player, player.isPlaying { player.pause(); isPaused = true } }
-    func resume() { if isPaused { player?.play(); isPaused = false } }
+    func pause() {
+        guard let player, player.isPlaying else { return }
+        let now = player.currentTime
+        guard player.isPlaying else { return }  // it ended just now, and the place is the beginning again
+        player.pause(); place = now; isPaused = true
+    }
+    func resume() {
+        guard isPaused, let player else { return }
+        isPaused = false; player.stop()
+        guard let place, player.duration - place > 0.02 else { self.place = nil; return }  // nothing is left, so the passage is over
+        player.currentTime = place; player.play(); self.place = nil
+    }
     /// How loud it is right now, for the pill.
     var level: Float {
         guard let player, player.isPlaying else { return 0 }
