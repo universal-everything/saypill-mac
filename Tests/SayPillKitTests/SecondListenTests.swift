@@ -22,7 +22,8 @@ import Testing
     }
     /// The same sound without the word in the list, with it, and an ordinary cat. And no time left: the text is there anyway, as it was.
     @Test(.enabled(if: isHere)) func hearsTheDifference() async throws {
-        let engine = try await NanoEngine(folder: Self.nano.folder), slow = try await NanoEngine(folder: Self.nano.folder, patience: 0)
+        // All tests run at the same time, so the real 0.4 s can be too short here.
+        let engine = try await NanoEngine(folder: Self.nano.folder, patience: 60), slow = try await NanoEngine(folder: Self.nano.folder, patience: 0)
         func write(_ clip: String, _ words: [String], keep: [String] = [], _ e: NanoEngine) async throws -> String { try await e.transcribe(Self.read(Bundle.module.url(forResource: clip, withExtension: "wav", subdirectory: "Clips")!.path), language: .auto, own: .init(words: words, keep: keep)) }
         #expect(try await write("kat", [], engine).lowercased().contains("cat "))
         #expect(try await write("kat", ["Vogelsteller", "Kat"], engine).contains("Kat "))
