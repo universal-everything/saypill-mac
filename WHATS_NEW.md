@@ -1,4 +1,4 @@
-## 2.3.7
+## 2.3.8
 - **Names from your dictionary:** SayPill now listens again when a word sounds like one of yours. With Kat in your dictionary, “Cat is coming” can become “Kat is coming”, and an ordinary cat stays a cat. This works in the 14 languages of the Nano model.
 - **SayPill speaks seven more languages itself:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish. All menus and settings are in them now, Serbian in both alphabets.
 - **In these languages by voice too:** emojis, translating with “In Spanish, …” and “Translate into Spanish: …”.
