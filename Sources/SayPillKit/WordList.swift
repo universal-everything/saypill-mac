@@ -7,6 +7,12 @@ enum WordList {
     enum Kind { case unknown, name, common }
     typealias Judge = (String) -> Kind
 
+    /// For what was dictated: first the rules of the iPhone app, then these. Each finds some names that the other one doesn't. Web addresses are only for these.
+    @MainActor static func dictated(_ words: [String], to text: String) -> String {
+        guard !words.isEmpty else { return text }
+        let text = OwnWords.apply(words.filter { Entry.address($0.trimmingCharacters(in: .whitespacesAndNewlines)) == nil }, to: text)
+        return apply(words, to: text, judge: spelling(for: text))
+    }
     static func apply(_ words: [String], to text: String, judge: Judge) -> String {
         let clean = words.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         let entries = clean.flatMap { word in Entry.address(word).map { [$0, Entry(word, exactly: true)] } ?? [Entry(word)] }.filter { $0.sound.count >= 2 }
