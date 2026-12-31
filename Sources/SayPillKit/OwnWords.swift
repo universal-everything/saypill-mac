@@ -70,7 +70,7 @@ enum OwnWords {
     /// A place that sounds a bit like one of your words. Only the sound itself can tell, see `SecondListen`.
     struct Maybe {
         let range: Range<String.Index>, term: String, difference: Double
-        /// How unlikely it may be there. Ordinary words need more proof.
+        /// How unlikely it may be there. Ordinary words need more proof: "The cat and the hamlet" was at 6.9 for Kat, and nearly every real Kat below 5.
         let limit: Float
         /// Written small, your word is one from the dictionary, such as "bill".
         let isOrdinary: Bool
@@ -96,7 +96,7 @@ enum OwnWords {
                     let longest = Double(max(code.count, term.sound.count))
                     guard let distance = distance(code, term.sound, atMost: longest / 2) else { continue }
                     let difference = distance / longest, kinds = part.map { kind($0.word) }, limit: Float
-                    if kinds.contains(.unknown) { limit = 10 } else if kinds.contains(.name) { limit = difference <= 0.4 ? 8 : 0 } else { limit = difference <= 0.1 || n > 1 && difference <= 0.35 ? 8 : 0 }
+                    if kinds.contains(.unknown) { limit = 10 } else if kinds.contains(.name) { limit = difference <= 0.4 ? 8 : 0 } else { limit = difference <= 0.1 && n == 1 ? 5.5 : difference <= 0.1 || n > 1 && difference <= 0.35 ? 8 : 0 }
                     if limit > 0 { out.append(Maybe(range: range, term: term.text, difference: difference, limit: limit, isOrdinary: knows(term.text.lowercased()))) }
                 }
             }

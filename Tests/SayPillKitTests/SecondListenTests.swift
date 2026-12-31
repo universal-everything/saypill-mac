@@ -28,7 +28,7 @@ import Testing
         #expect(try await write("kat", [], engine).lowercased().contains("cat "))
         #expect(try await write("kat", ["Vogelsteller", "Kat"], engine).contains("Kat "))
         #expect(try await write("kat", ["Kat"], keep: ["cat"], engine).lowercased().contains("cat "))
-        #expect(try await write("cat", ["Vogelsteller", "Kat"], engine).contains("cat "))
+        for clip in ["cat", "hamlet"] { #expect(try await write(clip, ["Vogelsteller", "Kat"], engine).lowercased().contains("the cat "), "\(clip)") }
         #expect(try await write("kat", ["Kat"], slow).lowercased().contains("cat ") && SecondListen.patience <= 0.5)
     }
     /// The left sides are what the model really wrote when computer voices said these words. The iPhone app has the same list.
