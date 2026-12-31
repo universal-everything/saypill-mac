@@ -28,7 +28,7 @@ struct SpokenEmojiTests {
     }
     @Test func theLists() {
         #expect(SpokenEmoji.all.count == 156 && SpokenEmoji.needsWord.isSubset(of: Set(SpokenEmoji.all)) && SpokenEmoji.onlyBefore.isSubset(of: SpokenEmoji.needsWord))
-        #expect(Set(SpokenEmoji.names.keys) == Set(SpokenLanguage.allCases.filter { !SmallModels.onlyWritten.contains($0) }.map(\.rawValue)).subtracting(["auto"]) && SpokenEmoji.all.count == Set(SpokenEmoji.all).count)
+        #expect(Set(SpokenEmoji.names.keys) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && SpokenEmoji.all.count == Set(SpokenEmoji.all).count)
     }
     @Test func heartsEverywhere() {
         for code in SpokenEmoji.names.keys.sorted() {
@@ -48,6 +48,21 @@ struct SpokenEmojiTests {
                       ("كيف حالك إيموجي ابتسامة؟", "كيف حالك 😊؟"), ("أرسل لي إيموجينار", "أرسل لي 🔥"), ("أحسنت، إيموجي ابهام الأعلى.", "أحسنت 👍"), ("أحسنت إيموجي إبهام لأعلى", "أحسنت 👍"),
                       ("البحر يموج نار", "البحر يموج نار"), ("هل ترى أي موجة في البحر؟", "هل ترى أي موجة في البحر؟"), ("أحب الإيموجيات", "أحب الإيموجيات"), ("أراك غدا قلب", "أراك غدا قلب")])
     func asHeardInArabic(_ said: String, _ written: String) { #expect(SpokenEmoji.apply(to: said, languages: ["ar"]) == written, "\(said)") }
+    /// As TinyASR writes them, and the same words in normal sentences.
+    @Test(arguments: [("tr", "Yarın görüşürüz, kalkemojisi.", "Yarın görüşürüz ❤️"), ("tr", "Yarın görüşürüz, kırmızı kalp.", "Yarın görüşürüz ❤️"), ("tr", "Harika oldu, alkış.", "Harika oldu 👏"), ("tr", "KIRMIZI KALP emojisi", "❤️"), ("tr", "Kalbim ağrıyor, kalk artık.", "Kalbim ağrıyor, kalk artık."),
+                      ("hi", "कल मिलते हैं. दिल इमोजी.", "कल मिलते हैं. ❤️"), ("hi", "कल मिलते हैं। लाल दिल।", "कल मिलते हैं। ❤️"), ("hi", "बहुत बढ़िया दिलवाला इमोजी", "बहुत बढ़िया ❤️"), ("hi", "मुझे दिल का इमोजी भेजो.", "मुझे ❤️ भेजो."), ("hi", "\u{92B}\u{93C}ोन इमोजी", "📱"), ("hi", "\u{95E}ोन इमोजी", "📱"), ("hi", "फोन इमोजी", "📱"), ("hi", "मेरा दिल दुखता है.", "मेरा दिल दुखता है."), ("hi", "हाँ हाँ, हाहाकार मच गया.", "हाँ हाँ, हाहाकार मच गया."), ("hi", "हाहाहा, यह मज़ेदार है.", "😂 यह मज़ेदार है."),
+                      ("id", "Sampai jumpa besok, emoji hati.", "Sampai jumpa besok ❤️"), ("id", "Bagus sekali, tepuk tangan.", "Bagus sekali 👏"), ("id", "Lucu sekali, wkwkwk.", "Lucu sekali 😂"), ("id", "Hati hati.", "Hati hati."), ("id", "Sampai besok, hati-hati.", "Sampai besok, hati-hati."), ("id", "Saya sakit hati.", "Saya sakit hati."), ("id", "Hati-hati di jalan.", "Hati-hati di jalan."), ("id", "Hati saya sakit.", "Hati saya sakit."),
+                      ("nb", "Vi ses i morgen, hjerte-emoji.", "Vi ses i morgen ❤️"), ("nb", "Vi ses i morgen, rødt hjerte.", "Vi ses i morgen ❤️"), ("nb", "Hjertet mitt gjør vondt.", "Hjertet mitt gjør vondt."),
+                      ("fa", "فردا می‌بینمت، ایموجی قلب.", "فردا می‌بینمت ❤️"), ("fa", "فردا می‌بینمت، قلب قرمز.", "فردا می‌بینمت ❤️"), ("fa", "ایموجی رنگین کمان", "🌈"), ("fa", "ایموجی رنگین\u{200C}کمان", "🌈"), ("fa", "قلبم درد می‌کند.", "قلبم درد می‌کند."),
+                      ("sr", "Видимо се сутра, емоџи срце.", "Видимо се сутра ❤️"), ("sr", "Vidimo se sutra, crveno srce.", "Vidimo se sutra ❤️"), ("sr", "Srce me boli. Моје емоције су јаке.", "Srce me boli. Моје емоције су јаке."),
+                      ("th", "แล้วเจอกันพรุ่งนี้ อีโมจิหัวใจ", "แล้วเจอกันพรุ่งนี้ ❤️"), ("th", "แล้วเจอกันพรุ่งนี้ หัวใจสีแดง", "แล้วเจอกันพรุ่งนี้ ❤️"), ("th", "เยี่ยมมาก ยกนิ้วโป้ง", "เยี่ยมมาก 👍"), ("th", "ตลกมาก ฮ่า ฮ่า ฮ่า", "ตลกมาก 😂"), ("th", "ฉันซื้อไฟฉายกับรถไฟของเล่น", "ฉันซื้อไฟฉายกับรถไฟของเล่น"), ("th", "ฉันซื้อ ไฟฉาย", "ฉันซื้อ ไฟฉาย"), ("th", "หัวใจของฉันเจ็บ", "หัวใจของฉันเจ็บ"), ("th", "อีโมจิหมาป่า", "อีโมจิหมาป่า")])
+    func inTheLanguagesOfTinyASR(_ code: String, _ said: String, _ written: String) { let new = SpokenEmoji.apply(to: said, languages: [code]); #expect(new == written, "\(code): \(new)") }
+    /// The page shows Serbian names in the alphabet of the device, and Turkish has its own capital İ.
+    @Test func thePageInTheRightLetters() {
+        func names(_ code: String) -> [String] { let g = SpokenEmoji.guide(code); return (g.short + g.long).flatMap(\.names) }
+        func isCyrillic(_ s: String) -> Bool { s.unicodeScalars.contains { 0x400...0x4FF ~= $0.value } }
+        #expect(names("sr").filter { !isCyrillic($0) } == ["LOL"] && !names("sr-Latn").contains(where: isCyrillic) && names("tr").allSatisfy { !$0.hasPrefix("I") || $0.hasPrefix("Iş") || $0.hasPrefix("Is") })
+    }
     /// People say "smiley face" and expect one.
     @Test(arguments: ["Smiley face.": "😊", "Smiley Face": "😊", "Smiley.": "😊", "Hello, smiley.": "Hello 😊", "See you tomorrow smiley face.": "See you tomorrow 😊", "See you tomorrow, smiley face.": "See you tomorrow 😊", "Smiley emoji.": "😊", "Smiley face emoji.": "😊", "Sad smiley face.": "😢",
                       "Happy face.": "😀", "I missed it. Sad face.": "I missed it. 😢", "Winking face.": "😉", "Laughing face.": "😂", "Party emoji.": "🥳", "Cool emoji.": "😎", "Angry face.": "😡",

@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Thiếu ngôn ngữ: %@. Hãy tải về trong Cài đặt.";
 "More languages" = "Ngôn ngữ khác";
 "More natural voices" = "Giọng đọc tự nhiên hơn";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Tự nhiên hơn, nhất là với ngôn ngữ đời thường. Dùng khoảng 2,3 GB bộ nhớ trong khi dịch.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Tự nhiên hơn, nhất là với ngôn ngữ đời thường. Dùng khoảng 300 MB bộ nhớ RAM trong khi dịch.";
 "My own words" = "Lời gốc của tôi";
 "Needs macOS 26 or later" = "Cần macOS 26 trở lên";
 "Never" = "Không bao giờ";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ cần tải về %@. Bạn có thể tìm thấy trong Cài đặt, mục “Dịch”.";
 "%@ needs a big download" = "%@ cần tải về dung lượng lớn";
 "About %@ left. You can go on using SayPill." = "Còn khoảng %@. Bạn vẫn có thể dùng SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Nhất là với ngôn ngữ đời thường. Dùng khoảng 2,3 GB bộ nhớ trong khi dịch.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Nhất là với ngôn ngữ đời thường. Dùng khoảng 300 MB bộ nhớ RAM trong khi dịch.";
 "Add a language" = "Thêm ngôn ngữ";
 "Language Models" = "Mô hình ngôn ngữ";
 "By using them, you accept the [rules for their use](voices:rules)." = "Khi sử dụng, bạn chấp nhận [quy tắc sử dụng](voices:rules).";

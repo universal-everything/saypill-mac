@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Γλώσσα που λείπει: %@. Κατεβάστε την στις Ρυθμίσεις.";
 "More languages" = "Περισσότερες γλώσσες";
 "More natural voices" = "Πιο φυσικές φωνές";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Πιο φυσική, κυρίως στην καθημερινή γλώσσα. Χρησιμοποιεί περίπου 2,3 GB μνήμης όσο μεταφράζει.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Πιο φυσική, κυρίως στην καθημερινή γλώσσα. Χρησιμοποιεί περίπου 300 MB μνήμης (RAM) όσο μεταφράζει.";
 "My own words" = "Τα δικά μου λόγια";
 "Needs macOS 26 or later" = "Απαιτεί macOS 26 ή νεότερο";
 "Never" = "Ποτέ";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: χρειάζεται λήψη %@. Θα τη βρείτε στις Ρυθμίσεις, στη «Μετάφραση».";
 "%@ needs a big download" = "%@: χρειάζεται μεγάλη λήψη";
 "About %@ left. You can go on using SayPill." = "Απομένουν περίπου %@. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Κυρίως στην καθημερινή γλώσσα. Χρησιμοποιεί περίπου 2,3 GB μνήμης όσο μεταφράζει.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Κυρίως στην καθημερινή γλώσσα. Χρησιμοποιεί περίπου 300 MB μνήμης (RAM) όσο μεταφράζει.";
 "Add a language" = "Προσθήκη γλώσσας";
 "Language Models" = "Γλωσσικά μοντέλα";
 "By using them, you accept the [rules for their use](voices:rules)." = "Όταν τις χρησιμοποιείτε, αποδέχεστε τους [κανόνες χρήσης τους](voices:rules).";

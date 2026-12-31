@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Jezik koji nedostaje: %@. Preuzmite ga u Postavkama.";
 "More languages" = "Više jezika";
 "More natural voices" = "Prirodniji glasovi";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Prirodniji, osobito u svakodnevnom govoru. Tijekom prevođenja koristi oko 2,3 GB memorije.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Prirodniji, osobito u svakodnevnom govoru. Tijekom prevođenja koristi oko 300 MB radne memorije.";
 "My own words" = "Moje riječi";
 "Needs macOS 26 or later" = "Potreban je macOS 26 ili noviji";
 "Never" = "Nikad";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: treba preuzeti %@. To možete u Postavkama, pod „Prijevod”.";
 "%@ needs a big download" = "%@: potrebno je veliko preuzimanje";
 "About %@ left. You can go on using SayPill." = "Preostalo je oko %@. Možete i dalje koristiti SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Osobito u svakodnevnom govoru. Tijekom prevođenja koristi oko 2,3 GB memorije.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Osobito u svakodnevnom govoru. Tijekom prevođenja koristi oko 300 MB radne memorije.";
 "Add a language" = "Dodaj jezik";
 "Language Models" = "Jezični modeli";
 "By using them, you accept the [rules for their use](voices:rules)." = "Korištenjem prihvaćate [pravila njihove upotrebe](voices:rules).";

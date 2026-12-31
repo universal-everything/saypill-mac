@@ -84,11 +84,13 @@ struct FilmScene: View {
     /// A new chat has no messages yet, so SayPill can't know its language, and people choose it themselves.
     private static var friend: String { third == "fr" ? "Marie" : "Anna" }
     private var answer: String { String(localized: "Yes, I’ll be there at eight.") }
+    /// SayPill has no voice for some languages it is shown in. There it reads English.
+    private static var market: String { Voice.speaksByDefault(own) ? String(localized: "The market opens at eight.") : "The market opens at eight." }
     /// The film for lists: what is said, and what SayPill makes of it. A test compares the two.
     static var saidList: String { String(localized: "My list is milk, cheese and bread.") }
     static var writtenList: String { String(localized: "My list is:\n• Milk\n• Cheese\n• Bread") }
     private var written: String { switch clip { case .translate, .shift: Self.answers[Self.other]!; case .pick: Self.answers[Self.third]!; default: answer } }
-    private var page: String { clip == .readTranslated ? Self.other == "es" ? "El mercado abre a las ocho." : "The market opens at eight." : String(localized: "The market opens at eight.") }
+    private var page: String { clip == .readTranslated ? Self.other == "es" ? "El mercado abre a las ocho." : "The market opens at eight." : Self.market }
 
     /// What to do, in words, and when each part begins.
     private var steps: [(from: Double, text: LocalizedStringResource)] {
@@ -149,7 +151,7 @@ struct FilmScene: View {
         switch clip { case .hold, .translate: (1.5, 3.7); case .handsFree: (1.8, 4.1); case .emojis: (98, 99); case .lists: (1.5, 4.6); case .shift: (0.5, 5.0); case .pick: (0.5, 5.3); case .read, .readTranslated: (2.4, 5.6) }
     }
     private var speech: some View {
-        let text = clip.isReading ? String(localized: "The market opens at eight.") : clip == .lists ? Self.saidList : answer, words = text.split(separator: " ", omittingEmptySubsequences: false)
+        let text = clip.isReading ? Self.market : clip == .lists ? Self.saidList : answer, words = text.split(separator: " ", omittingEmptySubsequences: false)
         let part = line(talking.from, talking.from + min(clip == .lists ? 2.9 : 2.4, talking.to - talking.from))
         // Chinese and Japanese have no spaces.
         let letters = words.count > 2 ? words.prefix(Int((Double(words.count) * part).rounded(.up))).joined(separator: " ") : String(text.prefix(Int((Double(text.count) * part).rounded(.up))))

@@ -15,8 +15,20 @@ import Testing
     }
 
     @Test func everyLanguageOfTheModelsIsThere() {
-        #expect(Self.all.count == 32)
-        for language in SpokenLanguage.allCases where language != .auto && !SmallModels.onlyWritten.contains(language) { #expect(Self.all.contains { $0.hasPrefix(language.rawValue) }, "\(language)") }
+        #expect(Self.all.count == 40)
+        for language in SpokenLanguage.allCases where language != .auto { #expect(Self.all.contains { $0.hasPrefix(language.rawValue) }, "\(language)") }
+    }
+    /// Serbian has two alphabets, and SayPill comes in both. The words are the same: "на овом Mac-у", "na ovom Macu".
+    @Test func bothSerbianAlphabetsSayTheSame() {
+        let latin = Dictionary(uniqueKeysWithValues: zip("абвгдђежзијклмнопрстћуфхцчш", "abvgdđežzijklmnoprstćufhcčš").map { ($0, String($1)) }).merging(["љ": "lj", "њ": "nj", "џ": "dž"]) { a, _ in a }
+        func written(_ text: String) -> String {
+            text.replacingOccurrences(of: "(?<=\\p{Latin})-(?=\\p{Cyrillic})", with: "", options: .regularExpression).map { c in latin[c] ?? latin[Character(c.lowercased())]?.capitalized ?? String(c) }.joined()
+        }
+        for table in ["Localizable", "InfoPlist"] {
+            let texts = Self.texts("sr", table), other = Self.texts("sr-Latn", table)
+            #expect(texts.count == other.count)
+            for (key, text) in texts { #expect(written(text) == other[key], "\(key)") }
+        }
     }
     @Test func theModelsKnowTheLanguageOrSaySo() {
         for model in SpeechModel.all { #expect([14, 25].contains(model.languages.count)) }
@@ -66,7 +78,7 @@ import Testing
     }
     @Test func everyLanguageHasItsOwnName() {
         let names = AppLanguage(all: LanguageTests.all).names
-        #expect(names.count == 32 && Set(names.map(\.name)).count == 32)
+        #expect(names.count == 40 && Set(names.map(\.name)).count == 40)
         for (id, name) in ["de": "Deutsch", "fr": "Français", "ja": "日本語", "ru": "Русский", "en": "English"] { #expect(names.first { $0.id == id }?.name == name) }
         #expect(names.allSatisfy { $0.name != $0.id }, "\(names)")
     }

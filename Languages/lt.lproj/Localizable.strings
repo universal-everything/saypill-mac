@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Trūksta kalbos: %@. Atsisiųskite ją nustatymuose.";
 "More languages" = "Daugiau kalbų";
 "More natural voices" = "Natūralesni balsai";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Natūralesnis, ypač kasdienėje kalboje. Versdamas naudoja apie 2,3 GB atminties.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Natūralesnis, ypač kasdienėje kalboje. Versdamas naudoja apie 300 MB operatyviosios atminties.";
 "My own words" = "Mano žodžiai";
 "Needs macOS 26 or later" = "Reikia „macOS 26“ ar naujesnės versijos";
 "Never" = "Niekada";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: reikia atsisiųsti %@. Tai rasite nustatymų skiltyje „Vertimas“.";
 "%@ needs a big download" = "%@: reikia didelio atsisiuntimo";
 "About %@ left. You can go on using SayPill." = "Liko apie %@. SayPill galite naudoti toliau.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Ypač kasdienėje kalboje. Versdamas naudoja apie 2,3 GB atminties.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Ypač kasdienėje kalboje. Versdamas naudoja apie 300 MB operatyviosios atminties.";
 "Add a language" = "Pridėti kalbą";
 "Language Models" = "Kalbos modeliai";
 "By using them, you accept the [rules for their use](voices:rules)." = "Naudodami juos sutinkate su [naudojimo taisyklėmis](voices:rules).";

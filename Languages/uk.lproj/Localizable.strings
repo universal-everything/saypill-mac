@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Бракує мови: %@. Завантажте її в параметрах.";
 "More languages" = "Інші мови";
 "More natural voices" = "Природніші голоси";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Природніший, особливо в розмовній мові. Під час перекладу використовує близько 2,3 ГБ пам’яті.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Природніший, особливо в розмовній мові. Під час перекладу використовує близько 300 МБ оперативної пам’яті.";
 "My own words" = "Мої слова";
 "Needs macOS 26 or later" = "Потрібна macOS 26 або новіша версія";
 "Never" = "Ніколи";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: треба завантажити %@. Це можна зробити в параметрах, розділ «Переклад».";
 "%@ needs a big download" = "%@: потрібне велике завантаження";
 "About %@ left. You can go on using SayPill." = "Залишилося близько %@. SayPill можна користуватися й далі.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Особливо в розмовній мові. Під час перекладу використовує близько 2,3 ГБ пам’яті.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Особливо в розмовній мові. Під час перекладу використовує близько 300 МБ оперативної пам’яті.";
 "Add a language" = "Додати мову";
 "Language Models" = "Мовні моделі";
 "By using them, you accept the [rules for their use](voices:rules)." = "Використовуючи їх, ви приймаєте [правила використання](voices:rules).";

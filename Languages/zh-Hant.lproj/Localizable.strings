@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "缺少語言：%@。請在「設定」中下載。";
 "More languages" = "更多語言";
 "More natural voices" = "更自然的聲音";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "更自然，尤其是日常用語。翻譯時約佔用 2.3 GB 記憶體。";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "更自然，尤其是日常用語。翻譯時約佔用 300 MB 記憶體（RAM）。";
 "My own words" = "我的原話";
 "Needs macOS 26 or later" = "需要 macOS 26 或以上版本";
 "Never" = "永不";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@需要下載 %@。你可以在「設定」的「翻譯」中找到。";
 "%@ needs a big download" = "%@需要下載較大的檔案";
 "About %@ left. You can go on using SayPill." = "大約還剩 %@。你可以繼續使用 SayPill。";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "尤其適合日常用語。翻譯時約佔用 2.3 GB 記憶體。";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "尤其適合日常用語。翻譯時約佔用 300 MB 記憶體（RAM）。";
 "Add a language" = "加入語言";
 "Language Models" = "語言模型";
 "By using them, you accept the [rules for their use](voices:rules)." = "使用即表示你接受[使用規則](voices:rules)。";

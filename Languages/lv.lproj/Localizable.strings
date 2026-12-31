@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Trūkstošā valoda: %@. Lejupielādējiet to iestatījumos.";
 "More languages" = "Citas valodas";
 "More natural voices" = "Dabiskākas balsis";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Dabiskāks, īpaši ikdienas valodā. Tulkojot izmanto aptuveni 2,3 GB atmiņas.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Dabiskāks, īpaši ikdienas valodā. Tulkojot izmanto aptuveni 300 MB operatīvās atmiņas.";
 "My own words" = "Mani vārdi";
 "Needs macOS 26 or later" = "Nepieciešama macOS 26 vai jaunāka versija";
 "Never" = "Nekad";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: jālejupielādē %@. To atradīsiet iestatījumu sadaļā “Tulkojums”.";
 "%@ needs a big download" = "%@: vajadzīga liela lejupielāde";
 "About %@ left. You can go on using SayPill." = "Atlikušas aptuveni %@. Varat turpināt lietot SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Īpaši ikdienas valodā. Tulkojot izmanto aptuveni 2,3 GB atmiņas.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Īpaši ikdienas valodā. Tulkojot izmanto aptuveni 300 MB operatīvās atmiņas.";
 "Add a language" = "Pievienot valodu";
 "Language Models" = "Valodu modeļi";
 "By using them, you accept the [rules for their use](voices:rules)." = "Lietojot tās, jūs piekrītat [lietošanas noteikumiem](voices:rules).";

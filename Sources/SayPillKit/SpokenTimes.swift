@@ -75,7 +75,7 @@ enum SpokenTimes {
         "nb": rules("ett|en to tre fire fem seks sju|syv åtte ni ti elleve tolv", [("~fem på halv #", -35), ("~fem over halv #", -25), ("~halv #", -30), ("~kvart over #", 15), ("~kvart på #", -15)]),
         "fi": rules("yksi|yhdeltä kaksi|kahdelta kolme|kolmelta neljä|neljältä viisi|viideltä kuusi|kuudelta seitsemän|seitsemältä kahdeksan|kahdeksalta yhdeksän|yhdeksältä kymmenen|kymmeneltä yksitoista|yhdeltätoista kaksitoista|kahdeltatoista", [
             ("puoli #", -30)]),
-        "hu": rules("egy|egykor kettő|kettőkor|két három|háromkor négy|négykor öt|ötkor hat|hatkor hét|hétkor nyolc|nyolckor kilenc|kilenckor tíz|tízkor tizenegy|tizenegykor tizenkettő|tizenkettőkor", [("~fél #(?: óra| órakor)?", -30)]),
+        "hu": rules("egy|egykor kettő|kettőkor|két három|háromkor négy|négykor öt|ötkor hat|hatkor hét|hétkor nyolc|nyolckor kilenc|kilenckor tíz|tízkor tizenegy|tizenegykor tizenkettő|tizenkettőkor", [("~fél #(?: óra| órakor)?", -30), ("háromnegyed #(?: óra| órakor)?", -15), ("~negyed #(?: óra| órakor)?", -45)]),
         "cs": rules("jedné druhé třetí čtvrté páté šesté sedmé osmé deváté desáté jedenácté dvanácté", [("~půl #", -30)]),
         "sk": rules("jednej druhej tretej štvrtej piatej šiestej siedmej ôsmej deviatej desiatej jedenástej dvanástej", [("~pol #", -30)]),
         "pl": rules("pierwszej drugiej trzeciej czwartej piątej szóstej siódmej ósmej dziewiątej dziesiątej jedenastej dwunastej", [("wpół do #", -30), ("~kwadrans po #", 15)]),
@@ -86,6 +86,8 @@ enum SpokenTimes {
         "et": rules("üks kaks kolm neli viis kuus seitse kaheksa üheksa kümme üksteist kaksteist", [("pool #", -30)]),
         "lt": rules("pirmos|vienos dviejų|antros trijų|trečios keturių penkių šešių septynių aštuonių devynių dešimties|dešimt vienuolikos dvylikos", [("~pus[ęė] #", -30)]),
         "lv": rules("vienos divos trijos četros piecos sešos septiņos astoņos deviņos desmitos vienpadsmitos divpadsmitos", [("pus#", -30)]),
+        "id": rules("satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas dua_belas", [("setengah #", -30), ("(?<before>(?:jam|pukul) )# (?:lewat|lebih) seperempat", 15), ("(?<before>(?:jam|pukul) )# kurang seperempat", -15)]),
+        "hi": rules("एक|डेढ़|डेढ़ दो|ढाई तीन चार पाँच|पांच छह|छः|छे|छ सात आठ नौ दस ग्यारह बारह", [("(?:साढ़े|साढ़े) # बजे", 30), ("सवा # बजे", 15), ("पौने # बजे", -15), ("(?<n>डेढ़|डेढ़|ढाई) बजे", 30)], after: " बजे"),
         // Here the hour is right, but both write nonsense such as "three and a half". The word before it tells a time from "three and a half hours".
         "en": rules("one two three four five six seven eight nine ten eleven twelve", [("half past #", 30), ("(?:a )?quarter past #", 15), ("~(?:a )?quarter to #", -15)]),
         "es": rules("una dos tres cuatro cinco seis siete ocho nueve diez once doce", [("(?<before>las? )# y media", 30), ("(?<before>las? )# y cuarto", 15), ("(?<before>las? )# menos cuarto", -15)]),

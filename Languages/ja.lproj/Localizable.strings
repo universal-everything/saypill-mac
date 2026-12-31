@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "不足している言語：%@。「設定」でダウンロードしてください。";
 "More languages" = "その他の言語";
 "More natural voices" = "より自然な声";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "特に日常的な言葉づかいで、より自然に翻訳します。翻訳中は約2.3 GBのメモリを使います。";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "特に日常的な言葉づかいで、より自然に翻訳します。翻訳中は約300 MBのメモリ（RAM）を使います。";
 "My own words" = "自分の言葉";
 "Needs macOS 26 or later" = "macOS 26以降が必要です";
 "Never" = "しない";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@には%@のダウンロードが必要です。「設定」の「翻訳」にあります。";
 "%@ needs a big download" = "%@には大きなダウンロードが必要です";
 "About %@ left. You can go on using SayPill." = "残り約%@。SayPillはそのまま使えます。";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "特に日常的な言葉づかいに向いています。翻訳中は約2.3 GBのメモリを使います。";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "特に日常的な言葉づかいに向いています。翻訳中は約300 MBのメモリ（RAM）を使います。";
 "Add a language" = "言語を追加";
 "Language Models" = "言語モデル";
 "By using them, you accept the [rules for their use](voices:rules)." = "使用すると、[使用ルール](voices:rules)に同意したことになります。";
