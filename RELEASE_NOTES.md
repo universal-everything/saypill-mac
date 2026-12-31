@@ -1,3 +1,6 @@
+- **Read Screen says numbers like a person:** dates, prices, years, times, percentages and short forms like 100K or $2.3M are now read in words, in all languages the voices speak. It also knows that 1.299 and 1,299 mean different things in different countries.
+- **Numbers while you talk:** “hundred two” becomes 102, “a hundred thousand users” becomes 100K users, and “one hundred K” becomes 100K.
+- **Slovenian, Estonian, Latvian and Lithuanian** pages are now recognized and read in the right language.
 - **Names from your dictionary:** SayPill now listens again when a word sounds like one in your dictionary, and only writes yours if it fits the sound. With Kat in your dictionary, “Cat is coming” can become “Kat is coming”, and an ordinary cat stays a cat. This works in the 14 languages of the Nano model.
 - **SayPill speaks seven more languages itself:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish. All menus and settings are in them now, Serbian in both alphabets, so the app comes in 39 languages. Emojis by voice and “In Spanish, …” work in them too.
 - **Emojis in the small pill:** move the mouse over the small pill at the bottom of the screen. Next to the microphone, you find the emoji keyboard and the three emojis you used last. One click writes one at your cursor.

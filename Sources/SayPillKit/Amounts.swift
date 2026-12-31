@@ -41,15 +41,15 @@ enum Amounts {
             return found.part("sign") + new
         }
         guard tongue == .english else { return out }
-        // "200 thousand", and "100k" as the models write it.
+        // "200 thousand", and "100k" or "100 K" as the models write it. 300 K can also be a temperature.
         out = Rewriting.apply(thousands, to: out, keep: keep) { found in
             let count = found.part("count")
-            if found.part("word").lowercased() == "k" { return count + "K" }
+            if found.part("word").lowercased() == "k" { return found.part("gap").isEmpty || Set(Rewriting.words(found.before) + Rewriting.words(found.after)).isDisjoint(with: ["kelvin", "temperature", "temperatures", "degrees"]) ? count + "K" : nil }
             return (Int(count) ?? 0) >= 10 && !Rewriting.words(found.before).suffix(4).contains(where: exact.contains) ? count + "K" : nil
         }
         return out
     }
-    private static let thousands = Rewriting.regex("(?<![\\p{L}\\p{N}_@#/:.,-])(?<count>\\d{1,3})(?:\\sthousand|(?<word>k))(?![\\p{L}\\p{N}_@/:-]|\\.\\p{L})")
+    private static let thousands = Rewriting.regex("(?<![\\p{L}\\p{N}_@#/:.,-])(?<count>\\d{1,3}(?:[.,]\\d)?)(?:\\sthousand|(?<gap>\\s)?(?<word>k))(?![\\p{L}\\p{N}_@/:-]|\\.\\p{L})")
 
     /// Nil when the short form would lose something, or isn't shorter.
     private static func short(_ n: Int, _ tongue: Rewriting.Tongue, _ decimal: String) -> String? {
@@ -60,6 +60,20 @@ enum Amounts {
             return "\(n / size)" + (rest.isEmpty ? "" : decimal + rest) + " " + (tongue == .english ? english : n == size ? one : many)
         }
         return tongue == .english && n >= 10_000 && n % 1_000 == 0 ? "\(n / 1_000)K" : nil
+    }
+
+    /// Nothing but a number, and an English one: in words, or with the commas the speech model writes for English. German has dots there.
+    static func isEnglishNumber(_ text: String) -> Bool {
+        let whole = text.trimmingCharacters(in: CharacterSet(charactersIn: " .!?\n"))
+        if whole.range(of: "^[$€£]?\\d{1,3}(?:,\\d{3})+(?: (?:dollars|euros?|pounds))?$", options: .regularExpression) != nil { return true }
+        let words = Rewriting.words(whole.replacingOccurrences(of: "-", with: " ")), known = Set(Numbers.digits.keys).union(Numbers.teens.keys).union(Numbers.tens.keys).union(["a", "hundred", "thousand", "million", "billion", "and", "dollars", "euros", "euro", "pounds"])
+        return words.count > 1 && words.allSatisfy(known.contains)
+    }
+    /// "120K" for "120,000" by itself.
+    static func shortAlone(_ text: String, group: String, decimal: String) -> String {
+        let pattern = Rewriting.regex("^\\s*(?:[$€£])?(?<whole>\\d{1,3}(?:[.,\\s’'\\u00A0\\u202F]\\d{3})+)(?!\\d)")
+        guard let m = pattern.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)), let range = Range(m.range(withName: "whole"), in: text), let n = Int(text[range].filter(\.isNumber)), let new = short(n, .english, decimal) else { return text }
+        return text.replacingCharacters(in: range, with: new)
     }
 
     /// Said on purpose, or not an amount at all.

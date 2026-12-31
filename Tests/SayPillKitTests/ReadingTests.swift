@@ -328,7 +328,7 @@ import Testing
 }
 
 @Suite struct VoiceTests {
-    @Test(arguments: [("de", "Das kostet 49,90 € im Monat.", "Das kostet 49,90 Euro im Monat."), ("en", "It costs $1,250 now.", "It costs 1,250 dollars now."), ("en", "Nothing to change.", "Nothing to change."), ("fr", "Cela coûte 5 €.", "Cela coûte 5 €.")])
+    @Test(arguments: [("de", "Das kostet 49,90 € im Monat.", "Das kostet neunundvierzig Euro neunzig im Monat."), ("en", "It costs $1,250 now.", "It costs one thousand two hundred fifty dollars now."), ("en", "Nothing to change.", "Nothing to change."), ("fr", "Cela coûte 5 €.", "Cela coûte 5 euros.")])
     func saysCurrencies(_ language: String, _ text: String, _ spoken: String) { #expect(Voice.spoken(text, language: language) == spoken) }
     @Test(.onlyDefaultVoices) func findsTheLanguage() {
         #expect(Voice.language(of: "Wir haben die Unterlagen geprüft und schicken sie bis Donnerstag.", after: "en") == "de")

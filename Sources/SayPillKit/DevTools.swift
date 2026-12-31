@@ -265,6 +265,23 @@ public enum DevTools {
         print("in use: \(memory()) MB")
     }
 
+    /// Which way of writing a number does the voice say best? Speaks each line of a table (language, kind, variant, what is right, text; with tabs between) and adds what the speech models hear.
+    public static func aloud(_ table: URL, voice: String, natural: Bool) async throws {
+        let voices = voiceHost, ears = EngineHost(), more = EngineHost(), nano = SpeechModel.with(id: "nano"), parakeet = SpeechModel.with(id: "parakeet-ultra-coreml"), small = SpeechModel.with(id: "tinyasr-tr-az")
+        let onlyNano: Set = ["ar", "ja", "ko", "vi", "zh"], both: Set = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "el"]
+        for line in try String(contentsOf: table, encoding: .utf8).split(separator: "\n").map(String.init) {
+            let parts = line.components(separatedBy: "\t")
+            guard parts.count >= 5, let language = SpokenLanguage(rawValue: parts[0]) else { continue }
+            let text = parts[4], sound = try await voices.speak(text, language: parts[0], voice: Voice(rawValue: voice) ?? .f1, natural: natural), url = FileManager.default.temporaryDirectory.appendingPathComponent("aloud-\(getpid()).wav")
+            try VoicePlayer.wav(sound, rate: Int(VoiceHost.sampleRate)).write(to: url)
+            let audio = try AudioConverter().resampleAudioFile(url)
+            var heard: [String] = []
+            if onlyNano.contains(parts[0]) || both.contains(parts[0]) { heard.append(try await ears.transcribe(audio, with: nano, language: language)) }
+            if parts[0] == "tr" { heard.append(try await more.transcribe(audio, with: small, language: language)) } else if !onlyNano.contains(parts[0]) { heard.append(try await more.transcribe(audio, with: parakeet, language: .auto)) }
+            print((parts[0..<5] + [String(format: "%.2f", Double(sound.count) / VoiceHost.sampleRate)] + heard).joined(separator: "\t")); fflush(stdout)
+        }
+    }
+
     /// Two spoken languages can need two speech models. Says sentences in many languages and shows what each model makes of them, also of the first seconds alone.
     /// The file has a language and a sentence in each line: "ja 明日の会議は…"
     public static func ears(_ file: URL) async throws {

@@ -130,9 +130,9 @@ struct ReadingPath {
     }
     private static func count(_ text: String) -> Int { text.reduce(0) { $1.isLetter || $1.isNumber ? $0 + 1 : $0 } }
     private mutating func note(_ line: ScreenLine) {
-        let edges = line.letterEdges
+        let edges = line.letterEdges, isWide = line.text.contains { ("\u{3040}"..."\u{9FFF}").contains($0) || ("\u{AC00}"..."\u{D7A3}").contains($0) }
         for (i, c) in line.text.enumerated() where c.isLetter || c.isNumber {
-            letters.append(Spot(from: edges[i], to: edges[i + 1], top: line.box.minY, bottom: line.box.maxY, letters: c.isNumber ? 2.5 : 1, text: [c.lowercased().unicodeScalars.first!.value]))  // numbers take longer to say
+            letters.append(Spot(from: edges[i], to: edges[i + 1], top: line.box.minY, bottom: line.box.maxY, letters: c.isNumber ? isWide ? 2 : 4.5 : 1, text: [c.lowercased().unicodeScalars.first!.value]))  // numbers are said in words
         }
         taken = (taken + TextFinder.letters(line.text).0).suffix(1500)
     }

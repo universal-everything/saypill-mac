@@ -12,6 +12,11 @@ enum Place: Equatable {
 
     static func isTerminal(_ bundleID: String) -> Bool { ["terminal", "iterm", "warp", "ghostty", "kitty", "alacritty", "wezterm", "co.zeit.hyper"].contains(where: bundleID.lowercased().contains) }
 
+    static func isTable(_ bundleID: String, windowTitle: String?) -> Bool {
+        ["excel", "iwork.numbers", "airtable"].contains(where: bundleID.lowercased().contains)
+            || ["Google Sheets", "Google Tabellen", "Hojas de cálculo de Google", "Fogli Google", "Google Planilhas", "Airtable", ".xlsx", "Excel"].contains { windowTitle?.contains($0) == true }
+    }
+
     static func classify(bundleID: String, role: String?, windowTitle: @autoclosure () -> String?) -> Place {
         let id = bundleID.lowercased()
         if ["AXTextField", "AXComboBox", "AXSearchField"].contains(role) { return .plain }

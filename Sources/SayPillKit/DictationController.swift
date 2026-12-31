@@ -897,7 +897,7 @@ public final class DictationController: ObservableObject {
         }
         let raw = done.words.text
         let own = settings.dictionary + settings.corrections.map(\.heard)
-        let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers, spoken: settings.spoken.map(\.rawValue)))
+        let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers, alone: Inserter.isForMessages(), spoken: settings.spoken.map(\.rawValue)))
         let words = WordList.dictated(settings.dictionary, to: fixed)
         // After the dictionary, so that the name of a company is right already.
         let said = SpokenEmail.apply(to: words, keep: ownWords)

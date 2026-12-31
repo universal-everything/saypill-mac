@@ -72,6 +72,15 @@ enum Inserter {
         return .classify(bundleID: id, role: role, windowTitle: element(target, kAXFocusedWindowAttribute).flatMap { attribute($0, kAXTitleAttribute) as? String })
     }
 
+    /// Not a field of a form, code or a table, where a number by itself needs every digit.
+    static func isForMessages() -> Bool {
+        guard place() != .plain, let app = NSWorkspace.shared.frontmostApplication else { return false }
+        guard Permissions.allApps, app.processIdentifier != getpid() else { return !Place.isTable(app.bundleIdentifier ?? "", windowTitle: nil) }
+        let target = AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(target, 0.25)
+        return !Place.isTable(app.bundleIdentifier ?? "", windowTitle: element(target, kAXFocusedWindowAttribute).flatMap { attribute($0, kAXTitleAttribute) as? String })
+    }
+
     static func type(_ text: String, into field: NSTextView, _ rule: Fit.Rule = .init()) {
         let all = field.string as NSString
         around = Around.read(selection: field.selectedRange(), length: all.length) { all.substring(with: $0) }
