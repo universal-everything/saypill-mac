@@ -1,4 +1,4 @@
-## 2.3.9
+## 2.4.0
 - **Read Screen says numbers like a person:** dates, prices, years, times, percentages and short forms like 100K or $2.3M are now read in words, in all languages the voices speak. It also knows that 1.299 and 1,299 mean different things in different countries.
 - **Numbers while you talk:** “hundred two” becomes 102, “a hundred thousand users” becomes 100K users, and “one hundred K” becomes 100K.
 - **Slovenian, Estonian, Latvian and Lithuanian** pages are now recognized and read in the right language.
