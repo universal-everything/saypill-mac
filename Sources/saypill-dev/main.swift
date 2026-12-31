@@ -44,6 +44,8 @@ if args[1] == "render" {
     await DevTools.stopAndAllow()
 } else if args[1] == "say" {  // say <folder for the sound files> <voice> <text file, one passage per line>
     try await DevTools.say(to: folder, voice: args[3], URL(fileURLWithPath: args[4]))
+} else if args[1] == "aloud" {  // aloud <table> <voice> [natural]: which way of writing a number the voice says best
+    try await DevTools.aloud(folder, voice: args.count > 3 ? args[3] : "F1", natural: args.contains("natural"))
 } else if args[1] == "ears" {  // ears <text file>: which of two speech models should write it
     try await DevTools.ears(folder)
 } else if args[1] == "natural" {  // natural <folder for the sound files> <kokoro-en> <en> <F1> <text file>

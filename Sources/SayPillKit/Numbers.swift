@@ -26,9 +26,13 @@ enum Numbers {
         return RegionNumbers.apply(to: out, from: language == .german ? .german : .english, locale: locale, skip: keep.filter { !$0.isEmpty }.flatMap { out.ranges(of: $0, options: .caseInsensitive) })
     }
     /// All steps for numbers and dates, in the order they need.
-    static func written(_ text: String, keep: [String] = [], locale: Locale = .current, short: Bool = true, spoken: [String] = []) -> String {
+    /// `alone`: a number by itself gets short as well. Not in a field of a form, where people need every digit.
+    static func written(_ text: String, keep: [String] = [], locale: Locale = .current, short: Bool = true, alone: @autoclosure () -> Bool = false, spoken: [String] = []) -> String {
         var out = Signs.apply(to: apply(to: MoreNumbers.apply(to: text, keep: keep, locale: locale, spoken: spoken), keep: keep, locale: locale))
-        if short, let group = locale.groupingSeparator, let decimal = locale.decimalSeparator { out = Amounts.apply(to: out, group: group, decimal: decimal, keep: keep) }
+        if short, let group = locale.groupingSeparator, let decimal = locale.decimalSeparator {
+            out = Amounts.apply(to: out, group: group, decimal: decimal, keep: keep)
+            if spoken.isEmpty || spoken.contains("en"), Amounts.isEnglishNumber(text), !keep.contains(where: { !$0.isEmpty && text.localizedCaseInsensitiveContains($0) }), alone() { out = Amounts.shortAlone(out, group: group, decimal: decimal) }
+        }
         return SpokenDates.apply(to: out, locale: locale, keep: keep)
     }
     private static func guess(_ text: String) -> NLLanguage? {
@@ -65,6 +69,7 @@ enum Numbers {
     static let units: Set = ["dollars", "euro", "euros", "cent", "cents", "pounds", "francs", "franken", "million", "billion", "millionen", "milliarden",
                              "seconds", "minutes", "hours", "days", "weeks", "months", "years", "sekunden", "minuten", "stunden", "tage", "tagen", "wochen", "monate", "monaten", "jahre", "jahren", "uhr", "am", "pm",
                              "kilo", "kilos", "kilometer", "kilometers", "kilometres", "km", "miles", "meter", "meters", "metres", "cm", "mm", "kg", "grad", "degrees", "gigabyte", "gigabytes", "gb", "megabyte", "megabytes", "mb"]
+    static let money: Set = ["dollar", "dollars", "euro", "euros", "pound", "pounds", "pfund", "franken", "francs", "bucks"]
     static let links: Set = ["or", "to", "oder", "bis"]
     static let beforeTime: Set = ["at", "around", "until", "till", "by", "from"]
 
@@ -168,7 +173,8 @@ enum Numbers {
         }
 
         private func fraction(from start: Int) -> (digits: String, end: Int)? {
-            guard joined(start), let first = item(at: start), first.value < 100 else { return nil }
+            // "One point five million": the million belongs to the whole number.
+            guard joined(start), let first = english(at: start, scaled: false).map({ Item(value: $0.0, range: start...$0.1) }) ?? item(at: start), first.value < 100 else { return nil }
             var digits = "\(first.value)", last = first
             while first.isDigit, let next = nextItem(after: last), next.isDigit { digits += "\(next.value)"; last = next }
             return (digits, last.range.upperBound)
@@ -195,11 +201,26 @@ enum Numbers {
             let w = words[i].word
             if let times = ["double": 2, "triple": 3][w], joined(i + 1), let digit = digits[word(i + 1)] { return Item(value: digit, range: i...(i + 1), times: times) }
             if !german, w == "elf" || w == "null" { return nil }  // words in English too
-            guard w != "hundert", w != "tausend", let value = Numbers.german(w) else { return nil }
+            // "Hundert Euro", but "hundert" and "tausend Dank" stay.
+            if w == "hundert" || w == "tausend" { guard joined(i + 1), Numbers.money.contains(word(i + 1)) || percent.contains(word(i + 1)), !["paar", "einige", "mehrere", "viele"].contains(word(i - 1)) else { return nil } }
+            guard let value = Numbers.german(w) else { return nil }
             return Item(value: value, range: i...i)
         }
 
-        private func english(at i: Int) -> (Int, Int)? {
+        /// "Hundred two" and "a hundred thousand" are 102 and 100,000. "A hundred" by itself stays, and so does "a couple hundred".
+        private func isOneHundred(_ i: Int) -> Bool {
+            guard joined(i + 1) || word(i) == "hundred" else { return false }
+            let at = word(i) == "a" ? i + 1 : i, before = joined(i) ? word(i - 1) : ""
+            guard word(at) == "hundred", !["few", "couple", "several", "many", "half", "some", "a"].contains(before), Int(before) == nil else { return false }
+            guard joined(at + 1) else { return false }
+            let next = word(at + 1)
+            return scales[next] != nil || next == "k" || Numbers.money.contains(next) || percent.contains(next) || (next == "and" ? joined(at + 2) : true) && isBelow100(next == "and" ? at + 2 : at + 1)
+        }
+        private func isBelow100(_ i: Int) -> Bool { (tens[word(i)] ?? teens[word(i)] ?? digits[word(i)] ?? 0) > 0 }
+
+        /// `scaled`: with "thousand" and "million".
+        private func english(at i: Int, scaled: Bool = true) -> (Int, Int)? {
+            let isRange = joined(i) && word(i - 1) == "between"
             func below100(_ i: Int) -> (Int, Int)? {
                 if let n = tens[word(i)] { if joined(i + 1), let one = digits[word(i + 1)], one > 0 { return (n + one, i + 1) }; return (n, i) }
                 return (teens[word(i)] ?? digits[word(i)]).map { ($0, i) }
@@ -210,18 +231,22 @@ enum Numbers {
                 let start = word(i) == "and" && joined(i + 1) ? i + 1 : i
                 guard let found = read(start), found.0 > 0 else { return nil }
                 let next = joined(found.1 + 1) ? word(found.1 + 1) : ""
-                return start > i && (next == "hundred" || scales[next] != nil) ? nil : found  // "two hundred and three hundred"
+                // "Two hundred and three hundred", "between two hundred and three thousand". But "two hundred and fifty thousand" is one number.
+                return start > i && (next == "hundred" || scales[next] != nil && (isRange || scales[word(i - 1)] != nil)) ? nil : found
             }
             func below1000(_ i: Int) -> (Int, Int)? {
-                let start = word(i) == "a" && word(i + 1) == "hundred" && rest(i + 2, below100) != nil ? (1, i) : below100(i)
+                // Without "one", the word before "hundred" is "a" or not part of the number.
+                let start = isOneHundred(i) ? (1, word(i) == "a" ? i : i - 1) : below100(i)
                 guard let (n, end) = start else { return nil }
-                guard n > 0, joined(end + 1), word(end + 1) == "hundred" else { return (n, end) }
+                guard n > 0, end < i || joined(end + 1), word(end + 1) == "hundred" else { return (n, end) }
                 if let (more, last) = rest(end + 2, below100) { return (n * 100 + more, last) }
                 return (n * 100, end + 1)
             }
-            guard var (total, end) = below1000(i) else { return nil }
+            // "A thousand five hundred", but not "a thousand".
+            let thousand = word(i) == "a" && joined(i + 1) && word(i + 1) == "thousand" && !(joined(i) && ["half", "many"].contains(word(i - 1))) && (joined(i + 2) && Numbers.money.contains(word(i + 2)) || rest(i + 2, below1000).map { $0.0 >= 100 } == true)
+            guard var (total, end) = thousand ? (1, i) : below1000(i) else { return nil }
             var limit = Int.max, sum = 0
-            while total > 0, joined(end + 1), let scale = scales[word(end + 1)], scale < limit {
+            while scaled, total > 0, joined(end + 1), let scale = scales[word(end + 1)], scale < limit {
                 sum += total * scale; end += 1; limit = scale; total = 0
                 if let (more, last) = rest(end + 1, below1000), more < scale { total = more; end = last }
             }

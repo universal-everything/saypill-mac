@@ -119,4 +119,33 @@ import Testing
     }
 
     @Test func yourOwnAddressStays() { #expect(SpokenEmail.apply(to: "Write to Daniel.V@Example.com.", keep: ["Daniel.V@Example.com"]) == "Write to Daniel.V@Example.com.") }
+
+    /// As people say them, and not only as a dictionary spells them.
+    @Test(arguments: [
+        ("Hundred two.", "102."), ("If I say hundred two or hundred and four.", "If I say 102 or 104."), ("a hundred and two", "102"), ("We have a hundred thousand users.", "We have 100K users."), ("hundred twenty thousand people came to the show", "120K people came to the show"),
+        ("There are a hundred and twenty thousand of them.", "There are 120K of them."), ("It costs two hundred and fifty thousand dollars.", "It costs 250K dollars."), ("She has one hundred K followers now.", "She has 100K followers now."), ("We got hundred twenty K views.", "We got 120K views."),
+        ("They want one point five million by next year.", "They want 1.5 million by next year."), ("It was a thousand five hundred last week.", "It was 1500 last week."), ("I need a hundred dollars.", "I need 100 dollars."), ("I am a hundred percent sure.", "I am 100% sure."),
+        ("Version two point zero point seven is out.", "Version 2.0.7 is out."), ("Ich brauche noch hundert Euro.", "Ich brauche noch 100 Euro."),
+    ]) func numbersAsPeopleSayThem(_ heard: String, _ right: String) { #expect(Numbers.written(heard, locale: Locale(identifier: "en_US")) == right) }
+
+    @Test(arguments: [
+        "I told you a hundred times.", "a couple hundred two", "A thousand thanks to all of you.", "It took a hundred years or two.", "one or two hundred people", "Thanks a million!", "Tausend Dank für alles!", "Das hat ein paar hundert Euro gekostet.", "The hundred and first visitor gets a cake.", "The lamp is at 300 K, in kelvin.",
+    ]) func wordsThatStay(_ text: String) { #expect(Numbers.written(text, locale: Locale(identifier: "en_US")) == text) }
+
+    @Test func twoNumbersStayTwo() {
+        #expect(Numbers.written("Between two hundred and three thousand people came.", locale: Locale(identifier: "en_US")) == "Between 200 and 3000 people came.")
+        #expect(Numbers.written("two hundred and three hundred", locale: Locale(identifier: "en_US")) == "200 and 300")
+    }
+
+    /// Short in a message, in full in a form.
+    @Test func numberByItself() {
+        func write(_ text: String, _ alone: Bool, _ region: String = "en_US", _ spoken: [String] = ["en", "de"]) -> String { Numbers.written(text, locale: Locale(identifier: region), alone: alone, spoken: spoken) }
+        for (heard, right) in [("120,000", "120K"), ("One hundred twenty thousand.", "120K."), ("A hundred thousand", "100K"), ("$250,000.", "$250K."), ("a hundred million", "100 million")] { #expect(write(heard, true) == right) }
+        #expect(write("one hundred twenty thousand", true, "en_DE") == "120K")
+        #expect(write("120,000", false) == "120,000" && write("A hundred thousand", false) == "100,000")
+        // German, exact, or English isn't spoken here.
+        for text in ["120.000", "215,350", "1,000", "a million"] { #expect(write(text, true) == text) }
+        #expect(write("hundertzwanzigtausend", true, "en_DE") == "120.000" && write("120,000", true, "ja_JP", ["ja"]) == "120,000")
+        #expect(Place.isTable("com.microsoft.Excel", windowTitle: nil) && Place.isTable("com.apple.Safari", windowTitle: "Budget - Google Sheets") && !Place.isTable("com.tinyspeck.slackmacgap", windowTitle: "general"))
+    }
 }

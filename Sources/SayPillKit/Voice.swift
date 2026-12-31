@@ -35,11 +35,29 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
         let recognizer = NLLanguageRecognizer()
         recognizer.processString(text)
         guard let found = recognizer.dominantLanguage else { return previous ?? "en" }
+        if let small = unknownToMac(text, guess: found) { return small }
         let sure = (recognizer.languageHypotheses(withMaximum: 1)[found] ?? 0) > 0.6
         if !sure { return previous ?? "en" }
         let code = String(found.rawValue.prefix(2))
         return speaks(code) ? code : nil
     }
+
+    /// macOS doesn't recognize these and takes them for Croatian, Turkish or English. Their small words and letters tell.
+    static func unknownToMac(_ text: String, guess: NLLanguage) -> String? {
+        guard !["pl", "nl", "en", "fr", "es", "it", "de"].contains(guess.rawValue) || text.lowercased().contains(where: "õėųįūģķļņčšžāēī".contains) else { return nil }
+        let words = text.lowercased().split { !$0.isLetter }.map(String.init)
+        guard words.count >= 6 else { return nil }
+        let found = smallWords.map { language, own in (language, words.count { own.words.contains($0) || $0.contains(where: own.letters.contains) }) }.sorted { $0.1 > $1.1 }
+        guard let best = found.first, let next = found.dropFirst().first, best.1 >= 2, best.1 * 7 >= words.count, best.1 >= next.1 * 2 else { return nil }
+        return best.0
+    }
+    /// Only words and letters that the other languages of the voices don't have.
+    private static let smallWords: [String: (words: Set<String>, letters: Set<Character>)] = [
+        "sl": (["ki", "pa", "tudi", "še", "že", "kot", "pri", "lahko", "ker", "bodo", "vse", "kaj", "če", "brez", "ko", "sem", "tem", "zelo", "med", "kjer", "vsak", "naj", "kateri", "katere", "katera", "jih", "jo", "potem", "tukaj", "vedno", "preden", "dokler", "ampak", "torej", "nič", "dveh", "zdaj", "kadar", "več", "tega", "teh", "pred", "zato", "ter", "nekaj", "nato", "vašega", "in", "ga", "bo", "vašem", "vašega", "jezika", "besedilo", "besedila", "kje", "sami", "drugih", "izberite", "nato"], []),
+        "et": (["ei", "kui", "või", "ning", "oma", "aga", "see", "seda", "selle", "siis", "ka", "mis", "kus", "teie", "mida", "ainult", "kõik", "pole", "üks", "saab", "nii", "et", "iga", "juba", "ära", "sind", "sinu", "sa", "kuid", "välja", "saate", "on", "ja", "mille", "kuidas", "teda", "teise", "peale", "enne", "pärast", "vaid", "nende", "need", "veel", "olla", "olete", "saa", "te", "ta", "teil", "teksti", "uuesti", "eesti"], ["õ"]),
+        "lv": (["un", "ir", "nav", "bet", "arī", "kā", "lai", "tas", "kas", "vai", "jūs", "jūsu", "var", "tikai", "tiek", "pēc", "šis", "ar", "uz", "no", "par", "ja"], ["ā", "ē", "ī", "ū", "ģ", "ķ", "ļ", "ņ"]),
+        "lt": (["ir", "yra", "kad", "iš", "į", "tai", "bet", "kaip", "buvo", "jau", "arba", "jūs", "jūsų", "tik", "gali", "nuo", "kai", "ar", "jei", "bus", "šis", "už", "dar", "nes", "galite", "kiekvienas", "kokia", "kuris", "kuri", "tas", "jos", "jie", "čia", "taip", "mes", "savo", "prie", "dėl", "po"], ["ė", "ų", "į", "ū"]),
+    ]
 
     /// The voice can say about 110 characters at once and would end each part of a longer sentence like a sentence of its own.
     /// So long sentences are split where a speaker would breathe, and a comma keeps the voice up.
@@ -69,18 +87,11 @@ public enum Voice: String, CaseIterable, Identifiable, Sendable {
         "de": [("z\\. ?B\\.", "zum Beispiel"), ("d\\. ?h\\.", "das heißt"), ("u\\. ?a\\.", "unter anderem"), ("ca\\.", "circa"), ("bzw\\.", "beziehungsweise"), ("usw\\.", "und so weiter"), ("Nr\\.", "Nummer"), ("vgl\\.", "vergleiche"), ("ggf\\.", "gegebenenfalls"), ("inkl\\.", "inklusive")],
         "en": [("e\\.g\\.,?", "for example,"), ("i\\.e\\.,?", "that is,"), ("approx\\.", "approximately"), ("vs\\.", "versus")]]
 
-    /// The voice leaves out currency signs, so they become words. They stand after the number in some languages and before it in others.
+    /// Numbers, prices, dates and times become words: the voices skip digits, mix them up or leave out signs.
     static func spoken(_ text: String, language: String) -> String {
         var text = text
         for (short, long) in abbreviations[language] ?? [] { text = text.replacingOccurrences(of: "(?<![\\p{L}.])" + short + "(?!\\p{L})", with: long, options: .regularExpression) }
-        let words = language == "de" ? ["€": "Euro", "$": "Dollar", "£": "Pfund"] : ["€": "euros", "$": "dollars", "£": "pounds"]
-        guard ["de", "en"].contains(language), text.contains(where: { words[String($0)] != nil }) else { return text }
-        for (sign, word) in words {
-            let sign = NSRegularExpression.escapedPattern(for: sign), number = #"(\d[\d.,]*\d|\d)"#
-            text = text.replacingOccurrences(of: sign + #"\s?"# + number, with: "$1 " + word, options: .regularExpression)
-            text = text.replacingOccurrences(of: number + #"\s?"# + sign, with: "$1 " + word, options: .regularExpression)
-        }
-        return text
+        return NumbersAloud.written(text, language: language)
     }
 }
 

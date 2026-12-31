@@ -11,7 +11,7 @@ import Testing
         #expect(pieces.map(\.text) == ["The shop is open.", "It closes at 8 today.", "Come in."])
         #expect(pieces[0].spots.map(\.from) == [100] && pieces[0].spots[0].to == 260, "without the full stop")
         #expect(pieces[1].spots.map(\.from) == [280, 100] && pieces[1].spots.map(\.top) == [50, 74], "it goes on in the next line")
-        #expect(pieces[1].spots.map(\.letters) == [8, 9.5], "numbers take longer")
+        #expect(pieces[1].spots.map(\.letters) == [8, 11.5], "numbers take longer")
         #expect(pieces[2].spots.map(\.from) == [220])
     }
     @Test func aHeadingAboveAPictureIsRead() {
