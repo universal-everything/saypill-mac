@@ -137,11 +137,11 @@ public final class DictationController: ObservableObject {
     public init(settings: Settings) {
         self.settings = settings
         recognizer = { [host, secondHost, smallHost] model, language in
-            let listening = Listening(model, language, settings.spoken, off: settings.smallOff)
+            let listening = Listening(model, language, settings.spoken, off: settings.smallOff), own = settings.own
             return { audio, fresh in
                 if fresh { await host.startAgain(); await secondHost.startAgain(); await smallHost.startAgain() }
                 // A piece usually takes less than a second, but loading the model can take a while.
-                guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost) }) else { throw CocoaError(.userCancelled) }
+                guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost, own: own) }) else { throw CocoaError(.userCancelled) }
                 return text
             }
         }
@@ -155,15 +155,15 @@ public final class DictationController: ObservableObject {
 
     /// A small model writes the languages it is there for. If it fails and the big one knows the language too, that one writes.
     /// With `ears`, both models listen, and the one that understands it writes it. If the first one fails, the second still writes: no dictation gets lost.
-    nonisolated static func hear(_ audio: [Float], _ listening: Listening, _ host: EngineHost, _ second: EngineHost, _ small: EngineHost) async throws -> String {
+    nonisolated static func hear(_ audio: [Float], _ listening: Listening, _ host: EngineHost, _ second: EngineHost, _ small: EngineHost, own: SecondListen.Own = .init()) async throws -> String {
         let model = listening.model, language = listening.language
         if let (pack, said) = listening.small(for: audio) {
             do { return try await (pack.id == model.id ? host : small).transcribe(audio, with: pack, language: said) } catch { guard model.languages.contains(said), !model.isSmall else { throw error } }
         }
-        guard let ears = listening.ears else { return try await host.transcribe(audio, with: model, language: language) }
+        guard let ears = listening.ears else { return try await host.transcribe(audio, with: model, language: language, own: own) }
         async let early = try? second.transcribe(Array(audio.prefix(TwoEars.seconds * 16_000)), with: TwoEars.first, language: .auto)
         let whole = try await host.transcribe(audio, with: model, language: .auto)
-        guard let start = await early, ears.isFirst(start, whole), let text = try? await second.transcribe(audio, with: TwoEars.first, language: ears.language), !text.isEmpty else { return whole }
+        guard let start = await early, ears.isFirst(start, whole), let text = try? await second.transcribe(audio, with: TwoEars.first, language: ears.language, own: own), !text.isEmpty else { return whole }
         return text
     }
 
@@ -898,7 +898,7 @@ public final class DictationController: ObservableObject {
         let raw = done.words.text
         let own = settings.dictionary + settings.corrections.map(\.heard)
         let fixed = TextRules.apply(settings.corrections, to: Numbers.written(raw, keep: own, short: settings.shortNumbers, spoken: settings.spoken.map(\.rawValue)))
-        let words = settings.dictionary.isEmpty ? fixed : WordList.apply(settings.dictionary, to: fixed, judge: WordList.spelling(for: fixed))
+        let words = WordList.dictated(settings.dictionary, to: fixed)
         // After the dictionary, so that the name of a company is right already.
         let said = SpokenEmail.apply(to: words, keep: ownWords)
         let (text, other) = await worded(said, for: done)

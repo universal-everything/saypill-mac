@@ -19,6 +19,11 @@ public enum SpokenLanguage: String, CaseIterable, Identifiable, Sendable {
 /// The one thing a speech model has to do.
 public protocol SpeechEngine: Sendable {
     func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String
+    /// `own`: names and words of the user. Only Nano can listen for them.
+    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String
+}
+extension SpeechEngine {
+    public func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String { try await transcribe(samples, language: language) }
 }
 
 /// To add a model, add an entry to `all`. If FluidAudio already runs it, that is usually the only change.
@@ -83,13 +88,18 @@ public enum AppFolder {
 
 struct NanoEngine: SpeechEngine {
     private let models: CoherePipeline.LoadedModels
-    private let pipeline = CoherePipeline()
-    init(folder: URL) async throws {
-        models = try await CoherePipeline.loadModels(encoderDir: folder, decoderDir: folder, vocabDir: folder, model: .transcribe2Nano, wordTimestamps: false)
+    private let pipeline = CoherePipeline(), again: SecondListen
+    init(folder: URL, patience: Double = SecondListen.patience) async throws {
+        let loaded = try await CoherePipeline.loadModels(encoderDir: folder, decoderDir: folder, vocabDir: folder, model: .transcribe2Nano, wordTimestamps: false)
+        models = SecondListen.remembering(loaded); again = SecondListen(models, patience: patience)
     }
-    func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String {
-        try await pipeline.transcribeLong(audio: samples, models: models, language: CohereAsrConfig.Language(rawValue: language.rawValue),
-                                          transcriptMode: .clean, skipSilentWindows: true).text
+    func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String { try await transcribe(samples, language: language, own: .init()) }
+    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String {
+        let memory = own.words.isEmpty ? nil : SecondListen.Decoder.Memory(), said = CohereAsrConfig.Language(rawValue: language.rawValue)
+        let result = try await SecondListen.Decoder.$memory.withValue(memory) { try await pipeline.transcribeLong(audio: samples, models: models, language: said, transcriptMode: .clean, skipSilentWindows: true) }
+        // More than 35 seconds would be several texts put together. The recorder cuts before that.
+        guard let memory, samples.count <= Int(CohereAsrConfig.maxAudioSeconds) * 16_000, let prompt = try? models.model.promptSequence(language: said, mode: .clean) else { return result.text }
+        return SecondListen.written(await again.check(result.text, tokens: result.tokenIds, prompt: prompt, memory: memory, own: own), in: result.text)
     }
 }
 
@@ -140,11 +150,11 @@ public actor EngineHost {
         }
     }
 
-    public func transcribe(_ samples: [Float], with model: SpeechModel, language: SpokenLanguage) async throws -> String {
+    public func transcribe(_ samples: [Float], with model: SpeechModel, language: SpokenLanguage, own: SecondListen.Own = .init()) async throws -> String {
         guard samples.count > 4_000, !Segmenter.isSilent(samples) else { return "" }
         busy += 1
         defer { busy -= 1; restartTimer() }
-        return try await prepare(model).transcribe(samples, language: language)
+        return try await prepare(model).transcribe(samples, language: language, own: own)
     }
 
     /// Something went wrong with it, so it is loaded again.

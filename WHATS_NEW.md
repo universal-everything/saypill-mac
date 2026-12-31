@@ -1,7 +1,9 @@
 ## 2.3.7
+- **Names from your dictionary:** SayPill now listens again when a word sounds like one of yours. With Kat in your dictionary, “Cat is coming” can become “Kat is coming”, and an ordinary cat stays a cat. This works in the 14 languages of the Nano model.
 - **SayPill speaks seven more languages itself:** Hindi, Indonesian, Norwegian, Persian, Serbian, Thai and Turkish. All menus and settings are in them now, Serbian in both alphabets.
 - **In these languages by voice too:** emojis, translating with “In Spanish, …” and “Translate into Spanish: …”.
 - **Hungarian times in translations:** “negyed nyolc” is 7:15 and “háromnegyed nyolc” is 7:45.
+- **Less memory than we said:** the optional translation model needs about 300 MB of memory (RAM) while it translates, not 2.3 GB. The settings now say so.
 
 ## 2.3.6
 - **Emojis in the small pill:** move the mouse over the small pill at the bottom. Next to the microphone, you find the emoji keyboard and the three emojis you used last. One click writes one at your cursor.

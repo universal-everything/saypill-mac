@@ -18,6 +18,6 @@ let package = Package(
         .target(name: "SayPillKit", dependencies: ["InputLink", "llama", "TinySpeech", .product(name: "FluidAudio", package: "FluidAudio"), .product(name: "Sparkle", package: "Sparkle")], swiftSettings: v5),
         .executableTarget(name: "SayPill", dependencies: ["SayPillKit"], swiftSettings: v5),
         .executableTarget(name: "saypill-dev", dependencies: ["SayPillKit"], swiftSettings: v5),
-        .testTarget(name: "SayPillKitTests", dependencies: ["SayPillKit", "InputLink"], swiftSettings: v5),
+        .testTarget(name: "SayPillKitTests", dependencies: ["SayPillKit", "InputLink"], resources: [.copy("Clips")], swiftSettings: v5),
     ]
 )
