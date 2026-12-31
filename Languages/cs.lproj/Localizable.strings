@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Chybějící jazyk: %@. Stáhněte ho v Nastavení.";
 "More languages" = "Další jazyky";
 "More natural voices" = "Přirozenější hlasy";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Přirozenější, hlavně v běžné řeči. Při překladu využívá asi 2,3 GB paměti.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Přirozenější, hlavně v běžné řeči. Při překladu využívá asi 300 MB operační paměti.";
 "My own words" = "Moje vlastní slova";
 "Needs macOS 26 or later" = "Vyžaduje macOS 26 nebo novější";
 "Never" = "Nikdy";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: je potřeba stáhnout %@. Najdete to v Nastavení v sekci „Překlad“.";
 "%@ needs a big download" = "%@: velký soubor ke stažení";
 "About %@ left. You can go on using SayPill." = "Zbývá asi %@. SayPill můžete používat dál.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Hlavně v běžné řeči. Při překladu využívá asi 2,3 GB paměti.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Hlavně v běžné řeči. Při překladu využívá asi 300 MB operační paměti.";
 "Add a language" = "Přidat jazyk";
 "Language Models" = "Jazykové modely";
 "By using them, you accept the [rules for their use](voices:rules)." = "Používáním přijímáte [pravidla jejich používání](voices:rules).";

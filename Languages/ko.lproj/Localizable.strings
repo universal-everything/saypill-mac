@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "없는 언어: %@. 설정에서 다운로드하세요.";
 "More languages" = "다른 언어";
 "More natural voices" = "더 자연스러운 음성";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "특히 일상적인 표현을 더 자연스럽게 번역합니다. 번역하는 동안 메모리를 약 2.3GB 사용합니다.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "특히 일상적인 표현을 더 자연스럽게 번역합니다. 번역하는 동안 메모리(RAM)를 약 300MB 사용합니다.";
 "My own words" = "내가 한 말";
 "Needs macOS 26 or later" = "macOS 26 이상 필요";
 "Never" = "안 함";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: %@ 다운로드가 필요합니다. 설정의 ‘번역’에 있습니다.";
 "%@ needs a big download" = "%@: 큰 용량의 다운로드가 필요합니다";
 "About %@ left. You can go on using SayPill." = "약 %@ 남았습니다. SayPill은 계속 사용할 수 있습니다.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "특히 일상적인 표현에 좋습니다. 번역하는 동안 메모리를 약 2.3GB 사용합니다.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "특히 일상적인 표현에 좋습니다. 번역하는 동안 메모리(RAM)를 약 300MB 사용합니다.";
 "Add a language" = "언어 추가";
 "Language Models" = "언어 모델";
 "By using them, you accept the [rules for their use](voices:rules)." = "사용하면 [사용 규칙](voices:rules)에 동의하는 것입니다.";

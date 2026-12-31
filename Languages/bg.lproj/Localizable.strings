@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Липсващ език: %@. Изтеглете го в настройките.";
 "More languages" = "Още езици";
 "More natural voices" = "По-естествени гласове";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "По-естествен, най-вече при разговорен език. Докато превежда, използва около 2,3 GB памет.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "По-естествен, най-вече при разговорен език. Докато превежда, използва около 300 MB оперативна памет.";
 "My own words" = "Моите думи";
 "Needs macOS 26 or later" = "Изисква macOS 26 или по-нова версия";
 "Never" = "Никога";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: трябва да се изтеглят %@. Ще го намерите в настройките, раздел „Превод“.";
 "%@ needs a big download" = "%@: нужно е голямо изтегляне";
 "About %@ left. You can go on using SayPill." = "Остават около %@. Може да продължите да използвате SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Най-вече при разговорен език. Докато превежда, използва около 2,3 GB памет.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Най-вече при разговорен език. Докато превежда, използва около 300 MB оперативна памет.";
 "Add a language" = "Добави език";
 "Language Models" = "Езикови модели";
 "By using them, you accept the [rules for their use](voices:rules)." = "Като ги използвате, приемате [правилата за използването им](voices:rules).";

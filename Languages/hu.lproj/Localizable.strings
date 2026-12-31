@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Hiányzó nyelv: %@. Töltse le a beállításokban.";
 "More languages" = "További nyelvek";
 "More natural voices" = "Természetesebb hangok";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Természetesebb, főleg hétköznapi nyelven. Fordítás közben körülbelül 2,3 GB memóriát használ.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Természetesebb, főleg hétköznapi nyelven. Fordítás közben körülbelül 300 MB memóriát (RAM) használ.";
 "My own words" = "A saját szavaim";
 "Needs macOS 26 or later" = "macOS 26 vagy újabb szükséges";
 "Never" = "Soha";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: ehhez a nyelvhez letöltés kell (%@). A beállítások „Fordítás” lapján találja.";
 "%@ needs a big download" = "%@: nagy letöltés kell hozzá";
 "About %@ left. You can go on using SayPill." = "Még körülbelül %@. Közben is használhatja a SayPillt.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Főleg hétköznapi nyelven. Fordítás közben körülbelül 2,3 GB memóriát használ.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Főleg hétköznapi nyelven. Fordítás közben körülbelül 300 MB memóriát (RAM) használ.";
 "Add a language" = "Nyelv hozzáadása";
 "Language Models" = "Nyelvi modellek";
 "By using them, you accept the [rules for their use](voices:rules)." = "A használatukkal elfogadja a [használati szabályokat](voices:rules).";

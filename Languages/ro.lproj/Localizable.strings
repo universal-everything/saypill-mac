@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Limbă lipsă: %@. Descărcați-o în Configurări.";
 "More languages" = "Mai multe limbi";
 "More natural voices" = "Voci mai naturale";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Mai naturală, mai ales în limbajul de zi cu zi. Folosește aproximativ 2,3 GB de memorie în timp ce traduce.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Mai naturală, mai ales în limbajul de zi cu zi. Folosește aproximativ 300 MB de memorie RAM în timp ce traduce.";
 "My own words" = "Cuvintele mele";
 "Needs macOS 26 or later" = "Necesită macOS 26 sau ulterior";
 "Never" = "Niciodată";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: această limbă necesită o descărcare de %@. O găsiți în Configurări, la Traducere.";
 "%@ needs a big download" = "%@: necesită o descărcare mare";
 "About %@ left. You can go on using SayPill." = "Mai durează circa %@. Puteți folosi SayPill în continuare.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Mai ales în limbajul de zi cu zi. Folosește aproximativ 2,3 GB de memorie în timp ce traduce.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Mai ales în limbajul de zi cu zi. Folosește aproximativ 300 MB de memorie RAM în timp ce traduce.";
 "Add a language" = "Adăugați o limbă";
 "Language Models" = "Modele lingvistice";
 "By using them, you accept the [rules for their use](voices:rules)." = "Folosindu-le, acceptați [regulile de utilizare](voices:rules).";

@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "यह भाषा नहीं है: %@। इसे सेटिंग में डाउनलोड करें।";
 "More languages" = "और भाषाएँ";
 "More natural voices" = "ज़्यादा स्वाभाविक आवाज़ें";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "ज़्यादा स्वाभाविक, ख़ासकर बोलचाल की भाषा में। अनुवाद करते समय क़रीब 2.3 GB मेमोरी लेता है।";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "ज़्यादा स्वाभाविक, ख़ासकर बोलचाल की भाषा में। अनुवाद करते समय क़रीब 300 MB मेमोरी (RAM) लेता है।";
 "My own words" = "मेरे अपने शब्द";
 "Needs macOS 26 or later" = "macOS 26 या नया वर्शन ज़रूरी";
 "Never" = "कभी नहीं";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ के लिए %@ का डाउनलोड ज़रूरी है। यह सेटिंग में “अनुवाद” के अंदर मिलेगा।";
 "%@ needs a big download" = "%@ के लिए बड़ा डाउनलोड ज़रूरी है";
 "About %@ left. You can go on using SayPill." = "क़रीब %@ बाक़ी। तब तक SayPill का इस्तेमाल जारी रखें।";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "ख़ासकर बोलचाल की भाषा में। अनुवाद करते समय क़रीब 2.3 GB मेमोरी लेता है।";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "ख़ासकर बोलचाल की भाषा में। अनुवाद करते समय क़रीब 300 MB मेमोरी (RAM) लेता है।";
 "Add a language" = "भाषा जोड़ें";
 "Language Models" = "भाषा मॉडल";
 "By using them, you accept the [rules for their use](voices:rules)." = "इन्हें इस्तेमाल करने का मतलब है कि आपको इनके [इस्तेमाल के नियम](voices:rules) मंज़ूर हैं।";

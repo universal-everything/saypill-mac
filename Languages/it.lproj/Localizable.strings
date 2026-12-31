@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Lingua mancante: %@. Scaricala in Impostazioni.";
 "More languages" = "Altre lingue";
 "More natural voices" = "Voci più naturali";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Più naturale, soprattutto nel linguaggio di tutti i giorni. Usa circa 2,3 GB di memoria mentre traduce.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Più naturale, soprattutto nel linguaggio di tutti i giorni. Usa circa 300 MB di memoria RAM mentre traduce.";
 "My own words" = "Le mie parole";
 "Needs macOS 26 or later" = "Richiede macOS 26 o versioni successive";
 "Never" = "Mai";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: questa lingua richiede un download di %@. Lo trovi in Impostazioni, sotto Traduzione.";
 "%@ needs a big download" = "%@: serve un download grande";
 "About %@ left. You can go on using SayPill." = "Ancora circa %@. Puoi continuare a usare SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Soprattutto nel linguaggio di tutti i giorni. Usa circa 2,3 GB di memoria mentre traduce.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Soprattutto nel linguaggio di tutti i giorni. Usa circa 300 MB di memoria RAM mentre traduce.";
 "Add a language" = "Aggiungi una lingua";
 "Language Models" = "Modelli linguistici";
 "By using them, you accept the [rules for their use](voices:rules)." = "Usandole, accetti le [regole d’uso](voices:rules).";

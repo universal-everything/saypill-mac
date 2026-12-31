@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Lingwa nieqsa: %@. Niżżilha fil-Preferenzi.";
 "More languages" = "Aktar lingwi";
 "More natural voices" = "Vuċijiet aktar naturali";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Aktar naturali, l-aktar fil-lingwa ta’ kuljum. Tuża madwar 2.3 GB ta’ memorja waqt li tittraduċi.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Aktar naturali, l-aktar fil-lingwa ta’ kuljum. Tuża madwar 300 MB ta’ memorja (RAM) waqt li tittraduċi.";
 "My own words" = "Kliemi stess";
 "Needs macOS 26 or later" = "Jeħtieġ macOS 26 jew aktar ġdid";
 "Never" = "Qatt";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@: din il-lingwa teħtieġ tniżżil ta’ %@. Issibu fil-Preferenzi, taħt “Traduzzjoni”.";
 "%@ needs a big download" = "%@: hemm bżonn tniżżil kbir";
 "About %@ left. You can go on using SayPill." = "Fadal madwar %@. Tista’ tkompli tuża SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "L-aktar fil-lingwa ta’ kuljum. Tuża madwar 2.3 GB ta’ memorja waqt li tittraduċi.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "L-aktar fil-lingwa ta’ kuljum. Tuża madwar 300 MB ta’ memorja (RAM) waqt li tittraduċi.";
 "Add a language" = "Żid lingwa";
 "Language Models" = "Mudelli lingwistiċi";
 "By using them, you accept the [rules for their use](voices:rules)." = "Meta tużahom, taċċetta r-[regoli dwar l-użu tagħhom](voices:rules).";

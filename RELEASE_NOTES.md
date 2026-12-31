@@ -36,7 +36,7 @@
 - If your text finds no text field, SayPill now says so in more apps, for example in Safari and 1Password. Click a text field and press Command + V.
 - When SayPill needs a moment to get ready, for example at the first start, the pill says so, also if you have already dictated something.
 - SayPill speaks 32 languages.
-- Translation can be more natural: in the settings under Translation, you can download “More natural”. It runs on your Mac and uses about 2.3 GB of memory while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
+- Translation can be more natural: in the settings under Translation, you can download “More natural”. It runs on your Mac and uses about 300 MB of memory (RAM) while it translates. Apple’s translation stays the default. Needs a Mac with Apple silicon.
 - More natural voices for Read Screen: for English, Spanish and French, for Japanese, and for Chinese. Most languages have several voices to choose from. All other languages keep the voices you know. Needs macOS 15 and a Mac with Apple silicon.
 - To hear a Chinese text in Chinese, choose “Don’t translate” while SayPill reads. If the Chinese voice is missing, SayPill offers the download right there and switches to it by itself.
 - Choose your microphone, in the settings under Dictation or right in the menu at the top of the screen. “Automatic” is the one your Mac uses.

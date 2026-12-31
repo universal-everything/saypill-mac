@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Eksik dil: %@. Ayarlar’dan indirin.";
 "More languages" = "Daha fazla dil";
 "More natural voices" = "Daha doğal sesler";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Özellikle günlük dilde daha doğal. Çevirirken yaklaşık 2,3 GB bellek kullanır.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Özellikle günlük dilde daha doğal. Çevirirken yaklaşık 300 MB bellek (RAM) kullanır.";
 "My own words" = "Kendi sözlerim";
 "Needs macOS 26 or later" = "macOS 26 veya sonrası gerekir";
 "Never" = "Asla";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ için %@ indirme gerekir. Bunu Ayarlar’da Çeviri bölümünde bulabilirsiniz.";
 "%@ needs a big download" = "%@ için büyük bir indirme gerekiyor";
 "About %@ left. You can go on using SayPill." = "Yaklaşık %@ kaldı. SayPill’i kullanmaya devam edebilirsiniz.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Özellikle günlük dilde. Çevirirken yaklaşık 2,3 GB bellek kullanır.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Özellikle günlük dilde. Çevirirken yaklaşık 300 MB bellek (RAM) kullanır.";
 "Add a language" = "Dil ekle";
 "Language Models" = "Dil Modelleri";
 "By using them, you accept the [rules for their use](voices:rules)." = "Bunları kullanarak [kullanım kurallarını](voices:rules) kabul edersiniz.";

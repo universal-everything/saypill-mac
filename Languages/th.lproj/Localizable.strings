@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "ยังไม่มีภาษา%@ ดาวน์โหลดได้ในการตั้งค่า";
 "More languages" = "ภาษาเพิ่มเติม";
 "More natural voices" = "เสียงอ่านที่เป็นธรรมชาติขึ้น";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "เป็นธรรมชาติกว่า โดยเฉพาะภาษาที่ใช้ในชีวิตประจำวัน ใช้หน่วยความจำประมาณ 2.3 GB ขณะแปล";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "เป็นธรรมชาติกว่า โดยเฉพาะภาษาที่ใช้ในชีวิตประจำวัน ใช้หน่วยความจำ (RAM) ประมาณ 300 MB ขณะแปล";
 "My own words" = "คำพูดเดิมของฉัน";
 "Needs macOS 26 or later" = "ต้องใช้ macOS 26 ขึ้นไป";
 "Never" = "ไม่เลย";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "ภาษา%@ต้องดาวน์โหลด %@ ดูได้ในการตั้งค่าตรง “การแปล”";
 "%@ needs a big download" = "ภาษา%@ต้องดาวน์โหลดไฟล์ใหญ่";
 "About %@ left. You can go on using SayPill." = "เหลืออีกประมาณ %@ คุณใช้ SayPill ต่อได้";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "โดยเฉพาะภาษาที่ใช้ในชีวิตประจำวัน ใช้หน่วยความจำประมาณ 2.3 GB ขณะแปล";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "โดยเฉพาะภาษาที่ใช้ในชีวิตประจำวัน ใช้หน่วยความจำ (RAM) ประมาณ 300 MB ขณะแปล";
 "Add a language" = "เพิ่มภาษา";
 "Language Models" = "โมเดลภาษา";
 "By using them, you accept the [rules for their use](voices:rules)." = "เมื่อใช้เสียงอ่านเหล่านี้ ถือว่าคุณยอมรับ[กฎการใช้งาน](voices:rules)";

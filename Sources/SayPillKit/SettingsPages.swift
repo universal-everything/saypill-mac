@@ -227,7 +227,7 @@ struct TranslationPage: View {
                         Button("Use") { settings.betterTranslation = true }
                     }
                 }
-            } label: { Text("More natural"); Text("Above all in everyday language. Uses about 2.3 GB of memory while it translates."); Text(better.credit).font(.caption) }
+            } label: { Text("More natural"); Text("Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates."); Text(better.credit).font(.caption) }
         } header: { Text("Quality") }
     }
 }

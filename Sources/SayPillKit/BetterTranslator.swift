@@ -7,7 +7,7 @@ import llama
 
 /// A second translator for people who need more than Apple's. It is a download, and Apple's stays the default.
 enum BetterTranslation {
-    static let model = SpeechModel(id: "index-translate-2b", name: "Index-Translate 2B", note: "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates.",
+    static let model = SpeechModel(id: "index-translate-2b", name: "Index-Translate 2B", note: "More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates.",
                                    repo: "IndexTeam/Index-Translate-2B-GGUF", revision: "3a0eca6ce931d88d00614d427ab3ed8ff0743902", subfolder: "",
                                    contents: [ModelFile(path: "Index-Translate-2B.Q8_0.gguf", size: 2_076_674_560, sha256: "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3")],
                                    megabytes: 2077, credit: "By the Index team of Bilibili, Apache 2.0.", languages: [], hasCopy: false,
@@ -101,7 +101,8 @@ protocol LoadedTranslator: AnyObject {
     func translate(_ text: String, from: String, to: String, isCancelled: () -> Bool) throws -> String
 }
 
-/// Loads the model when a dictation or a reading begins, keeps it for a moment after the last one, and then frees about 2.3 GB.
+/// Loads the model when a dictation or a reading begins, keeps it for a moment after the last one, and then frees about 300 MB.
+/// The file (2.1 GB) is mapped: macOS drops those pages by itself when other apps need the space.
 actor TranslationHost: TranslationEngine {
     enum Failure: Error { case noModel, tooLong, noEnd, empty, broken }
     static let shared = TranslationHost { try IndexModel(file: BetterTranslation.model.folder.appendingPathComponent(BetterTranslation.model.contents[0].path)) }

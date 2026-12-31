@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Missing language: %@. Download it in Settings.";
 "More languages" = "More languages";
 "More natural voices" = "More natural voices";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates.";
 "My own words" = "My own words";
 "Needs macOS 26 or later" = "Needs macOS 26 or later";
 "Never" = "Never";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ needs a %@ download. You find it in Settings, under Translation.";
 "%@ needs a big download" = "%@ needs a big download";
 "About %@ left. You can go on using SayPill." = "About %@ left. You can go on using SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Above all in everyday language. Uses about 2.3 GB of memory while it translates.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates.";
 "Add a language" = "Add a language";
 "Language Models" = "Language Models";
 "By using them, you accept the [rules for their use](voices:rules)." = "By using them, you accept the [rules for their use](voices:rules).";

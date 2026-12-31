@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Språk som mangler: %@. Last det ned i Innstillinger.";
 "More languages" = "Flere språk";
 "More natural voices" = "Mer naturlige stemmer";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Mer naturlig, særlig i hverdagsspråk. Bruker rundt 2,3 GB minne mens den oversetter.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Mer naturlig, særlig i hverdagsspråk. Bruker rundt 300 MB arbeidsminne (RAM) mens den oversetter.";
 "My own words" = "Mine egne ord";
 "Needs macOS 26 or later" = "Krever macOS 26 eller nyere";
 "Never" = "Aldri";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ krever en nedlasting på %@. Du finner den i Innstillinger under «Oversetting».";
 "%@ needs a big download" = "%@ krever en stor nedlasting";
 "About %@ left. You can go on using SayPill." = "Omtrent %@ igjen. Du kan bruke SayPill imens.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Særlig i hverdagsspråk. Bruker rundt 2,3 GB minne mens den oversetter.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Særlig i hverdagsspråk. Bruker rundt 300 MB arbeidsminne (RAM) mens den oversetter.";
 "Add a language" = "Legg til et språk";
 "Language Models" = "Språkmodeller";
 "By using them, you accept the [rules for their use](voices:rules)." = "Når du bruker dem, godtar du [bruksreglene](voices:rules).";

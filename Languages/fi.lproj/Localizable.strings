@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Puuttuva kieli: %@. Lataa se asetuksissa.";
 "More languages" = "Lisää kieliä";
 "More natural voices" = "Luonnollisemmat äänet";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Luonnollisempi etenkin arkikielessä. Käyttää kääntäessään noin 2,3 Gt muistia.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Luonnollisempi etenkin arkikielessä. Käyttää kääntäessään noin 300 Mt keskusmuistia (RAM).";
 "My own words" = "Omat sanani";
 "Needs macOS 26 or later" = "Vaatii macOS 26:n tai uudemman";
 "Never" = "Ei koskaan";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "%@ vaatii latauksen (%@). Löydät sen asetusten kohdasta ”Käännös”.";
 "%@ needs a big download" = "%@ vaatii suuren latauksen";
 "About %@ left. You can go on using SayPill." = "Noin %@ jäljellä. Voit jatkaa SayPillin käyttöä.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Etenkin arkikielessä. Käyttää kääntäessään noin 2,3 Gt muistia.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Etenkin arkikielessä. Käyttää kääntäessään noin 300 Mt keskusmuistia (RAM).";
 "Add a language" = "Lisää kieli";
 "Language Models" = "Kielimallit";
 "By using them, you accept the [rules for their use](voices:rules)." = "Käyttämällä niitä hyväksyt niiden [käyttösäännöt](voices:rules).";

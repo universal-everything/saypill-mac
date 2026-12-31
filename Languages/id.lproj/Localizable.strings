@@ -168,7 +168,7 @@
 "Missing language: %@. Download it in Settings." = "Bahasa belum ada: %@. Unduh di Pengaturan.";
 "More languages" = "Bahasa lainnya";
 "More natural voices" = "Suara yang lebih alami";
-"More natural, above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Lebih alami, terutama dalam bahasa sehari-hari. Memakai memori sekitar 2,3 GB saat menerjemahkan.";
+"More natural, above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Lebih alami, terutama dalam bahasa sehari-hari. Memakai memori (RAM) sekitar 300 MB saat menerjemahkan.";
 "My own words" = "Kata-kata saya";
 "Needs macOS 26 or later" = "Memerlukan macOS 26 atau lebih baru";
 "Never" = "Jangan pernah";
@@ -389,7 +389,7 @@
 "%@ needs a %@ download. You find it in Settings, under Translation." = "Bahasa %@ perlu unduhan %@. Anda bisa menemukannya di Pengaturan, di bagian Terjemahan.";
 "%@ needs a big download" = "Bahasa %@ perlu unduhan besar";
 "About %@ left. You can go on using SayPill." = "Tersisa sekitar %@. Anda bisa tetap memakai SayPill.";
-"Above all in everyday language. Uses about 2.3 GB of memory while it translates." = "Terutama dalam bahasa sehari-hari. Memakai memori sekitar 2,3 GB saat menerjemahkan.";
+"Above all in everyday language. Uses about 300 MB of memory (RAM) while it translates." = "Terutama dalam bahasa sehari-hari. Memakai memori (RAM) sekitar 300 MB saat menerjemahkan.";
 "Add a language" = "Tambah bahasa";
 "Language Models" = "Model Bahasa";
 "By using them, you accept the [rules for their use](voices:rules)." = "Dengan memakainya, Anda menyetujui [aturan pemakaiannya](voices:rules).";
