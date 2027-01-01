@@ -1,3 +1,5 @@
+- **The window with all emojis opens where you are:** sometimes nothing seemed to happen when you clicked the three dots next to the emojis. The window had opened on another desktop, mostly when you used an app in full screen. Now it always opens right above the emojis.
+- **Close the emojis with the mouse:** the bar with your emojis now has an X on the left, as you know it from hands-free dictation.
 - **The line stays with you in full screen:** in apps that fill the whole screen, the line under the text could disappear for good once you scrolled away and back. Now it’s there again, and exactly under the words.
 - **Fewer questions from macOS:** while it reads, Read Screen used to take many single pictures of the window, and macOS checked its permission for each one. Sometimes it then asked again, although you had allowed it. Now SayPill takes one continuous picture, so macOS only checks at the start.
 - **“In Spanish, …” with every text:** SayPill now also translates when your sentence has words like “translated”, “means” or “is called” in it. Before, it took that for talk about the language and left your words as they were.

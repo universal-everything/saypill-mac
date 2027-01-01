@@ -77,8 +77,8 @@ struct SmallPill: View {
 struct EmojiBar: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var emojis: Emojis
-    /// `first`: where the emojis begin. The circle around the first one follows the round end of the bar.
-    static let count = 12, place: CGFloat = 33, first: CGFloat = 3.5, dots: CGFloat = 36, size = CGSize(width: first + place * CGFloat(count) + dots + 6.5, height: 40)
+    /// `first`: where the emojis begin, after the button that closes the bar.
+    static let count = 12, place: CGFloat = 33, close: CGFloat = 39, first = close, dots: CGFloat = 36, size = CGSize(width: first + place * CGFloat(count) + dots + 7, height: 40)
 
     /// The middle of one of them, from the left edge.
     static func middle(_ n: Int) -> CGFloat { first + place * (CGFloat(n) + 0.5) }
@@ -86,12 +86,15 @@ struct EmojiBar: View {
     init(controller: DictationController) { self.controller = controller; emojis = controller.settings.emojis }
     var body: some View {
         HStack(spacing: 0) {
+            // On the left, as in the pill. For those who only use the mouse, Esc does the same.
+            Button(action: controller.closeEmojis) { BarView.circle("xmark", .white.opacity(0.18)).frame(width: Self.close, height: Self.size.height).contentShape(Rectangle()) }
+                .buttonStyle(.plain).accessibilityLabel("Close").help("Close")
             ForEach(Array(emojis.shown.prefix(Self.count).enumerated()), id: \.element) { n, emoji in
                 EmojiButton(emoji: emoji, size: 21, place: CGSize(width: Self.place, height: Self.size.height), isChosen: controller.chosenEmoji == n, isRound: true) { controller.pick(emoji, from: $0) }
             }
             EmojiDots(controller: controller, size: CGSize(width: Self.dots, height: Self.size.height))
         }
-        .foregroundStyle(.white).padding(.leading, Self.first).padding(.trailing, 6.5).frame(width: Self.size.width, height: Self.size.height)
+        .foregroundStyle(.white).padding(.trailing, 7).frame(width: Self.size.width, height: Self.size.height)
         .environment(\.layoutDirection, .leftToRight)  // the right arrow key is on the right in Arabic too
     }
 }
@@ -227,7 +230,7 @@ struct RisingEmoji: View {
 /// Emojis that rise at this moment. Clicks go through it.
 @MainActor
 final class RisingPanel {
-    let panel: NSPanel
+    private(set) var panel = NSPanel.floating(level: NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1))
     private final class Sky: ObservableObject { @Published var all: [Rising] = [] }
     private struct SkyView: View {
         @ObservedObject var sky: Sky
@@ -240,13 +243,10 @@ final class RisingPanel {
     private var bag = Set<AnyCancellable>()
 
     init(controller: DictationController, reduceMotion: @escaping () -> Bool) {
-        panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false
-        panel.hidesOnDeactivate = false; panel.ignoresMouseEvents = true
+        panel.ignoresMouseEvents = true
         controller.risen.sink { [weak self] one in
             guard let self else { return }
+            if !panel.isVisible { panel = panel.renewed() }
             // Those that are still rising keep their place on the screen.
             let around = CGRect(x: one.from.x - 40, y: one.from.y - 30, width: 80, height: RisingEmoji.height + 70), frame = sky.all.isEmpty ? around : panel.frame.union(around)
             if frame != panel.frame || panel.contentView == nil || sky.all.isEmpty {
@@ -330,23 +330,20 @@ struct EmojiPicker: View {
 /// The window with all emojis. Like the pill, it never takes the keyboard away from the text.
 @MainActor
 final class EmojiPanel {
-    let panel: NSPanel
+    private(set) var panel = NSPanel.floating()
     private var bag = Set<AnyCancellable>()
 
-    init(controller: DictationController, above bar: NSPanel) {
-        panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false
-        panel.hidesOnDeactivate = false; panel.becomesKeyOnlyIfNeeded = true
-        controller.$picksEmojis.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self, weak controller, weak bar] open in
-            guard let self, let controller, let bar else { return }
+    /// `bar`: where the pill is.
+    init(controller: DictationController, above bar: @escaping () -> CGRect) {
+        controller.$picksEmojis.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self, weak controller] open in
+            guard let self, let controller else { return }
             guard open else { panel.orderOut(nil); panel.contentView = nil; return }  // the pictures of all emojis need memory
             let view = FirstClickView(rootView: EmojiPicker(controller: controller)), size = EmojiPicker.size
             view.sizingOptions = []
-            panel.contentView = view
+            panel = panel.renewed(); panel.contentView = view
+            let bar = bar()
             // Where it opens is where it stays, also when the pill gets smaller below it.
-            panel.setFrame(NSRect(x: (bar.frame.midX - size.width / 2).rounded(), y: bar.frame.minY + (controller.phase == .emojis ? EmojiBar.size.height + 6 : EmojiRow.height + 4 + 44) + 4, width: size.width, height: size.height), display: true)
+            panel.setFrame(NSRect(x: (bar.midX - size.width / 2).rounded(), y: bar.minY + (controller.phase == .emojis ? EmojiBar.size.height + 6 : EmojiRow.height + 4 + 44) + 4, width: size.width, height: size.height), display: true)
             panel.orderFrontRegardless()
         }.store(in: &bag)
     }

@@ -261,31 +261,32 @@ struct FilmScene: View {
 
     // MARK: The pill, as big as the real one
 
-    /// Held, three times Tab, let go. Main keys that don't open it that way: three taps, two steps to the right, Return. The same emojis as in a new SayPill.
-    private static let emojis = Array(Emojis.usual.prefix(EmojiBar.count)), takenAt = 4.6, place: CGFloat = 27
+    /// Held, three times Tab, let go. Main keys that don't open it that way: three taps, two steps to the right, Return. The same emojis as in a new SayPill, but one less, so that the bar fits into the window.
+    private static let emojis = Array(Emojis.usual.prefix(EmojiBar.count - 1)), takenAt = 4.6, place: CGFloat = 27, first: CGFloat = 34
     private var withTab: Bool { TriggerKey.allCases.first { $0.label == talkKey }?.opensWithTab ?? true }
     var chosenEmoji: Int? { t < 2.4 ? 0 : t < 3.2 ? 1 : t < Self.takenAt ? 2 : nil }
     private var emojiBar: some View {
         let start = withTab ? 1.42 : 1.25, open = during(start, Self.takenAt + 0.45), pressed = during(withTab ? 0.75 : 0.65, start), taken = ramp(Self.takenAt, Self.takenAt + EmojiShrink.seconds)
-        let full = Self.place * CGFloat(EmojiBar.count) + 40, width = full + (28 - full) * taken, aside = (6 + Self.place * 2.5 - full / 2) * taken
+        let full = Self.first + Self.place * CGFloat(Self.emojis.count) + 34, width = full + (28 - full) * taken, aside = (Self.first + Self.place * 2.5 - full / 2) * taken
         let up = RisingEmoji.look((t - Self.takenAt) / RisingEmoji.seconds)
         return ZStack {
             ZStack {
                 Capsule().fill(.black.opacity(open || pressed ? 0.92 : 0.35)).overlay(Capsule().strokeBorder(.white.opacity(open || pressed ? 0.22 : 0.5), lineWidth: 1))
                 if open {
                     HStack(spacing: 0) {
+                        BarView.circle("xmark", .white.opacity(0.18)).scaleEffect(0.84).frame(width: Self.first)
                         ForEach(Self.emojis.indices, id: \.self) { n in
                             Text(verbatim: Self.emojis[n]).font(.system(size: 20)).fixedSize().scaleEffect(n == chosenEmoji ? 1 : 0.84).frame(width: 28, height: 28).background(Circle().fill(.white.opacity(n == chosenEmoji ? 0.32 : 0))).frame(width: Self.place)
                                 .animation(.spring(duration: 0.3, bounce: 0.35), value: chosenEmoji)
                         }
-                        Image(systemName: "ellipsis").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).frame(width: 28)
+                        Image(systemName: "ellipsis").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).frame(width: 34)
                     }.fixedSize().offset(x: -aside).opacity(1 - ramp(Self.takenAt, Self.takenAt + 0.12)).transition(.opacity)
                 } else if pressed { DemoWave(t: t, isLoud: false).transition(.opacity) }
             }
             .frame(width: open ? width : pressed ? 112 : 42, height: open ? 34 - 6 * taken : pressed ? 38 : 9).clipShape(Capsule()).offset(x: open ? aside : 0)
             .opacity(open ? 1 - ramp(Self.takenAt + 0.2, Self.takenAt + 0.42) : 1).padding(.bottom, open || pressed ? 0 : 5)
             .animation(.spring(duration: 0.28, bounce: 0.18), value: open).animation(.spring(duration: 0.28, bounce: 0.18), value: pressed)
-            if t >= Self.takenAt, up.opacity > 0 { Text(verbatim: Self.emojis[2]).font(.system(size: 29)).fixedSize().scaleEffect((1 + (up.scale - 1) / 1.5) / 1.4).opacity(up.opacity).offset(x: 6 + Self.place * 2.5 - full / 2, y: -up.up * 0.8) }
+            if t >= Self.takenAt, up.opacity > 0 { Text(verbatim: Self.emojis[2]).font(.system(size: 29)).fixedSize().scaleEffect((1 + (up.scale - 1) / 1.5) / 1.4).opacity(up.opacity).offset(x: Self.first + Self.place * 2.5 - full / 2, y: -up.up * 0.8) }
         }.frame(height: 38, alignment: .bottom)
     }
     private var textAt: Double { switch clip { case .emojis: -1; case .hold, .translate: 4.5; case .handsFree: 5.3; case .lists: 5.4; case .shift: 5.6; case .pick: 6.1; case .read, .readTranslated: 99 } }
