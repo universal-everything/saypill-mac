@@ -78,6 +78,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "กด `%@` ค้างไว้ แล้วกด `⇥ Tab` จนเจอตัวที่ต้องการ จากนั้นปล่อย";
 "Just an emoji" = "แค่อิโมจิ";
 "Lists" = "รายการ";
+"Most used" = "ใช้บ่อยที่สุด";
 "Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "พูด “รายการของฉันคือ” แล้วบอกว่ามีอะไรบ้าง ถ้าต้องการลำดับเลข ให้นับ “ข้อหนึ่ง ข้อสอง ข้อสาม”";
 "Say “my list is” and what’s on it" = "พูด “รายการของฉันคือ” แล้วบอกว่ามีอะไรบ้าง";
 "My list is milk, cheese and bread." = "รายการของฉันคือ นม ชีส และขนมปัง";

@@ -35,8 +35,9 @@ struct SpokenCommand: Equatable {
                 // "Translate into Spanish and send it to Ana" is for someone else, and so is "Translate this into Spanish. Thanks!"
                 if grammar.and.matches(first) || hasObject && rest.split(whereSeparator: \.isWhitespace).count < 3 && Translation.isLatin(String(rest)) { return nil }
             } else {
-                // "In German, we say …" is about the language.
-                if grammar.talk?.matches(first) == true { return nil }
+                // "In German, we say …" is about the language. "In German: That means we'll be late" isn't.
+                let isSure = after.first.map { stops.contains($0) || Quotes.all.contains($0) } ?? false
+                if grammar.talks(first, within: !isApart ? .max : isSure ? 0 : 2) { return nil }
                 if !isApart, skills[grammar.code]?.matches(first) == true { return nil }
                 guard isApart || grammar.starts?.matches(first) == true || isQuestion && grammar.asks?.matches(first) == true else { return nil }
             }
@@ -127,6 +128,8 @@ struct SpokenCommand: Equatable {
         }
         return found.filter { $0.from - begin > 25 && $0.from - begin < 350 }.sorted { $0.length > $1.length }.prefix(2).map { ($0.from + $0.length / 2) * step }
     }
+    /// After these, nobody goes on with a sentence about the language. A comma can also stand in one.
+    private static let stops: Set<Character> = [".", ":", "!", "?", "…", "。", "।", "：", "！", "？", "؟"]
     private static let breaks: Set<Character> = [",", ".", ":", ";", "!", "?", "…", "-", "–", "—", "、", "。", "।", "，", "：", "；", "！", "？", "،", "؛", "؟"]
 
     /// "In English I speak badly." Without a comma, such a sentence starts like a command.
@@ -142,7 +145,7 @@ struct SpokenCommand: Equatable {
     static let targets = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "ar", "ja", "zh", "vi", "ko", "da", "sv", "nb", "fi", "ru", "uk", "tr", "hi", "id", "th", "he", "ms", "bg", "cs", "el", "et", "hr", "hu", "lt", "lv", "ro", "sk", "sl"]
 
     struct Grammar: @unchecked Sendable {
-        let code: String
+        let code: String, isSpaced: Bool
         fileprivate let and: NSRegularExpression, talk: NSRegularExpression?, starts: NSRegularExpression?, asks: NSRegularExpression?
         private let short: NSRegularExpression, orders: [NSRegularExpression], names: [NSRegularExpression]
 
@@ -156,13 +159,21 @@ struct SpokenCommand: Equatable {
             func open(_ part: String) -> String { part.replacingOccurrences(of: " ?", with: "\\s*").replacingOccurrences(of: " ", with: gap) }
             let form = "(?<form>\(open(forms).replacingOccurrences(of: "%", with: "(?:\(list.joined(separator: "|")))")))", ask = "(?:(?:\(open(please)))[,]?\(gap))*", asked = "(?:,?\(gap)(?:\(open(please))))?"
             let verb = "(?:\(open(verbs)))", object = "(?<it>(?:\(open(objects)))\(gap))?"
-            self.code = code
+            self.code = code; isSpaced = spaced
             short = regex("^\(ask)\(form)\(asked)\(end)")
             orders = ["^\(ask)\(verb)\(gap)\(object)\(ask)\(form)\(asked)\(end)", "^\(ask)\(object)\(form)\(gap)\(ask)\(verb)\(asked)\(end)", "^\(ask)\(object)\(verb)\(gap)\(form)\(asked)\(end)"].map(regex)
             self.names = list.map { regex("^\(open(forms).replacingOccurrences(of: "%", with: $0))$") }
             func beginning(_ words: String?) -> NSRegularExpression? { words.map { regex("^(?:\(open($0)))\(end)") } }
             self.and = beginning(and)!; self.starts = beginning(starts); self.asks = beginning(asks)
             self.talk = talk.map { regex("(?<![\\p{L}\\p{N}])(?:\(open($0)))\(end)") }
+        }
+
+        /// Someone speaks about the language, with at most so many words in front of it: "In Spanish, this is called …".
+        /// Further back, the same words belong to what they want to say: "In Spanish, I wanted to tell you how much this means to me."
+        fileprivate func talks(_ text: String, within most: Int) -> Bool {
+            guard let talk, let found = talk.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)), let range = Range(found.range, in: text) else { return false }
+            if !isSpaced { return most > 0 }  // there, these words come last
+            return text[..<range.lowerBound].split(whereSeparator: \.isWhitespace).count <= most
         }
 
         fileprivate func match(_ text: String) -> (target: String, length: Int, isOrder: Bool, hasObject: Bool)? {

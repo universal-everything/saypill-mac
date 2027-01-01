@@ -177,16 +177,33 @@ struct PageFollower {
     func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine]
 }
 
+/// From time to time macOS asks whether SayPill may still see the screen, also in the middle of a text. Until there is a yes, it refuses every picture,
+/// and each new try after a no opens the same question again. So after the first refusal SayPill takes no more pictures until the person starts reading again.
+@MainActor final class ScreenRefusal {
+    static let shared = ScreenRefusal()
+    private var since: Date?
+    /// Dictations only look which language a chat has, and nobody starts that by hand. They may try again after an hour.
+    func holds(now: Date = Date()) -> Bool { since.map { now.timeIntervalSince($0) < 3600 } ?? false }
+    func note(now: Date = Date()) { since = now }
+    func forget() { since = nil }
+}
+
 /// Takes pictures of one window, about 30 in a second if it has to.
 @MainActor final class WindowCamera {
-    private let id: CGWindowID
+    typealias Picture = (picture: CGImage, size: CGSize)
+    private let id: CGWindowID, refusal: ScreenRefusal
     private var filter: SCContentFilter?
-    init(_ id: CGWindowID) { self.id = id }
+    /// Tests have their own.
+    private let other: ((Bool) async throws -> Picture)?
+    init(_ id: CGWindowID, refusal: ScreenRefusal = .shared, take: ((Bool) async throws -> Picture)? = nil) { self.id = id; self.refusal = refusal; other = take }
 
     /// macOS sometimes never answers. Then it is asked again.
     func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) {
         for _ in 0..<3 {
-            if let result = await Self.answer({ [self] in try await take(sharp: sharp) }) { return try result.get() }
+            if refusal.holds() { throw Permissions.ScreenNotAllowed() }
+            if let result = await Self.answer({ [self] in try await take(sharp: sharp) }) {
+                do { return try result.get() } catch let error as Permissions.ScreenNotAllowed { refusal.note(); throw error }
+            }
             try Task.checkCancellation(); filter = nil
         }
         throw ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now"))
@@ -204,6 +221,7 @@ struct PageFollower {
         }
     }
     private func take(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) {
+        if let other { return try await other(sharp) }
         do {
             if sharp || filter == nil {  // the window may have a new size
                 let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
@@ -349,7 +367,12 @@ struct PageFollower {
                 try? await Task.sleep(for: .milliseconds(Date().timeIntervalSince(moved) < 1.5 ? 4 : 40))
                 guard let self, !Task.isCancelled else { return }
                 let taken = Date()
-                guard panel?.isVisible == true && sign?.isLeap != false || !marks.isEmpty, let (picture, size) = try? await source.capture(sharp: false), let small = await Self.small(picture, size), !Task.isCancelled else { try? await Task.sleep(for: .milliseconds(200)); continue }
+                let shot: (picture: CGImage, size: CGSize)?
+                do { shot = panel?.isVisible == true && sign?.isLeap != false || !marks.isEmpty ? try await source.capture(sharp: false) : nil } catch is Permissions.ScreenNotAllowed {
+                    if !Task.isCancelled { stop() }  // without pictures, nobody knows where the text is
+                    return
+                } catch { shot = nil }
+                guard let (picture, size) = shot, let small = await Self.small(picture, size), !Task.isCancelled else { try? await Task.sleep(for: .milliseconds(200)); continue }
                 let isResized = size != self.size
                 if isResized { if Date().timeIntervalSince(searched) > 0.6 { searched = Date(); _ = try? await look(source); moved = Date() }; continue }
                 let part = part(of: small), old = follower, known = changes

@@ -22,6 +22,18 @@ struct SpokenCommandTests {
                       "Translate this to French.", "Translate this to French. Thanks!", "Translate to French and send it to Anna.", "In English", "Deutsch, Mathe und Bio.", "In Italy, it is warm.", "In Englisch.", "Haha", ""])
     func onlyTalkingAboutIt(_ text: String) { #expect(find(text) == nil, "\(text)") }
 
+    /// "Übersetzt", "means" or "is called" can also belong to what someone wants to say.
+    @Test(arguments: ["In Spanisch. Der Brief wird morgen übersetzt, dann schicke ich ihn dir.", "In Spanisch, unser neues Buch wird gerade übersetzt.", "In Spanisch: Das heißt, wir kommen morgen etwas später.", "Auf Englisch: Mein Bruder heißt Peter und wohnt in Berlin.", "In Englisch, ich wollte dir nur sagen, was das für mich bedeutet.", "Auf Englisch, ich gebe dir mein Wort, dass wir morgen kommen.", "In Spanish: That means we will be late tomorrow.", "In Spanish, I wanted to tell you how much this means to me.", "In German, I will send you the translation tomorrow.", "In German. My brother is called Peter.", "In French, can you send me the translation by Friday?", "En inglés, quería decirte lo que significa para mí.", "En anglais, je voulais te dire ce que ça signifie pour moi.", "In inglese, volevo dirti quanto significa per me.", "Em inglês, queria te dizer o que isso significa para mim.", "In het Engels, ik wilde je zeggen wat dit voor mij betekent.", "På engelska, jag ville säga hur mycket det betyder för mig.", "По-английски, я хотел сказать, что это значит для меня.", "英語で。明日は少し遅れるという連絡がありました。", "用英语：我想告诉你这是什么意思。"])
+    func wordsAboutLanguagesInTheText(_ text: String) { #expect(find(text) != nil, "\(text)") }
+    @Test(arguments: ["In Spanisch heißt das anders, glaube ich.", "In Spanisch, heißt das anders.", "In Spanisch, Schmetterling heißt mariposa.", "In Spanish, this is called mariposa.", "In Italian, the expression means something else.", "In German, verbs come at the end.", "In German, translated literally, it is a butterfly.", "En anglais, on dit butterfly.", "En inglés, se dice butterfly.", "In Englisch, das Wort gibt es nicht.", "英語で、これはbutterflyと言います。"])
+    func stillOnlyTalkingAboutIt(_ text: String) { #expect(find(text) == nil, "\(text)") }
+
+    /// A pause counts like a comma.
+    @Test func wordsAboutLanguagesAfterAPause() {
+        #expect(SpokenCommand.find(in: "In Spanisch der Brief wird morgen übersetzt.", available: Self.all, alone: "es") != nil)
+        #expect(SpokenCommand.find(in: "In Spanisch heißt das anders, glaube ich.", available: Self.all, alone: "es") == nil)
+    }
+
     /// Speech models often write what follows the order as a quotation, and sometimes only half of it.
     @Test(arguments: [
         ("In Englisch: „Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"), ("In Englisch: „Also ich komme morgen, okay?", "Also ich komme morgen, okay?"), ("In Englisch: Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"),
@@ -140,6 +152,7 @@ struct SpokenCommandTests {
         #expect(await c.worded(own, for: session { $0.find("es") }) == (own, .yes("de>en: Ich komme morgen etwas später.", language: "en")), "what the user says counts more than the chat")
         #expect(await c.worded("Auf Spanisch, ich komme morgen etwas später.", for: session()).other == .missing(LanguagePair(from: "de", to: "es")))
         #expect(await c.worded("Auf Deutsch, ich komme morgen etwas später.", for: session { $0.find("en") }) == ("Ich komme morgen etwas später.", .no), "not translated, although the chat is in English")
+        let it = "In Englisch. Der Brief wird morgen übersetzt."; #expect(await c.worded(it, for: session()) == (it, .yes("de>en: Der Brief wird morgen übersetzt.", language: "en")))
         #expect(await c.worded("Auf Deutsch, ich komme morgen etwas später.", for: session()) == ("Auf Deutsch, ich komme morgen etwas später.", .no))
         #expect(await c.worded("Übersetze in Deutsch, ich komme morgen etwas später.", for: session()) == ("Ich komme morgen etwas später.", .no), "an order is never part of the text")
         #expect(await c.worded(own, for: session { $0.toggle(); $0.toggle() }) == (own, .no), "switched off by hand")

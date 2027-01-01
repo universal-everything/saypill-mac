@@ -17,6 +17,18 @@ struct EmojiGroup: Identifiable {
     /// Until there are enough of your own.
     static let usual = ["😂", "❤️", "👍", "🙏", "😊", "🎉", "😍", "🔥", "😅", "🤔", "👏", "🥳", "😘", "😭", "✅", "🙈", "😉", "👌", "💪", "☀️", "🚀", "☕", "🌹", "😎", "🤩", "🙌", "💡", "👀"]
 
+    /// What people send most, the first ones first. A hundred emojis are half of all that are sent, so these stand before the other 1800.
+    /// From emojitracker.com (387 million emojis on many platforms, January 2027), with Unicode's count for messages on top. Without arrows, signs of advertisements, flags and what belongs to one season.
+    static let popular = words("""
+        😂 ❤️ 😭 🤣 👍 🙏 😘 🥰 😍 😊 ✨ 🔥 🫶 🥹 👀 💀
+        ✅ 😅 🎉 😉 🤔 ⭐ 😁 🥺 😎 🤩 💪 🥳 🫡 ☺️ 🤍 💙
+        ☀️ 🚀 ❌ 🫠 😔 👋 🎁 😏 🤭 💔 💚 💡 😈 🩷 👏 🙌
+        🤝 🫂 🖤 💕 💖 👑 💜 🌹 ⚡ 😋 🫣 😄 😆 🥲 😱 🙄
+        🤯 💯 ☕ 🙂 😳 🤗 🤫 😇 🎂 🎶 💰 🌸 😢 🤷 🙈 👌
+        """).filter(canDraw)
+    /// Those that aren't already in sight above them.
+    static func popular(without seen: some Sequence<String>) -> [String] { let seen = Set(seen.map(base)); return popular.filter { !seen.contains(base($0)) } }
+
     init(store: UserDefaults = .standard) {
         self.store = store
         recent = store.stringArray(forKey: "recentEmojis") ?? []
@@ -69,12 +81,16 @@ struct EmojiGroup: Identifiable {
 
     private static func words(_ text: String) -> [String] { text.split(whereSeparator: \.isWhitespace).map(String.init) }
     /// What this Mac can draw. Older systems don't know the newest ones.
+    /// On dark, macOS fills “face.smiling” and draws “face.smiling.inverse” as an outline. This window is always dark, the iPhone has the other one.
     static let groups: [EmojiGroup] = [
-        ("smileys", "face.smiling", String(localized: "Smileys & people"), EmojiList.smileys), ("animals", "pawprint", String(localized: "Animals & nature"), EmojiList.animals),
-        ("food", "fork.knife", String(localized: "Food & drink"), EmojiList.food), ("activity", "soccerball", String(localized: "Activity"), EmojiList.activity),
-        ("travel", "car", String(localized: "Travel & places"), EmojiList.travel), ("objects", "lightbulb", String(localized: "Objects"), EmojiList.objects),
-        ("symbols", "heart", String(localized: "Symbols"), EmojiList.symbols), ("flags", "flag", String(localized: "Flags"), EmojiList.flags),
-    ].map { EmojiGroup(id: $0.0, symbol: $0.1, title: $0.2, all: words($0.3).filter(canDraw)) }
+        ("smileys", "face.smiling", String(localized: "Smileys & people"), EmojiList.smileys), ("animals", "pawprint.fill", String(localized: "Animals & nature"), EmojiList.animals),
+        ("food", "fork.knife", String(localized: "Food & drink"), EmojiList.food), ("activity", "sparkles", String(localized: "Activity"), stars + EmojiList.activity),
+        ("travel", "airplane", String(localized: "Travel & places"), EmojiList.travel), ("objects", "lightbulb.fill", String(localized: "Objects"), EmojiList.objects),
+        ("symbols", "heart.fill", String(localized: "Symbols"), EmojiList.symbols), ("flags", "flag.fill", String(localized: "Flags"), EmojiList.flags),
+    ].map { group in EmojiGroup(id: group.0, symbol: group.1, title: group.2, all: unique(words(group.3)).filter { canDraw($0) && (group.0 == "activity" || !words(stars).contains($0)) }) }
+    /// They come first where the sparkles are. Unicode has them with the weather.
+    private static let stars = "✨ ⭐ 🌟 💫 🌠 "
+    private static func unique(_ all: [String]) -> [String] { var seen: Set<String> = []; return all.filter { seen.insert($0).inserted } }
 
     private static let font = CTFontCreateWithName("AppleColorEmoji" as CFString, 12, nil)
     /// One single picture. An unknown one is a box, or falls apart into several.
