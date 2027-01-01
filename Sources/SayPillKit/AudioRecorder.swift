@@ -58,15 +58,39 @@ final class AudioRecorder: @unchecked Sendable {
 
     init(_ microphones: Microphones = Microphones()) { self.microphones = microphones }
 
-    func start() async throws {
-        try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
-            asked = Date()
-            queue.async { done.resume(with: Result { try self.startNow() }) }
+    /// macOS sometimes never answers when a microphone is opened or closed. Nobody waits longer than this for it.
+    var patience = 3.0
+    private let late = OSAllocatedUnfairLock(initialState: false)
+
+    /// Opens the microphone right away. `done` comes from another thread.
+    func start(_ done: @escaping @Sendable (Error?) -> Void) {
+        asked = Date()
+        let answered = OSAllocatedUnfairLock(initialState: false)
+        queue.async { [self] in
+            let result = Result { try startNow() }
+            answered.withLock { $0 = true }
+            if late.withLock({ $0 }) { isDeaf = true }  // the pill said that there is no sound, so the first sound takes it back
+            switch result { case .success: done(nil); case .failure(let error): done(error) }
+        }
+        DispatchQueue.global().asyncAfter(deadline: .now() + patience) { [weak self] in
+            guard let self, !answered.withLock({ $0 }) else { return }
+            late.withLock { $0 = true }
+            Self.log.error("the microphone doesn't answer"); onDeaf?(true)
         }
     }
+    func start() async throws {
+        try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in start { if let error = $0 { done.resume(throwing: error) } else { done.resume() } } }
+    }
 
+    /// Everything that was said is there as soon as this returns. The microphones close after that, because headphones take their time.
+    /// If macOS doesn't answer, what arrived so far has to do. The words that are written already must never wait for it.
     func stop() async {
-        await withCheckedContinuation { done in queue.async { self.stopNow(); done.resume() } }
+        let once = OSAllocatedUnfairLock(initialState: false)
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            @Sendable func answer() -> Bool { let first = once.withLock { let first = !$0; $0 = true; return first }; if first { done.resume() }; return first }
+            queue.async { self.stopNow { _ = answer() } }
+            DispatchQueue.global().asyncAfter(deadline: .now() + patience) { if answer() { Self.log.error("the microphone doesn't stop") } }
+        }
     }
 
     /// Removes and returns audio up to the cut the closure picks (nil leaves everything in place).
@@ -101,18 +125,26 @@ final class AudioRecorder: @unchecked Sendable {
         handover = MicrophoneSwitch(trusts: !microphones.isSlow(id))
         // If the Mac's own microphone is the chosen one now, a running backup only helps until it is ready.
         if let own, own != id, backup == nil { backup = try? open(own, isBackup: true) }
-        guard backup != nil else { chosen = try open(id, isBackup: false); return }
+        guard backup != nil else { chosen = try openPatiently(id, isBackup: false); return }
         if sparing, microphones.spares(id) { isSparing = true; changes.append("own only \(Int(Date().timeIntervalSince(asked) * 1000))"); return }
         // Opening headphones takes half a second, and the sound that already arrives must not wait for it.
         let mine = attempt
         DispatchQueue.global(qos: .userInteractive).async { [self] in
-            let new = try? open(id, isBackup: false)
+            let new = try? openPatiently(id, isBackup: false)
             queue.async { [self] in
                 guard running, attempt == mine else { new?.stop(); return }  // stopped or switched meanwhile
                 chosen = new  // without it, the backup just goes on
                 if let new, new.input?.isCurrent == false { changed() }
             }
         }
+    }
+    /// Another app may still be closing the microphone. That takes a moment, so it gets three tries.
+    private func openPatiently(_ id: AudioObjectID, isBackup: Bool) throws -> Line {
+        for _ in 0..<2 {
+            if let line = try? open(id, isBackup: isBackup) { return line }
+            Thread.sleep(forTimeInterval: 0.15)
+        }
+        return try open(id, isBackup: isBackup)
     }
     private func open(_ id: AudioObjectID, isBackup: Bool) throws -> Line {
         let line = Line(isBackup: isBackup)
@@ -156,11 +188,14 @@ final class AudioRecorder: @unchecked Sendable {
         try? openAll(sparing: false)
     }
 
-    private func stopNow() {
+    /// `complete`: no more sound comes.
+    private func stopNow(_ complete: () -> Void) {
+        defer { complete() }
         guard running else { return }
         running = false
         watch?.cancel(); watch = nil
         append((handover.usesChosen || backup == nil ? chosen : backup)?.rest() ?? [])
+        complete()
         // Only how loud it was and how long it took, never the sound. As a notice, so that it can still be read days later.
         let line = chosen ?? backup
         Self.log.notice("\(self.total / 16_000) s, \(line?.format ?? "", privacy: .public), noise \(Int(line?.scale.noise ?? 0)) dB, loudest \(Int(max(self.chosen?.loudest ?? -120, self.backup?.loudest ?? -120))) dB, first sound after \(self.waited ?? -1) ms, filled in \(self.filled / 16) ms\(self.changes.isEmpty ? "" : ", " + self.changes.suffix(20).joined(separator: ", "), privacy: .public)")

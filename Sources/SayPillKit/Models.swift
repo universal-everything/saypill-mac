@@ -1,6 +1,7 @@
 import CryptoKit
 import FluidAudio
 import Foundation
+import os
 
 public enum SpokenLanguage: String, CaseIterable, Identifiable, Sendable {
     case auto, en, de, fr, es, it, pt, nl, pl, el, ar, ja, zh, vi, ko
@@ -130,7 +131,7 @@ struct ParakeetEngine: SpeechEngine {
 public actor EngineHost {
     private var loaded: (id: String, engine: SpeechEngine)?
     private var loading: (id: String, task: Task<SpeechEngine, Error>)?
-    private var busy = 0
+    private var busy = 0, round = 0
     private var idleTimer: Task<Void, Never>?
     private var idleLimit: Duration?
 
@@ -161,12 +162,13 @@ public actor EngineHost {
     public func transcribe(_ samples: [Float], with model: SpeechModel, language: SpokenLanguage, own: SecondListen.Own = .init(), guess: ExpectedLanguage.Guess? = nil) async throws -> String {
         guard samples.count > 4_000, !Segmenter.isSilent(samples) else { return "" }
         busy += 1
-        defer { busy -= 1; restartTimer() }
+        let mine = round
+        defer { if mine == round { busy -= 1 }; restartTimer() }
         return try await prepare(model).transcribe(samples, language: language, own: own, guess: guess)
     }
 
-    /// Something went wrong with it, so it is loaded again.
-    func startAgain() { loaded = nil; loading = nil }
+    /// Something went wrong with it, so it is loaded again. One that never answers doesn't count any more, or the new one would stay in memory forever.
+    func startAgain() { loaded = nil; loading = nil; busy = 0; round += 1 }
 
     public func unload() { if busy == 0 { loaded = nil } }
 
@@ -219,6 +221,7 @@ public enum ModelDownloader {
     static func download(_ model: SpeechModel, from sources: [Source] = [huggingFace, gitHub], everywhere: Bool = true, progress: @escaping @Sendable (Double) -> Void) async throws {
         let fm = FileManager.default, temp = unfinished(model), total = Double(max(model.contents.reduce(0) { $0 + $1.size }, 1))
         var done: Int64 = 0, sources = model.hasCopy ? sources : Array(sources.prefix(1))
+        let progress = inSteps(progress)
         do {
             for file in model.contents {
                 let target = temp.appendingPathComponent(file.path), before = done
@@ -228,7 +231,7 @@ public enum ModelDownloader {
                         try await fetch(sources[0](model, file), to: target, file, everywhere) { progress((Double(before) + $0 * Double(file.size)) / total) }
                         break
                     } catch {
-                        guard sources.count > 1, !Task.isCancelled else { throw error }
+                        guard sources.count > 1, !Task.isCancelled, !isFull(error) else { throw error }
                         sources.removeFirst()  // the next one also gets the remaining files
                     }
                 }
@@ -242,6 +245,17 @@ public enum ModelDownloader {
         do { try model.finish(temp) } catch { try? fm.removeItem(at: temp); throw error }
         try? fm.removeItem(at: model.folder)
         try fm.moveItem(at: temp, to: model.folder)
+    }
+    /// The disk is full, so another source doesn't help.
+    static func isFull(_ error: Error) -> Bool {
+        let error = error as NSError
+        if error.domain == NSCocoaErrorDomain && error.code == NSFileWriteOutOfSpaceError || error.domain == NSPOSIXErrorDomain && error.code == Int(ENOSPC) || error.domain == NSURLErrorDomain && error.code == NSURLErrorCannotWriteToFile { return true }
+        return (error.userInfo[NSUnderlyingErrorKey] as? Error).map(isFull) ?? false
+    }
+    /// Reports only what someone can see. macOS says it many times a second, and each time every window would be drawn again.
+    static func inSteps(_ report: @escaping @Sendable (Double) -> Void) -> @Sendable (Double) -> Void {
+        let last = OSAllocatedUnfairLock(initialState: -1.0)
+        return { value in if last.withLock({ old in let isNew = value >= old + 0.002 || value < old || value >= 1 && old < 1; if isNew { old = value }; return isNew }) { report(value) } }
     }
     /// Bytes that are here already, from a download that stopped.
     static func already(_ model: SpeechModel) -> Int64 {
@@ -293,11 +307,16 @@ public enum ModelDownloader {
         try fm.moveItem(at: part, to: target)
     }
 
-    private static func verify(_ url: URL, _ file: ModelFile) throws {
+    static func verify(_ url: URL, _ file: ModelFile) throws {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         var hash = SHA256(), size: Int64 = 0
-        while let chunk = try handle.read(upToCount: 4 << 20), !chunk.isEmpty { hash.update(data: chunk); size += Int64(chunk.count) }
+        // Each part goes out of memory before the next one comes. Otherwise a big file would be in memory as a whole.
+        while try autoreleasepool(invoking: {
+            guard let chunk = try handle.read(upToCount: 4 << 20), !chunk.isEmpty else { return false }
+            hash.update(data: chunk); size += Int64(chunk.count)
+            return true
+        }) {}
         let hex = hash.finalize().map { String(format: "%02x", $0) }.joined()
         guard size == file.size, hex == file.sha256 else { throw Failure(errorDescription: String(localized: "A downloaded file is damaged.")) }
     }

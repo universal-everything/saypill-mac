@@ -1,6 +1,7 @@
 import Combine
 import AVFoundation
 import CoreAudio
+import os
 import Testing
 import InputLink
 @testable import SayPillKit
@@ -208,6 +209,52 @@ private final class Room: @unchecked Sendable {
     }
 }
 
+/// A microphone that macOS opens or closes slowly, or not at all.
+private final class Slow: Microphone, @unchecked Sendable {
+    let lock = NSLock(), gate = DispatchSemaphore(value: 0)
+    var refuses = 0, asked = 0, hangs = false, closes = 0.0, isOpen = false
+    var isCurrent: Bool { true }
+    func stop() { Thread.sleep(forTimeInterval: closes); lock.withLock { isOpen = false } }
+    var microphones: Microphones { Microphones(chosen: { 1 }, own: { 1 }, isSlow: { _ in false }, spares: { _ in false }, open: { _, _, _ in
+        let refused = self.lock.withLock { self.asked += 1; self.refuses -= 1; return self.refuses >= 0 }
+        if refused { throw CocoaError(.featureUnsupported) }
+        if self.hangs { self.gate.wait() }
+        self.lock.withLock { self.isOpen = true }
+        return self
+    }) }
+}
+@Suite struct SlowMicrophoneTests {
+    @Test func aBusyMicrophoneGetsThreeTries() async throws {
+        let slow = Slow(), recorder = AudioRecorder(slow.microphones); slow.refuses = 2
+        try await recorder.start(); #expect(slow.asked >= 3)  // more on a busy Mac: without any sound, it is opened again after a while
+        await recorder.stop()
+        let never = Slow(), other = AudioRecorder(never.microphones); never.refuses = 9
+        await #expect(throws: CocoaError.self) { try await other.start() }
+        #expect(never.asked == 3)
+    }
+    /// The text comes at once, the headphones close later.
+    @Test func nobodyWaitsForAMicrophoneThatCloses() async throws {
+        let slow = Slow(), recorder = AudioRecorder(slow.microphones); slow.closes = 1.5
+        try await recorder.start()
+        let begin = Date(); await recorder.stop()
+        #expect(Date().timeIntervalSince(begin) < 1)
+        for _ in 0..<500 where slow.lock.withLock({ slow.isOpen }) { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(!slow.lock.withLock { slow.isOpen })
+    }
+    @Test func aMicrophoneThatNeverAnswersStopsNobody() async throws {
+        let slow = Slow(), recorder = AudioRecorder(slow.microphones), deaf = OSAllocatedUnfairLock(initialState: [Bool]()); slow.hangs = true; recorder.patience = 0.2
+        recorder.onDeaf = { now in deaf.withLock { $0.append(now) } }
+        recorder.start { _ in }
+        for _ in 0..<500 where deaf.withLock({ $0.isEmpty }) { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(deaf.withLock { $0 } == [true], "the pill says so")
+        await recorder.stop()  // returns
+        slow.gate.signal()  // macOS answers after all
+        await recorder.stop()
+        for _ in 0..<500 where slow.lock.withLock({ slow.isOpen }) { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(!slow.lock.withLock { slow.isOpen }, "no microphone stays on")
+    }
+}
+
 /// A speech model that breaks in every way.
 private actor Broken {
     var calls = 0, fresh = 0
@@ -330,6 +377,34 @@ private actor Broken {
         let hangs = DictationController.Hints(last: "de", field: Task { try? await Task.sleep(for: .seconds(30)); return "es" }), start = Date()
         await c.settle(hangs); #expect(hangs.expected.now == "de" && Date().timeIntervalSince(start) < 10, "an app that doesn't answer")
     }
+    /// Someone quits SayPill or restarts the Mac while they talk.
+    @Test func quittingWritesTheWordsFirst() async throws {
+        let room = Room()
+        guard let (c, typed) = app(room, { _, _ in try await Task.sleep(for: .milliseconds(300)); return "Hello Anna." }) else { return }
+        #expect(!c.isDictating)
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(1); #expect(c.isDictating)
+        await c.finishBeforeQuitting()
+        #expect(typed.count == 1 && c.settings.history.first?.text == typed.firstObject as? String && !c.isDictating)
+    }
+    @Test func quittingNeverWaitsForever() async throws {
+        let room = Room()
+        guard let (c, _) = app(room, { _, _ in try await Task.sleep(for: .seconds(20)); return "" }) else { return }
+        c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }
+        await room.talk(1)
+        let begin = Date(); await c.finishBeforeQuitting(atMost: 0.5)
+        #expect(Date().timeIntervalSince(begin) < 5)
+    }
+    /// The microphone is asked before anything is drawn or looked up.
+    @Test func theMicrophoneComesFirst() async throws {
+        let room = Room()
+        guard let (c, _) = app(room) else { return }
+        c.begin()
+        for _ in 0..<200 where room.lock.withLock({ room.opened.isEmpty }) { usleep(10_000) }  // the main thread does nothing else meanwhile
+        #expect(!room.lock.withLock { room.opened.isEmpty })
+        c.cancelClicked()
+    }
+
     @Test func aFailedDictationCanBeTriedAgain() async throws {
         let model = Broken { call, _ in call > 4 }, room = Room()
         guard let (c, typed) = app(room, { try await model.write($0, $1) }) else { return }

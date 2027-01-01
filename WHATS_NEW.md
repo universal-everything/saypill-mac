@@ -1,3 +1,6 @@
+## 2.4.3
+- **Quicker and more reliable:** SayPill starts listening a little sooner and needs less power while you talk, which helps in long dictations. If you quit SayPill or restart your Mac in the middle of a dictation, your words are written first. A microphone that is busy or doesn’t answer no longer stops a dictation. Downloads need much less memory and go on by themselves when the connection comes back.
+
 ## 2.4.2
 - **Emojis by voice in all your languages:** “kalp emoji” is too short to tell that it’s Turkish. SayPill now uses the language it heard, so you get the right emoji in every language you speak.
 

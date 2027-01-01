@@ -10,7 +10,7 @@ import SwiftUI
 @MainActor
 public final class LevelMeter: ObservableObject {
     @Published public var levels = [Float](repeating: 0, count: 14)
-    func push(_ v: Float) { levels.removeFirst(); levels.append(v) }
+    func push(_ v: Float) { levels = levels.dropFirst() + [v] }
     func clear() { levels = levels.map { _ in 0 } }
     public init() {}
 }
@@ -226,6 +226,9 @@ public final class DictationController: ObservableObject {
         settings.$trigger.dropFirst().sink { [weak self] in self?.cancel(); self?.closeEmojis(); self?.hotkey?.setTrigger($0) }.store(in: &bag)
         settings.$idleMinutes.sink { [host, secondHost, smallHost] m in Task { for one in [host, secondHost, smallHost] { await one.setIdleLimit(m == 0 ? nil : .seconds(m * 60)) } } }.store(in: &bag)
         network.start(queue: .main)
+        let pressure = DispatchSource.makeMemoryPressureSource(eventMask: .critical, queue: .main)
+        pressure.setEventHandler { [weak self] in MainActor.assumeIsolated { self?.giveMemoryBack() } }
+        pressure.resume(); self.pressure = pressure
         isOnPhone = { [network] in network.currentPath.isExpensive || network.currentPath.isConstrained }
         isActive = true
         goOnWaiting()
@@ -234,6 +237,14 @@ public final class DictationController: ObservableObject {
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { if let self, !self.allAllowed || self.watching || self.hotkey?.isRunning == false { self.refreshPermissions() }; self?.lookAgain() }
         }
+        permissionTimer?.tolerance = 0.5
+    }
+    private var pressure: DispatchSourceMemoryPressure?
+    /// The Mac runs out of memory. The speech models come back by themselves with the next dictation.
+    func giveMemoryBack() {
+        guard !isDictating else { return }
+        log.notice("gives its memory back")
+        Task { [host, secondHost, smallHost] in for one in [host, secondHost, smallHost] { await one.unload() } }
     }
     /// Asks a new process, because macOS may not tell this one.
     private func lookAgain() {
@@ -622,10 +633,12 @@ public final class DictationController: ObservableObject {
         output = Output(recent: settings.recentLanguages, usual: usualLanguages, available: Set(languages.writable).subtracting(languages.needsBig), home: home(), off: practiceChat == nil ? settings.notTranslated : [])
         output.name(true); nameForAMoment()
         if let practiceChat { InputSource.wakeUp(); return output.find(practiceChat) }
-        guard output.isOn, settings.recognizesChat, screenAllowed, let window = ChatWindow() else { InputSource.wakeUp(); return }
+        guard output.isOn, settings.recognizesChat, screenAllowed else { InputSource.wakeUp(); return }
         new.isLooking = true
         new.chat = Task { [weak self, weak new] in
             defer { new?.isLooking = false }
+            // Asking for all windows takes 10 ms, so the pill comes first.
+            guard let window = ChatWindow() else { InputSource.wakeUp(); return }
             let began = Date(), caret = await InputSource.wake()
             guard let found = await window.language(caret: caret), let self, let new, !Task.isCancelled else { return }
             // Only the language and the time, never what was there.
@@ -869,11 +882,6 @@ public final class DictationController: ObservableObject {
         new.hints = hints; hints.session = new
         new.words.onText = { [settings, id = new.id] in settings.keepUnfinished($0, of: id) }
         session = new
-        startOutput(of: new)
-        meter.clear()
-        settings.emojis.settle()
-        phase = .recording(handsFree: false)
-        if settings.sounds { NSSound(named: "Tink")?.play() }
         new.recorder.onLevel = { [weak self, weak new] v in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, let new, self.session === new { self.meter.push(v); if v > 0.2 { new.loud += 1 } } } }
         }
@@ -883,13 +891,20 @@ public final class DictationController: ObservableObject {
         new.recorder.onInterrupted = { [weak self, weak new] in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let self, let new, self.session === new { self.hotkey?.reset(); self.finish() } } }
         }
-        Task { try? await prepare(model) }  // loads while you are still talking
-        Task {
-            do { try await new.recorder.start() } catch {
-                guard session === new else { return }
-                hotkey?.reset(); cancel(); show(error.localizedDescription)
-            }
+        // The microphone first, then the pill, then everything else: no word may be missing because something had to be drawn or looked up.
+        new.recorder.start { [weak self, weak new] problem in
+            guard let problem else { return }
+            DispatchQueue.main.async { MainActor.assumeIsolated {
+                guard let self, let new, self.session === new else { return }
+                self.hotkey?.reset(); self.cancel(); self.show(problem.localizedDescription)
+            } }
         }
+        meter.clear()
+        phase = .recording(handsFree: false)
+        startOutput(of: new)
+        settings.emojis.settle()
+        if settings.sounds { NSSound(named: "Tink")?.play() }
+        Task { try? await prepare(model) }  // loads while you are still talking
         ticker = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self, let session = self.session else { return }
@@ -906,12 +921,24 @@ public final class DictationController: ObservableObject {
         endSession()
         phase = waiting
         if settings.sounds { NSSound(named: "Pop")?.play() }
+        writes += 1
         Task {
+            defer { writes -= 1 }
             try? await Task.sleep(for: .milliseconds(150))  // people let go of the key on the last syllable
             await done.recorder.stop()
             if let rest = done.recorder.take({ $0.count }) { done.words.add(rest) }
             await write(done)
         }
+    }
+
+    /// Someone quits SayPill, or the Mac restarts, in the middle of a dictation. Its words are written first, but nobody waits forever.
+    var isDictating: Bool { session != nil || writes > 0 }
+    /// Dictations that are being written and inserted right now.
+    private var writes = 0
+    func finishBeforeQuitting(atMost seconds: Double = 15) async {
+        hotkey?.reset(); finish()
+        let end = Date().addingTimeInterval(seconds)
+        while isDictating, Date() < end { try? await Task.sleep(for: .milliseconds(20)) }
     }
 
     private func write(_ done: Session) async {
@@ -956,7 +983,8 @@ public final class DictationController: ObservableObject {
         guard session == nil, !unwritten.isEmpty else { return }
         let all = unwritten
         unwritten = []; phase = waiting
-        Task { for one in all { if session == nil { phase = waiting }; await write(one) } }
+        writes += 1
+        Task { for one in all { if session == nil { phase = waiting }; await write(one) }; writes -= 1 }
     }
     func giveUpUnwritten() { unwritten.forEach { $0.words.cancel(); settings.forgetUnfinished($0.id) }; unwritten = []; phase = .idle }
 
@@ -1335,12 +1363,19 @@ public final class DictationController: ObservableObject {
                 guard !Task.isCancelled else { return }
                 failed(model, error.localizedDescription, quietly)
                 // Out of the Wi-Fi, or the Mac was asleep. What is here stays, so it can go on.
-                if model.id == BetterTranslation.model.id, error is URLError { retry = Task { try? await Task.sleep(for: retrySeconds); if !Task.isCancelled { loadNext() } } }
+                if error is URLError { goOnLater(model) }
             }
         }
     }
+    func goOnLater(_ model: SpeechModel) {
+        if model.id == BetterTranslation.model.id { retry = Task { try? await Task.sleep(for: retrySeconds); if !Task.isCancelled { loadNext() } } }
+        // Nobody can dictate without this one, so it doesn't wait for the next key press.
+        guard model.id == settings.model.id else { return }
+        modelRetry?.cancel()
+        modelRetry = Task { try? await Task.sleep(for: retrySeconds); if !Task.isCancelled, model.id == settings.model.id, !isHere(model) { loads?(model, false) } }
+    }
     var retrySeconds = Duration.seconds(60)
-    private var retry: Task<Void, Never>?
+    private var retry: Task<Void, Never>?, modelRetry: Task<Void, Never>?
     private func failed(_ model: SpeechModel, _ problem: String, _ quietly: Bool) {
         downloads[model.id] = nil
         // Nobody asked for more natural voices, so nobody hears that they didn't come. SayPill tries again after its next start.

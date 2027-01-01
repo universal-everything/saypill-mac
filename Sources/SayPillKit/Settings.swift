@@ -182,7 +182,7 @@ public final class Settings: ObservableObject {
         dictionary = words
         keepHistory = store.bool(forKey: "keepHistory")
         history = []
-        if let old = entries(in: historyFile) { history = old } else { isUnread = true }
+        if let old = entries(in: historyFile) { if !old.isEmpty { history = old } } else { isUnread = true }  // setting it to nothing would delete the files
         if store.object(forKey: "spoken") == nil, waiting != nil || old != .auto { store.set(spoken.map(\.rawValue), forKey: "spoken") }  // or it would be forgotten once nothing waits any more
         // Another language for the Mac or another download must not change it later.
         if model.isInstalled, store.string(forKey: "model") == nil { store.set(modelID, forKey: "model") }
@@ -225,15 +225,19 @@ public final class Settings: ObservableObject {
     /// Nil if the file is there and macOS doesn't let us read it.
     private func entries(in file: URL) -> [HistoryEntry]? {
         guard let data = try? read(file) else { return FileManager.default.fileExists(atPath: file.path) ? nil : [] }
-        return (try? JSONDecoder().decode([HistoryEntry].self, from: data)) ?? []
+        if let all = try? JSONDecoder().decode([HistoryEntry].self, from: data) { return all }
+        // Nobody can read it, but the next dictation must not overwrite it either.
+        if file == historyFile { try? FileManager.default.removeItem(at: damagedHistory); try? FileManager.default.moveItem(at: file, to: damagedHistory) }
+        return []
     }
     private static func together(_ new: [HistoryEntry], _ old: [HistoryEntry]) -> [HistoryEntry] {
         var known = Set<UUID>()
         return Array((new + old).filter { known.insert($0.id).inserted }.sorted { $0.date > $1.date }.prefix(200))
     }
 
+    private var damagedHistory: URL { historyFile.deletingLastPathComponent().appendingPathComponent("history-damaged.json") }
     private func saveHistory() {
-        if history.isEmpty { isUnread = false; try? FileManager.default.removeItem(at: historyFile); return }  // deleted by the user
+        if history.isEmpty { isUnread = false; for file in [historyFile, damagedHistory] { try? FileManager.default.removeItem(at: file) }; return }  // deleted by the user
         if isUnread {
             guard let old = entries(in: historyFile) else { return }  // saved after the Mac was unlocked
             isUnread = false

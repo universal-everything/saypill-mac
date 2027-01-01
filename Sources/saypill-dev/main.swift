@@ -19,6 +19,8 @@ if args[1] == "render" {
     try await DevTools.readingStart(folder)
 } else if args[1] == "repair" {  // repair <any folder>: empties its own cache like macOS sometimes does, and reads again
     try await DevTools.repair()
+} else if args[1] == "pill" {  // pill <any folder>: how much of the main thread the pill needs
+    DevTools.pillCost()
 } else if args[1] == "waveforms" {
     try DevTools.waveforms(folder)
 } else if args[1] == "layout" {
