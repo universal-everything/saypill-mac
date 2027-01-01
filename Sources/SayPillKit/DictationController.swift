@@ -669,13 +669,11 @@ public final class DictationController: ObservableObject {
         one.looks += 1
         let listening = Listening(settings.model, one.language, settings.spoken, off: settings.smallOff), available = Set(languages.writable.map(Translation.base))
         Task { [host, secondHost, smallHost] in
-            // What was said before a pause is clearer than words that are cut off.
-            var command: SpokenCommand?
-            for part in (SpokenCommand.pauses(in: start).first.map { [Array(start[..<$0])] } ?? []) + [start] where command == nil {
-                guard let text = try? await Self.hear(part, listening, host, secondHost, smallHost), one === session else { return }
-                command = SpokenCommand.find(in: text, available: available, isBeginning: true)
-            }
-            guard let command, output.isOn, !output.isOffByHand else { return }
+            @MainActor func listen(_ part: [Float]) async -> String? { one === session ? try? await Self.hear(part, listening, host, secondHost, smallHost) : nil }
+            guard let text = await listen(start) else { return }
+            // Listens again only if it begins like an order, but without a comma.
+            let alone = await SpokenCommand.alone(in: text, start, available: available, hear: listen)
+            guard one === session, let command = SpokenCommand.find(in: text, available: available, isBeginning: true, alone: alone), output.isOn, !output.isOffByHand else { return }
             one.said = command.target
             output.say(command.target); nameForAMoment()
         }
