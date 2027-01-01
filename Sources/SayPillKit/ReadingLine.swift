@@ -213,13 +213,12 @@ extension FollowedSource { func finish() {} }
         }
         func stream(_ stream: SCStream, didStopWithError error: any Error) { lock.withLock { trouble = error } }
     }
-    private let output = Output(), stream: SCStream, setup = SCStreamConfiguration()
+    private let output = Output(), stream: SCStream, setup: SCStreamConfiguration
     private var size: CGSize, given = 0
     init(_ filter: SCContentFilter) throws {
-        size = filter.contentRect.size
-        setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true; setup.minimumFrameInterval = CMTime(value: 1, timescale: 60)
+        size = filter.contentRect.size; setup = WindowCamera.setup(size)
+        setup.minimumFrameInterval = CMTime(value: 1, timescale: 60)
         setup.pixelFormat = kCVPixelFormatType_32BGRA; setup.colorSpaceName = CGColorSpace.sRGB
-        setup.width = Int(size.width); setup.height = Int(size.height)
         setup.queueDepth = 6  // some are still looked at while the next ones come
         stream = SCStream(filter: filter, configuration: setup, delegate: output)
         try stream.addStreamOutput(output, type: .screen, sampleHandlerQueue: DispatchQueue(label: "window pictures", qos: .userInteractive))
@@ -292,11 +291,18 @@ extension FollowedSource { func finish() {} }
             }
             let filter = filter!
             if !sharp { return try await next(filter) }
-            let setup = SCStreamConfiguration(), scale = CGFloat(filter.pointPixelScale)
-            setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
-            setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
-            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size)
+            let size = filter.contentRect.size
+            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: Self.setup(size, scale: CGFloat(filter.pointPixelScale))), size)
         } catch { throw Permissions.screenProblem(error) }
+    }
+    /// The window alone. Apps in full screen have a strip at the top that is a window of its own and may stick out. In single pictures macOS makes everything
+    /// smaller so that it fits in, but not in a stream. Then the text is in two different places, and after scrolling the line was gone for good.
+    static func setup(_ size: CGSize, scale: CGFloat = 1) -> SCStreamConfiguration {
+        let setup = SCStreamConfiguration()
+        setup.width = Int(size.width * scale); setup.height = Int(size.height * scale)
+        setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
+        if #available(macOS 14.2, *) { setup.includeChildWindows = false }
+        return setup
     }
     private func next(_ filter: SCContentFilter) async throws -> Picture {
         do {

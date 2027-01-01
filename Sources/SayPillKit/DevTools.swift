@@ -495,8 +495,11 @@ public enum DevTools {
         if let size = ProcessInfo.processInfo.environment["SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 { window.setContentSize(NSSize(width: size[0], height: size[1])) }
         window.orderBack(nil)  // people go on working meanwhile, so it must never be in their way
         // Outside the screen, except for two points at its edge, so that nobody is disturbed. Films need it in sight.
-        // macOS streams no changes out there, so to check the line with a stream it has to lie behind the other windows (SIGHT=1).
-        if film == nil, ProcessInfo.processInfo.environment["SIGHT"] == nil, let screen = NSScreen.main { window.ignoresMouseEvents = true; window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - window.frame.height + 2)) }
+        if film == nil, let screen = NSScreen.main { window.ignoresMouseEvents = true; window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - window.frame.height + 2)) }
+        if ProcessInfo.processInfo.environment["STRIP"] != nil {  // like an app in full screen, with a part that sticks out at the top
+            let strip = NSWindow(contentRect: NSRect(x: window.frame.minX + 10, y: window.frame.maxY - 6, width: window.frame.width - 10, height: 32), styleMask: [.borderless], backing: .buffered, defer: false)
+            strip.isReleasedWhenClosed = false; strip.ignoresMouseEvents = true; strip.backgroundColor = .darkGray; window.addChildWindow(strip, ordered: .above)
+        }
         web.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
         try await Task.sleep(for: .seconds(1))
         if let start = ProcessInfo.processInfo.environment["START"] { _ = try? await web.evaluateJavaScript("window.scrollBy(0, \(start)); 1"); try await Task.sleep(for: .milliseconds(300)) }
@@ -576,7 +579,8 @@ public enum DevTools {
         }
         if ProcessInfo.processInfo.environment["BACK"] != nil {
             // The person scrolls on until the line is gone, and back again: slowly, quickly, and in one jump.
-            for (by, time) in [(700.0, 1.5), (1500, 0.4), (1500, 0.02)] {
+            let way = ProcessInfo.processInfo.environment["BACK"] == "up" ? -1.0 : 1  // "up" needs START
+            for (by, time) in [(700.0 * way, 1.5), (1500 * way, 0.4), (1500 * way, 0.02)] {
                 try await Task.sleep(for: .seconds(1.5)); let start = await place(); print("line shown before: \(reader.line.isShown)")
                 await scroll(by, time, "on"); try await Task.sleep(for: .seconds(1.5)); print("line shown there: \(reader.line.isShown)")
                 await scroll(start - (await place()), time < 0.1 ? 1.5 : time, "back"); try await Task.sleep(for: .seconds(1)); await check("later")

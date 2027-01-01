@@ -1,3 +1,6 @@
+## 2.4.8
+- **The line stays with you in full screen:** in apps that fill the whole screen, the line under the text could disappear for good once you scrolled away and back. Now it’s there again, and exactly under the words.
+
 ## 2.4.7
 - **Fewer questions from macOS:** while it reads, Read Screen used to take many single pictures of the window, and macOS checked its permission for each one. Sometimes it then asked again, although you had allowed it. Now SayPill takes one continuous picture, so macOS only checks at the start.
 
