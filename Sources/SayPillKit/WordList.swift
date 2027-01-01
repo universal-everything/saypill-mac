@@ -123,11 +123,12 @@ enum WordList {
     }
     private static let pattern = try! NSRegularExpression(pattern: "[\\p{L}\\p{N}]+(?:['’](?!s\\b)\\p{L}+)*(['’]s\\b)?")
     private static func tokens(_ text: String) -> [Token] {
-        var end = text.startIndex
+        var end = text.startIndex, sounds: [String: [Character]] = [:]  // the same words come again and again
+        func heard(_ word: String) -> [Character] { if let known = sounds[word] { return known }; let new = sound(word); sounds[word] = new; return new }
         return pattern.matches(in: text, range: NSRange(text.startIndex..., in: text)).map { match in
             let range = Range(match.range, in: text)!, ending = Range(match.range(at: 1), in: text).map { String(text[$0]) } ?? "", word = String(text[range].dropLast(ending.count))
             defer { end = range.upperBound }
-            return Token(word: word, range: range, joined: text[end..<range.lowerBound].allSatisfy { $0 == " " || $0 == "-" }, ending: ending, sound: sound(word))
+            return Token(word: word, range: range, joined: text[end..<range.lowerBound].allSatisfy { $0 == " " || $0 == "-" }, ending: ending, sound: heard(word))
         }
     }
 

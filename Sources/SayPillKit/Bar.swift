@@ -148,16 +148,16 @@ public struct BarView: View {
             pill {
                 if free { round("xmark", .white.opacity(0.18), String(localized: "Discard"), controller.cancelClicked) }
                 if stage.output.isOn { LanguageTag(output: stage.output, action: controller.toggleLanguages).onHover { controller.pointer(overKey: $0) }.padding(.leading, free ? 0 : Self.edge) }
-                if stage.output.isDeaf { label(Self.noSound).frame(maxWidth: .infinity) } else { Waveform(meter: controller.meter).frame(maxWidth: .infinity) }
+                if stage.output.isDeaf { label(Self.noSound).frame(maxWidth: .infinity) } else { PillWave(meter: controller.meter).frame(maxWidth: .infinity) }
                 if !stage.output.waiting.isEmpty { WaitingEmojis(emojis: stage.output.waiting, action: controller.takeEmojiBack) }
                 if free { round("checkmark", .white, String(localized: "Stop and insert"), controller.barClicked) }
             }
         case .working:
-            pill { Dots() }
+            pill { PillDots() }
         case .emojis:
             EmojiBar(controller: controller)
         case .patience(let text):
-            pill { Dots(name: text).padding(.leading, 8); label(text) }
+            pill { PillDots(name: text).padding(.leading, 8); label(text) }
         case .translated(_, let own, open: false):
             Image(systemName: own ? "arrow.uturn.forward" : "arrow.uturn.backward").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
         case .translated(let language, let own, _):
@@ -193,8 +193,8 @@ public struct BarView: View {
                 switch state {
                 case .paused: label(String(localized: "Paused")).frame(maxWidth: .infinity)
                 case .waitingForScroll: label(Self.scrollDown).frame(maxWidth: .infinity)
-                case .reading: Waveform(meter: controller.meter, name: String(localized: "Reading your screen")).frame(maxWidth: .infinity)
-                default: Dots(name: String(localized: "Getting ready to read")).frame(maxWidth: .infinity)
+                case .reading: PillWave(meter: controller.meter, name: String(localized: "Reading your screen")).frame(maxWidth: .infinity)
+                default: PillDots(name: String(localized: "Getting ready to read")).frame(maxWidth: .infinity)
                 }
                 switch state {
                 case .reading: round("pause.fill", .white, String(localized: "Pause"), controller.reader.togglePause)
@@ -272,20 +272,6 @@ struct Waveform: View {
                 Capsule().fill(.white).frame(width: 3, height: 3 + 16 * CGFloat(meter.levels[i]))
             }
         }.animation(.linear(duration: 0.08), value: meter.levels).accessibilityLabel(name)
-    }
-}
-
-private struct Dots: View {
-    var name = String(localized: "Writing…")
-    var body: some View {
-        TimelineView(.animation) { time in
-            HStack(spacing: 6) {
-                ForEach(0..<3, id: \.self) { i in
-                    let wave = sin(time.date.timeIntervalSinceReferenceDate * 7 - Double(i) * 0.9)
-                    Circle().fill(.white).frame(width: 6, height: 6).opacity(0.35 + 0.65 * max(0, wave))
-                }
-            }
-        }.accessibilityLabel(name)
     }
 }
 

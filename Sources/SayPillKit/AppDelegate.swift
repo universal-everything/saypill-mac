@@ -43,6 +43,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         if controller.hasOldAccess { settings.sawOldAccess = true }
     }
 
+    private let quitting = Quitting()
+    /// The words that were said so far come first. macOS waits for the answer, also when the Mac restarts.
+    public func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply { quitting.reply(for: controller) }
+
     /// New but ready: used SayPill before there was a setup.
     static func stateAtLaunch(_ state: Settings.SetupState, ready: Bool) -> Settings.SetupState { state == .new && ready ? .done : state }
 
