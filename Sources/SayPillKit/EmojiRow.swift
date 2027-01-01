@@ -77,8 +77,8 @@ struct SmallPill: View {
 struct EmojiBar: View {
     @ObservedObject var controller: DictationController
     @ObservedObject var emojis: Emojis
-    /// `first`: where the emojis begin. The circle around the first one follows the round end of the bar.
-    static let count = 12, place: CGFloat = 33, first: CGFloat = 3.5, dots: CGFloat = 36, size = CGSize(width: first + place * CGFloat(count) + dots + 6.5, height: 40)
+    /// `first`: where the emojis begin, after the button that closes the bar.
+    static let count = 12, place: CGFloat = 33, close: CGFloat = 39, first = close, dots: CGFloat = 36, size = CGSize(width: first + place * CGFloat(count) + dots + 7, height: 40)
 
     /// The middle of one of them, from the left edge.
     static func middle(_ n: Int) -> CGFloat { first + place * (CGFloat(n) + 0.5) }
@@ -86,12 +86,15 @@ struct EmojiBar: View {
     init(controller: DictationController) { self.controller = controller; emojis = controller.settings.emojis }
     var body: some View {
         HStack(spacing: 0) {
+            // On the left, as in the pill. For those who only use the mouse, Esc does the same.
+            Button(action: controller.closeEmojis) { BarView.circle("xmark", .white.opacity(0.18)).frame(width: Self.close, height: Self.size.height).contentShape(Rectangle()) }
+                .buttonStyle(.plain).accessibilityLabel("Close").help("Close")
             ForEach(Array(emojis.shown.prefix(Self.count).enumerated()), id: \.element) { n, emoji in
                 EmojiButton(emoji: emoji, size: 21, place: CGSize(width: Self.place, height: Self.size.height), isChosen: controller.chosenEmoji == n, isRound: true) { controller.pick(emoji, from: $0) }
             }
             EmojiDots(controller: controller, size: CGSize(width: Self.dots, height: Self.size.height))
         }
-        .foregroundStyle(.white).padding(.leading, Self.first).padding(.trailing, 6.5).frame(width: Self.size.width, height: Self.size.height)
+        .foregroundStyle(.white).padding(.trailing, 7).frame(width: Self.size.width, height: Self.size.height)
         .environment(\.layoutDirection, .leftToRight)  // the right arrow key is on the right in Arabic too
     }
 }

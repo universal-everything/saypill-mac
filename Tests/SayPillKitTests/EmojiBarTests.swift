@@ -221,6 +221,16 @@ extension BarTests {
         controller.pick("🦄", atOnce: true); #expect(controller.settings.emojis.recent.first == "🦄" && controller.phase == .idle)
         try await soon { !bar.panel.isVisible && !bar.emojis.panel.isVisible }
         #expect(!bar.panel.isVisible && !bar.emojis.panel.isVisible && !controller.picksEmojis && controller.phase == .idle)
+        // The button on the left closes it and writes nothing, also while the window with all emojis is open, or after Fn and Tab, when one would be written by itself.
+        controller.takeSeconds = 1.2; typed = []
+        for way in ["bar", "all", "tab"] {
+            controller.handle(.emojis); if way == "tab" { controller.handle(.takeEmojiSoon) }
+            try await soon { bar.panel.isVisible && bar.panel.frame.size == size }; try await Task.sleep(for: .milliseconds(450))
+            if way == "all" { controller.picksEmojis = true; try await soon { bar.emojis.panel.isVisible } }
+            try await click(3 + EmojiBar.close / 2); #expect(controller.phase == .idle && !controller.picksEmojis, "\(way)")
+            try await soon { !bar.panel.isVisible && !bar.emojis.panel.isVisible }; #expect(!bar.panel.isVisible && !bar.emojis.panel.isVisible, "\(way)")
+        }
+        try await Task.sleep(for: .milliseconds(1300)); #expect(typed.isEmpty && controller.phase == .idle, "\(typed)")
         // By itself, but not while someone uses it or looks through all emojis.
         controller.emojiSeconds = 0.4; controller.handle(.emojis)
         for _ in 0..<4 { try await Task.sleep(for: .milliseconds(200)); controller.handle(.nextEmoji) }; #expect(controller.phase == .emojis)

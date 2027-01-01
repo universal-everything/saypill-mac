@@ -1,5 +1,6 @@
-## 2.4.9
+## 2.4.10
 - **The window with all emojis opens where you are:** sometimes nothing seemed to happen when you clicked the three dots next to the emojis. The window had opened on another desktop, mostly when you used an app in full screen. Now it always opens right above the emojis.
+- **Close the emojis with the mouse:** the bar with your emojis now has an X on the left, as you know it from hands-free dictation.
 
 ## 2.4.8
 - **The line stays with you in full screen:** in apps that fill the whole screen, the line under the text could disappear for good once you scrolled away and back. Now it’s there again, and exactly under the words.
