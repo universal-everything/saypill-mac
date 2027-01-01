@@ -349,7 +349,7 @@ private actor Broken {
     }
     private func until(_ done: () -> Bool) async { for _ in 0..<400 where !done() { try? await Task.sleep(for: .milliseconds(10)) } }
 
-    /// "Haus" alone becomes "House". After a German dictation in the same app, or in a German sentence, it doesn't.
+    /// "Haus" alone becomes "House" for someone who only speaks English. After a German dictation in the same app, or in a German sentence, it doesn't.
     @Test func aWordKeepsTheLanguage() async throws {
         let room = Room(); guard SecondListenTests.isHere, let (c, typed) = app(room), c.settings.model.id == "nano" else { return }
         c.settings.spoken = [.en, .de]
@@ -361,10 +361,11 @@ private actor Broken {
             await until { c.phase == .idle }; return typed.count > n ? (typed.lastObject as! String).filter(\.isLetter) : ""
         }
         func clip(_ name: String) throws -> [Float] { try SecondListenTests.read(Bundle.module.url(forResource: name, withExtension: "wav", subdirectory: "Clips")!.path) }
-        #expect(try await say(clip("haus")) == "House")
+        #expect(try await say(clip("haus")) == "Haus", "German is one of the chosen languages")
+        c.settings.spoken = [.en]; front = "chat"; #expect(try await say(clip("haus")) == "House"); c.settings.spoken = [.en, .de]; front = "mail"
         around = Around(before: "Wir treffen uns morgen vor dem "); #expect(try await say(clip("haus")) == "Haus")
         around = nil; #expect(try await say(clip("haus")) == "Haus", "the one before was German")
-        front = "notes"; #expect(try await say(clip("haus")) == "House", "another app")
+        front = "notes"; c.settings.spoken = [.en]; #expect(try await say(clip("haus")) == "House", "another app"); c.settings.spoken = [.en, .de]
         around = Around(before: "Wir treffen uns morgen vor dem "); #expect(try await say(clip("very much")) == "Verymuch", "a real change of language")
     }
     /// The field is in the language of the chat then, not in the one that is spoken.

@@ -95,17 +95,19 @@ struct NanoEngine: SpeechEngine {
         let loaded = try await CoherePipeline.loadModels(encoderDir: folder, decoderDir: folder, vocabDir: folder, model: .transcribe2Nano, wordTimestamps: false)
         models = SecondListen.remembering(loaded); again = SecondListen(models, patience: patience)
     }
+    /// Nano may not know the language expected. If that is only the first one chosen, the next one will do.
+    private static func first(_ guess: ExpectedLanguage.Guess) -> CohereAsrConfig.Language? { ([guess.language] + (guess.isSure ? [] : guess.others)).lazy.compactMap(CohereAsrConfig.Language.init).first }
     func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String { try await transcribe(samples, language: language, own: .init()) }
     func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own, guess: ExpectedLanguage.Guess? = nil) async throws -> String {
-        let expected = language == .auto && again.canCompare ? guess.flatMap { CohereAsrConfig.Language(rawValue: $0.language) } : nil
+        let expected = language == .auto && again.canCompare ? guess.flatMap(Self.first) : nil
         let memory = own.words.isEmpty && expected == nil ? nil : SecondListen.Decoder.Memory(adds: expected != nil), said = expected ?? CohereAsrConfig.Language(rawValue: language.rawValue)
         let result = try await SecondListen.Decoder.$memory.withValue(memory) { try await pipeline.transcribeLong(audio: samples, models: models, language: said, transcriptMode: .clean, skipSilentWindows: true) }
         // More than 35 seconds would be several texts put together. The recorder cuts before that.
         guard let memory, samples.count <= Int(CohereAsrConfig.maxAudioSeconds) * 16_000, let prompt = try? models.model.promptSequence(language: said, mode: .clean) else { return result.text }
         let changes = await again.check(result.text, tokens: result.tokenIds, prompt: prompt, memory: memory, own: own)
-        if let guess, expected != nil {
-            let other = again.other(than: guess, prompt: prompt, memory: memory)
-            guess.said = other == nil ? guess.language : other?.language?.rawValue
+        if let guess, let expected {
+            let other = again.other(than: guess, heard: expected, prompt: prompt, memory: memory)
+            guess.said = other == nil ? expected.rawValue : other?.language?.rawValue
             if let other { return try await transcribe(samples, language: other.language.flatMap { SpokenLanguage(rawValue: $0.rawValue) } ?? .auto, own: own) }
         }
         return SecondListen.written(changes, in: result.text)

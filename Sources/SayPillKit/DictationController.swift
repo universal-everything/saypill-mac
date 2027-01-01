@@ -106,6 +106,9 @@ public final class DictationController: ObservableObject {
         var isLooking = false
         /// How often the beginning was listened to, and the language the user said there.
         var looks = 0, said: String?
+        /// The first seconds, to hear whether there was a pause after "In Spanish".
+        var beginning: [Float] = []
+        @MainActor func add(_ piece: [Float]) { if beginning.isEmpty { beginning = Array(piece.prefix(10 * 16_000)) }; words.add(piece) }
         /// Tenths of a second in which something was as loud as a voice.
         var loud = 0
         /// The bar with emojis comes after it.
@@ -666,8 +669,11 @@ public final class DictationController: ObservableObject {
         one.looks += 1
         let listening = Listening(settings.model, one.language, settings.spoken, off: settings.smallOff), available = Set(languages.writable.map(Translation.base))
         Task { [host, secondHost, smallHost] in
-            guard let text = try? await Self.hear(start, listening, host, secondHost, smallHost), one === session,
-                  let command = SpokenCommand.find(in: text, available: available, isBeginning: true), output.isOn, !output.isOffByHand else { return }
+            @MainActor func listen(_ part: [Float]) async -> String? { one === session ? try? await Self.hear(part, listening, host, secondHost, smallHost) : nil }
+            guard let text = await listen(start) else { return }
+            // Listens again only if it begins like an order, but without a comma.
+            let alone = await SpokenCommand.alone(in: text, start, available: available, hear: listen)
+            guard one === session, let command = SpokenCommand.find(in: text, available: available, isBeginning: true, alone: alone), output.isOn, !output.isOffByHand else { return }
             one.said = command.target
             output.say(command.target); nameForAMoment()
         }
@@ -675,9 +681,12 @@ public final class DictationController: ObservableObject {
     /// Seconds after which the beginning is long enough. The second time is for people who start slowly.
     private static let looks = [2.0, 4.0]
     /// What the user said at the start, unless they changed it by hand after that.
-    func command(in text: String, for done: Session) -> SpokenCommand? {
+    func command(in text: String, for done: Session) async -> SpokenCommand? {
         guard done.output.isOn, !done.output.isOffByHand, done.said == nil || done.output.isSpoken else { return nil }
-        return SpokenCommand.find(in: text, available: Set(languages.writable.map(Translation.base)))
+        let available = Set(languages.writable.map(Translation.base)), listening = Listening(settings.model, done.language, settings.spoken, off: settings.smallOff), start = done.beginning
+        // Rarely needed: only if the text begins like an order, but without a comma.
+        let alone = try? await within(5) { [host, secondHost, smallHost] in await SpokenCommand.alone(in: text, start, available: available) { try? await Self.hear($0, listening, host, secondHost, smallHost) } }
+        return SpokenCommand.find(in: text, available: available, alone: alone ?? nil)
     }
     func choose(_ language: String?) {
         guard session != nil || isReading else { return }
@@ -910,7 +919,7 @@ public final class DictationController: ObservableObject {
                 guard let self, let session = self.session else { return }
                 self.hotkey?.checkPasswordEntry()
                 self.listenForLanguage(in: session)
-                while let piece = session.recorder.take(Segmenter.cutPoint) { session.words.add(piece) }
+                while let piece = session.recorder.take(Segmenter.cutPoint) { session.add(piece) }
             }
         }
     }
@@ -926,7 +935,7 @@ public final class DictationController: ObservableObject {
             defer { writes -= 1 }
             try? await Task.sleep(for: .milliseconds(150))  // people let go of the key on the last syllable
             await done.recorder.stop()
-            if let rest = done.recorder.take({ $0.count }) { done.words.add(rest) }
+            if let rest = done.recorder.take({ $0.count }) { done.add(rest) }
             await write(done)
         }
     }
@@ -960,7 +969,7 @@ public final class DictationController: ObservableObject {
         if isWorking { phase = .idle }
         if !raw.isEmpty { practiced.insert(done.style) }
         if !text.isEmpty || !done.hasPlaced && !done.thenEmojis { await deliver(text, other, done.language) }
-        if !raw.isEmpty, let spoken = done.hints?.expected.now { lastSpoken = .init(spoken, place: appInFront()) }
+        if !raw.isEmpty, let spoken = done.hints?.expected.lasting { lastSpoken = .init(spoken, place: appInFront()) }
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()
@@ -968,7 +977,7 @@ public final class DictationController: ObservableObject {
     }
     /// The user's own words, and what they become in another language.
     func worded(_ said: String, for done: Session) async -> (text: String, other: Translated) {
-        if let command = command(in: said, for: done), let result = await translated(withClicked(laidOut(command.rest, done.language, found: done.hints?.expected.now), of: done), as: command, for: done) {
+        if let command = await command(in: said, for: done), let result = await translated(withClicked(laidOut(command.rest, done.language, found: done.hints?.expected.now), of: done), as: command, for: done) {
             log.info("said the language: \(command.target, privacy: .public)")
             // Without a translation, the user gets every word they said.
             if case .no = result.other { return result }
@@ -1126,7 +1135,7 @@ public final class DictationController: ObservableObject {
         guard settings.writesEmojis else { return text }
         let all = settings.spoken.map(\.rawValue), first = language == .auto ? ExpectedLanguage.language(of: text, found: found, among: all) : nil
         // Every further language takes time and memory, 3 MB for 8 of them, and a longer text tells its own.
-        return SpokenEmoji.apply(to: text, languages: [first].compactMap { $0 } + spoken(text, language) + Translation.ownLanguages + (text.count < 200 ? all.prefix(8) : []), keep: settings.dictionary)
+        return SpokenEmoji.apply(to: text, languages: [first].compactMap { $0 } + (text.count < 200 ? all.prefix(8) : []) + spoken(text, language) + Translation.ownLanguages, keep: settings.dictionary)
     }
     var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
     private func laidOut(_ text: String, _ language: SpokenLanguage, found: String?) async -> String { Fit.withoutStop(await withLines(text, language, found: found), names: ownWords) }
