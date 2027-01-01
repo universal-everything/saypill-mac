@@ -1,3 +1,6 @@
+## 2.4.1
+- **Short dictations in the right language:** correct a word or two, or add a short sentence, and SayPill takes the language of the text around your cursor. If that isn’t clear, it stays in the language you just spoke, for 20 seconds. “Haus” stays “Haus” and no longer becomes “House”. You can still change the language at any time. This works with the Nano model and with the small language downloads.
+
 ## 2.4.0
 - **Read Screen says numbers like a person:** dates, prices, years, times, percentages and short forms like 100K or $2.3M are now read in words, in all languages the voices speak. It also knows that 1.299 and 1,299 mean different things in different countries.
 - **Numbers while you talk:** “hundred two” becomes 102, “a hundred thousand users” becomes 100K users, and “one hundred K” becomes 100K.

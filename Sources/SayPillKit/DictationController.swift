@@ -1,6 +1,7 @@
 import AppKit
 import AVFoundation
 import Combine
+import InputLink
 import os
 import Network
 import SwiftUI
@@ -99,6 +100,7 @@ public final class DictationController: ObservableObject {
     final class Session {
         let recorder: AudioRecorder, words: Transcript, language: SpokenLanguage, id = UUID()
         var style = Style.hold
+        var hints: Hints?
         /// Looks for the language of the chat.
         var chat: Task<Void, Never>?
         var isLooking = false
@@ -129,6 +131,27 @@ public final class DictationController: ObservableObject {
     var home: () -> String? = { Translation.home() }
     var microphones = Microphones(), insert: (String, Fit.Rule) async -> Inserter.Outcome = { await Inserter.insert($0, $1) }
     var recognizer: (SpeechModel, SpokenLanguage) -> Transcript.Recognizer = { _, _ in { _, _ in "" } }
+    var lookAround: () async -> Around? = { await Inserter.lookAround() }
+    var appInFront: () -> String? = { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
+    /// The language of the last dictation, and the app it was for.
+    private var lastSpoken: ExpectedLanguage.Last?
+    /// What is known about the language of a dictation before anyone has listened to it.
+    @MainActor final class Hints {
+        let expected = ExpectedLanguage(), last: String?, field: Task<String?, Never>
+        weak var session: Session?
+        init(last: String? = nil, field: Task<String?, Never> = Task { nil }) { self.last = last; self.field = field }
+    }
+    /// Of the dictation that begins.
+    private var hints = Hints()
+    private func hint() -> Hints {
+        Hints(last: lastSpoken?.language(in: appInFront()), field: Task { [lookAround, settings] in await lookAround().flatMap { ExpectedLanguage.language(before: $0.before, selected: $0.selected, after: $0.after, among: settings.spoken.map(\.rawValue)) } })
+    }
+    /// While something is translated, the field has the language of the chat, not the one the user speaks.
+    func settle(_ hints: Hints, patience: Double = 0.5) async {
+        // An app that never answers doesn't keep anyone waiting.
+        let asked = hints.field, field = (try? await within(patience) { await asked.value }) ?? nil, one = hints.session, output = one === session ? output : one?.output
+        hints.expected.begin(with: (one?.isLooking == true || output?.chosen != nil ? nil : field) ?? hints.last)
+    }
     /// Nil in previews and tests.
     var germanWords: GermanWords?
     /// Dictations that couldn't be written.
@@ -136,12 +159,15 @@ public final class DictationController: ObservableObject {
 
     public init(settings: Settings) {
         self.settings = settings
-        recognizer = { [host, secondHost, smallHost] model, language in
-            let listening = Listening(model, language, settings.spoken, off: settings.smallOff), own = settings.own
+        recognizer = { [weak self, host, secondHost, smallHost] model, language in
+            let listening = Listening(model, language, settings.spoken, off: settings.smallOff), own = settings.own, hints = self?.hints ?? Hints(), expected = hints.expected
             return { audio, fresh in
                 if fresh { await host.startAgain(); await secondHost.startAgain(); await smallHost.startAgain() }
                 // A piece usually takes less than a second, but loading the model can take a while.
-                guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost, own: own) }) else { throw CocoaError(.userCancelled) }
+                if audio.count < ExpectedLanguage.short { await self?.settle(hints) }
+                let guess = language == .auto ? expected.guess(samples: audio.count, spoken: listening.spoken.map(\.rawValue)) : nil
+                guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost, own: own, guess: guess) }) else { throw CocoaError(.userCancelled) }
+                expected.heard(text, guess, spoken: listening.spoken.map(\.rawValue))
                 return text
             }
         }
@@ -155,12 +181,12 @@ public final class DictationController: ObservableObject {
 
     /// A small model writes the languages it is there for. If it fails and the big one knows the language too, that one writes.
     /// With `ears`, both models listen, and the one that understands it writes it. If the first one fails, the second still writes: no dictation gets lost.
-    nonisolated static func hear(_ audio: [Float], _ listening: Listening, _ host: EngineHost, _ second: EngineHost, _ small: EngineHost, own: SecondListen.Own = .init()) async throws -> String {
+    nonisolated static func hear(_ audio: [Float], _ listening: Listening, _ host: EngineHost, _ second: EngineHost, _ small: EngineHost, own: SecondListen.Own = .init(), guess: ExpectedLanguage.Guess? = nil) async throws -> String {
         let model = listening.model, language = listening.language
-        if let (pack, said) = listening.small(for: audio) {
+        if let (pack, said) = listening.small(for: audio, guess: guess) {
             do { return try await (pack.id == model.id ? host : small).transcribe(audio, with: pack, language: said) } catch { guard model.languages.contains(said), !model.isSmall else { throw error } }
         }
-        guard let ears = listening.ears else { return try await host.transcribe(audio, with: model, language: language, own: own) }
+        guard let ears = listening.ears else { return try await host.transcribe(audio, with: model, language: language, own: own, guess: guess) }
         async let early = try? second.transcribe(Array(audio.prefix(TwoEars.seconds * 16_000)), with: TwoEars.first, language: .auto)
         let whole = try await host.transcribe(audio, with: model, language: .auto)
         guard let start = await early, ears.isFirst(start, whole), let text = try? await second.transcribe(audio, with: TwoEars.first, language: ears.language, own: own), !text.isEmpty else { return whole }
@@ -838,7 +864,9 @@ public final class DictationController: ObservableObject {
         }
         let model = settings.model
         guard model.isInstalled else { hotkey?.reset(); show(missingModelNote); return }
+        hints = hint()
         let new = Session(AudioRecorder(microphones), Transcript(recognizer(model, settings.language)), settings.language)
+        new.hints = hints; hints.session = new
         new.words.onText = { [settings, id = new.id] in settings.keepUnfinished($0, of: id) }
         session = new
         startOutput(of: new)
@@ -905,6 +933,7 @@ public final class DictationController: ObservableObject {
         if isWorking { phase = .idle }
         if !raw.isEmpty { practiced.insert(done.style) }
         if !text.isEmpty || !done.hasPlaced && !done.thenEmojis { await deliver(text, other, done.language) }
+        if !raw.isEmpty, let spoken = done.hints?.expected.now { lastSpoken = .init(spoken, place: appInFront()) }
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()

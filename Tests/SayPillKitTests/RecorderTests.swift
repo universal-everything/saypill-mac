@@ -2,6 +2,7 @@ import Combine
 import AVFoundation
 import CoreAudio
 import Testing
+import InputLink
 @testable import SayPillKit
 
 /// Two microphones that hear the same person. Each sound says when it was spoken: 0.1 plus a thousandth per second, and below zero from the headphones.
@@ -32,6 +33,15 @@ private final class Room: @unchecked Sendable {
     func start(waitFor id: AudioObjectID) async throws {
         try await recorder.start()
         for _ in 0..<200 where lock.withLock({ !open.contains { $0.fake.id == id } }) { try await Task.sleep(for: .milliseconds(5)) }
+    }
+    /// Sound from a file, in the same small parts.
+    func play(_ samples: [Float]) async {
+        for start in stride(from: 0, to: samples.count, by: 320) {
+            let part = samples[start..<min(start + 320, samples.count)], buffer = AVAudioPCMBuffer(pcmFormat: AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1)!, frameCapacity: 320)!
+            buffer.frameLength = AVAudioFrameCount(part.count); for (i, v) in part.enumerated() { buffer.floatChannelData![0][i] = v }
+            for (_, sound) in lock.withLock({ open }) { sound(buffer) }
+        }
+        await settle()
     }
     /// `real`: as slowly as in reality, for everything that watches the clock. It keeps to the clock, because on a slow Mac every short pause takes much longer.
     func talk(_ seconds: Double, real: Bool = false) async {
@@ -279,16 +289,47 @@ private actor Broken {
     }
 
     /// The whole way through the app, with its own microphones, model and text field.
-    private func app(_ room: Room, _ recognizer: @escaping Transcript.Recognizer) -> (DictationController, NSMutableArray)? {
+    private func app(_ room: Room, _ recognizer: Transcript.Recognizer? = nil) -> (DictationController, NSMutableArray)? {
         let settings = Settings(store: UserDefaults(suiteName: "saypill-flow-\(UUID())")!, folder: FileManager.default.temporaryDirectory.appendingPathComponent("saypill-flow-\(UUID())"))
         guard settings.model.isInstalled else { return nil }  // not on every Mac
         settings.translatesDictation = false
         let c = DictationController(settings: settings), typed = NSMutableArray()
-        c.micAllowed = true; c.insert = { text, _ in typed.add(text); return .inserted }; c.recognizer = { _, _ in recognizer }; c.microphones = room.microphones
+        c.micAllowed = true; c.insert = { text, _ in typed.add(text); return .inserted }; c.microphones = room.microphones
+        if let recognizer { c.recognizer = { _, _ in recognizer } }
         return (c, typed)
     }
     private func until(_ done: () -> Bool) async { for _ in 0..<400 where !done() { try? await Task.sleep(for: .milliseconds(10)) } }
 
+    /// "Haus" alone becomes "House". After a German dictation in the same app, or in a German sentence, it doesn't.
+    @Test func aWordKeepsTheLanguage() async throws {
+        let room = Room(); guard SecondListenTests.isHere, let (c, typed) = app(room), c.settings.model.id == "nano" else { return }
+        c.settings.spoken = [.en, .de]
+        var around: Around?, front = "mail"; c.lookAround = { around }; c.appInFront = { front }
+        func say(_ sound: [Float]) async -> String {
+            let n = typed.count
+            c.begin(); await until { !room.lock.withLock { room.open.isEmpty } }; await room.play(sound); c.finish()
+            for _ in 0..<30 where typed.count == n { await until { typed.count > n } }
+            await until { c.phase == .idle }; return typed.count > n ? (typed.lastObject as! String).filter(\.isLetter) : ""
+        }
+        func clip(_ name: String) throws -> [Float] { try SecondListenTests.read(Bundle.module.url(forResource: name, withExtension: "wav", subdirectory: "Clips")!.path) }
+        #expect(try await say(clip("haus")) == "House")
+        around = Around(before: "Wir treffen uns morgen vor dem "); #expect(try await say(clip("haus")) == "Haus")
+        around = nil; #expect(try await say(clip("haus")) == "Haus", "the one before was German")
+        front = "notes"; #expect(try await say(clip("haus")) == "House", "another app")
+        around = Around(before: "Wir treffen uns morgen vor dem "); #expect(try await say(clip("very much")) == "Verymuch", "a real change of language")
+    }
+    /// The field is in the language of the chat then, not in the one that is spoken.
+    @Test func theFieldTellsTheLanguageUnlessItIsTranslated() async throws {
+        let c = DictationController(settings: Settings(store: UserDefaults(suiteName: "saypill-flow-\(UUID())")!, folder: FileManager.default.temporaryDirectory.appendingPathComponent("saypill-flow-\(UUID())")))
+        for (translates, last, expected) in [(false, "en", "es"), (true, "en", "en"), (true, nil, nil)] as [(Bool, String?, String?)] {
+            let one = DictationController.Session(AudioRecorder(Room().microphones), Transcript { _, _ in "" }, .auto), hints = DictationController.Hints(last: last, field: Task { "es" })
+            one.output = Output(recent: ["es"], usual: [], available: ["es", "en"], home: "en"); if translates { one.output.find("es") }
+            one.hints = hints; hints.session = one; await c.settle(hints, patience: 60)  // hundreds of tests run at the same time
+            #expect(hints.expected.now == expected, "translates: \(translates)")
+        }
+        let hangs = DictationController.Hints(last: "de", field: Task { try? await Task.sleep(for: .seconds(30)); return "es" }), start = Date()
+        await c.settle(hangs); #expect(hangs.expected.now == "de" && Date().timeIntervalSince(start) < 10, "an app that doesn't answer")
+    }
     @Test func aFailedDictationCanBeTriedAgain() async throws {
         let model = Broken { call, _ in call > 4 }, room = Room()
         guard let (c, typed) = app(room, { try await model.write($0, $1) }) else { return }

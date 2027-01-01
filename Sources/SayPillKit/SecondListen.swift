@@ -1,3 +1,4 @@
+import Accelerate
 import CoreML
 import FluidAudio
 import Foundation
@@ -13,7 +14,12 @@ public struct SecondListen: Sendable {
 
     /// Nano's decoder. It leaves its last step where the check can find it.
     final class Decoder: MLModel, @unchecked Sendable {
-        final class Memory: @unchecked Sendable { var input: MLFeatureProvider?, output: MLFeatureProvider? }
+        final class Memory: @unchecked Sendable {
+            var input: MLFeatureProvider?, output: MLFeatureProvider?
+            /// How likely the favorite was after each step. Only if `adds`: to compare languages.
+            var likely: [Int: Double] = [:]; let adds: Bool
+            init(adds: Bool = false) { self.adds = adds }
+        }
         /// Two recordings at the same time each have their own.
         @TaskLocal static var memory: Memory?
         let real: MLModel
@@ -23,7 +29,10 @@ public struct SecondListen: Sendable {
         override func prediction(from input: MLFeatureProvider) throws -> MLFeatureProvider { keep(input, try real.prediction(from: input)) }
         override func prediction(from input: MLFeatureProvider, options: MLPredictionOptions) throws -> MLFeatureProvider { keep(input, try real.prediction(from: input, options: options)) }
         private func keep(_ input: MLFeatureProvider, _ output: MLFeatureProvider) -> MLFeatureProvider {
-            if let memory = Self.memory { memory.input = input; memory.output = output }
+            if let memory = Self.memory {
+                memory.input = input; memory.output = output
+                if memory.adds, let step = input.featureValue(for: "position_id")?.multiArrayValue?[0].intValue, let all = output.featureValue(for: "logits")?.multiArrayValue { memory.likely[step] = SecondListen.favorite(MLShapedArray<Float>(converting: all).scalars).likely }
+            }
             return output
         }
     }
@@ -64,6 +73,31 @@ public struct SecondListen: Sendable {
         var out: [Change] = []
         for f in found.sorted(by: { $0.score < $1.score }) where !out.contains(where: { $0.range.overlaps(f.place.range) }) { out.append(Change(range: f.place.range, word: f.place.term)) }
         return out.sorted { $0.range.lowerBound < $1.range.lowerBound }
+    }
+
+    // MARK: Languages
+
+    /// Going back in time doesn't work with every decoder.
+    var canCompare: Bool { models.decoderVariant.usesStaticSelfMask }
+    /// Nil: none that the user has chosen, so Nano finds it out by itself.
+    struct Other { let language: CohereAsrConfig.Language? }
+    /// Another language that fits clearly better to what was just written in the expected one. The language is the last thing Nano is told, so it only has to go back to there.
+    /// 0.5 was best, measured with 600 words: with less, the language changes for nothing, and with more, a real change goes unnoticed.
+    static let lead = 0.5
+    func other(than guess: ExpectedLanguage.Guess, prompt: [Int], memory: Decoder.Memory) -> Other? {
+        let end = Date().addingTimeInterval(patience), step = prompt.count - 1, steps = memory.likely.filter { $0.key >= step }
+        guard !steps.isEmpty, let run = try? Run(models, memory) else { return nil }
+        var best = steps.values.reduce(0, +) + Self.lead, found: Other?
+        for language in guess.others.compactMap(CohereAsrConfig.Language.init) + [nil] {
+            guard let token = try? models.model.promptSequence(language: language, mode: .clean).last, let sum = try? run.sum(from: token, at: step, atLeast: best, until: end) else { continue }
+            best = sum; found = Other(language: language)
+        }
+        return found
+    }
+    /// The piece that is most likely next, and how likely it is.
+    static func favorite(_ all: [Float]) -> (piece: Int, likely: Double) {
+        guard let (best, top) = all.isEmpty ? nil : vDSP.indexOfMaximum(all) else { return (0, 0) }
+        return (Int(best), -log(Double(vDSP.sum(vForce.exp(vDSP.add(-top, all))))))
     }
 
     /// "LUKSO" is easier to write as "Lukso". The text gets it as it is in the list.
@@ -121,6 +155,20 @@ public struct SecondListen: Sendable {
                 (next, now) = (now, try written(output))
                 return MLShapedArray<Float>(converting: logits).scalars
             }
+        }
+        /// How likely everything is that Nano writes after `token`. Nil as soon as it's clear that it isn't more than `least`.
+        func sum(from token: Int, at start: Int, atLeast least: Double, until end: Date) throws -> Double? {
+            guard start <= lowest else { return nil }
+            lowest = start; first = nil
+            var sum = 0.0, next = token
+            for step in start..<m.cacheLength {
+                guard Date() < end else { return nil }
+                let new = SecondListen.favorite(try self.step(next, at: step))
+                sum += new.likely; next = new.piece
+                if sum <= least { return nil }
+                if next == CohereAsrConfig.SpecialTokens.eosToken { return sum }
+            }
+            return nil
         }
         /// Nil: something else was said.
         func cost(of spellings: [String], at step: Int, after all: [Int], _ pieces: [Character: [(id: Int, text: String)]], _ endings: [Int], startsWithSpace: Bool, limit: Float, until end: Date) throws -> Float? {
