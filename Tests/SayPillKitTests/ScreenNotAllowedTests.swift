@@ -51,6 +51,15 @@ import Testing
         #expect(tries == 5)
         let now = Date(); refusal.note(now: now); #expect(refusal.holds(now: now + 3599) && !refusal.holds(now: now + 3601))
     }
+    /// Otherwise the text is in another place in single pictures than in the stream, for example in full screen.
+    @Test func picturesShowTheWindowAlone() {
+        let one = WindowCamera.setup(CGSize(width: 1352, height: 847), scale: 2), many = WindowCamera.setup(CGSize(width: 1352, height: 847))
+        #expect(one.width == 2704 && one.height == 1694 && many.width == 1352 && many.height == 847)
+        for setup in [one, many] {
+            #expect(!setup.showsCursor && setup.ignoreShadowsSingleWindow)
+            if #available(macOS 14.2, *) { #expect(!setup.includeChildWindows) }
+        }
+    }
     private final class Window: FollowedSource {
         let id: CGWindowID = 0; var refuses = false, tries = 0
         func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) { tries += 1; if refuses { throw Permissions.ScreenNotAllowed() }; return (ScreenNotAllowedTests.picture, CGSize(width: 400, height: 300)) }

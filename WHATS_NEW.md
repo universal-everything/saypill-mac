@@ -1,3 +1,9 @@
+## 2.4.8
+- **The line stays with you in full screen:** in apps that fill the whole screen, the line under the text could disappear for good once you scrolled away and back. Now it’s there again, and exactly under the words.
+
+## 2.4.7
+- **Fewer questions from macOS:** while it reads, Read Screen used to take many single pictures of the window, and macOS checked its permission for each one. Sometimes it then asked again, although you had allowed it. Now SayPill takes one continuous picture, so macOS only checks at the start.
+
 ## 2.4.6
 - **“In Spanish, …” with every text:** SayPill now also translates when your sentence has words like “translated”, “means” or “is called” in it. Before, it took that for talk about the language and left your words as they were.
 - **Read Screen asks only once:** From time to time, macOS asks whether SayPill may still see your screen. If that happened while SayPill was reading, the question came back again and again. Now it comes once.

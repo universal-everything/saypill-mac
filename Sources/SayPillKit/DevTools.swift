@@ -496,6 +496,10 @@ public enum DevTools {
         window.orderBack(nil)  // people go on working meanwhile, so it must never be in their way
         // Outside the screen, except for two points at its edge, so that nobody is disturbed. Films need it in sight.
         if film == nil, let screen = NSScreen.main { window.ignoresMouseEvents = true; window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - window.frame.height + 2)) }
+        if ProcessInfo.processInfo.environment["STRIP"] != nil {  // like an app in full screen, with a part that sticks out at the top
+            let strip = NSWindow(contentRect: NSRect(x: window.frame.minX + 10, y: window.frame.maxY - 6, width: window.frame.width - 10, height: 32), styleMask: [.borderless], backing: .buffered, defer: false)
+            strip.isReleasedWhenClosed = false; strip.ignoresMouseEvents = true; strip.backgroundColor = .darkGray; window.addChildWindow(strip, ordered: .above)
+        }
         web.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
         try await Task.sleep(for: .seconds(1))
         if let start = ProcessInfo.processInfo.environment["START"] { _ = try? await web.evaluateJavaScript("window.scrollBy(0, \(start)); 1"); try await Task.sleep(for: .milliseconds(300)) }
@@ -575,7 +579,8 @@ public enum DevTools {
         }
         if ProcessInfo.processInfo.environment["BACK"] != nil {
             // The person scrolls on until the line is gone, and back again: slowly, quickly, and in one jump.
-            for (by, time) in [(700.0, 1.5), (1500, 0.4), (1500, 0.02)] {
+            let way = ProcessInfo.processInfo.environment["BACK"] == "up" ? -1.0 : 1  // "up" needs START
+            for (by, time) in [(700.0 * way, 1.5), (1500 * way, 0.4), (1500 * way, 0.02)] {
                 try await Task.sleep(for: .seconds(1.5)); let start = await place(); print("line shown before: \(reader.line.isShown)")
                 await scroll(by, time, "on"); try await Task.sleep(for: .seconds(1.5)); print("line shown there: \(reader.line.isShown)")
                 await scroll(start - (await place()), time < 0.1 ? 1.5 : time, "back"); try await Task.sleep(for: .seconds(1)); await check("later")
@@ -716,6 +721,7 @@ public enum DevTools {
         var place: () async -> Double = { 0 }
         init(web: WKWebView, window: NSWindow, point: CGPoint) { self.web = web; id = CGWindowID(window.windowNumber); camera = WindowCamera(id) }
         func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) { try await camera.capture(sharp: sharp) }
+        func finish() { camera.finish() }
         func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine] { try await WindowText.lines(in: picture, size: size) }
         func look() async throws -> (lines: [ScreenLine], height: CGFloat) { let (p, s) = try await capture(sharp: true); return (try await lines(in: p, size: s), s.height) }
         func scroll(by points: CGFloat, until stopped: () -> Bool) async -> Bool { print("         SayPill scrolls \(Int(points)), the text was at \(Int((await place()) * 100)) % of the window"); await WindowText.glide(points, until: stopped) { part in _ = try? await web.evaluateJavaScript("window.scrollBy(0, \(part)); 1") }; return true }

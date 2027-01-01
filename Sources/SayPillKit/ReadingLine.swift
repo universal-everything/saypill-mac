@@ -1,5 +1,6 @@
 import AppKit
 import ScreenCaptureKit
+import VideoToolbox
 
 /// Where a part of a passage stands: some letters in one line. `from` is where reading begins, so in Arabic it is on the right.
 struct Spot: Equatable, Sendable {
@@ -175,7 +176,10 @@ struct PageFollower {
     var id: CGWindowID { get }
     func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize)
     func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine]
+    /// Nobody looks any more.
+    func finish()
 }
+extension FollowedSource { func finish() {} }
 
 /// From time to time macOS asks whether SayPill may still see the screen, also in the middle of a text. Until there is a yes, it refuses every picture,
 /// and each new try after a no opens the same question again. So after the first refusal SayPill takes no more pictures until the person starts reading again.
@@ -188,14 +192,71 @@ struct PageFollower {
     func forget() { since = nil }
 }
 
-/// Takes pictures of one window, about 30 in a second if it has to.
+/// The pictures of one window, one after the other for as long as it runs. macOS looks up the permission only when it starts.
+/// For single pictures it does that three times each. After a thousand or more, macOS 27.3 sometimes no longer found the permission and asked for it again, although it was on.
+@MainActor final class WindowStream {
+    /// Gets the pictures on its own queue and keeps the newest one.
+    private final class Output: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
+        private let lock = NSLock()
+        struct Shot { let buffer: CVPixelBuffer, size: CGSize, number: Int }
+        private var shot: Shot?, trouble: (any Error)?, count = 0
+        var newest: Shot? { lock.withLock { shot } }
+        var problem: (any Error)? { lock.withLock { trouble } }
+        func stream(_ stream: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
+            // While nothing changes, macOS sends no picture.
+            guard type == .screen, let buffer = sample.imageBuffer, let about = (CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]])?.first,
+                  about[.status] as? Int == SCFrameStatus.complete.rawValue, let part = about[.contentRect], let rect = CGRect(dictionaryRepresentation: part as! CFDictionary) else { return }
+            // A window that has grown is made smaller to fit.
+            let scale = about[.contentScale] as? Double ?? 1
+            let size = CGSize(width: (rect.width / scale).rounded(), height: (rect.height / scale).rounded())
+            lock.withLock { count += 1; shot = Shot(buffer: buffer, size: size, number: count) }
+        }
+        func stream(_ stream: SCStream, didStopWithError error: any Error) { lock.withLock { trouble = error } }
+    }
+    private let output = Output(), stream: SCStream, setup: SCStreamConfiguration
+    private var size: CGSize, given = 0
+    init(_ filter: SCContentFilter) throws {
+        size = filter.contentRect.size; setup = WindowCamera.setup(size)
+        setup.minimumFrameInterval = CMTime(value: 1, timescale: 60)
+        setup.pixelFormat = kCVPixelFormatType_32BGRA; setup.colorSpaceName = CGColorSpace.sRGB
+        setup.queueDepth = 6  // some are still looked at while the next ones come
+        stream = SCStream(filter: filter, configuration: setup, delegate: output)
+        try stream.addStreamOutput(output, type: .screen, sampleHandlerQueue: DispatchQueue(label: "window pictures", qos: .userInteractive))
+    }
+    func start() async throws { try await stream.startCapture() }
+    func stop() { let stream = stream; Task { try? await stream.stopCapture() } }
+
+    /// The next picture, or the same one again if nothing changes for a moment. Nil if there is none at all.
+    func picture(of size: CGSize) async throws -> WindowCamera.Picture? {
+        if size != self.size {
+            self.size = size; setup.width = Int(size.width); setup.height = Int(size.height)
+            try await stream.updateConfiguration(setup)
+        }
+        let start = Date()
+        while true {
+            if let problem = output.problem { throw problem }
+            let newest = output.newest, waited = Date().timeIntervalSince(start)
+            // Just after a change of the size, an older one may still come.
+            if let newest, newest.number != given && CVPixelBufferGetWidth(newest.buffer) == Int(size.width) || waited > 0.03 && newest.number == given || waited > 0.5 {
+                given = newest.number
+                var picture: CGImage?
+                VTCreateCGImageFromCVPixelBuffer(newest.buffer, options: nil, imageOut: &picture)
+                return picture.map { ($0, newest.size) }
+            }
+            if waited > 1.5 { return nil }
+            try await Task.sleep(for: .milliseconds(3))
+        }
+    }
+}
+
+/// Takes pictures of one window: a sharp one to read the text, and a stream of small ones to follow it.
 @MainActor final class WindowCamera {
     typealias Picture = (picture: CGImage, size: CGSize)
     private let id: CGWindowID, refusal: ScreenRefusal
-    private var filter: SCContentFilter?
+    private var filter: SCContentFilter?, stream: WindowStream?, run = 0
     /// Tests have their own.
     private let other: ((Bool) async throws -> Picture)?
-    init(_ id: CGWindowID, refusal: ScreenRefusal = .shared, take: ((Bool) async throws -> Picture)? = nil) { self.id = id; self.refusal = refusal; other = take }
+    init(_ id: CGWindowID, refusal: ScreenRefusal? = nil, take: ((Bool) async throws -> Picture)? = nil) { self.id = id; self.refusal = refusal ?? .shared; other = take }
 
     /// macOS sometimes never answers. Then it is asked again.
     func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) {
@@ -228,13 +289,35 @@ struct PageFollower {
                 guard let window = content.windows.first(where: { $0.windowID == id }) else { throw ModelDownloader.Failure(errorDescription: String(localized: "The window was closed")) }
                 filter = SCContentFilter(desktopIndependentWindow: window)
             }
-            let filter = filter!, setup = SCStreamConfiguration(), scale = sharp ? CGFloat(filter.pointPixelScale) : 1
-            setup.width = Int(filter.contentRect.width * scale); setup.height = Int(filter.contentRect.height * scale)
-            setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
-            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: setup), filter.contentRect.size)
+            let filter = filter!
+            if !sharp { return try await next(filter) }
+            let size = filter.contentRect.size
+            return (try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: Self.setup(size, scale: CGFloat(filter.pointPixelScale))), size)
         } catch { throw Permissions.screenProblem(error) }
     }
-    func forget() { filter = nil }
+    /// The window alone. Apps in full screen have a strip at the top that is a window of its own and may stick out. In single pictures macOS makes everything
+    /// smaller so that it fits in, but not in a stream. Then the text is in two different places, and after scrolling the line was gone for good.
+    static func setup(_ size: CGSize, scale: CGFloat = 1) -> SCStreamConfiguration {
+        let setup = SCStreamConfiguration()
+        setup.width = Int(size.width * scale); setup.height = Int(size.height * scale)
+        setup.showsCursor = false; setup.ignoreShadowsSingleWindow = true
+        if #available(macOS 14.2, *) { setup.includeChildWindows = false }
+        return setup
+    }
+    private func next(_ filter: SCContentFilter) async throws -> Picture {
+        do {
+            if stream == nil {
+                let new = try WindowStream(filter), mine = run
+                try await new.start()
+                guard mine == run, stream == nil else { new.stop(); throw CancellationError() }  // stopped meanwhile
+                stream = new
+            }
+            guard let picture = try await stream?.picture(of: filter.contentRect.size) else { throw ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now")) }
+            return picture
+        } catch let error as SCStreamError { finish(); self.filter = nil; throw error }  // look for the window again
+    }
+    /// Ends the stream.
+    func finish() { run += 1; stream?.stop(); stream = nil }
 }
 
 /// A line that runs along under the words that are being read. It stays with them while the page scrolls or the window moves.
@@ -292,6 +375,7 @@ struct PageFollower {
     }
     func stop() {
         watching?.cancel(); watching = nil; ticker?.invalidate(); ticker = nil
+        source?.finish()
         panel?.orderOut(nil); panel?.close(); panel = nil; source = nil; sign = nil; root = -.infinity
         follower = PageFollower(); looks = [:]; last = nil; marks = []; passageSpots = []; unseen = nil; firstLook = 0; page = nil; passage = 0; now = nil; size = .zero; head = 0; target = 0; speed = 0
     }
