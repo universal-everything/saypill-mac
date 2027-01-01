@@ -20,10 +20,11 @@ public enum SpokenLanguage: String, CaseIterable, Identifiable, Sendable {
 public protocol SpeechEngine: Sendable {
     func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String
     /// `own`: names and words of the user. Only Nano can listen for them.
-    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String
+    /// `guess`: the language of a short sound, if nobody has said it. Only Nano can use it.
+    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own, guess: ExpectedLanguage.Guess?) async throws -> String
 }
 extension SpeechEngine {
-    public func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String { try await transcribe(samples, language: language) }
+    public func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own, guess: ExpectedLanguage.Guess?) async throws -> String { try await transcribe(samples, language: language) }
 }
 
 /// To add a model, add an entry to `all`. If FluidAudio already runs it, that is usually the only change.
@@ -94,12 +95,19 @@ struct NanoEngine: SpeechEngine {
         models = SecondListen.remembering(loaded); again = SecondListen(models, patience: patience)
     }
     func transcribe(_ samples: [Float], language: SpokenLanguage) async throws -> String { try await transcribe(samples, language: language, own: .init()) }
-    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own) async throws -> String {
-        let memory = own.words.isEmpty ? nil : SecondListen.Decoder.Memory(), said = CohereAsrConfig.Language(rawValue: language.rawValue)
+    func transcribe(_ samples: [Float], language: SpokenLanguage, own: SecondListen.Own, guess: ExpectedLanguage.Guess? = nil) async throws -> String {
+        let expected = language == .auto && again.canCompare ? guess.flatMap { CohereAsrConfig.Language(rawValue: $0.language) } : nil
+        let memory = own.words.isEmpty && expected == nil ? nil : SecondListen.Decoder.Memory(adds: expected != nil), said = expected ?? CohereAsrConfig.Language(rawValue: language.rawValue)
         let result = try await SecondListen.Decoder.$memory.withValue(memory) { try await pipeline.transcribeLong(audio: samples, models: models, language: said, transcriptMode: .clean, skipSilentWindows: true) }
         // More than 35 seconds would be several texts put together. The recorder cuts before that.
         guard let memory, samples.count <= Int(CohereAsrConfig.maxAudioSeconds) * 16_000, let prompt = try? models.model.promptSequence(language: said, mode: .clean) else { return result.text }
-        return SecondListen.written(await again.check(result.text, tokens: result.tokenIds, prompt: prompt, memory: memory, own: own), in: result.text)
+        let changes = await again.check(result.text, tokens: result.tokenIds, prompt: prompt, memory: memory, own: own)
+        if let guess, expected != nil {
+            let other = again.other(than: guess, prompt: prompt, memory: memory)
+            guess.said = other == nil ? guess.language : other?.language?.rawValue
+            if let other { return try await transcribe(samples, language: other.language.flatMap { SpokenLanguage(rawValue: $0.rawValue) } ?? .auto, own: own) }
+        }
+        return SecondListen.written(changes, in: result.text)
     }
 }
 
@@ -150,11 +158,11 @@ public actor EngineHost {
         }
     }
 
-    public func transcribe(_ samples: [Float], with model: SpeechModel, language: SpokenLanguage, own: SecondListen.Own = .init()) async throws -> String {
+    public func transcribe(_ samples: [Float], with model: SpeechModel, language: SpokenLanguage, own: SecondListen.Own = .init(), guess: ExpectedLanguage.Guess? = nil) async throws -> String {
         guard samples.count > 4_000, !Segmenter.isSilent(samples) else { return "" }
         busy += 1
         defer { busy -= 1; restartTimer() }
-        return try await prepare(model).transcribe(samples, language: language, own: own)
+        return try await prepare(model).transcribe(samples, language: language, own: own, guess: guess)
     }
 
     /// Something went wrong with it, so it is loaded again.

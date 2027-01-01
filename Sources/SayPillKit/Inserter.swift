@@ -61,6 +61,14 @@ enum Inserter {
         return .inserted
     }
 
+    /// The words around the cursor when a dictation starts. They tell its language. Nobody waits for them: a slow app answers in the background.
+    static func lookAround() async -> Around? {
+        guard !IsSecureEventInputEnabled(), let app = NSWorkspace.shared.frontmostApplication, app.processIdentifier != getpid(), !Place.isTerminal(app.bundleIdentifier ?? "") else { return nil }
+        if InputSource.isAdded, let around = await InputSource.look() { return around }
+        guard Permissions.allApps else { return nil }
+        return await Task.detached(priority: .userInitiated) { focus(of: app).flatMap { isPassword($0) ? nil : look($0) } }.value
+    }
+
     /// What kind of place the cursor is in right now.
     static func place() -> Place {
         guard let app = NSWorkspace.shared.frontmostApplication, let id = app.bundleIdentifier else { return .plain }
@@ -90,7 +98,7 @@ enum Inserter {
         (Spacing.needsSpace(after: around?.before.last, before: text.first) ? " " : "") + text + (Spacing.needsSpace(after: text.last, beforeRest: around?.after.first) ? " " : "")
     }
 
-    private static func focus(of app: NSRunningApplication) -> AXUIElement? {
+    nonisolated private static func focus(of app: NSRunningApplication) -> AXUIElement? {
         let target = AXUIElementCreateApplication(app.processIdentifier)
         AXUIElementSetMessagingTimeout(target, 0.25)
         return element(target, kAXFocusedUIElementAttribute)
@@ -121,20 +129,20 @@ enum Inserter {
         return true
     }
 
-    private static func element(_ parent: AXUIElement, _ name: String) -> AXUIElement? {
+    nonisolated private static func element(_ parent: AXUIElement, _ name: String) -> AXUIElement? {
         guard let value = attribute(parent, name), CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
         let found = value as! AXUIElement
         AXUIElementSetMessagingTimeout(found, 0.25)
         return found
     }
-    private static func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
+    nonisolated private static func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
         var value: CFTypeRef?
         return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
     }
-    private static func isPassword(_ element: AXUIElement) -> Bool {
+    nonisolated private static func isPassword(_ element: AXUIElement) -> Bool {
         attribute(element, kAXSubroleAttribute) as? String == kAXSecureTextFieldSubrole
     }
-    private static func look(_ element: AXUIElement) -> Around? {
+    nonisolated private static func look(_ element: AXUIElement) -> Around? {
         guard let value = attribute(element, kAXSelectedTextRangeAttribute), CFGetTypeID(value) == AXValueGetTypeID() else { return nil }
         var range = CFRange()
         guard AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0, range.length >= 0 else { return nil }

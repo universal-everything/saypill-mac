@@ -56,6 +56,16 @@ enum SmallModels {
         if language == code(.nb), others.contains(.sv), samples.count >= Listening.enough { language = hear([language], or: [code(.sv)], lead: 2) ?? language }
         return (languages + others).first { code($0) == language } ?? (languages.contains(.mt) ? .mt : nil)
     }
+    /// A short sound, when one language is much more likely. Nil without the files for it, or with Maltese, which it doesn't know.
+    /// With 3 times as likely, measured with 240 German and English words when Turkish was chosen as well, see ExpectedLanguage.
+    static func language(of samples: [Float], expecting guess: ExpectedLanguage.Guess, in folder: URL) -> SpokenLanguage? {
+        let all = ([guess.language] + guess.others).compactMap(SpokenLanguage.init)
+        guard all.first?.rawValue == guess.language, !all.contains(.mt), let model = tinyspeech_ear_load(folder.appendingPathComponent(ear).path, folder.appendingPathComponent(voice).path) else { return nil }
+        defer { tinyspeech_ear_free(model) }
+        guard let found = tinyspeech_language(model, samples, samples.count, code(all[0]), all.dropFirst().map(code).joined(separator: ","), 3) else { return nil }
+        defer { tinyspeech_free_text(found) }
+        return all.first { code($0) == String(cString: found) }
+    }
     private static func code(_ language: SpokenLanguage) -> String { language == .nb ? "no" : language.rawValue }
 
     /// Serbian has two alphabets. SayPill writes the one of the Mac.
@@ -123,14 +133,14 @@ struct Listening: Sendable {
         ears = language == .auto && model.id == TwoEars.second.id ? TwoEars(rest, isHere: isHere) : nil
     }
     /// The small model for this sound, with its language. Nil: the big one writes it.
-    func small(for audio: [Float]) -> (SpeechModel, SpokenLanguage)? {
+    func small(for audio: [Float], guess: ExpectedLanguage.Guess? = nil) -> (SpeechModel, SpokenLanguage)? {
         guard let any = small.values.first else { return nil }
         if language != .auto { return small[language].map { ($0, language) } }
         guard spoken.count > 1 || !others.isEmpty else { return small[spoken[0]].map { ($0, spoken[0]) } }
         let short = audio.count < Self.enough ? before.withLock { $0 } : nil
-        let said = short ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, or: others, in: any.folder) ?? (spoken.count == 1 ? spoken[0] : nil)
+        let said = short ?? guess.flatMap { SmallModels.language(of: audio, expecting: $0, in: any.folder) } ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, or: others, in: any.folder) ?? (spoken.count == 1 ? spoken[0] : nil)
         if let said, audio.count >= Self.enough { before.withLock { $0 = said } }
-        if let said, let pack = small[said] { return (pack, said) }
+        if let said, let pack = small[said] { guess?.said = said.rawValue; return (pack, said) }
         // The big model for this language is still on its way, so the small one has to do.
         return model.isSmall ? spoken.first { small[$0]?.id == model.id }.map { (model, $0) } : nil
     }
