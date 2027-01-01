@@ -36,7 +36,7 @@ enum Permissions {
     static func screenProblem(_ error: any Error) -> any Error {
         if error is CancellationError || error is ModelDownloader.Failure { return error }
         let one = error as NSError
-        if one.domain == SCStreamErrorDomain, one.code == SCStreamError.userDeclined.rawValue { return ScreenNotAllowed() }
+        if one.domain == SCStreamErrorDomain, [SCStreamError.userDeclined.rawValue, SCStreamError.userStopped.rawValue].contains(one.code) { return ScreenNotAllowed() }
         return ModelDownloader.Failure(errorDescription: String(localized: "SayPill can’t see this window right now"))
     }
     static func askForScreen() { _ = CGRequestScreenCaptureAccess() }

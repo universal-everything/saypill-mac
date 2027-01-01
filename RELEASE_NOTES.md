@@ -1,3 +1,4 @@
+- **Fewer questions from macOS:** while it reads, Read Screen used to take many single pictures of the window, and macOS checked its permission for each one. Sometimes it then asked again, although you had allowed it. Now SayPill takes one continuous picture, so macOS only checks at the start.
 - **“In Spanish, …” with every text:** SayPill now also translates when your sentence has words like “translated”, “means” or “is called” in it. Before, it took that for talk about the language and left your words as they were.
 - **Read Screen asks only once:** From time to time, macOS asks whether SayPill may still see your screen. If that happened while SayPill was reading, the question came back again and again. Now it comes once.
 - **The most used emojis:** in the window with all emojis, the 80 that people send most now come right after the ones you used last. The sections have new, clearer icons, and the stars are together with the sparkles.

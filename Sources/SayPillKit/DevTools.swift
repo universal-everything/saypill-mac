@@ -495,7 +495,8 @@ public enum DevTools {
         if let size = ProcessInfo.processInfo.environment["SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 { window.setContentSize(NSSize(width: size[0], height: size[1])) }
         window.orderBack(nil)  // people go on working meanwhile, so it must never be in their way
         // Outside the screen, except for two points at its edge, so that nobody is disturbed. Films need it in sight.
-        if film == nil, let screen = NSScreen.main { window.ignoresMouseEvents = true; window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - window.frame.height + 2)) }
+        // macOS streams no changes out there, so to check the line with a stream it has to lie behind the other windows (SIGHT=1).
+        if film == nil, ProcessInfo.processInfo.environment["SIGHT"] == nil, let screen = NSScreen.main { window.ignoresMouseEvents = true; window.setFrameOrigin(NSPoint(x: screen.frame.maxX - 2, y: screen.frame.minY - window.frame.height + 2)) }
         web.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
         try await Task.sleep(for: .seconds(1))
         if let start = ProcessInfo.processInfo.environment["START"] { _ = try? await web.evaluateJavaScript("window.scrollBy(0, \(start)); 1"); try await Task.sleep(for: .milliseconds(300)) }
@@ -716,6 +717,7 @@ public enum DevTools {
         var place: () async -> Double = { 0 }
         init(web: WKWebView, window: NSWindow, point: CGPoint) { self.web = web; id = CGWindowID(window.windowNumber); camera = WindowCamera(id) }
         func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) { try await camera.capture(sharp: sharp) }
+        func finish() { camera.finish() }
         func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine] { try await WindowText.lines(in: picture, size: size) }
         func look() async throws -> (lines: [ScreenLine], height: CGFloat) { let (p, s) = try await capture(sharp: true); return (try await lines(in: p, size: s), s.height) }
         func scroll(by points: CGFloat, until stopped: () -> Bool) async -> Bool { print("         SayPill scrolls \(Int(points)), the text was at \(Int((await place()) * 100)) % of the window"); await WindowText.glide(points, until: stopped) { part in _ = try? await web.evaluateJavaScript("window.scrollBy(0, \(part)); 1") }; return true }

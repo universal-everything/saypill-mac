@@ -41,6 +41,7 @@ struct WindowText: FollowedSource {
         return (try await lines(in: picture, size: size), size.height)
     }
     func capture(sharp: Bool) async throws -> (picture: CGImage, size: CGSize) { try await camera.capture(sharp: sharp) }
+    func finish() { camera.finish() }
     func lines(in picture: CGImage, size: CGSize) async throws -> [ScreenLine] { try await Self.lines(in: picture, size: size, words: words) }
 
     /// The same way as a mouse wheel, so it works in every app that scrolls. macOS allows it only with access to all apps.
