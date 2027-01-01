@@ -361,6 +361,7 @@ public final class DictationController: ObservableObject {
         guard var window = WindowText(under: WindowText.mouse) else { show(String(localized: "There’s no text here")); return }
         let words = ReadingWords(dictionary: settings.dictionary, corrections: settings.corrections)
         window.words = words.known; window.scrolls = settings.scrolls
+        ScreenRefusal.shared.forget()
         reader.start(window, at: window.point, voice: settings.voice, speed: settings.voiceSpeed, words: words, translation: translation, originals: settings.readInOriginal)
     }
     private var translation: Translation? {

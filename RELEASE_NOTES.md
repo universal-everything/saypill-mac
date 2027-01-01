@@ -1,4 +1,5 @@
 - **“In Spanish, …” with every text:** SayPill now also translates when your sentence has words like “translated”, “means” or “is called” in it. Before, it took that for talk about the language and left your words as they were.
+- **Read Screen asks only once:** From time to time, macOS asks whether SayPill may still see your screen. If that happened while SayPill was reading, the question came back again and again. Now it comes once.
 - **The most used emojis:** in the window with all emojis, the 80 that people send most now come right after the ones you used last. The sections have new, clearer icons, and the stars are together with the sparkles.
 - **“In Spanish, …” works in every language:** SayPill now also hears the short pause after “In Spanish”, so it translates even when the speech model leaves out the comma. Say the language, pause briefly, then go on. Eleven more languages work this way, among them Hungarian, Czech, Greek and Romanian.
 - **Your languages first:** if you only say a word or an emoji and nothing was written or said before, SayPill tries the languages you chose in the settings before any other.
