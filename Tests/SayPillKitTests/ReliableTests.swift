@@ -87,23 +87,31 @@ import Testing
         #expect(out == text && Date().timeIntervalSince(begin) < 10)
     }
 
-    private func picture(_ view: some View) -> NSBitmapImageRep {
+    /// A Retina screen has the scale 2, others have 1.
+    private final class Screen: NSWindow { var scale = 1.0; override var backingScaleFactor: CGFloat { scale } }
+    private func picture(_ view: some View, scale: Int) -> NSBitmapImageRep {
         let host = NSHostingView(rootView: view.frame(width: 120, height: 40).background(.black)); host.frame = CGRect(x: 0, y: 0, width: 120, height: 40)
-        let window = NSWindow(contentRect: CGRect(x: -9000, y: -9000, width: 120, height: 40), styleMask: .borderless, backing: .buffered, defer: false); window.isReleasedWhenClosed = false
+        let window = Screen(contentRect: CGRect(x: -9000, y: -9000, width: 120, height: 40), styleMask: .borderless, backing: .buffered, defer: false); window.isReleasedWhenClosed = false; window.scale = Double(scale)
         window.contentView = host; host.layoutSubtreeIfNeeded()
-        let image = host.bitmapImageRepForCachingDisplay(in: host.bounds)!; host.cacheDisplay(in: host.bounds, to: image); window.contentView = nil
+        let image = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 120 * scale, pixelsHigh: 40 * scale, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        image.size = host.bounds.size; host.cacheDisplay(in: host.bounds, to: image); window.contentView = nil
         return image
     }
-    /// macOS moves the bars of the pill. They have to look the same as before.
-    @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft]) func theVoiceBarsLookTheSame(_ direction: LayoutDirection) {
+    /// macOS moves the bars of the pill. They have to look the same as before, on every screen.
+    /// SwiftUI rounds to whole pixels and the layers don't, so the ends of a bar may differ by one pixel together. A bar in the wrong place differs by more.
+    @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft], [1, 2]) func theVoiceBarsLookTheSame(_ direction: LayoutDirection, scale: Int) {
         let meter = LevelMeter(); meter.levels = (0..<14).map { Float($0 * 5 % 14) / 13 }
-        let old = picture(Waveform(meter: meter).environment(\.layoutDirection, direction)), new = picture(PillWave(meter: meter).environment(\.layoutDirection, direction))
-        var off = 0.0, white = 0.0
-        for x in 0..<old.pixelsWide { for y in 0..<old.pixelsHigh {
-            let a = old.colorAt(x: x, y: y)!.brightnessComponent, b = new.colorAt(x: x, y: y)!.brightnessComponent
-            off += abs(a - b); white += a
-        } }
-        #expect(white > 100 && off / white < 0.03, "\(off / white)")
+        let old = picture(Waveform(meter: meter).environment(\.layoutDirection, direction), scale: scale), new = picture(PillWave(meter: meter).environment(\.layoutDirection, direction), scale: scale)
+        var white = 0.0, most = 0.0
+        for x in 0..<old.pixelsWide {
+            var off = 0.0
+            for y in 0..<old.pixelsHigh {
+                let a = old.colorAt(x: x, y: y)!.brightnessComponent, b = new.colorAt(x: x, y: y)!.brightnessComponent
+                off += abs(a - b); white += a
+            }
+            most = max(most, off)
+        }
+        #expect(white > 100 && most < 1.5, "\(most) pixels")
     }
     @Test func theDotsGoOnWithoutTheApp() {
         #expect((0..<3).allSatisfy { i in (0..<100).allSatisfy { (0.35...1).contains(DotLayers.strength(i, at: Double($0) / 50)) } })

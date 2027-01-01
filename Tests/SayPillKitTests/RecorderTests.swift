@@ -212,9 +212,9 @@ private final class Room: @unchecked Sendable {
 /// A microphone that macOS opens or closes slowly, or not at all.
 private final class Slow: Microphone, @unchecked Sendable {
     let lock = NSLock(), gate = DispatchSemaphore(value: 0)
-    var refuses = 0, asked = 0, hangs = false, closes = 0.0, isOpen = false
+    var refuses = 0, asked = 0, hangs = false, closesLate = false, isOpen = false
     var isCurrent: Bool { true }
-    func stop() { Thread.sleep(forTimeInterval: closes); lock.withLock { isOpen = false } }
+    func stop() { if lock.withLock({ closesLate }) { _ = gate.wait(timeout: .now() + 60) }; lock.withLock { isOpen = false } }
     var microphones: Microphones { Microphones(chosen: { 1 }, own: { 1 }, isSlow: { _ in false }, spares: { _ in false }, open: { _, _, _ in
         let refused = self.lock.withLock { self.asked += 1; self.refuses -= 1; return self.refuses >= 0 }
         if refused { throw CocoaError(.featureUnsupported) }
@@ -234,10 +234,12 @@ private final class Slow: Microphone, @unchecked Sendable {
     }
     /// The text comes at once, the headphones close later.
     @Test func nobodyWaitsForAMicrophoneThatCloses() async throws {
-        let slow = Slow(), recorder = AudioRecorder(slow.microphones); slow.closes = 1.5
+        let slow = Slow(), recorder = AudioRecorder(slow.microphones); recorder.patience = 120
         try await recorder.start()
-        let begin = Date(); await recorder.stop()
-        #expect(Date().timeIntervalSince(begin) < 1)
+        slow.lock.withLock { slow.closesLate = true }
+        await recorder.stop()
+        #expect(slow.lock.withLock { slow.isOpen }, "it waited until the microphone was closed")
+        slow.lock.withLock { slow.closesLate = false }; slow.gate.signal()
         for _ in 0..<500 where slow.lock.withLock({ slow.isOpen }) { try await Task.sleep(for: .milliseconds(10)) }
         #expect(!slow.lock.withLock { slow.isOpen })
     }
