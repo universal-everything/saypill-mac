@@ -969,7 +969,7 @@ public final class DictationController: ObservableObject {
         if isWorking { phase = .idle }
         if !raw.isEmpty { practiced.insert(done.style) }
         if !text.isEmpty || !done.hasPlaced && !done.thenEmojis { await deliver(text, other, done.language) }
-        if !raw.isEmpty, let spoken = done.hints?.expected.now { lastSpoken = .init(spoken, place: appInFront()) }
+        if !raw.isEmpty, let spoken = done.hints?.expected.lasting { lastSpoken = .init(spoken, place: appInFront()) }
         settings.forgetUnfinished(done.id)
         if done.words.hasGaps { show(String(localized: "A part couldn’t be written: \(Transcript.gap)"), seconds: 8) }
         done.words.cancel()

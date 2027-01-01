@@ -31,20 +31,23 @@ public final class ExpectedLanguage: Sendable {
 
     // MARK: One dictation
 
-    private let state: OSAllocatedUnfairLock<String?>
-    public init(_ language: String? = nil) { state = .init(initialState: language) }
-    public var now: String? { state.withLock { $0 } }
+    private let state: OSAllocatedUnfairLock<(now: String?, isSure: Bool)>
+    public init(_ language: String? = nil) { state = .init(initialState: (language, language != nil)) }
+    public var now: String? { state.withLock { $0.now } }
+    /// For the next dictation. A word without anything before it could be any language: "Okay" must not turn the next "Haus" into "House".
+    public var lasting: String? { state.withLock { $0.isSure ? $0.now : nil } }
     /// The text around the cursor and the last dictation are only known a moment later.
-    public func begin(with language: String?) { state.withLock { $0 = $0 ?? language } }
+    public func begin(with language: String?) { if let language { state.withLock { if !$0.isSure { $0 = (language, true) } } } }
     /// Nil if the sound is long enough. If nothing is known, it's probably one of `spoken`.
     public func guess(samples: Int, spoken: [String]) -> Guess? {
-        guard samples < Self.short, let first = now ?? spoken.first else { return nil }
-        return Guess(first, others: spoken, isSure: now != nil)
+        let sure = lasting
+        guard samples < Self.short, let first = sure ?? spoken.first else { return nil }
+        return Guess(first, others: spoken, isSure: sure != nil)
     }
     /// The next piece is probably in the same language.
     public func heard(_ text: String, _ guess: Guess?, spoken: [String]) {
-        guard let new = Self.language(of: text, among: spoken) ?? guess?.said else { return }
-        state.withLock { $0 = new }
+        if let clear = Self.language(of: text, among: spoken) { state.withLock { $0 = (clear, true) } }
+        else if let guess, let said = guess.said { state.withLock { if guess.isSure || !$0.isSure { $0 = (said, guess.isSure) } } }
     }
 
     // MARK: Texts
