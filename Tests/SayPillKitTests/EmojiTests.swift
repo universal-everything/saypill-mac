@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import InputLink
 import Testing
@@ -82,6 +83,22 @@ import Testing
         let s = store(), e = Emojis(store: s)
         e.use("🚀"); e.use("🦄"); e.use("🚀"); #expect(e.shown == Emojis.usual, "nothing moves under the mouse")
         e.settle(); #expect(Array(e.shown.prefix(3)) == ["🚀", "🦄", "😂"] && Emojis(store: s).shown == e.shown)
+    }
+    @Test func theMostUsedOnesComeNext() {
+        let all = Emojis.groups.flatMap(\.all)
+        #expect(Emojis.popular.count == 80 && Set(Emojis.popular.map(Emojis.base)).count == 80 && Emojis.popular.allSatisfy(all.contains), "\(Emojis.popular.filter { !all.contains($0) })")
+        // Nothing twice, also in another tone.
+        let rest = Emojis.popular(without: ["👍🏽", "🦄", "😂"])
+        #expect(rest.count == 78 && rest.first == "❤️" && !rest.contains("👍") && Emojis.popular(without: []) == Emojis.popular)
+    }
+    @Test func everySectionHasItsIcon() {
+        #expect(Emojis.groups.map(\.symbol) == ["face.smiling", "pawprint.fill", "fork.knife", "sparkles", "airplane", "lightbulb.fill", "heart.fill", "flag.fill"])
+        for name in Emojis.groups.map(\.symbol) + ["clock.fill"] { #expect(NSImage(systemSymbolName: name, accessibilityDescription: nil) != nil, "\(name)") }
+    }
+    @Test func starsAreWhereTheSparklesAre() {
+        let party = Emojis.groups.first { $0.id == "activity" }!
+        #expect(party.symbol == "sparkles" && Array(party.all.prefix(5)) == ["✨", "⭐", "🌟", "💫", "🌠"] && party.all.contains("⚽"))
+        let all = Emojis.groups.flatMap(\.all); #expect(Set(all).count == all.count)
     }
     /// Addresses and short numbers have other words than what was said. An emoji stays where it was clicked, and never breaks one apart.
     @Test(arguments: [("My email is Daniel at example.com thanks a lot", 4, "My email is daniel@example.com 🎉 thanks a lot"), ("My email is Daniel at example.com thanks a lot", 6, "My email is daniel@example.com 🎉 thanks a lot"),

@@ -78,6 +78,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Pidä `%@` painettuna, paina `⇥ Tab`, kunnes oikea on valittu, ja päästä irti";
 "Just an emoji" = "Pelkkä emoji";
 "Lists" = "Luettelot";
+"Most used" = "Käytetyimmät";
 "Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "Sano ”listani on” ja mitä siinä on. Numerot saat laskemalla ”ensiksi, toiseksi, kolmanneksi”.";
 "Say “my list is” and what’s on it" = "Sano ”listani on” ja mitä siinä on";
 "My list is milk, cheese and bread." = "Listani on maito, juusto ja leipä.";

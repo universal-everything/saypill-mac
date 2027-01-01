@@ -78,6 +78,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "Tartsa nyomva: `%@`, nyomkodja a `⇥ Tab` billentyűt a megfelelőig, majd engedje el";
 "Just an emoji" = "Csak egy emoji";
 "Lists" = "Listák";
+"Most used" = "Leggyakoribbak";
 "Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "Mondja azt, hogy „a listám”, és ami rajta van. Számozáshoz számoljon így: „először, másodszor, harmadszor”.";
 "Say “my list is” and what’s on it" = "Mondja azt, hogy „a listám”, és ami rajta van";
 "My list is milk, cheese and bread." = "A listám tej, sajt és kenyér.";

@@ -78,6 +78,7 @@
 "Hold `%@`, tap `⇥ Tab` until you have it, then let go" = "`%@`を押したまま、目的の絵文字まで `⇥ Tab` を押し、離す";
 "Just an emoji" = "絵文字だけ";
 "Lists" = "リスト";
+"Most used" = "人気の絵文字";
 "Say “my list is” and what’s on it. For numbers, count “first, second, third”." = "「リストは」に続けて内容を言う。番号付きにするには「1つ目、2つ目、3つ目」と数えます。";
 "Say “my list is” and what’s on it" = "「リストは」に続けて内容を言う";
 "My list is milk, cheese and bread." = "リストは牛乳、チーズ、パン。";

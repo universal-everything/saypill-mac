@@ -273,11 +273,14 @@ struct EmojiPicker: View {
 
     init(controller: DictationController) {
         self.controller = controller; emojis = controller.settings.emojis
-        _recent = State(initialValue: EmojiGroup(id: "recent", symbol: "clock", title: String(localized: "Recently used"), all: Array(controller.settings.emojis.shown.prefix(Self.columns * 3))))
+        let recent = Array(controller.settings.emojis.shown.prefix(Self.columns * 2))
+        _own = State(initialValue: [EmojiGroup(id: "recent", symbol: "clock.fill", title: String(localized: "Recently used"), all: recent),
+                                    EmojiGroup(id: "popular", symbol: "clock.fill", title: String(localized: "Most used"), all: Emojis.popular(without: recent))])
     }
-    /// They keep their places while the window is open. The bubble below already shows the new order.
-    @State private var recent: EmojiGroup
-    private var all: [EmojiGroup] { [recent] + Emojis.groups }
+    /// The ones used last and the most used ones, which share the clock. They keep their places while the window is open. The bubble below already shows the new order.
+    @State private var own: [EmojiGroup]
+    private var all: [EmojiGroup] { own + Emojis.groups }
+    private func isHere(_ one: EmojiGroup) -> Bool { group == one.id || group == "popular" && one.id == "recent" }
 
     var body: some View {
         ScrollViewReader { list in
@@ -303,11 +306,11 @@ struct EmojiPicker: View {
                 }
                 Divider().overlay(.white.opacity(0.16))
                 HStack(spacing: 0) {
-                    ForEach(all) { one in
+                    ForEach(all.filter { $0.id != "popular" }) { one in
                         Button { group = one.id; list.scrollTo(one.id, anchor: .top) } label: {
-                            Image(systemName: one.symbol).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(group == one.id ? 1 : 0.55)).frame(width: 27, height: 26)
-                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(.white.opacity(group == one.id ? 0.2 : 0))).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(Rectangle())
-                        }.buttonStyle(.plain).accessibilityLabel(one.title).help(one.title)
+                            Image(systemName: one.symbol).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(isHere(one) ? 1 : 0.55)).frame(width: 27, height: 26)
+                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(.white.opacity(isHere(one) ? 0.2 : 0))).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityLabel(one.title).accessibilityAddTraits(isHere(one) ? .isSelected : []).help(one.title)
                     }
                     Button { controller.picksEmojis = false } label: { BarView.circle("xmark", .white.opacity(0.18)).frame(maxHeight: .infinity).padding(.horizontal, 5).contentShape(Rectangle()) }
                         .buttonStyle(.plain).accessibilityLabel("Close").help("Close")
