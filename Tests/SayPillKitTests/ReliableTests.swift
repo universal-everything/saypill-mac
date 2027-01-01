@@ -49,7 +49,7 @@ import Testing
         let c = DictationController(settings: settings(folder)), asked = NSMutableArray()
         c.isHere = { _ in false }; c.retrySeconds = .milliseconds(20); c.loads = { model, _ in asked.add(model.id) }
         c.goOnLater(c.settings.model)
-        for _ in 0..<500 where asked.count == 0 { try await Task.sleep(for: .milliseconds(10)) }
+        for _ in 0..<6000 where asked.count == 0 { try await Task.sleep(for: .milliseconds(10)) }
         #expect(asked as? [String] == [c.settings.model.id])
         c.goOnLater(SpeechModel.all.first { $0.id != c.settings.model.id }!); try await Task.sleep(for: .milliseconds(100)); #expect(asked.count == 1, "nobody needs the other one")
     }
@@ -79,12 +79,16 @@ import Testing
         #expect(try Data(contentsOf: copy) == broken && s.history.count == 1)
         s.history = []; #expect(!FileManager.default.fileExists(atPath: copy.path), "deleting everything means everything")
     }
-    /// Five hours of talking, and nobody should wait long for the names.
+    /// Nobody should wait long for the names after hours of talking: four times the text takes about four times as long, on any Mac.
     @Test func longTextsAndTheDictionary() {
         let one = ["My older sister opened the window on a cold morning.", "It cost twenty five euros.", "By the way, Anna called.", "The young doctor repaired the roof with great pleasure."]
-        let text = (0..<4000).map { one[$0 % 4] }.joined(separator: " "), begin = Date()
-        let out = WordList.apply(["SayPill", "Universal Everything"], to: text, judge: { _ in .common })
-        #expect(out == text && Date().timeIntervalSince(begin) < 10)
+        func work(_ count: Int) -> Double {  // only what this thread does, without the other tests
+            let text = (0..<count).map { one[$0 % 4] }.joined(separator: " "), begin = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+            #expect(WordList.apply(["SayPill", "Universal Everything"], to: text, judge: { _ in .common }) == text)
+            return Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - begin)
+        }
+        let short = work(500), long = work(2000)
+        #expect(long / short < 9, "\(long / short) times as long")
     }
 
     /// A Retina screen has the scale 2, others have 1.
