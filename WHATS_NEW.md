@@ -1,3 +1,6 @@
+## 2.4.5
+- **The most used emojis:** in the window with all emojis, the 80 that people send most now come right after the ones you used last. The sections have new, clearer icons, and the stars are together with the sparkles.
+
 ## 2.4.4
 - **“In Spanish, …” works in every language:** SayPill now also hears the short pause after “In Spanish”, so it translates even when the speech model leaves out the comma. Say the language, pause briefly, then go on. Eleven more languages work this way, among them Hungarian, Czech, Greek and Romanian.
 - **Your languages first:** if you only say a word or an emoji and nothing was written or said before, SayPill tries the languages you chose in the settings before any other.
