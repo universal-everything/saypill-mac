@@ -282,7 +282,7 @@ final class FirstClickView<V: View>: NSHostingView<V> {
 /// Floats above everything on every space and never takes keyboard focus.
 @MainActor
 final class BarPanel {
-    let panel: NSPanel
+    private(set) var panel = NSPanel.floating()
     private let controller: DictationController
     private var bag = Set<AnyCancellable>()
     private var screen: NSScreen?
@@ -309,17 +309,12 @@ final class BarPanel {
         self.controller = controller
         let stage = stage ?? BarStage(.idle)
         self.stage = stage
-        panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false
-        panel.hidesOnDeactivate = false; panel.becomesKeyOnlyIfNeeded = true
         stage.mouseMoved = { [weak self] in self?.mouseMoved() }
         let view = FirstClickView(rootView: BarView(controller: controller, stage: stage, openSettings: openSettings))
         view.sizingOptions = []
         panel.contentView = view
-        controller.spotInBar = { [weak panel] n in panel.map { CGPoint(x: $0.frame.midX - EmojiBar.size.width / 2 + EmojiBar.middle(n), y: $0.frame.minY + 3 + EmojiBar.size.height / 2) } }
-        emojis = EmojiPanel(controller: controller, above: panel)
+        controller.spotInBar = { [weak self] n in (self?.panel).map { CGPoint(x: $0.frame.midX - EmojiBar.size.width / 2 + EmojiBar.middle(n), y: $0.frame.minY + 3 + EmojiBar.size.height / 2) } }
+        emojis = EmojiPanel(controller: controller) { [weak self] in self?.panel.frame ?? .zero }
         rising = RisingPanel(controller: controller) { [weak self] in self?.reduceMotion() ?? true }
         // @Published announces a change before it happens. Resizing at that moment would draw the old state, so wait for the new one.
         controller.$phase.combineLatest(controller.$output, controller.$jump).removeDuplicates { $0 == $1 }.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.refresh() }.store(in: &bag)
@@ -393,6 +388,7 @@ final class BarPanel {
         let size = BarView.size(for: phase, output: output, isCovered: isCovered, jumps: controller.jump != nil, isOver: isOver)
         changes += 1
         let mine = changes, jump = controller.jump, animated = (phase != stage.phase || output != stage.output || isCovered != stage.isCovered || jump != stage.jump || isOver != stage.isOver) && !reduceMotion()
+        if !hide, !panel.isVisible { panel = panel.renewed() }
         place(CGSize(width: max(size.width, room.width), height: max(size.height, room.height)))
         if !hide { panel.orderFrontRegardless() }
         withAnimation(animated ? .smooth(duration: duration) : nil) { stage.phase = phase; stage.output = output; stage.isCovered = isCovered; stage.jump = jump; stage.isOver = isOver }

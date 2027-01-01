@@ -240,17 +240,17 @@ import Testing
         controller.phase = .working; for _ in 0..<60 where bar.emojis.panel.isVisible { try await Task.sleep(for: .milliseconds(50)) }
         #expect(!controller.picksEmojis && !bar.emojis.panel.isVisible, "all emojis close with the recording")
         // While someone talks, a clicked one rises from where it was, and is gone after a second.
-        let sky = bar.rising.panel, spot = CGPoint(x: bar.panel.frame.midX, y: bar.panel.frame.minY + 17)
+        let spot = CGPoint(x: bar.panel.frame.midX, y: bar.panel.frame.minY + 17)
         func seen() -> Int {
-            guard let view = sky.contentView, view.bounds.width > 0, let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return 0 }
+            guard let view = bar.rising.panel.contentView, view.bounds.width > 0, let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return 0 }
             view.cacheDisplay(in: view.bounds, to: image)
             return (0..<image.pixelsHigh).first { y in stride(from: 0, to: image.pixelsWide, by: 2).contains { (image.colorAt(x: $0, y: y)?.alphaComponent ?? 0) > 0.05 } } ?? -1
         }
         controller.risen.send(Rising(emoji: "❤️", from: spot)); try await Task.sleep(for: .milliseconds(60)); let low = seen()
-        #expect(sky.isVisible && sky.ignoresMouseEvents && !sky.isKeyWindow && sky.frame.contains(spot))
+        #expect(bar.rising.panel.isVisible && bar.rising.panel.ignoresMouseEvents && !bar.rising.panel.isKeyWindow && bar.rising.panel.frame.contains(spot))
         controller.risen.send(Rising(emoji: "🎉", from: CGPoint(x: spot.x + 60, y: spot.y))); try await Task.sleep(for: .milliseconds(250)); let high = seen()
         #expect(low > high && high >= 0, "it moves up: \(low) to \(high)")
-        try await Task.sleep(for: .milliseconds(1100)); try await soon { !sky.isVisible }; #expect(!sky.isVisible && sky.contentView?.subviews.isEmpty != false, "nothing is left over")
+        try await Task.sleep(for: .milliseconds(1100)); try await soon { !bar.rising.panel.isVisible }; #expect(!bar.rising.panel.isVisible && bar.rising.panel.contentView?.subviews.isEmpty != false, "nothing is left over")
         #expect(RisingEmoji.look(1).opacity == 0 && RisingEmoji.look(0).up == 0 && RisingEmoji.look(0.5, reduceMotion: true).up == 0)
         // Emojis that wait make the pill wider.
         let free = DictationController.Phase.recording(handsFree: true); var output = Output(), widths: [CGFloat] = []
