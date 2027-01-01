@@ -46,7 +46,7 @@ enum SmallModels {
         let codes = languages.filter { $0 != .mt }.map(code) + (languages.contains(.mt) ? ["ar", "it"].filter { !languages.map(\.rawValue).contains($0) } : [])
         let lead: Float = samples.count < Listening.enough ? 100 : 10
         func hear(_ own: [String], or others: [String], lead: Float) -> String? {
-            guard let found = tinyspeech_language(model, samples, samples.count, own.joined(separator: ","), others.joined(separator: ","), lead) else { return nil }
+            guard let found = tinyspeech_language(model, samples, samples.count, own.joined(separator: ","), others.joined(separator: ","), 2) else { return nil }
             defer { tinyspeech_free_text(found) }
             return String(cString: found)
         }
@@ -57,12 +57,12 @@ enum SmallModels {
         return (languages + others).first { code($0) == language } ?? (languages.contains(.mt) ? .mt : nil)
     }
     /// A short sound, when one language is much more likely. Nil without the files for it, or with Maltese, which it doesn't know.
-    /// With 3 times as likely, measured with 240 German and English words when Turkish was chosen as well, see ExpectedLanguage.
+    /// Twice as likely, measured with 10 of the small languages: with more, a real change of language goes unnoticed, and with less, short German and English words end up there.
     static func language(of samples: [Float], expecting guess: ExpectedLanguage.Guess, in folder: URL) -> SpokenLanguage? {
         let all = ([guess.language] + guess.others).compactMap(SpokenLanguage.init)
         guard all.first?.rawValue == guess.language, !all.contains(.mt), let model = tinyspeech_ear_load(folder.appendingPathComponent(ear).path, folder.appendingPathComponent(voice).path) else { return nil }
         defer { tinyspeech_ear_free(model) }
-        guard let found = tinyspeech_language(model, samples, samples.count, code(all[0]), all.dropFirst().map(code).joined(separator: ","), 3) else { return nil }
+        guard let found = tinyspeech_language(model, samples, samples.count, code(all[0]), all.dropFirst().map(code).joined(separator: ","), 2) else { return nil }
         defer { tinyspeech_free_text(found) }
         return all.first { code($0) == String(cString: found) }
     }

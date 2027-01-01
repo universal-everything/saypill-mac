@@ -144,12 +144,12 @@ public final class DictationController: ObservableObject {
     /// Of the dictation that begins.
     private var hints = Hints()
     private func hint() -> Hints {
-        Hints(last: lastSpoken?.language(in: appInFront()), field: Task { [lookAround] in await lookAround().flatMap { ExpectedLanguage.language(before: $0.before, selected: $0.selected, after: $0.after) } })
+        Hints(last: lastSpoken?.language(in: appInFront()), field: Task { [lookAround, settings] in await lookAround().flatMap { ExpectedLanguage.language(before: $0.before, selected: $0.selected, after: $0.after, among: settings.spoken.map(\.rawValue)) } })
     }
     /// While something is translated, the field has the language of the chat, not the one the user speaks.
-    func settle(_ hints: Hints) async {
+    func settle(_ hints: Hints, patience: Double = 0.5) async {
         // An app that never answers doesn't keep anyone waiting.
-        let asked = hints.field, field = (try? await within(0.5) { await asked.value }) ?? nil, one = hints.session, output = one === session ? output : one?.output
+        let asked = hints.field, field = (try? await within(patience) { await asked.value }) ?? nil, one = hints.session, output = one === session ? output : one?.output
         hints.expected.begin(with: (one?.isLooking == true || output?.chosen != nil ? nil : field) ?? hints.last)
     }
     /// Nil in previews and tests.
@@ -167,7 +167,7 @@ public final class DictationController: ObservableObject {
                 if audio.count < ExpectedLanguage.short { await self?.settle(hints) }
                 let guess = language == .auto ? expected.guess(samples: audio.count, spoken: listening.spoken.map(\.rawValue)) : nil
                 guard let text = try await within(120, { try await Self.hear(audio, listening, host, secondHost, smallHost, own: own, guess: guess) }) else { throw CocoaError(.userCancelled) }
-                expected.heard(text, guess)
+                expected.heard(text, guess, spoken: listening.spoken.map(\.rawValue))
                 return text
             }
         }

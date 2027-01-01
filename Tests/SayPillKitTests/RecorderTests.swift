@@ -324,7 +324,7 @@ private actor Broken {
         for (translates, last, expected) in [(false, "en", "es"), (true, "en", "en"), (true, nil, nil)] as [(Bool, String?, String?)] {
             let one = DictationController.Session(AudioRecorder(Room().microphones), Transcript { _, _ in "" }, .auto), hints = DictationController.Hints(last: last, field: Task { "es" })
             one.output = Output(recent: ["es"], usual: [], available: ["es", "en"], home: "en"); if translates { one.output.find("es") }
-            one.hints = hints; hints.session = one; await c.settle(hints)
+            one.hints = hints; hints.session = one; await c.settle(hints, patience: 60)  // hundreds of tests run at the same time
             #expect(hints.expected.now == expected, "translates: \(translates)")
         }
         let hangs = DictationController.Hints(last: "de", field: Task { try? await Task.sleep(for: .seconds(30)); return "es" }), start = Date()

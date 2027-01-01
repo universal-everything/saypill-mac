@@ -4,7 +4,7 @@ import os
 
 /// A word is too short to tell its language, and "Haus" becomes "House". But whoever corrects one goes on in the language of the sentence around it, or in the one they spoke a moment ago.
 /// Only a guess: the speech model listens in the other languages, too, and another one wins if it fits clearly better.
-/// Measured in January 2027 with 600 German and English words: 533 right instead of 514, and 515 right after a change of language. The other app has the same file.
+/// Measured in January 2027 with 600 German and English words: 531 right instead of 506, and 508 after a change of language. Other languages gain as well, Korean most. The other app has the same file.
 public final class ExpectedLanguage: Sendable {
     /// So long after a dictation, its language still counts.
     public static let seconds = 20.0
@@ -40,27 +40,35 @@ public final class ExpectedLanguage: Sendable {
         return Guess(now, others: spoken)
     }
     /// The next piece is probably in the same language.
-    public func heard(_ text: String, _ guess: Guess?) {
-        guard let new = Self.language(of: text) ?? guess?.said else { return }
+    public func heard(_ text: String, _ guess: Guess?, spoken: [String]) {
+        guard let new = Self.language(of: text, among: spoken) ?? guess?.said else { return }
         state.withLock { $0 = new }
     }
 
     // MARK: Texts
 
-    /// Nil if it isn't clear. Two words can be anything.
-    public static func language(of text: String) -> String? {
+    /// Nil if it isn't clear, or none of `spoken`. Two words can be anything.
+    public static func language(of text: String, among spoken: [String]) -> String? {
         let end = text.suffix(200), isLatin = !end.unicodeScalars.contains { $0.value > 0x24F && $0.properties.isAlphabetic && !(0x1E00...0x1EFF).contains($0.value) }
         guard end.filter(\.isLetter).count >= (isLatin ? 10 : 5), !isLatin || end.split(whereSeparator: \.isWhitespace).filter({ $0.contains(where: \.isLetter) }).count >= 3 else { return nil }
         let recognizer = NLLanguageRecognizer(); recognizer.processString(String(end))
-        guard let (language, sure) = recognizer.languageHypotheses(withMaximum: 1).first, sure > 0.8 else { return nil }
-        let code = String(language.rawValue.prefix { $0 != "-" })
-        return code == "no" ? "nb" : code
+        var sure: [String: Double] = [:]
+        // Nobody dictates Kazakh here, but Apple finds it in Russian and Serbian.
+        let found = recognizer.languageHypotheses(withMaximum: 100).filter { $0.key != .kazakh }, whole = found.values.reduce(0, +)
+        for (language, share) in found { let code = String(language.rawValue.prefix { $0 != "-" }); sure[["no": "nb", "ms": "id"][code] ?? code, default: 0] += share / whole }
+        // Apple doesn't know these, and is sure that they are one of their neighbors. Whoever speaks both has to be asked by the sound.
+        let spoken = Set(spoken), unknown = spoken.filter { neighbors[$0] != nil }, known = spoken.filter { neighbors[$0] == nil }.map { ($0, sure[$0] ?? 0) }, all = known.reduce(0) { $0 + $1.1 }
+        if all < 0.2, let one = unknown.first, unknown.count == 1, let nearest = sure.max(by: { $0.value < $1.value })?.key, neighbors[one]!.contains(nearest) { return one }
+        guard all > 0.2, let best = known.max(by: { $0.1 < $1.1 }), best.1 > 0.8 * all, !unknown.contains(where: { neighbors[$0]!.contains(best.0) }) else { return nil }
+        return best.0
     }
+    /// What Apple takes them for.
+    static let neighbors = ["et": ["fi", "id"], "lt": ["pl", "hr", "sk"], "lv": ["cs", "pt", "sk", "hr"], "sl": ["hr", "sk"], "sr": ["bg", "hr", "uk", "ru"], "mt": ["id", "it", "ca"], "fa": ["ur", "ar"]]
     /// The sentence the cursor is in counts most: people can write in two languages.
-    public static func language(before: String?, selected: String? = nil, after: String?) -> String? {
+    public static func language(before: String?, selected: String? = nil, after: String?, among spoken: [String]) -> String? {
         let before = String((before ?? "").suffix(200)), selected = String((selected ?? "").suffix(200)), after = String((after ?? "").prefix(100))
         func ends(_ c: Character) -> Bool { ".!?…。！？।؟\n".contains(c) }
         let sentence = String(before.reversed().prefix { !ends($0) }.reversed()) + selected + after.prefix { !ends($0) }
-        return language(of: sentence) ?? language(of: before + selected + after)
+        return language(of: sentence, among: spoken) ?? language(of: before + selected + after, among: spoken)
     }
 }
