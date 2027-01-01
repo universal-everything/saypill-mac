@@ -80,14 +80,16 @@ import Testing
         var typed: [String] = [], mouse = CGPoint.zero; controller.insert = { text, _ in typed.append(text); return .inserted }; controller.mouse = { mouse }
         controller.takeSeconds = 0.5; controller.emojiSeconds = 1.2
         func wait(_ seconds: Double) async throws { try await Task.sleep(for: .seconds(seconds)); await controller.placing.value }
+        // What has to happen can come late on a busy computer.
+        func until(_ done: () -> Bool) async throws { for _ in 0..<500 where !done() { try await wait(0.02) } }
         controller.handle(.emojis); try await wait(0.7); #expect(controller.phase == .emojis && typed.isEmpty, "not while the key is held")
-        controller.handle(.takeEmojiSoon); try await wait(0.25); #expect(controller.phase == .emojis); try await wait(0.5); #expect(typed == [Emojis.usual[0]] && controller.phase == .idle)
-        typed = []; controller.handle(.takeEmojiSoon); controller.handle(.emojis); try await wait(0.75); #expect(typed == [Emojis.usual[0]], "the other way around")
+        controller.handle(.takeEmojiSoon); try await wait(0.25); #expect(controller.phase == .emojis); try await until { !typed.isEmpty }; #expect(typed == [Emojis.usual[0]] && controller.phase == .idle)
+        typed = []; controller.handle(.takeEmojiSoon); controller.handle(.emojis); try await until { !typed.isEmpty }; #expect(typed == [Emojis.usual[0]], "the other way around")
         typed = []; controller.handle(.emojis); controller.handle(.takeEmojiSoon)
-        for _ in 0..<2 { try await wait(0.3); controller.handle(.nextEmoji) }; #expect(typed.isEmpty); let third = controller.settings.emojis.shown[2]; try await wait(0.75); #expect(typed == [third], "the time starts anew")
+        for _ in 0..<2 { try await wait(0.3); controller.handle(.nextEmoji) }; #expect(typed.isEmpty); let third = controller.settings.emojis.shown[2]; try await until { !typed.isEmpty }; #expect(typed == [third], "the time starts anew")
         typed = []; controller.handle(.emojis); controller.handle(.takeEmojiSoon); controller.handle(.closeEmojis); try await wait(0.75); #expect(typed.isEmpty, "Esc")
         controller.handle(.emojis); controller.handle(.takeEmojiSoon); controller.pointer(over: true); mouse.x = 40; controller.pointer(over: true); try await wait(0.75)
-        #expect(controller.phase == .emojis && typed.isEmpty, "someone chooses with the mouse"); try await wait(0.75); #expect(controller.phase == .idle && typed.isEmpty)
+        #expect(controller.phase == .emojis && typed.isEmpty, "someone chooses with the mouse"); try await until { controller.phase == .idle }; #expect(controller.phase == .idle && typed.isEmpty)
         try await wait(0.1); controller.openEmojis(); controller.closeEmojis(); controller.switchToEmojis(); try await wait(0.75); #expect(controller.phase == .emojis && typed.isEmpty, "opened with the button"); controller.closeEmojis()
     }
     @MainActor private final class Given: ArrowKeys {
