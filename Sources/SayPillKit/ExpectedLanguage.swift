@@ -62,6 +62,8 @@ public final class ExpectedLanguage: Sendable {
         guard all > 0.2, let best = known.max(by: { $0.1 < $1.1 }), best.1 > 0.8 * all, !unknown.contains(where: { neighbors[$0]!.contains(best.0) }) else { return nil }
         return best.0
     }
+    /// For what happens to a finished text, such as the emojis. A clear text tells its language by itself, otherwise it is `found`: what the speech model heard.
+    public static func language(of text: String, found: String?, among spoken: [String]) -> String? { language(of: text, among: spoken) ?? found }
     /// What Apple takes them for.
     static let neighbors = ["et": ["fi", "id"], "lt": ["pl", "hr", "sk"], "lv": ["cs", "pt", "sk", "hr"], "sl": ["hr", "sk"], "sr": ["bg", "hr", "uk", "ru"], "mt": ["id", "it", "ca"], "fa": ["ur", "ar"]]
     /// The sentence the cursor is in counts most: people can write in two languages.

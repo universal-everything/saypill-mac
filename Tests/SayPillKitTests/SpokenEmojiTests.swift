@@ -18,6 +18,16 @@ struct SpokenEmojiTests {
     func normalSentences(_ said: String) { #expect(SpokenEmoji.apply(to: said, languages: ["de"]) == said, "\(said)") }
 
     /// Every name in every language, by itself and with the word "emoji".
+    /// Two words don't tell their language, but the speech model knew it.
+    @MainActor @Test func inTheLanguageThatWasHeard() {
+        let c = DictationController(settings: Settings(store: UserDefaults(suiteName: "saypill-heard-\(UUID())")!, folder: FileManager.default.temporaryDirectory.appendingPathComponent("saypill-heard-\(UUID())")))
+        for code in SpokenEmoji.names.keys.sorted() {
+            c.settings.spoken = [.en, SpokenLanguage(rawValue: code)!]; let names = SpokenEmoji.entries(code)
+            for (emoji, name) in [(names[0].emoji, names[0].name), ("❤️", names.first { $0.emoji == "❤️" }!.name)] { let text = c.withEmojis("\(name) emoji.", .auto, found: code); #expect(text == emoji, "\(code): \(name) → \(text)") }
+        }
+        c.settings.spoken = [.en, .de, .tr]; #expect(c.withEmojis("See you tomorrow, heart emoji.", .auto, found: "tr") == "See you tomorrow ❤️", "a clear text wins")
+        #expect(c.withEmojis("Öfkeli emoji.", .auto, found: nil) == "😡", "nobody knew, but it is one of their languages")
+    }
     @Test(arguments: SpokenEmoji.names.keys.sorted()) func everyName(_ code: String) {
         let word = ["ja": "の絵文字", "ko": " 이모지", "zh": "表情", "ru": "-эмодзи", "uk": "-емодзі", "bg": " емоджи", "el": " emoji", "ar": " إيموجي"]
         #expect(Set(SpokenEmoji.entries(code).map(\.emoji)).isSubset(of: Set(SpokenEmoji.all)), "\(code)")

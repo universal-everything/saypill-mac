@@ -941,15 +941,15 @@ public final class DictationController: ObservableObject {
     }
     /// The user's own words, and what they become in another language.
     func worded(_ said: String, for done: Session) async -> (text: String, other: Translated) {
-        if let command = command(in: said, for: done), let result = await translated(withClicked(laidOut(command.rest, done.language), of: done), as: command, for: done) {
+        if let command = command(in: said, for: done), let result = await translated(withClicked(laidOut(command.rest, done.language, found: done.hints?.expected.now), of: done), as: command, for: done) {
             log.info("said the language: \(command.target, privacy: .public)")
             // Without a translation, the user gets every word they said.
             if case .no = result.other { return result }
-            return (withClicked(await laidOut(said, done.language), of: done), keepClicked(result.other, of: done))
+            return (withClicked(await laidOut(said, done.language, found: done.hints?.expected.now), of: done), keepClicked(result.other, of: done))
         }
         // Said, as far as the first seconds told, but it was a sentence: as if nothing had happened.
         if done.output.isSpoken { done.output.unsay() }
-        let text = withClicked(await laidOut(said, done.language), of: done)
+        let text = withClicked(await laidOut(said, done.language, found: done.hints?.expected.now), of: done)
         return (text, keepClicked(await translated(text, for: done), of: done))
     }
     func tryAgain() {
@@ -1093,14 +1093,17 @@ public final class DictationController: ObservableObject {
 
     /// The language of the text first, then those the user speaks. A few words aren't enough to be sure of one.
     private func spoken(_ text: String, _ language: SpokenLanguage) -> [String] { [ChatLanguage.spoken(text, chosen: language), home()].compactMap { $0 } }
-    private func withEmojis(_ text: String, _ language: SpokenLanguage) -> String {
+    /// `found`: what the speech model heard. Two words, such as "kalp emoji", don't tell it by themselves.
+    func withEmojis(_ text: String, _ language: SpokenLanguage, found: String?) -> String {
         guard settings.writesEmojis else { return text }
-        return SpokenEmoji.apply(to: text, languages: spoken(text, language) + Translation.ownLanguages, keep: settings.dictionary)
+        let all = settings.spoken.map(\.rawValue), first = language == .auto ? ExpectedLanguage.language(of: text, found: found, among: all) : nil
+        // Every further language takes time and memory, 3 MB for 8 of them, and a longer text tells its own.
+        return SpokenEmoji.apply(to: text, languages: [first].compactMap { $0 } + spoken(text, language) + Translation.ownLanguages + (text.count < 200 ? all.prefix(8) : []), keep: settings.dictionary)
     }
     var ownWords: [String] { settings.dictionary + settings.corrections.map(\.write) }
-    private func laidOut(_ text: String, _ language: SpokenLanguage) async -> String { Fit.withoutStop(await withLines(text, language), names: ownWords) }
-    private func withLines(_ text: String, _ language: SpokenLanguage) async -> String {
-        let text = withEmojis(text, language)
+    private func laidOut(_ text: String, _ language: SpokenLanguage, found: String?) async -> String { Fit.withoutStop(await withLines(text, language, found: found), names: ownWords) }
+    private func withLines(_ text: String, _ language: SpokenLanguage, found: String?) async -> String {
+        let text = withEmojis(text, language, found: found)
         guard settings.formatting || settings.makesLists, !text.isEmpty else { return text }
         let place = Inserter.place(), started = Date()
         let formatted = await TextLayout.format(text, for: place, paragraphs: settings.formatting, lists: settings.makesLists, languages: settings.makesLists ? spoken(text, language) + settings.spoken.map(\.rawValue) + Translation.ownLanguages : [])
