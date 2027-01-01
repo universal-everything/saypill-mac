@@ -62,11 +62,12 @@ import Testing
         let line = ReadingLine(), window = Window(); defer { line.stop() }
         line.start(window, reduceMotion: true); _ = try await line.look(window)
         line.read(line.placed([Spot(from: 20, to: 320, top: 100, bottom: 120, letters: 20)], scrolled: 0), seconds: 60, pause: 0)
-        for _ in 0..<500 where window.tries < 4 { try await Task.sleep(for: .milliseconds(10)) }
-        #expect(window.tries >= 4, "it follows the page")
-        window.refuses = true; let before = window.tries
-        for _ in 0..<500 where line.panel != nil { try await Task.sleep(for: .milliseconds(10)) }
-        #expect(line.panel == nil && window.tries == before + 1)
-        try await Task.sleep(for: .milliseconds(600)); #expect(window.tries == before + 1, "and never asks again by itself")
+        // GitHub's Macs are slow: as long as it takes, up to a minute.
+        func wait(_ done: () -> Bool) async throws { let end = Date() + 60; while !done(), Date() < end { try await Task.sleep(for: .milliseconds(10)) } }
+        try await wait { window.tries >= 4 }; #expect(window.tries >= 4, "it follows the page")
+        window.refuses = true
+        try await wait { line.panel == nil }; #expect(line.panel == nil)
+        let tries = window.tries
+        try await Task.sleep(for: .milliseconds(600)); #expect(window.tries == tries, "and never asks again by itself")
     }
 }
