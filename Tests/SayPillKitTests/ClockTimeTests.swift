@@ -48,10 +48,10 @@ import Testing
 
     @Test func keepsYourOwnWords() { #expect(Self.write("Meet me at 6.15 at 6.15.", Self.us, ["6.15"]) == "Meet me at 6.15 at 6.15."); #expect(Self.write("We play at 6.15 Club at 7.15.", Self.us, ["6.15 Club"]) == "We play at 6.15 Club at 7:15.") }
 
-    /// Five hours of talking, all in one text and even without a full stop.
+    /// Five hours of talking, all in one text and even without a full stop. Only its own computing time counts, not the waiting for other tests.
     @Test func staysQuick() {
-        let text = String(repeating: "and then we met at 6.15 because the other one was 2.15 meters long ", count: 3_000), began = Date()
+        let text = String(repeating: "and then we met at 6.15 because the other one was 2.15 meters long ", count: 3_000), began = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         #expect(Self.write(text).components(separatedBy: "6:15").count == 3_001)
-        #expect(Date().timeIntervalSince(began) < 10)
+        let seconds = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - began) / 1e9; #expect(seconds < 10, "\(seconds) s")
     }
 }

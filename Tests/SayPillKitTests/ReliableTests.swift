@@ -19,16 +19,18 @@ import Testing
         _ = withUnsafeMutablePointer(to: &info) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) } }
         return Int(info.phys_footprint) / 1_000_000
     }
-    /// The translation model is a file of 2.1 GB.
+    /// The translation model is a file of 2.1 GB. Other tests run at the same time and need memory too, so one good try of five is enough: a check that keeps the file in memory needs more than 1,200 MB every time.
     @Test func checkingABigFileNeedsLittleMemory() async throws {
         let folder = try folder(), file = folder.appendingPathComponent("big"), size: UInt64 = 1_500_000_000; defer { remove(folder) }
         FileManager.default.createFile(atPath: file.path, contents: nil)
         let handle = try FileHandle(forWritingTo: file); try handle.truncate(atOffset: size); try handle.close()
-        let before = Self.memory(), check = Task.detached { try? ModelDownloader.verify(file, ModelFile(path: "big", size: Int64(size), sha256: "")) }
-        let most = Task.detached { var most = 0; while !Task.isCancelled { most = max(most, Self.memory()); try? await Task.sleep(for: .milliseconds(5)) }; return most }
-        _ = await check.value; most.cancel()
-        let used = await most.value - before
-        #expect(used < 900, "\(used) MB")  // other tests run at the same time
+        var used: [Int] = []
+        while used.count < 5, used.last ?? .max >= 900 {
+            let before = Self.memory(), check = Task.detached { try? ModelDownloader.verify(file, ModelFile(path: "big", size: Int64(size), sha256: "")) }
+            let most = Task.detached { var most = 0; while !Task.isCancelled { most = max(most, Self.memory()); try? await Task.sleep(for: .milliseconds(5)) }; return most }
+            _ = await check.value; most.cancel(); used.append(await most.value - before)
+        }
+        #expect(used.last! < 900, "\(used) MB")
     }
     @Test func aDownloadReportsOnlyWhatCanBeSeen() {
         let seen = OSAllocatedUnfairLock(initialState: [Double]()), report = ModelDownloader.inSteps { value in seen.withLock { $0.append(value) } }
