@@ -69,6 +69,33 @@ struct SpokenCommandTests {
         #expect(Set(Self.everywhere.map(\.0)) == Set(SpokenLanguage.allCases.map(\.rawValue)).subtracting(["auto"]) && Set(SpokenCommand.grammars.map(\.code)) == Set(Self.everywhere.map(\.0)))
     }
 
+    /// Speech models leave out the comma, so the pause in the sound counts.
+    @Test func thePauseTells() async {
+        func sound(_ parts: [(Double, Bool)], noise: Float = 0) -> [Float] { parts.flatMap { seconds, isLoud in (0..<Int(seconds * 16_000)).map { (isLoud ? 0.3 * sin(Float($0) * 0.08) : 0) + noise * sin(Float($0) * 1.7) } } }
+        let paused = sound([(0.3, false), (0.9, true), (0.3, false), (2, true)])
+        for noise in [Float(0), 0.02] { let found = SpokenCommand.pauses(in: sound([(0.3, false), (0.9, true), (0.3, false), (2, true)], noise: noise)); #expect(found.count == 1 && abs(found[0] - 21_600) < 800, "\(noise): \(found)") }
+        for other in [[], sound([(3, false)]), sound([(3, true)]), sound([(0.9, true), (0.08, false), (2, true)]), sound([(0.1, true), (0.3, false), (2, true)]), sound([(4, true), (0.4, false), (1, true)])] { #expect(SpokenCommand.pauses(in: other).isEmpty) }
+        let text = "Auf Ungarisch mein Bruder bringt später die Schlüssel mit.", asked = Asked()
+        func alone(_ text: String, _ sound: [Float], _ answers: [String?]) async -> String? { asked.count = 0; return await SpokenCommand.alone(in: text, sound, available: Self.all) { _ in asked.count += 1; return answers[min(asked.count, answers.count) - 1] } }
+        #expect(await alone(text, paused, ["Auf Ungarisch."]) == "hu"); #expect(asked.count == 1)
+        #expect(await alone(text, paused, ["Aufung, Garage", "Mein Bruder bringt später die"]) == "hu", "the short order was misheard, but the sentence begins after the pause")
+        #expect(await alone(text, paused, ["Auf Ungarisch mein", "Bruder bringt später die"]) == nil, "the pause was somewhere else")
+        #expect(await alone(text, paused, [nil]) == nil)
+        for (text, sound) in [(text, [Float]()), ("Auf Ungarisch, mein Bruder kommt.", paused), ("Mein Bruder kommt morgen.", paused), ("In German, we say Schmetterling.", paused), ("In German we say Schmetterling.", paused)] { #expect(await alone(text, sound, ["Auf Ungarisch."]) == nil); #expect(asked.count == 0, "\(text): nobody had to listen") }
+    }
+    private final class Asked: @unchecked Sendable { var count = 0 }
+    @Test func aPauseInsteadOfAComma() {
+        func find(_ text: String, _ alone: String?) -> SpokenCommand? { SpokenCommand.find(in: text, available: Self.all, alone: alone) }
+        for (text, target, rest) in [("In German the meeting starts at eight.", "de", "The meeting starts at eight."), ("Auf Ungarisch mein Bruder kommt später.", "hu", "Mein Bruder kommt später."), ("Angolul a megbeszélés holnap kezdődik.", "en", "A megbeszélés holnap kezdődik."), ("På tjeckiska mötet börjar klockan åtta.", "cs", "Mötet börjar klockan åtta.")] {
+            #expect(find(text, target)?.rest == rest && find(text, nil) == nil && find(text, "fr") == nil, "\(text)")
+        }
+        #expect(find("In German we say Schmetterling.", "de") == nil)
+    }
+    /// Slovak and Slovenian are easily mixed up.
+    @Test(arguments: [("V slovenščini, xyz abc", "sl"), ("V slovaščini, xyz abc", "sk"), ("Po slovensky, xyz abc", "sk"), ("Po slovinsky, xyz abc", "sl"), ("Slovensky, xyz abc", "sk"), ("Slovinsky, xyz abc", "sl"), ("Na slovačkom, xyz abc", "sk"), ("Na slovenskom, xyz abc", "sl"), ("Auf Slowakisch, xyz abc", "sk"), ("Auf Slowenisch, xyz abc", "sl"),
+                      ("Po czesku, xyz abc", "cs"), ("Česky, xyz abc", "cs"), ("Řecky, xyz abc", "el"), ("Po grécky, xyz abc", "el"), ("По-гречески, xyz abc", "el"), ("Magyarul, xyz abc", "hu"), ("Görögül, xyz abc", "el"), ("Kreikaksi, xyz abc", "el"), ("Viroksi, xyz abc", "et"), ("Latviski, xyz abc", "lv"), ("Lietuviškai, xyz abc", "lt"), ("Čehiski, xyz abc", "cs"), ("Türkçe olarak, xyz abc", "tr"), ("Macarca olarak, xyz abc", "hu"), ("În greacă, xyz abc", "el"), ("Румунською, xyz abc", "ro")])
+    func moreLanguages(_ text: String, _ target: String) { #expect(SpokenCommand.find(in: text, available: Self.all)?.target == target, "\(text)") }
+
     /// The names macOS uses, in languages where they stand unchanged after "in". None may be taken for another language.
     @Test func everyName() {
         let frames = ["en": "In %, xyz abc", "de": "Auf %, xyz abc", "fr": "En %, xyz abc", "es": "En %, xyz abc", "it": "In %, xyz abc", "pt": "Em %, xyz abc", "nl": "In het %, xyz abc", "el": "Στα %, xyz abc", "ja": "%で、xyz abc", "ko": "%로, xyz abc", "vi": "Bằng %, xyz abc",

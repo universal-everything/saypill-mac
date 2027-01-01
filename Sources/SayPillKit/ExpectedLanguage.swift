@@ -21,8 +21,10 @@ public final class ExpectedLanguage: Sendable {
     /// For one short sound. `others`: what the user also speaks.
     public final class Guess: Sendable {
         public let language: String, others: [String]
+        /// Something was said or written before. If not, the user's languages are all equally likely, and only other ones have to fit clearly better.
+        public let isSure: Bool
         private let found: OSAllocatedUnfairLock<String?>
-        public init(_ language: String, others: [String]) { self.language = language; self.others = others.filter { $0 != language }; found = .init(initialState: nil) }
+        public init(_ language: String, others: [String], isSure: Bool = true) { self.language = language; self.isSure = isSure; self.others = others.filter { $0 != language }; found = .init(initialState: nil) }
         /// What it was after all. Nil until a speech model has compared, or if it was none of them.
         public var said: String? { get { found.withLock { $0 } } set { found.withLock { $0 = newValue } } }
     }
@@ -34,10 +36,10 @@ public final class ExpectedLanguage: Sendable {
     public var now: String? { state.withLock { $0 } }
     /// The text around the cursor and the last dictation are only known a moment later.
     public func begin(with language: String?) { state.withLock { $0 = $0 ?? language } }
-    /// Nil if the sound is long enough, or nothing is known.
+    /// Nil if the sound is long enough. If nothing is known, it's probably one of `spoken`.
     public func guess(samples: Int, spoken: [String]) -> Guess? {
-        guard samples < Self.short, let now else { return nil }
-        return Guess(now, others: spoken)
+        guard samples < Self.short, let first = now ?? spoken.first else { return nil }
+        return Guess(first, others: spoken, isSure: now != nil)
     }
     /// The next piece is probably in the same language.
     public func heard(_ text: String, _ guess: Guess?, spoken: [String]) {

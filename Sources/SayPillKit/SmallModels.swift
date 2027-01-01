@@ -138,7 +138,7 @@ struct Listening: Sendable {
         if language != .auto { return small[language].map { ($0, language) } }
         guard spoken.count > 1 || !others.isEmpty else { return small[spoken[0]].map { ($0, spoken[0]) } }
         let short = audio.count < Self.enough ? before.withLock { $0 } : nil
-        let said = short ?? guess.flatMap { SmallModels.language(of: audio, expecting: $0, in: any.folder) } ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, or: others, in: any.folder) ?? (spoken.count == 1 ? spoken[0] : nil)
+        let said = short ?? guess.flatMap { !$0.isSure ? nil : SmallModels.language(of: audio, expecting: $0, in: any.folder) } ?? SmallModels.language(of: Array(audio.prefix(30 * 16_000)), among: spoken, or: others, in: any.folder) ?? (spoken.count == 1 ? spoken[0] : nil)
         if let said, audio.count >= Self.enough { before.withLock { $0 = said } }
         if let said, let pack = small[said] { guess?.said = said.rawValue; return (pack, said) }
         // The big model for this language is still on its way, so the small one has to do.

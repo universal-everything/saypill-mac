@@ -1,3 +1,7 @@
+## 2.4.4
+- **“In Spanish, …” works in every language:** SayPill now also hears the short pause after “In Spanish”, so it translates even when the speech model leaves out the comma. Say the language, pause briefly, then go on. Eleven more languages work this way, among them Hungarian, Czech, Greek and Romanian.
+- **Your languages first:** if you only say a word or an emoji and nothing was written or said before, SayPill tries the languages you chose in the settings before any other.
+
 ## 2.4.3
 - **Quicker and more reliable:** SayPill starts listening a little sooner and needs less power while you talk, which helps in long dictations. If you quit SayPill or restart your Mac in the middle of a dictation, your words are written first. A microphone that is busy or doesn’t answer no longer stops a dictation. Downloads need much less memory and go on by themselves when the connection comes back.
 

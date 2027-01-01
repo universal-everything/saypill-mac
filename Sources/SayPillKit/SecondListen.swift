@@ -84,12 +84,13 @@ public struct SecondListen: Sendable {
     /// Another language that fits clearly better to what was just written in the expected one. The language is the last thing Nano is told, so it only has to go back to there.
     /// 0.5 was best, measured with 600 words: with less, the language changes for nothing, and with more, a real change goes unnoticed.
     static let lead = 0.5
-    func other(than guess: ExpectedLanguage.Guess, prompt: [Int], memory: Decoder.Memory) -> Other? {
+    /// Without anything said before, the chosen languages are compared as equals: 70 of 84 single words right instead of 66 (January 2027, 11 languages). Any other language still needs the lead.
+    func other(than guess: ExpectedLanguage.Guess, heard: CohereAsrConfig.Language, prompt: [Int], memory: Decoder.Memory) -> Other? {
         let end = Date().addingTimeInterval(patience), step = prompt.count - 1, steps = memory.likely.filter { $0.key >= step }
         guard !steps.isEmpty, let run = try? Run(models, memory) else { return nil }
-        var best = steps.values.reduce(0, +) + Self.lead, found: Other?
-        for language in guess.others.compactMap(CohereAsrConfig.Language.init) + [nil] {
-            guard let token = try? models.model.promptSequence(language: language, mode: .clean).last, let sum = try? run.sum(from: token, at: step, atLeast: best, until: end) else { continue }
+        var best = steps.values.reduce(0, +) + (guess.isSure ? Self.lead : 0), found: Other?
+        for language in guess.others.compactMap(CohereAsrConfig.Language.init).filter({ $0 != heard }) + [nil] {
+            guard let token = try? models.model.promptSequence(language: language, mode: .clean).last, let sum = try? run.sum(from: token, at: step, atLeast: best + (language == nil && !guess.isSure ? Self.lead : 0), until: end) else { continue }
             best = sum; found = Other(language: language)
         }
         return found

@@ -32,7 +32,8 @@ import Testing
     }
     @Test func learnsFromWhatWasSaid() {
         let one = ExpectedLanguage(), short = 16_000
-        #expect(one.guess(samples: short, spoken: ["en", "de"]) == nil)
+        let first = one.guess(samples: short, spoken: ["en", "de"]); #expect(first?.language == "en" && first?.others == ["de"] && first?.isSure == false, "nothing was said before: one of the chosen ones")
+        #expect(one.guess(samples: short, spoken: []) == nil && one.now == nil)
         one.begin(with: "de"); one.begin(with: "en"); #expect(one.now == "de")
         #expect(one.guess(samples: ExpectedLanguage.short, spoken: ["en"]) == nil, "long enough to tell by itself")
         let guess = one.guess(samples: short, spoken: ["en", "de", "tr"])!
