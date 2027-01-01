@@ -28,6 +28,12 @@ struct SpokenCommandTests {
     @Test(arguments: ["In Spanisch heißt das anders, glaube ich.", "In Spanisch, heißt das anders.", "In Spanisch, Schmetterling heißt mariposa.", "In Spanish, this is called mariposa.", "In Italian, the expression means something else.", "In German, verbs come at the end.", "In German, translated literally, it is a butterfly.", "En anglais, on dit butterfly.", "En inglés, se dice butterfly.", "In Englisch, das Wort gibt es nicht.", "英語で、これはbutterflyと言います。"])
     func stillOnlyTalkingAboutIt(_ text: String) { #expect(find(text) == nil, "\(text)") }
 
+    /// A pause counts like a comma.
+    @Test func wordsAboutLanguagesAfterAPause() {
+        #expect(SpokenCommand.find(in: "In Spanisch der Brief wird morgen übersetzt.", available: Self.all, alone: "es") != nil)
+        #expect(SpokenCommand.find(in: "In Spanisch heißt das anders, glaube ich.", available: Self.all, alone: "es") == nil)
+    }
+
     /// Speech models often write what follows the order as a quotation, and sometimes only half of it.
     @Test(arguments: [
         ("In Englisch: „Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"), ("In Englisch: „Also ich komme morgen, okay?", "Also ich komme morgen, okay?"), ("In Englisch: Also ich komme morgen, okay?“", "Also ich komme morgen, okay?"),
