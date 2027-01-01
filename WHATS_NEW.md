@@ -1,3 +1,6 @@
+## 2.4.2
+- **Emojis by voice in all your languages:** “kalp emoji” is too short to tell that it’s Turkish. SayPill now uses the language it heard, so you get the right emoji in every language you speak.
+
 ## 2.4.1
 - **Short dictations in the right language:** correct a word or two, or add a short sentence, and SayPill takes the language of the text around your cursor. If that isn’t clear, it stays in the language you just spoke, for 20 seconds. “Haus” stays “Haus” and no longer becomes “House”. You can still change the language at any time. This works with the Nano model and with the small language downloads.
 
